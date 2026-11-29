@@ -50,6 +50,7 @@ export type StaticVersioning =
   | "helm"
   | "hex"
   | "ivy"
+  | "julia"
   | "kubernetes-api"
   | "lambda-node"
   | "loose"
@@ -71,11 +72,13 @@ export type StaticVersioning =
   | "same-major"
   | "semver"
   | "semver-coerced"
+  | "semver-extended"
   | "semver-partial"
   | "swift"
   | "ubuntu"
   | "unity3d"
-  | "unity3d-packages";
+  | "unity3d-packages"
+  | "vcpkg";
 /**
  * This interface was referenced by `undefined`'s JSON-Schema definition
  * via the `patternProperty` "^(gradle-plugin:.+|gradle-wrapper|java|maven:.+|node)$".
