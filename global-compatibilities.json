@@ -122,9 +122,14 @@
     ],
     "gradle-plugin:org.jetbrains.kotlin": [
       {
-        "versionRange": "[2.5, )",
+        "versionRange": "[2.6, )",
         "dependency": "gradle-wrapper",
         "dependencyVersionRange": "(9999, )"
+      },
+      {
+        "versionRange": "[2.5, 2.6)",
+        "dependency": "gradle-wrapper",
+        "dependencyVersionRange": "[8.14, 9.8.9999)"
       },
       {
         "versionRange": "[2.4.20, 2.5)",
