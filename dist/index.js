@@ -365248,7 +365248,7 @@ var GradleVersionDatasource = class GradleVersionDatasource extends datasource/*
 
 /***/ }),
 
-/***/ 58583:
+/***/ 10930:
 /***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __nccwpck_require__) => {
 
 // ESM COMPAT FLAG
@@ -365753,7 +365753,7 @@ var ApkDatasource = class ApkDatasource extends datasource/* Datasource */.y {
 
 
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/node-html-parser/dist/index.mjs
+;// CONCATENATED MODULE: ./node_modules/renovate/node_modules/node-html-parser/dist/index.mjs
 //#region \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -386890,7 +386890,7 @@ function getSupportedToolNames() {
 }
 let _getPkgReleases = null;
 async function getPkgReleases(toolConfig, resolvedTools = {}) {
-	_getPkgReleases ??= Promise.resolve(/* import() */).then(__nccwpck_require__.bind(__nccwpck_require__, 58583));
+	_getPkgReleases ??= Promise.resolve(/* import() */).then(__nccwpck_require__.bind(__nccwpck_require__, 10930));
 	const { getPkgReleases } = await _getPkgReleases;
 	if (Object.keys(resolvedTools).length) {
 		const compatible = await getPkgReleases({
@@ -468640,7 +468640,7 @@ var proxy = __nccwpck_require__(98536);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/util/host-rules.js
 var host_rules = __nccwpck_require__(80269);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/modules/datasource/index.js + 418 modules
-var datasource = __nccwpck_require__(58583);
+var datasource = __nccwpck_require__(10930);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/util/regex.js
 var regex = __nccwpck_require__(8766);
 ;// CONCATENATED MODULE: ./node_modules/renovate/dist/workers/global/config/parse/host-rules-from-env.js
