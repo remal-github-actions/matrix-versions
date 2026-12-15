@@ -9528,7 +9528,7 @@ __metadata:
     jest-circus: "npm:30.5.2"
     jest-extended: "npm:7.0.0"
     json-schema-to-typescript: "npm:16.0.0"
-    node-html-parser: "npm:9.0.15"
+    node-html-parser: "npm:9.0.16"
     renovate: "npm:44.257.9"
     rimraf: "npm:6.1.4"
     semver: "npm:7.8.6"
@@ -10474,13 +10474,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"node-html-parser@npm:9.0.15":
-  version: 9.0.15
-  resolution: "node-html-parser@npm:9.0.15"
+"node-html-parser@npm:9.0.16":
+  version: 9.0.16
+  resolution: "node-html-parser@npm:9.0.16"
   dependencies:
     css-select: "npm:^5.1.0"
     entities: "npm:^8.0.0"
-  checksum: 10c0/daf3ae79e70c4385959a325c4589c6425b8de0c08e9f1dac0643b4abed8a6e29265e6858f72f5d2fc8950353ce339c6e9afdf19cb44bed71552f9613a8998e84
+  checksum: 10c0/c5786520afb122694e9e2512ac90e73f8174e71a3c45d81b9e18adbc8649debc82504e473b78fab5e5e748b2b2c2c39f66f5fbb2f46baf1569dcc4b668a81eee
   languageName: node
   linkType: hard
 
