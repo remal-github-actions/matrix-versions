@@ -3337,6 +3337,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/semver@npm:7.8.0":
+  version: 7.8.0
+  resolution: "@types/semver@npm:7.8.0"
+  checksum: 10c0/46a1f38e36013448b279798e8b134e7e8de3b3630b1f40683903b9d57d36dd1d70838515570ed9a149fa09e9c381b9e39319b58d7b9f3b929b42ae2becff7aa3
+  languageName: node
+  linkType: hard
+
 "@types/semver@npm:^7.1.0":
   version: 7.3.13
   resolution: "@types/semver@npm:7.3.13"
@@ -9495,6 +9502,7 @@ __metadata:
     "@tsconfig/node24": "npm:24.0.6"
     "@types/jest": "npm:30.0.0"
     "@types/node": "npm:24.19.4"
+    "@types/semver": "npm:7.8.0"
     "@vercel/ncc": "npm:0.45.0"
     ajv: "npm:8.20.0"
     dedent: "npm:1.7.2"
@@ -9514,6 +9522,7 @@ __metadata:
     node-html-parser: "npm:9.0.17"
     renovate: "npm:44.257.9"
     rimraf: "npm:6.1.4"
+    semver: "npm:7.8.6"
     ts-jest: "npm:29.4.15"
     tsx: "npm:4.23.15"
     typescript: "npm:6.0.3"
