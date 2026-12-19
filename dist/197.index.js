@@ -14,12 +14,16 @@ __webpack_require__.d(__webpack_exports__, {
 
 // UNUSED EXPORTS: createDefaultStreams
 
+// EXTERNAL MODULE: ./node_modules/@sindresorhus/is/distribution/index.js + 1 modules
+var distribution = __webpack_require__(73365);
+// EXTERNAL MODULE: ./node_modules/fs-extra/lib/index.js
+var lib = __webpack_require__(72136);
+// EXTERNAL MODULE: ./node_modules/upath/dist/index.js
+var dist = __webpack_require__(26738);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/expose.js
 var expose = __webpack_require__(56486);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/util/regex.js
 var regex = __webpack_require__(8766);
-// EXTERNAL MODULE: ./node_modules/@sindresorhus/is/distribution/index.js + 1 modules
-var distribution = __webpack_require__(73365);
 ;// ./node_modules/renovate/dist/logger/cmd-serializer.js
 
 
@@ -1915,10 +1919,6 @@ var PrettyStdoutStream = class extends external_node_stream_.Writable {
 //# sourceMappingURL=pretty-stdout.js.map
 // EXTERNAL MODULE: ./node_modules/renovate/dist/logger/with-sanitizer.js
 var with_sanitizer = __webpack_require__(72191);
-// EXTERNAL MODULE: ./node_modules/fs-extra/lib/index.js
-var lib = __webpack_require__(72136);
-// EXTERNAL MODULE: ./node_modules/upath/dist/index.js
-var dist = __webpack_require__(26738);
 ;// ./node_modules/renovate/dist/logger/bunyan.js
 
 
