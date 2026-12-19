@@ -1,9 +1,9 @@
-export const id = 669;
-export const ids = [669];
-export const modules = {
+export const __webpack_esm_id__ = 669;
+export const __webpack_esm_ids__ = [669];
+export const __webpack_esm_modules__ = {
 
-/***/ 3669:
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+/***/ 3669
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
@@ -180,10 +180,10 @@ function omit(obj, ...keys) {
 }
 //# sourceMappingURL=index.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 37943:
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+/***/ 37943
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 var __importDefault = (this && this.__importDefault) || function (mod) {
@@ -287,10 +287,10 @@ function parseProxyResponse(socket) {
 exports.parseProxyResponse = parseProxyResponse;
 //# sourceMappingURL=parse-proxy-response.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 58515:
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+/***/ 58515
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
@@ -359,10 +359,10 @@ function req(url, opts = {}) {
 exports.req = req;
 //# sourceMappingURL=helpers.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 65714:
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+/***/ 65714
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
@@ -477,6 +477,6 @@ class Agent extends http.Agent {
 exports.Agent = Agent;
 //# sourceMappingURL=index.js.map
 
-/***/ })
+/***/ }
 
 };

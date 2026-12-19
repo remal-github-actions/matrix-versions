@@ -1,11 +1,10 @@
-export const id = 74;
-export const ids = [74];
-export const modules = {
+export const __webpack_esm_id__ = 74;
+export const __webpack_esm_ids__ = [74];
+export const __webpack_esm_modules__ = {
 
-/***/ 13074:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 13074
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
-var node_crypto__WEBPACK_IMPORTED_MODULE_1___namespace_cache;
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   AEADEncryptedDataPacket: () => (/* binding */ AEADEncryptedDataPacket),
@@ -61,8 +60,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   unarmor: () => (/* binding */ unarmor),
 /* harmony export */   verify: () => (/* binding */ verify)
 /* harmony export */ });
-/* harmony import */ var module__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(73339);
-/* harmony import */ var node_crypto__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(77598);
+/* harmony import */ var module__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(73550);
+/* harmony import */ var node_crypto__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(72561);
 /*! OpenPGP.js v6.3.2 - 2026-09-24 - this is LGPL licensed code, see LICENSE/our website https://openpgpjs.org/ for more information. */
 const globalThis = typeof window !== 'undefined' ? window : typeof global !== 'undefined' ? global : typeof self !== 'undefined' ? self : {};
 
@@ -19530,10 +19529,10 @@ function formatObject(object, format, config) {
  * @module
  */
 // @ts-ignore
-const crypto$2 = /*#__PURE__*/ (node_crypto__WEBPACK_IMPORTED_MODULE_1___namespace_cache || (node_crypto__WEBPACK_IMPORTED_MODULE_1___namespace_cache = __webpack_require__.t(node_crypto__WEBPACK_IMPORTED_MODULE_1__, 2))) && typeof /*#__PURE__*/ (node_crypto__WEBPACK_IMPORTED_MODULE_1___namespace_cache || (node_crypto__WEBPACK_IMPORTED_MODULE_1___namespace_cache = __webpack_require__.t(node_crypto__WEBPACK_IMPORTED_MODULE_1__, 2))) === 'object' && "webcrypto" in /*#__PURE__*/ (node_crypto__WEBPACK_IMPORTED_MODULE_1___namespace_cache || (node_crypto__WEBPACK_IMPORTED_MODULE_1___namespace_cache = __webpack_require__.t(node_crypto__WEBPACK_IMPORTED_MODULE_1__, 2)))
+const crypto$2 = node_crypto__WEBPACK_IMPORTED_MODULE_1__ && typeof node_crypto__WEBPACK_IMPORTED_MODULE_1__ === 'object' && "webcrypto" in node_crypto__WEBPACK_IMPORTED_MODULE_1__
     ? node_crypto__WEBPACK_IMPORTED_MODULE_1__.webcrypto
-    : /*#__PURE__*/ (node_crypto__WEBPACK_IMPORTED_MODULE_1___namespace_cache || (node_crypto__WEBPACK_IMPORTED_MODULE_1___namespace_cache = __webpack_require__.t(node_crypto__WEBPACK_IMPORTED_MODULE_1__, 2))) && typeof /*#__PURE__*/ (node_crypto__WEBPACK_IMPORTED_MODULE_1___namespace_cache || (node_crypto__WEBPACK_IMPORTED_MODULE_1___namespace_cache = __webpack_require__.t(node_crypto__WEBPACK_IMPORTED_MODULE_1__, 2))) === 'object' && "randomBytes" in /*#__PURE__*/ (node_crypto__WEBPACK_IMPORTED_MODULE_1___namespace_cache || (node_crypto__WEBPACK_IMPORTED_MODULE_1___namespace_cache = __webpack_require__.t(node_crypto__WEBPACK_IMPORTED_MODULE_1__, 2)))
-        ? /*#__PURE__*/ (node_crypto__WEBPACK_IMPORTED_MODULE_1___namespace_cache || (node_crypto__WEBPACK_IMPORTED_MODULE_1___namespace_cache = __webpack_require__.t(node_crypto__WEBPACK_IMPORTED_MODULE_1__, 2)))
+    : node_crypto__WEBPACK_IMPORTED_MODULE_1__ && typeof node_crypto__WEBPACK_IMPORTED_MODULE_1__ === 'object' && "randomBytes" in node_crypto__WEBPACK_IMPORTED_MODULE_1__
+        ? node_crypto__WEBPACK_IMPORTED_MODULE_1__
         : undefined;
 
 /**
@@ -24343,7 +24342,7 @@ var noble_hashes = /*#__PURE__*/Object.freeze({
 // We use WebCrypto aka globalThis.crypto, which exists in browsers and node.js 16+.
 // See utils.ts for details.
 const crypto$1 =
-  /*#__PURE__*/ (node_crypto__WEBPACK_IMPORTED_MODULE_1___namespace_cache || (node_crypto__WEBPACK_IMPORTED_MODULE_1___namespace_cache = __webpack_require__.t(node_crypto__WEBPACK_IMPORTED_MODULE_1__, 2))) && typeof /*#__PURE__*/ (node_crypto__WEBPACK_IMPORTED_MODULE_1___namespace_cache || (node_crypto__WEBPACK_IMPORTED_MODULE_1___namespace_cache = __webpack_require__.t(node_crypto__WEBPACK_IMPORTED_MODULE_1__, 2))) === 'object' && "webcrypto" in /*#__PURE__*/ (node_crypto__WEBPACK_IMPORTED_MODULE_1___namespace_cache || (node_crypto__WEBPACK_IMPORTED_MODULE_1___namespace_cache = __webpack_require__.t(node_crypto__WEBPACK_IMPORTED_MODULE_1__, 2))) ? node_crypto__WEBPACK_IMPORTED_MODULE_1__.webcrypto : undefined;
+  node_crypto__WEBPACK_IMPORTED_MODULE_1__ && typeof node_crypto__WEBPACK_IMPORTED_MODULE_1__ === 'object' && "webcrypto" in node_crypto__WEBPACK_IMPORTED_MODULE_1__ ? node_crypto__WEBPACK_IMPORTED_MODULE_1__.webcrypto : undefined;
 
 const nacl = {};
 
@@ -28596,6 +28595,6 @@ var index$1 = /*#__PURE__*/_mergeNamespaces({
 
 
 
-/***/ })
+/***/ }
 
 };
