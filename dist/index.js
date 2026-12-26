@@ -363972,6 +363972,476 @@ const ATTR_USER_AGENT_ORIGINAL = "user_agent.original";
 
 /***/ },
 
+/***/ 47438
+(__unused_webpack___webpack_module__, __webpack_exports__, __nccwpck_require__) {
+
+
+// EXPORTS
+__nccwpck_require__.d(__webpack_exports__, {
+  rb: () => (/* reexport */ isContainerbase),
+  KQ: () => (/* reexport */ replaceUrlPrefix),
+  $p: () => (/* reexport */ toolNames),
+  Yl: () => (/* reexport */ tools)
+});
+
+// UNUSED EXPORTS: configure, containerbaseVersionFile, defaultDistro, filterByMinCb, getLogger, getUrlReplacements, isCompatibleVersion, isConfigured, isReleaseVersion, isToolVersionsFormat, minCbByVersion, packageVersion, replaceUrl, toolVersionsFormat, toolVersionsFormatPath, toolVersionsPath, validateContainerbaseVersion
+
+;// ./node_modules/@containerbase/base/dist/data.js
+/**
+ * All tools `install-tool` supports, sorted by name.
+ */
+const tools = {
+    'android-sdk-cmdline-tools': { parent: 'java', minVersion: '1' },
+    apko: { minVersion: '0.1.1' },
+    apm: { minVersion: '0.4.0' },
+    aube: { minVersion: '1.0.0' },
+    bazelisk: { minVersion: '0.0.1' },
+    buf: { minVersion: '0.1.0' },
+    buildx: { parent: 'docker', minVersion: '0.2.0' },
+    bun: { minVersion: '0.5.3' },
+    bundler: { type: 'gem', parent: 'ruby' },
+    cabal: { minVersion: '3.4.1.0' },
+    checkov: { type: 'pip', parent: 'python' },
+    cocoapods: { type: 'gem', parent: 'ruby' },
+    composer: { parent: 'php', minVersion: '1.0.0' },
+    conan: { type: 'pip', parent: 'python' },
+    copier: { type: 'pip', parent: 'python' },
+    corepack: { type: 'npm', parent: 'node' },
+    dart: { minVersion: '2.0.0' },
+    deno: { minVersion: '2.0.1' },
+    devbox: { minVersion: '0.0.6' },
+    docker: { minVersion: '20.10.0' },
+    'docker-compose': { parent: 'docker', minVersion: '2.0.1' },
+    dotnet: { minVersion: '6.0.100' },
+    elixir: { parent: 'erlang', minVersion: '1.4.3' },
+    erlang: { minVersion: '24.2.0.0' },
+    flutter: { minVersion: '1.22.6' },
+    flux: { minVersion: '0.6.0' },
+    gh: { minVersion: '2.0.0' },
+    ghc: { minVersion: '8.10.1' },
+    git: { root: true, minVersion: '2.48.0' },
+    'git-lfs': { parent: 'git', minVersion: '2.6.0' },
+    gleam: { minVersion: '0.23.0' },
+    golang: { minVersion: '1.9.0' },
+    gradle: { parent: 'java', minVersion: '1.0' },
+    hashin: { type: 'pip', parent: 'python' },
+    helm: { minVersion: '3.1.0' },
+    helmfile: { minVersion: '0.145.0' },
+    java: { minVersion: '8.0.302+8' },
+    'java-jdk': { minVersion: '8.0.302+8' },
+    'java-jre': { minVersion: '8.0.302+8' },
+    jb: { minVersion: '0.2.0' },
+    jq: { minVersion: '1.7.1' },
+    julia: { minVersion: '1.6.0' },
+    kas: { type: 'pip', parent: 'python' },
+    kubectl: { minVersion: '1.13.11' },
+    kustomize: { minVersion: '3.3.0' },
+    maven: { parent: 'java', minVersion: '3.0.4' },
+    mercurial: { type: 'pip', parent: 'python' },
+    mise: { minVersion: '2024.1.0' },
+    mono: { minVersion: '6.14.1' },
+    nix: { minVersion: '2.10.3' },
+    node: { minVersion: '8.7.0' },
+    npm: { type: 'npm', parent: 'node' },
+    nub: { minVersion: '0.0.34' },
+    nuget: { parent: 'mono', minVersion: '3.4.4' },
+    paket: { type: 'dotnet', parent: 'dotnet' },
+    pdm: { type: 'pip', parent: 'python' },
+    php: { minVersion: '7.4.0', distroMinVersion: { resolute: '8.1.31' } },
+    'pip-tools': { type: 'pip', parent: 'python' },
+    pipenv: { type: 'pip', parent: 'python' },
+    pixi: { minVersion: '0.39.2' },
+    pnpm: { type: 'npm', parent: 'node' },
+    poetry: { type: 'pip', parent: 'python' },
+    powershell: { minVersion: '7.2.0' },
+    protoc: { minVersion: '3.0.0' },
+    python: { minVersion: '2.7.18' },
+    renovate: { type: 'npm', parent: 'node' },
+    ruby: { minVersion: '2.7.7' },
+    rust: { minVersion: '1.7.0' },
+    sbt: { parent: 'java', minVersion: '0.13.17' },
+    scala: { parent: 'java', minVersion: '2.11.2' },
+    skopeo: { minVersion: '1.14.0' },
+    sops: { minVersion: '3.8.0' },
+    swift: { minVersion: '5.7', distroMinVersion: { resolute: '6.4.0' } },
+    terraform: { minVersion: '0.1.0' },
+    tofu: { minVersion: '1.6.3' },
+    uv: { type: 'pip', parent: 'python' },
+    vendir: { minVersion: '0.4.0' },
+    vp: { parent: 'node', minVersion: '0.3.1' },
+    wally: { minVersion: '0.3.0' },
+    yarn: { type: 'npm', parent: 'node' },
+    'yarn-slim': { type: 'npm', parent: 'node' },
+};
+
+// EXTERNAL MODULE: external "node:fs/promises"
+var promises_ = __nccwpck_require__(58298);
+// EXTERNAL MODULE: external "node:module"
+var external_node_module_ = __nccwpck_require__(10168);
+// EXTERNAL MODULE: ./node_modules/semver/functions/gte.js
+var gte = __nccwpck_require__(41236);
+// EXTERNAL MODULE: ./node_modules/semver/functions/parse.js
+var parse = __nccwpck_require__(16353);
+;// ./node_modules/@containerbase/base/dist/release-version.js
+/* unused harmony import specifier */ var semverParse;
+
+/**
+ * Checks if an image version comes from a release. Development builds write
+ * `0.0.0-PLACEHOLDER`, CI builds add the git sha as build metadata.
+ */
+function isReleaseVersion(imageVersion) {
+    const image = semverParse(imageVersion);
+    return (!!image && !(image.major === 0 && image.minor === 0 && image.patch === 0));
+}
+
+;// ./node_modules/@containerbase/base/dist/containerbase.js
+/* unused harmony import specifier */ var readFile;
+/* unused harmony import specifier */ var semverGte;
+/* unused harmony import specifier */ var containerbase_semverParse;
+/* unused harmony import specifier */ var containerbase_isReleaseVersion;
+
+
+
+
+
+/**
+ * Where the containerbase image embeds the tool-versions data: the extracted
+ * release archive, with the root `index.json` and one folder per format, eg.
+ * `v1/<tool>.json`.
+ */
+const toolVersionsPath = '/usr/local/containerbase/tool-versions';
+/**
+ * The file in which the containerbase image records its version.
+ */
+const containerbaseVersionFile = '/usr/local/containerbase/version';
+/**
+ * The version of this package, which is released with the same version as
+ * containerbase itself.
+ */
+const packageVersion = (0,external_node_module_.createRequire)(import.meta.url)('../package.json').version;
+/**
+ * Checks if the process runs in a containerbase image, whose environment sets
+ * `CONTAINERBASE`.
+ *
+ * @param env the environment to check, `process.env` by default
+ */
+function isContainerbase(env = process.env) {
+    return !!env.CONTAINERBASE;
+}
+/**
+ * Checks if a containerbase image supports everything this package describes:
+ * the image has the same major version and the same or a newer minor or patch
+ * version.
+ *
+ * @param imageVersion the version of the image, eg. from
+ * `containerbaseVersionFile`
+ * @param version the version to compare with, this package's by default
+ * @returns `false` for another major, an older image or a version which can't
+ * be parsed
+ */
+function isCompatibleVersion(imageVersion, version = packageVersion) {
+    const image = containerbase_semverParse(imageVersion.trim());
+    const pkg = containerbase_semverParse(version);
+    return !!image && !!pkg && image.major === pkg.major && semverGte(image, pkg);
+}
+/**
+ * Reads the version of the containerbase image and throws when it isn't
+ * compatible with this package, see `isCompatibleVersion`. Call it only when
+ * `isContainerbase()` is true.
+ *
+ * Development images, whose version is a git sha or `0.0.0-…`, aren't checked.
+ * A missing or empty version file still throws.
+ *
+ * @param file the version file to read, `containerbaseVersionFile` by default
+ * @returns the version of the image
+ */
+async function validateContainerbaseVersion(file = containerbaseVersionFile) {
+    let content;
+    try {
+        content = await readFile(file, 'utf8');
+    }
+    catch (err) {
+        const { code, message } = err;
+        throw new Error(code === 'ENOENT'
+            ? `The containerbase image version file ${file} is missing`
+            : `The containerbase image version file ${file} can't be read: ${message}`, { cause: err });
+    }
+    const imageVersion = content.trim();
+    if (!imageVersion) {
+        throw new Error(`The containerbase image version file ${file} is empty`);
+    }
+    if (containerbase_isReleaseVersion(imageVersion) && !isCompatibleVersion(imageVersion)) {
+        throw new Error(`The containerbase image version ${imageVersion} is not compatible with @containerbase/base ${packageVersion}, it needs the same major version and the same or a newer minor or patch version`);
+    }
+    return imageVersion;
+}
+
+;// ./node_modules/@containerbase/base/dist/logger.js
+const noop = () => {
+    // logging is off
+};
+const silentLogger = (/* unused pure expression or super */ null && ({
+    trace: noop,
+    debug: noop,
+    info: noop,
+    warn: noop,
+    error: noop,
+}));
+/** The global key of the shared {@link LoggerState}. */
+const registryKey = Symbol.for('containerbase.logger');
+/**
+ * The shared logger state, created as a silent and unconfigured one by the
+ * first copy which needs it.
+ */
+function state() {
+    const registry = globalThis;
+    return (registry[registryKey] ??= {
+        logger: silentLogger,
+        configured: false,
+    });
+}
+/**
+ * Configures the package, eg. sets the logger its functions log to. Options
+ * which are left out are reset to their defaults. Every installed copy of the
+ * package shares the logger, so a package building on another version of this
+ * one logs to it too.
+ *
+ * @param options the options to set
+ */
+function configure(options = {}) {
+    const current = state();
+    current.logger = options.logger ?? silentLogger;
+    current.configured = options.logger !== undefined;
+}
+/** The logger set by `configure`, a silent one by default. */
+function getLogger() {
+    return state().logger;
+}
+/**
+ * Whether `configure` has set a logger, so a package building on this one can
+ * configure a fallback logger itself when nobody else did.
+ */
+function isConfigured() {
+    return state().configured;
+}
+
+// EXTERNAL MODULE: ./node_modules/semver/functions/gt.js
+var gt = __nccwpck_require__(16599);
+// EXTERNAL MODULE: ./node_modules/semver/functions/valid.js
+var valid = __nccwpck_require__(58780);
+;// ./node_modules/@containerbase/base/dist/min-cb.js
+/* unused harmony import specifier */ var semverGt;
+/* unused harmony import specifier */ var min_cb_semverGte;
+/* unused harmony import specifier */ var semverValid;
+/* unused harmony import specifier */ var min_cb_isReleaseVersion;
+
+
+
+
+/**
+ * Filters the versions of a tool by the `minCb` ranges of its data, to the
+ * releases the given containerbase version can install.
+ *
+ * The data lists the newest release first. A range covers its `version` and
+ * every version above it in the data, prereleases count for the position. A
+ * range whose `version` is not listed is ignored. A range is met when its `cb`
+ * is valid semver and the containerbase version is the same or newer, a `cb`
+ * which is not valid semver is never met. A containerbase version which is not
+ * a release, like the development build `0.0.0-PLACEHOLDER`, skips the filter.
+ * @param data - the tool-versions data of a tool
+ * @param cbVersion - the containerbase version
+ * @returns the installable `versions` in the order of the data, and the `cb`
+ * values of the unmet ranges as `needed`
+ */
+function filterByMinCb(data, cbVersion) {
+    // the versions up to this index need a newer containerbase: a range which
+    // isn't met covers all versions from its start up to the newest one
+    let unmet = -1;
+    const needed = [];
+    if (min_cb_isReleaseVersion(cbVersion)) {
+        for (const range of data.minCb ?? []) {
+            const start = data.versions.findIndex((v) => v.version === range.version);
+            if (start >= 0 &&
+                !(semverValid(range.cb) !== null && min_cb_semverGte(cbVersion, range.cb))) {
+                unmet = Math.max(unmet, start);
+                needed.push(range.cb);
+            }
+        }
+    }
+    return { versions: data.versions.slice(unmet + 1), needed };
+}
+/**
+ * Lists the containerbase version each tool version needs, by the `minCb`
+ * ranges of its data.
+ *
+ * The data lists the newest release first. A range covers its `version` and
+ * every version above it in the data, prereleases count for the position. A
+ * range whose `version` is not listed is ignored. A version covered by several
+ * ranges needs the newest `cb`, a `cb` which is not valid semver is never met
+ * and so wins over the valid ones, the first of several invalid ones is kept.
+ * @param data - the tool-versions data of a tool
+ * @returns the needed `cb` by version, versions without a covering range are
+ * not listed
+ */
+function minCbByVersion(data) {
+    const result = new Map();
+    for (const range of data.minCb ?? []) {
+        const start = data.versions.findIndex((v) => v.version === range.version);
+        for (let i = 0; i <= start; i++) {
+            const version = data.versions[i].version;
+            const current = result.get(version);
+            if (current === undefined ||
+                (semverValid(current) !== null &&
+                    (semverValid(range.cb) === null || semverGt(range.cb, current)))) {
+                result.set(version, range.cb);
+            }
+        }
+    }
+    return result;
+}
+
+;// ./node_modules/@containerbase/base/dist/tool-versions-format.js
+/**
+ * The major version of the tool-versions format the schemas of this package
+ * describe.
+ */
+const toolVersionsFormat = 1;
+/**
+ * The folder of the format relative to the root of the published
+ * tool-versions site, eg. `v1`, for building urls.
+ * To pick the format from the root index, match its `version` against
+ * `toolVersionsFormat`; its `path` is `v1/`.
+ */
+const toolVersionsFormatPath = `v${toolVersionsFormat}`;
+const schemaUrlPattern = new RegExp(`/${toolVersionsFormatPath}/[^/]+\\.schema\\.json$`);
+/**
+ * Checks if the `$schema` url of a tool-versions file names a schema of the
+ * format this package describes, eg.
+ * `https://containerbase.github.io/tool-versions/v1/tool.schema.json`.
+ * Only the path of the url is checked, its query and fragment are ignored.
+ * The protocol and host are not checked, so mirrors work too.
+ *
+ * @param schemaUrl the `$schema` value of the file
+ * @returns `false` for the schema of another format, an invalid url or a
+ * missing value
+ */
+function isToolVersionsFormat(schemaUrl) {
+    if (schemaUrl === undefined) {
+        return false;
+    }
+    try {
+        return schemaUrlPattern.test(new URL(schemaUrl).pathname);
+    }
+    catch {
+        return false;
+    }
+}
+
+;// ./node_modules/@containerbase/base/dist/url.js
+const fromRe = /^URL_REPLACE_\d+_FROM$/;
+const schemeRe = /^https?:\/\//;
+const collator = new Intl.Collator('en', {
+    sensitivity: 'base',
+    numeric: true,
+});
+/**
+ * Reads the url replacements from the `URL_REPLACE_<n>_FROM` and
+ * `URL_REPLACE_<n>_TO` variables, in numerical order of `<n>`.
+ *
+ * @param env the environment to read, `process.env` by default
+ */
+function getUrlReplacements(env = process.env) {
+    const result = {
+        replacements: [],
+        invalid: [],
+        withoutScheme: [],
+    };
+    for (const from of Object.keys(env)
+        .filter((key) => fromRe.test(key))
+        .sort((a, b) => collator.compare(a, b))) {
+        const to = from.replace(/_FROM$/, '_TO');
+        const fromValue = env[from];
+        const toValue = env[to];
+        if (fromValue && toValue) {
+            result.replacements.push([fromValue, toValue]);
+            if (!schemeRe.test(fromValue)) {
+                result.withoutScheme.push(from);
+            }
+        }
+        else {
+            result.invalid.push(from);
+        }
+    }
+    return result;
+}
+/**
+ * Replaces a url the way containerbase does for its downloads: with a `cdn`,
+ * `https://` is replaced by it first, eg. `https://example.com/file` becomes
+ * `<cdn>/example.com/file`. Then the replacements are applied in order like
+ * `replaceUrlPrefix`, each to the result of the previous ones and only when
+ * the url starts with its `from`.
+ *
+ * @param url the url to replace
+ * @param replacements the replacements, see `getUrlReplacements`
+ * @param cdn the cdn url, eg. from `CONTAINERBASE_CDN`, skipped when empty
+ * @returns the replaced url
+ */
+function replaceUrl(url, replacements, cdn) {
+    let result = url;
+    if (cdn) {
+        result = result.replace(/^https:\//, cdn.replace(/\/$/, ''));
+    }
+    return replaceUrlPrefix(result, replacements.map(([from, to]) => ({ from, to }))).url;
+}
+/**
+ * Replaces url prefixes: the rules are applied in order, each one to the
+ * result of the previous ones, and a rule only applies when the url starts
+ * with its `from`, which is then replaced by its `to`. A `from` elsewhere in
+ * the url never matches, and unlike `replaceUrl` there is no cdn. End `from`
+ * and `to` with a `/`, like `https://example.com/`, so a rule only matches that
+ * host: `https://example.com` also matches `https://example.com.test/`.
+ *
+ * @param url the url to replace
+ * @param rules the rules, in order
+ * @returns the replaced url and the rules which matched
+ */
+function replaceUrlPrefix(url, rules) {
+    let result = url;
+    const applied = [];
+    for (const rule of rules) {
+        if (result.startsWith(rule.from)) {
+            result = rule.to + result.slice(rule.from.length);
+            applied.push(rule);
+        }
+    }
+    return { url: result, applied };
+}
+
+;// ./node_modules/@containerbase/base/dist/index.js
+
+
+
+
+
+
+
+
+/**
+ * The Ubuntu release the default containerbase image is built from, the
+ * distro `minVersion` refers to.
+ */
+const defaultDistro = 'noble';
+/**
+ * All supported tool names, sorted alphabetically.
+ */
+const toolNames = Object.keys(tools);
+
+;// ./node_modules/@renovatebot/base-image/index.js
+
+
+
+/***/ },
+
 /***/ 73365
 (__unused_webpack___webpack_module__, __webpack_exports__, __nccwpck_require__) {
 
@@ -374354,6 +374824,7 @@ const configOptionDefaults = {
 			"autoclose": false,
 			"title": "Dependency Dashboard",
 			"header": "This issue lists Renovate updates and detected dependencies. Read the [Dependency Dashboard](https://docs.renovatebot.com/key-concepts/dashboard/) docs to learn more.",
+			"groupByBaseBranch": false,
 			"osvVulnerabilitySummary": "none",
 			"reportAbandonment": true,
 			"pinned": false,
@@ -374442,6 +374913,7 @@ const configOptionDefaults = {
 			"branchTopic": "{{{groupSlug}}}",
 			"commitMessageTopic": "{{{groupName}}}"
 		},
+		"groupByBaseBranch": false,
 		"groupSingleUpdates": false,
 		"haskell-cabal": {
 			"managerFilePatterns": ["/\\.cabal$/"],
@@ -374542,6 +375014,7 @@ const configOptionDefaults = {
 		"minimumGroupSize": 1,
 		"minimumReleaseAgeBehaviour": "timestamp-required",
 		"minimumReleaseAgeBuffer": "30 minutes",
+		"minimumReleaseAgeExcludeSecurityUpdates": false,
 		"minimumReleaseAgePackageManagerSync": false,
 		"minor": {},
 		"mint": { "managerFilePatterns": ["/(^|/)Mintfile$/"] },
@@ -374646,7 +375119,6 @@ const configOptionDefaults = {
 		"platformAutomerge": true,
 		"platformCommit": "auto",
 		"pnpmMinimumReleaseAgeExcludePrune": true,
-		"pnpmMinimumReleaseAgeExcludeSecurityUpdates": false,
 		"poetry": { "managerFilePatterns": ["/(^|/)pyproject\\.toml$/"] },
 		"postUpdateOptions": [],
 		"postUpgradeTasks": {
@@ -374916,7 +375388,7 @@ const configOptionDefaults = {
 		"detectHostRulesFromEnv": false,
 		"dockerChildPrefix": "renovate_",
 		"dockerMaxPages": 20,
-		"dockerSidecarImage": "ghcr.io/renovatebot/base-image:14.9.8",
+		"dockerSidecarImage": "ghcr.io/renovatebot/base-image:14.16.9",
 		"dockerUser": "12021",
 		"executionTimeout": 15,
 		"exitCodeForErrors": false,
@@ -374978,6 +375450,7 @@ const configOptionDefaults = {
 		"s3PathStyle": false,
 		"secrets": {},
 		"unicodeEmoji": true,
+		"urlReplacements": [],
 		"useCloudMetadataServices": true,
 		"userAgent": "Renovate/{{renovateVersion}} (https://github.com/renovatebot/renovate)",
 		"variables": {}
@@ -375051,8 +375524,13 @@ var GlobalConfig = class GlobalConfig {
 		"s3Endpoint",
 		"s3PathStyle",
 		"toolSettings",
+		"urlReplacements",
 		"userAgent"
 	];
+	/**
+	* The options of `OPTIONS` which a `repositories[]` entry cannot override.
+	*/
+	static NON_REPOSITORY_OPTIONS = ["urlReplacements"];
 	static config = {};
 	static get(key) {
 		const defaultValue = key ? globalConfigOptionDefaults[key] : void 0;
@@ -375354,7 +375832,7 @@ data.set("data/debian-distro-info.json", "{\n  \"v1.1\": {\n    \"codename\": \"
 data.set("data/julia/skip-builds-and-artifacts.jl", "# Turns Pkg's build and artifact download steps into no-ops: Pkg has no\n# option to skip them, and the manifest needs neither. A build runs the\n# package's `deps/build.jl`, which is arbitrary code.\n#\n# The methods replaced are those of the Pkg of each Julia version from 1.6 to\n# 1.13. A later Pkg has its methods replaced as they are, and if any method is\n# left that this script did not define, it fails rather than run the builds.\n\nimport Pkg\nusing Base: UUID\nusing Pkg.Types: Context, EnvCache, PackageSpec\n\nconst julia_minor = VersionNumber(VERSION.major, VERSION.minor)\n\n@static if julia_minor == v\"1.6\"\n    Pkg.Operations.build_versions(::Context, ::Vector{UUID}; kwargs...) = nothing\n    Pkg.Operations.download_artifacts(::Context, ::Vector{PackageSpec}; kwargs...) = nothing\n    Pkg.Operations.download_artifacts(::Context, ::Vector{String}; kwargs...) = nothing\nelseif v\"1.7\" <= julia_minor <= v\"1.11\"\n    Pkg.Operations.build_versions(::Context, ::Set{UUID}; kwargs...) = nothing\n    Pkg.Operations.download_artifacts(::EnvCache; kwargs...) = nothing\nelseif v\"1.12\" <= julia_minor <= v\"1.13\"\n    Pkg.Operations.build_versions(::Context, ::Set{UUID}; kwargs...) = nothing\n    Pkg.Operations.download_artifacts(::Context; kwargs...) = nothing\n    Pkg.Operations.download_artifacts(::Context, ::Any; kwargs...) = nothing\nelse\n    for f in (Pkg.Operations.build_versions, Pkg.Operations.download_artifacts)\n        for m in methods(f)\n            types = Base.unwrap_unionall(m.sig).parameters[2:end]\n            args = [:(::$type) for type in types]\n            @eval Pkg.Operations.$(nameof(f))($(args...); kwargs...) = nothing\n        end\n    end\nend\n\nfor f in (Pkg.Operations.build_versions, Pkg.Operations.download_artifacts)\n    ms = methods(f)\n    !isempty(ms) && all(m -> m.module === @__MODULE__, ms) ||\n        error(\"Pkg.Operations.$(nameof(f)) has methods that this script did not replace\")\nend\n");
 data.set("data/julia/update-manifest.jl", "# Updates the manifest at `ARGS[1]`, relative to the project, to the versions\n# in the rest of `ARGS`, given as `Name@version`, or, without any, updates all\n# packages. Pkg finds the packages in General and in the registries at the\n# URLs on the lines of `RENOVATE_JULIA_REGISTRY_URLS`.\n#\n# Julia picks the manifest by its own version, so the script checks that it\n# picked `ARGS[1]`. A Julia other than the one that wrote the manifest would\n# rewrite its `julia_version` and standard library entries, and Julia 1.7\n# would rewrite a manifest without `julia_version` in its newer format, so the\n# script refuses to run then.\n\nimport Pkg, TOML\n\nenv = Pkg.Types.EnvCache()\nenv.manifest_file == abspath(ARGS[1]) ||\n    error(\"Julia $VERSION uses $(env.manifest_file), not $(ARGS[1])\")\n\n# As Pkg writes it: without the build, and with the first prerelease part only.\nprerelease = isempty(VERSION.prerelease) ? () : (VERSION.prerelease[1],)\nrunning = VersionNumber(VERSION.major, VERSION.minor, VERSION.patch, prerelease)\nmanifest_version = get(TOML.parsefile(env.manifest_file), \"julia_version\", nothing)\nif manifest_version !== nothing\n    VersionNumber(manifest_version) == running ||\n        error(\"Julia $manifest_version wrote $(ARGS[1]), but this is Julia $running\")\nelseif VERSION >= v\"1.7\"\n    error(\"Julia 1.6 or older wrote $(ARGS[1]), but this is Julia $running\")\nend\n\n# Pkg installs General only into a depot stack without any registry. General\n# goes into the last depot, which the repositories share, the other registries\n# into the first, which is kept for this repository.\nconst general_uuid = Base.UUID(\"23338594-aafe-5451-b93e-139f81909106\")\nregistries = @static if VERSION < v\"1.7\"\n    Pkg.Types.collect_registries()\nelse\n    Pkg.Registry.reachable_registries()\nend\nif !any(registry -> registry.uuid == general_uuid, registries)\n    depots = copy(DEPOT_PATH)\n    copy!(DEPOT_PATH, [last(depots)])\n    try\n        Pkg.Registry.add(\"General\")\n    finally\n        copy!(DEPOT_PATH, depots)\n    end\nend\nregistry_urls = split(get(ENV, \"RENOVATE_JULIA_REGISTRY_URLS\", \"\"), '\\n'; keepempty = false)\nisempty(registry_urls) ||\n    Pkg.Registry.add([Pkg.RegistrySpec(url = String(url)) for url in registry_urls])\n\n# The UUID tells apart packages of the same name in different registries.\ndeps = get(TOML.parsefile(env.project_file), \"deps\", Dict{String,Any}())\nspecs = [\n    Pkg.PackageSpec(\n        name = String(name),\n        uuid = Base.UUID(deps[name]),\n        version = VersionNumber(version),\n    )\n    for (name, version) in (split(arg, '@'; limit = 2) for arg in ARGS[2:end])\n    if haskey(deps, name)\n]\nif length(ARGS) == 1\n    Pkg.update()\nelseif !isempty(specs)\n    Pkg.add(specs)\nend\n");
 data.set("data/kubernetes-api.json5", "{\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#v1-16\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#networkpolicy-v116\n  NetworkPolicy: ['extensions/v1beta1', 'networking.k8s.io/v1'],\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#daemonset-v116\n  DaemonSet: ['extensions/v1beta1', 'apps/v1beta2', 'apps/v1'],\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#deployment-v116\n  Deployment: ['extensions/v1beta1', 'apps/v1beta1', 'apps/v1beta2', 'apps/v1'],\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#statefulset-v116\n  StatefulSet: ['apps/v1beta1', 'apps/v1beta2', 'apps/v1'],\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#replicaset-v116\n  ReplicaSet: ['extensions/v1beta1', 'apps/v1beta1', 'apps/v1beta2', 'apps/v1'],\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#psp-v116\n  PodSecurityPolicy: ['extensions/v1beta1', 'policy/v1beta1'],\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#v1-22\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#webhook-resources-v122\n  MutatingWebhookConfiguration: [\n    'admissionregistration.k8s.io/v1beta1',\n    'admissionregistration.k8s.io/v1',\n  ],\n  ValidatingWebhookConfiguration: [\n    'admissionregistration.k8s.io/v1beta1',\n    'admissionregistration.k8s.io/v1',\n  ],\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#customresourcedefinition-v122\n  CustomResourceDefinition: [\n    'apiextensions.k8s.io/v1beta1',\n    'apiextensions.k8s.io/v1',\n  ],\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#apiservice-v122\n  APIService: ['apiregistration.k8s.io/v1beta1', 'apiregistration.k8s.io/v1'],\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#tokenreview-v122\n  TokenReview: ['authentication.k8s.io/v1beta1', 'authentication.k8s.io/v1'],\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#subjectaccessreview-resources-v122\n  LocalSubjectAccessReview: [\n    'authorization.k8s.io/v1beta1',\n    'authorization.k8s.io/v1',\n  ],\n  SelfSubjectAccessReview: [\n    'authorization.k8s.io/v1beta1',\n    'authorization.k8s.io/v1',\n  ],\n  SubjectAccessReview: [\n    'authorization.k8s.io/v1beta1',\n    'authorization.k8s.io/v1',\n  ],\n  SelfSubjectRulesReview: [\n    'authorization.k8s.io/v1beta1',\n    'authorization.k8s.io/v1',\n  ],\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#certificatesigningrequest-v122\n  CertificateSigningRequest: [\n    'certificates.k8s.io/v1beta1',\n    'certificates.k8s.io/v1',\n  ],\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#lease-v122\n  Lease: ['coordination.k8s.io/v1beta1', 'coordination.k8s.io/v1'],\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#ingress-v122\n  Ingress: [\n    'extensions/v1beta1',\n    'networking.k8s.io/v1beta1',\n    'networking.k8s.io/v1',\n  ],\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#ingressclass-v122\n  IngressClass: ['networking.k8s.io/v1beta1', 'networking.k8s.io/v1'],\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#rbac-resources-v122\n  ClusterRole: [\n    'rbac.authorization.k8s.io/v1beta1',\n    'rbac.authorization.k8s.io/v1',\n  ],\n  ClusterRoleBinding: [\n    'rbac.authorization.k8s.io/v1beta1',\n    'rbac.authorization.k8s.io/v1',\n  ],\n  Role: ['rbac.authorization.k8s.io/v1beta1', 'rbac.authorization.k8s.io/v1'],\n  RoleBinding: [\n    'rbac.authorization.k8s.io/v1beta1',\n    'rbac.authorization.k8s.io/v1',\n  ],\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#priorityclass-v122\n  PriorityClass: ['scheduling.k8s.io/v1beta1', 'scheduling.k8s.io/v1'],\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#storage-resources-v122\n  CSIDriver: ['storage.k8s.io/v1beta1', 'storage.k8s.io/v1'],\n  CSINode: ['storage.k8s.io/v1beta1', 'storage.k8s.io/v1'],\n  StorageClass: ['storage.k8s.io/v1beta1', 'storage.k8s.io/v1'],\n  VolumeAttachment: ['storage.k8s.io/v1beta1', 'storage.k8s.io/v1'],\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#v1-25\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#cronjob-v125\n  CronJob: ['batch/v1beta1', 'batch/v1'],\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#endpointslice-v125\n  EndpointSlice: ['discovery.k8s.io/v1beta1', 'discovery.k8s.io/v1'],\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#event-v125\n  Event: ['events.k8s.io/v1beta1', 'events.k8s.io/v1'],\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#horizontalpodautoscaler-v125\n  HorizontalPodAutoscaler: ['autoscaling/v2beta1', 'autoscaling/v2'],\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#poddisruptionbudget-v125\n  PodDisruptionBudget: ['policy/v1beta1', 'policy/v1'],\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#runtimeclass-v125\n  RuntimeClass: ['node.k8s.io/v1beta1', 'node.k8s.io/v1'],\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#v1-26\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#flowcontrol-resources-v126\n  FlowSchema: [\n    'flowcontrol.apiserver.k8s.io/v1beta1',\n    'flowcontrol.apiserver.k8s.io/v1beta2',\n  ],\n  PriorityLevelConfiguration: [\n    'flowcontrol.apiserver.k8s.io/v1beta1',\n    'flowcontrol.apiserver.k8s.io/v1beta2',\n  ],\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#v1-27\n  // https://kubernetes.io/docs/reference/using-api/deprecation-guide/#csistoragecapacity-v127\n  CSIStorageCapacity: ['storage.k8s.io/v1beta1', 'storage.k8s.io/v1'],\n\n  // https://fluxcd.io\n  Alert: [\n    'notification.toolkit.fluxcd.io/v1beta2',\n    'notification.toolkit.fluxcd.io/v1beta3',\n    'notification.toolkit.fluxcd.io/v1',\n  ],\n  Bucket: [\n    'source.toolkit.fluxcd.io/v1alpha1',\n    'source.toolkit.fluxcd.io/v1beta1',\n    'source.toolkit.fluxcd.io/v1beta2',\n    'source.toolkit.fluxcd.io/v1',\n  ],\n  GitRepository: [\n    'source.toolkit.fluxcd.io/v1alpha1',\n    'source.toolkit.fluxcd.io/v1beta1',\n    'source.toolkit.fluxcd.io/v1beta2',\n    'source.toolkit.fluxcd.io/v1',\n  ],\n  HelmChart: [\n    'source.toolkit.fluxcd.io/v1alpha1',\n    'source.toolkit.fluxcd.io/v1beta1',\n    'source.toolkit.fluxcd.io/v1',\n  ],\n  HelmRelease: [\n    'helm.toolkit.fluxcd.io/v2beta1',\n    'helm.toolkit.fluxcd.io/v2beta2',\n    'helm.toolkit.fluxcd.io/v2',\n  ],\n  HelmRepository: [\n    'source.toolkit.fluxcd.io/v1alpha1',\n    'source.toolkit.fluxcd.io/v1beta1',\n    'source.toolkit.fluxcd.io/v1beta2',\n    'source.toolkit.fluxcd.io/v1',\n  ],\n  ImagePolicy: [\n    'image.toolkit.fluxcd.io/v1beta2',\n    'image.toolkit.fluxcd.io/v1',\n  ],\n  ImageRepository: [\n    'image.toolkit.fluxcd.io/v1beta2',\n    'image.toolkit.fluxcd.io/v1',\n  ],\n  ImageUpdateAutomation: [\n    'image.toolkit.fluxcd.io/v1beta1',\n    'image.toolkit.fluxcd.io/v1beta2',\n    'image.toolkit.fluxcd.io/v1',\n  ],\n  OCIRepository: [\n    'source.toolkit.fluxcd.io/v1beta2',\n    'source.toolkit.fluxcd.io/v1',\n  ],\n  Provider: [\n    'notification.toolkit.fluxcd.io/v1beta2',\n    'notification.toolkit.fluxcd.io/v1beta3',\n    'notification.toolkit.fluxcd.io/v1',\n  ],\n  Receiver: [\n    'notification.toolkit.fluxcd.io/v1beta2',\n    'notification.toolkit.fluxcd.io/v1',\n  ],\n\n  // https://fluxcd.io/flux/components/kustomize/kustomizations\n  // https://kubectl.docs.kubernetes.io/references/kustomize/kustomization\n  Kustomization: [\n    'kustomize.toolkit.fluxcd.io/v1beta2',\n    'kustomize.toolkit.fluxcd.io/v1',\n    'kustomize.config.k8s.io/v1beta1',\n  ],\n\n  // https://external-secrets.io/latest/api/spec/\n  ExternalSecret: [\n    'external-secrets.io/v1alpha1',\n    'external-secrets.io/v1beta1',\n    'external-secrets.io/v1',\n  ],\n  ClusterExternalSecret: [\n    'external-secrets.io/v1alpha1',\n    'external-secrets.io/v1beta1',\n    'external-secrets.io/v1',\n  ],\n  SecretStore: [\n    'external-secrets.io/v1alpha1',\n    'external-secrets.io/v1beta1',\n    'external-secrets.io/v1',\n  ],\n  ClusterSecretStore: [\n    'external-secrets.io/v1alpha1',\n    'external-secrets.io/v1beta1',\n    'external-secrets.io/v1',\n  ],\n}\n");
-data.set("data/lambda-node-js-schedule.json", "{\n  \"10\": {\n    \"cycle\": \"nodejs10.x\",\n    \"support\": \"2021-07-30\"\n  },\n  \"12\": {\n    \"cycle\": \"nodejs12.x\",\n    \"support\": \"2023-03-31\"\n  },\n  \"14\": {\n    \"cycle\": \"nodejs14.x\",\n    \"support\": \"2023-12-04\"\n  },\n  \"16\": {\n    \"cycle\": \"nodejs16.x\",\n    \"support\": \"2024-06-12\"\n  },\n  \"18\": {\n    \"cycle\": \"nodejs18.x\",\n    \"support\": \"2025-09-01\"\n  },\n  \"20\": {\n    \"cycle\": \"nodejs20.x\",\n    \"support\": \"2026-04-30\"\n  },\n  \"22\": {\n    \"cycle\": \"nodejs22.x\",\n    \"support\": \"2027-05-30\"\n  },\n  \"24\": {\n    \"cycle\": \"nodejs24.x\",\n    \"support\": \"2028-04-30\"\n  }\n}\n");
+data.set("data/lambda-node-js-schedule.json", "{\n  \"10\": {\n    \"cycle\": \"nodejs10.x\",\n    \"support\": \"2021-07-30\"\n  },\n  \"12\": {\n    \"cycle\": \"nodejs12.x\",\n    \"support\": \"2023-03-31\"\n  },\n  \"14\": {\n    \"cycle\": \"nodejs14.x\",\n    \"support\": \"2023-12-04\"\n  },\n  \"16\": {\n    \"cycle\": \"nodejs16.x\",\n    \"support\": \"2024-06-12\"\n  },\n  \"18\": {\n    \"cycle\": \"nodejs18.x\",\n    \"support\": \"2025-09-01\"\n  },\n  \"20\": {\n    \"cycle\": \"nodejs20.x\",\n    \"support\": \"2026-04-30\"\n  },\n  \"22\": {\n    \"cycle\": \"nodejs22.x\",\n    \"support\": \"2027-05-30\"\n  },\n  \"24\": {\n    \"cycle\": \"nodejs24.x\",\n    \"support\": \"2028-04-30\"\n  },\n  \"26\": {\n    \"cycle\": \"nodejs26.x\",\n    \"support\": \"2029-04-30\"\n  }\n}\n");
 data.set("data/ubuntu-distro-info.json", "{\n  \"v4.10\": {\n    \"codename\": \"Warty Warthog\",\n    \"series\": \"warty\",\n    \"created\": \"2004-03-05\",\n    \"release\": \"2004-10-20\",\n    \"eol\": \"2006-04-30\"\n  },\n  \"v5.04\": {\n    \"codename\": \"Hoary Hedgehog\",\n    \"series\": \"hoary\",\n    \"created\": \"2004-10-20\",\n    \"release\": \"2005-04-08\",\n    \"eol\": \"2006-10-31\"\n  },\n  \"v5.10\": {\n    \"codename\": \"Breezy Badger\",\n    \"series\": \"breezy\",\n    \"created\": \"2005-04-08\",\n    \"release\": \"2005-10-12\",\n    \"eol\": \"2007-04-13\"\n  },\n  \"v6.06\": {\n    \"codename\": \"Dapper Drake\",\n    \"series\": \"dapper\",\n    \"created\": \"2005-10-12\",\n    \"release\": \"2006-06-01\",\n    \"eol\": \"2009-07-14\",\n    \"eol_server\": \"2011-06-01\"\n  },\n  \"v6.10\": {\n    \"codename\": \"Edgy Eft\",\n    \"series\": \"edgy\",\n    \"created\": \"2006-06-01\",\n    \"release\": \"2006-10-26\",\n    \"eol\": \"2008-04-25\"\n  },\n  \"v7.04\": {\n    \"codename\": \"Feisty Fawn\",\n    \"series\": \"feisty\",\n    \"created\": \"2006-10-26\",\n    \"release\": \"2007-04-19\",\n    \"eol\": \"2008-10-19\"\n  },\n  \"v7.10\": {\n    \"codename\": \"Gutsy Gibbon\",\n    \"series\": \"gutsy\",\n    \"created\": \"2007-04-19\",\n    \"release\": \"2007-10-18\",\n    \"eol\": \"2009-04-18\"\n  },\n  \"v8.04\": {\n    \"codename\": \"Hardy Heron\",\n    \"series\": \"hardy\",\n    \"created\": \"2007-10-18\",\n    \"release\": \"2008-04-24\",\n    \"eol\": \"2011-05-12\",\n    \"eol_server\": \"2013-05-09\"\n  },\n  \"v8.10\": {\n    \"codename\": \"Intrepid Ibex\",\n    \"series\": \"intrepid\",\n    \"created\": \"2008-04-24\",\n    \"release\": \"2008-10-30\",\n    \"eol\": \"2010-04-30\"\n  },\n  \"v9.04\": {\n    \"codename\": \"Jaunty Jackalope\",\n    \"series\": \"jaunty\",\n    \"created\": \"2008-10-30\",\n    \"release\": \"2009-04-23\",\n    \"eol\": \"2010-10-23\"\n  },\n  \"v9.10\": {\n    \"codename\": \"Karmic Koala\",\n    \"series\": \"karmic\",\n    \"created\": \"2009-04-23\",\n    \"release\": \"2009-10-29\",\n    \"eol\": \"2011-04-30\"\n  },\n  \"v10.04\": {\n    \"codename\": \"Lucid Lynx\",\n    \"series\": \"lucid\",\n    \"created\": \"2009-10-29\",\n    \"release\": \"2010-04-29\",\n    \"eol\": \"2013-05-09\",\n    \"eol_server\": \"2015-04-30\"\n  },\n  \"v10.10\": {\n    \"codename\": \"Maverick Meerkat\",\n    \"series\": \"maverick\",\n    \"created\": \"2010-04-29\",\n    \"release\": \"2010-10-10\",\n    \"eol\": \"2012-04-10\"\n  },\n  \"v11.04\": {\n    \"codename\": \"Natty Narwhal\",\n    \"series\": \"natty\",\n    \"created\": \"2010-10-10\",\n    \"release\": \"2011-04-28\",\n    \"eol\": \"2012-10-28\"\n  },\n  \"v11.10\": {\n    \"codename\": \"Oneiric Ocelot\",\n    \"series\": \"oneiric\",\n    \"created\": \"2011-04-28\",\n    \"release\": \"2011-10-13\",\n    \"eol\": \"2013-05-09\"\n  },\n  \"v12.04\": {\n    \"codename\": \"Precise Pangolin\",\n    \"series\": \"precise\",\n    \"created\": \"2011-10-13\",\n    \"release\": \"2012-04-26\",\n    \"eol\": \"2017-04-28\",\n    \"eol_server\": \"2017-04-28\",\n    \"eol_esm\": \"2019-04-26\"\n  },\n  \"v12.10\": {\n    \"codename\": \"Quantal Quetzal\",\n    \"series\": \"quantal\",\n    \"created\": \"2012-04-26\",\n    \"release\": \"2012-10-18\",\n    \"eol\": \"2014-05-16\"\n  },\n  \"v13.04\": {\n    \"codename\": \"Raring Ringtail\",\n    \"series\": \"raring\",\n    \"created\": \"2012-10-18\",\n    \"release\": \"2013-04-25\",\n    \"eol\": \"2014-01-27\"\n  },\n  \"v13.10\": {\n    \"codename\": \"Saucy Salamander\",\n    \"series\": \"saucy\",\n    \"created\": \"2013-04-25\",\n    \"release\": \"2013-10-17\",\n    \"eol\": \"2014-07-17\"\n  },\n  \"v14.04\": {\n    \"codename\": \"Trusty Tahr\",\n    \"series\": \"trusty\",\n    \"created\": \"2013-10-17\",\n    \"release\": \"2014-04-17\",\n    \"eol\": \"2019-04-25\",\n    \"eol_server\": \"2019-04-25\",\n    \"eol_esm\": \"2024-04-25\",\n    \"eol_legacy\": \"2029-04-26\"\n  },\n  \"v14.10\": {\n    \"codename\": \"Utopic Unicorn\",\n    \"series\": \"utopic\",\n    \"created\": \"2014-04-17\",\n    \"release\": \"2014-10-23\",\n    \"eol\": \"2015-07-23\"\n  },\n  \"v15.04\": {\n    \"codename\": \"Vivid Vervet\",\n    \"series\": \"vivid\",\n    \"created\": \"2014-10-23\",\n    \"release\": \"2015-04-23\",\n    \"eol\": \"2016-02-04\"\n  },\n  \"v15.10\": {\n    \"codename\": \"Wily Werewolf\",\n    \"series\": \"wily\",\n    \"created\": \"2015-04-23\",\n    \"release\": \"2015-10-22\",\n    \"eol\": \"2016-07-28\"\n  },\n  \"v16.04\": {\n    \"codename\": \"Xenial Xerus\",\n    \"series\": \"xenial\",\n    \"created\": \"2015-10-22\",\n    \"release\": \"2016-04-21\",\n    \"eol\": \"2021-04-30\",\n    \"eol_server\": \"2021-04-30\",\n    \"eol_esm\": \"2026-04-23\",\n    \"eol_legacy\": \"2031-04-30\"\n  },\n  \"v16.10\": {\n    \"codename\": \"Yakkety Yak\",\n    \"series\": \"yakkety\",\n    \"created\": \"2016-04-21\",\n    \"release\": \"2016-10-13\",\n    \"eol\": \"2017-07-20\"\n  },\n  \"v17.04\": {\n    \"codename\": \"Zesty Zapus\",\n    \"series\": \"zesty\",\n    \"created\": \"2016-10-13\",\n    \"release\": \"2017-04-13\",\n    \"eol\": \"2018-01-13\"\n  },\n  \"v17.10\": {\n    \"codename\": \"Artful Aardvark\",\n    \"series\": \"artful\",\n    \"created\": \"2017-04-13\",\n    \"release\": \"2017-10-19\",\n    \"eol\": \"2018-07-19\"\n  },\n  \"v18.04\": {\n    \"codename\": \"Bionic Beaver\",\n    \"series\": \"bionic\",\n    \"created\": \"2017-10-19\",\n    \"release\": \"2018-04-26\",\n    \"eol\": \"2023-05-31\",\n    \"eol_server\": \"2023-05-31\",\n    \"eol_esm\": \"2028-04-26\",\n    \"eol_legacy\": \"2033-04-28\"\n  },\n  \"v18.10\": {\n    \"codename\": \"Cosmic Cuttlefish\",\n    \"series\": \"cosmic\",\n    \"created\": \"2018-04-26\",\n    \"release\": \"2018-10-18\",\n    \"eol\": \"2019-07-18\"\n  },\n  \"v19.04\": {\n    \"codename\": \"Disco Dingo\",\n    \"series\": \"disco\",\n    \"created\": \"2018-10-18\",\n    \"release\": \"2019-04-18\",\n    \"eol\": \"2020-01-23\"\n  },\n  \"v19.10\": {\n    \"codename\": \"Eoan Ermine\",\n    \"series\": \"eoan\",\n    \"created\": \"2019-04-18\",\n    \"release\": \"2019-10-17\",\n    \"eol\": \"2020-07-17\"\n  },\n  \"v20.04\": {\n    \"codename\": \"Focal Fossa\",\n    \"series\": \"focal\",\n    \"created\": \"2019-10-17\",\n    \"release\": \"2020-04-23\",\n    \"eol\": \"2025-05-29\",\n    \"eol_server\": \"2025-05-29\",\n    \"eol_esm\": \"2030-04-23\",\n    \"eol_legacy\": \"2035-04-26\"\n  },\n  \"v20.10\": {\n    \"codename\": \"Groovy Gorilla\",\n    \"series\": \"groovy\",\n    \"created\": \"2020-04-23\",\n    \"release\": \"2020-10-22\",\n    \"eol\": \"2021-07-22\"\n  },\n  \"v21.04\": {\n    \"codename\": \"Hirsute Hippo\",\n    \"series\": \"hirsute\",\n    \"created\": \"2020-10-22\",\n    \"release\": \"2021-04-22\",\n    \"eol\": \"2022-01-20\"\n  },\n  \"v21.10\": {\n    \"codename\": \"Impish Indri\",\n    \"series\": \"impish\",\n    \"created\": \"2021-04-22\",\n    \"release\": \"2021-10-14\",\n    \"eol\": \"2022-07-14\"\n  },\n  \"v22.04\": {\n    \"codename\": \"Jammy Jellyfish\",\n    \"series\": \"jammy\",\n    \"created\": \"2021-10-14\",\n    \"release\": \"2022-04-21\",\n    \"eol\": \"2027-06-01\",\n    \"eol_server\": \"2027-06-01\",\n    \"eol_esm\": \"2032-04-21\",\n    \"eol_legacy\": \"2037-04-30\"\n  },\n  \"v22.10\": {\n    \"codename\": \"Kinetic Kudu\",\n    \"series\": \"kinetic\",\n    \"created\": \"2022-04-21\",\n    \"release\": \"2022-10-20\",\n    \"eol\": \"2023-07-20\"\n  },\n  \"v23.04\": {\n    \"codename\": \"Lunar Lobster\",\n    \"series\": \"lunar\",\n    \"created\": \"2022-10-20\",\n    \"release\": \"2023-04-20\",\n    \"eol\": \"2024-01-25\"\n  },\n  \"v23.10\": {\n    \"codename\": \"Mantic Minotaur\",\n    \"series\": \"mantic\",\n    \"created\": \"2023-04-20\",\n    \"release\": \"2023-10-12\",\n    \"eol\": \"2024-07-11\"\n  },\n  \"v24.04\": {\n    \"codename\": \"Noble Numbat\",\n    \"series\": \"noble\",\n    \"created\": \"2023-10-12\",\n    \"release\": \"2024-04-25\",\n    \"eol\": \"2029-05-31\",\n    \"eol_server\": \"2029-05-31\",\n    \"eol_esm\": \"2034-04-25\",\n    \"eol_legacy\": \"2039-04-28\"\n  },\n  \"v24.10\": {\n    \"codename\": \"Oracular Oriole\",\n    \"series\": \"oracular\",\n    \"created\": \"2024-04-25\",\n    \"release\": \"2024-10-10\",\n    \"eol\": \"2025-07-10\"\n  },\n  \"v25.04\": {\n    \"codename\": \"Plucky Puffin\",\n    \"series\": \"plucky\",\n    \"created\": \"2024-10-10\",\n    \"release\": \"2025-04-17\",\n    \"eol\": \"2026-01-15\"\n  },\n  \"v25.10\": {\n    \"codename\": \"Questing Quokka\",\n    \"series\": \"questing\",\n    \"created\": \"2025-04-17\",\n    \"release\": \"2025-10-09\",\n    \"eol\": \"2026-07-09\"\n  },\n  \"v26.04\": {\n    \"codename\": \"Resolute Raccoon\",\n    \"series\": \"resolute\",\n    \"created\": \"2025-10-09\",\n    \"release\": \"2026-04-23\",\n    \"eol\": \"2031-05-29\",\n    \"eol_server\": \"2031-05-29\",\n    \"eol_esm\": \"2036-04-23\",\n    \"eol_legacy\": \"2041-04-30\"\n  },\n  \"v26.10\": {\n    \"codename\": \"Stonking Stingray\",\n    \"series\": \"stonking\",\n    \"created\": \"2026-04-24\",\n    \"release\": \"2026-10-15\",\n    \"eol\": \"2027-07-15\"\n  },\n  \"v27.04\": {\n    \"codename\": \"Tenacious T-Rex\",\n    \"series\": \"tenacious\",\n    \"created\": \"2026-10-16\",\n    \"release\": \"2027-04-22\",\n    \"eol\": \"2028-01-20\"\n  }\n}\n");
 data.set("node_modules/emojibase-data/en/shortcodes/github.json", "{\"2049\":\"interrobang\",\"2122\":\"tm\",\"2139\":\"information_source\",\"2194\":\"left_right_arrow\",\"2195\":\"arrow_up_down\",\"2196\":\"arrow_upper_left\",\"2197\":\"arrow_upper_right\",\"2198\":\"arrow_lower_right\",\"2199\":\"arrow_lower_left\",\"2328\":\"keyboard\",\"2600\":\"sunny\",\"2601\":\"cloud\",\"2602\":\"open_umbrella\",\"2603\":\"snowman_with_snow\",\"2604\":\"comet\",\"2611\":\"ballot_box_with_check\",\"2614\":\"umbrella\",\"2615\":\"coffee\",\"2618\":\"shamrock\",\"2620\":\"skull_and_crossbones\",\"2622\":\"radioactive\",\"2623\":\"biohazard\",\"2626\":\"orthodox_cross\",\"2638\":\"wheel_of_dharma\",\"2639\":\"frowning_face\",\"2640\":\"female_sign\",\"2642\":\"male_sign\",\"2648\":\"aries\",\"2649\":\"taurus\",\"2650\":\"sagittarius\",\"2651\":\"capricorn\",\"2652\":\"aquarius\",\"2653\":\"pisces\",\"2660\":\"spades\",\"2663\":\"clubs\",\"2665\":\"hearts\",\"2666\":\"diamonds\",\"2668\":\"hotsprings\",\"2692\":\"hammer_and_pick\",\"2693\":\"anchor\",\"2694\":\"crossed_swords\",\"2695\":\"medical_symbol\",\"2696\":\"balance_scale\",\"2697\":\"alembic\",\"2699\":\"gear\",\"2702\":\"scissors\",\"2705\":\"white_check_mark\",\"2708\":\"airplane\",\"2709\":\"envelope\",\"2712\":\"black_nib\",\"2714\":\"heavy_check_mark\",\"2716\":\"heavy_multiplication_x\",\"2721\":\"star_of_david\",\"2728\":\"sparkles\",\"2733\":\"eight_spoked_asterisk\",\"2734\":\"eight_pointed_black_star\",\"2744\":\"snowflake\",\"2747\":\"sparkle\",\"2753\":\"question\",\"2754\":\"grey_question\",\"2755\":\"grey_exclamation\",\"2757\":[\"exclamation\",\"heavy_exclamation_mark\"],\"2763\":\"heavy_heart_exclamation\",\"2764\":\"heart\",\"2795\":\"heavy_plus_sign\",\"2796\":\"heavy_minus_sign\",\"2797\":\"heavy_division_sign\",\"2934\":\"arrow_heading_up\",\"2935\":\"arrow_heading_down\",\"3030\":\"wavy_dash\",\"3297\":\"congratulations\",\"3299\":\"secret\",\"1F4AF\":\"100\",\"1F522\":\"1234\",\"1F44D\":[\"+1\",\"thumbsup\"],\"1F44E\":[\"-1\",\"thumbsdown\"],\"1F947\":\"1st_place_medal\",\"1F948\":\"2nd_place_medal\",\"1F949\":\"3rd_place_medal\",\"1F3B1\":\"8ball\",\"1F170\":\"a\",\"1F18E\":\"ab\",\"1F9EE\":\"abacus\",\"1F524\":\"abc\",\"1F521\":\"abcd\",\"1F251\":\"accept\",\"1FA97\":\"accordion\",\"1FA79\":\"adhesive_bandage\",\"1F9D1\":\"adult\",\"1F6A1\":\"aerial_tramway\",\"1F1E6-1F1EB\":\"afghanistan\",\"1F1E6-1F1FD\":\"aland_islands\",\"23F0\":\"alarm_clock\",\"1F1E6-1F1F1\":\"albania\",\"1F1E9-1F1FF\":\"algeria\",\"1F47D\":\"alien\",\"1F691\":\"ambulance\",\"1F1E6-1F1F8\":\"american_samoa\",\"1F3FA\":\"amphora\",\"1FAC0\":\"anatomical_heart\",\"1F1E6-1F1E9\":\"andorra\",\"1F47C\":\"angel\",\"1F4A2\":\"anger\",\"1F1E6-1F1F4\":\"angola\",\"1F620\":\"angry\",\"1F1E6-1F1EE\":\"anguilla\",\"1F627\":\"anguished\",\"1F41C\":\"ant\",\"1F1E6-1F1F6\":\"antarctica\",\"1F1E6-1F1EC\":\"antigua_barbuda\",\"1F34E\":\"apple\",\"1F1E6-1F1F7\":\"argentina\",\"1F1E6-1F1F2\":\"armenia\",\"25C0\":\"arrow_backward\",\"23EC\":\"arrow_double_down\",\"23EB\":\"arrow_double_up\",\"2B07\":\"arrow_down\",\"1F53D\":\"arrow_down_small\",\"25B6\":\"arrow_forward\",\"2B05\":\"arrow_left\",\"27A1\":\"arrow_right\",\"21AA\":\"arrow_right_hook\",\"2B06\":\"arrow_up\",\"1F53C\":\"arrow_up_small\",\"1F503\":\"arrows_clockwise\",\"1F504\":\"arrows_counterclockwise\",\"1F3A8\":\"art\",\"1F69B\":\"articulated_lorry\",\"1F6F0\":\"artificial_satellite\",\"1F9D1-200D-1F3A8\":\"artist\",\"1F1E6-1F1FC\":\"aruba\",\"1F1E6-1F1E8\":\"ascension_island\",\"002A-FE0F-20E3\":\"asterisk\",\"1F632\":\"astonished\",\"1F9D1-200D-1F680\":\"astronaut\",\"1F45F\":\"athletic_shoe\",\"1F3E7\":\"atm\",\"269B\":\"atom_symbol\",\"1F1E6-1F1FA\":\"australia\",\"1F1E6-1F1F9\":\"austria\",\"1F6FA\":\"auto_rickshaw\",\"1F951\":\"avocado\",\"1FA93\":\"axe\",\"1F1E6-1F1FF\":\"azerbaijan\",\"1F171\":\"b\",\"1F476\":\"baby\",\"1F37C\":\"baby_bottle\",\"1F424\":\"baby_chick\",\"1F6BC\":\"baby_symbol\",\"1F519\":\"back\",\"1F953\":\"bacon\",\"1F9A1\":\"badger\",\"1F3F8\":\"badminton\",\"1F96F\":\"bagel\",\"1F6C4\":\"baggage_claim\",\"1F956\":\"baguette_bread\",\"1F1E7-1F1F8\":\"bahamas\",\"1F1E7-1F1ED\":\"bahrain\",\"1F468-200D-1F9B2\":\"bald_man\",\"1F469-200D-1F9B2\":\"bald_woman\",\"1FA70\":\"ballet_shoes\",\"1F388\":\"balloon\",\"1F5F3\":\"ballot_box\",\"1F38D\":\"bamboo\",\"1F34C\":\"banana\",\"203C\":\"bangbang\",\"1F1E7-1F1E9\":\"bangladesh\",\"1FA95\":\"banjo\",\"1F3E6\":\"bank\",\"1F4CA\":\"bar_chart\",\"1F1E7-1F1E7\":\"barbados\",\"1F488\":\"barber\",\"26BE\":\"baseball\",\"1F9FA\":\"basket\",\"1F3C0\":\"basketball\",\"26F9-FE0F-200D-2642-FE0F\":[\"basketball_man\",\"bouncing_ball_man\"],\"26F9-FE0F-200D-2640-FE0F\":[\"basketball_woman\",\"bouncing_ball_woman\"],\"1F987\":\"bat\",\"1F6C0\":\"bath\",\"1F6C1\":\"bathtub\",\"1F50B\":\"battery\",\"1F3D6\":\"beach_umbrella\",\"1FAD8\":\"beans\",\"1F43B\":\"bear\",\"1F9D4\":\"bearded_person\",\"1F9AB\":\"beaver\",\"1F6CF\":\"bed\",\"1F41D\":[\"bee\",\"honeybee\"],\"1F37A\":\"beer\",\"1F37B\":\"beers\",\"1FAB2\":\"beetle\",\"1F530\":\"beginner\",\"1F1E7-1F1FE\":\"belarus\",\"1F1E7-1F1EA\":\"belgium\",\"1F1E7-1F1FF\":\"belize\",\"1F514\":\"bell\",\"1FAD1\":\"bell_pepper\",\"1F6CE\":\"bellhop_bell\",\"1F1E7-1F1EF\":\"benin\",\"1F371\":\"bento\",\"1F1E7-1F1F2\":\"bermuda\",\"1F9C3\":\"beverage_box\",\"1F1E7-1F1F9\":\"bhutan\",\"1F6B4\":\"bicyclist\",\"1F6B2\":\"bike\",\"1F6B4-200D-2642-FE0F\":\"biking_man\",\"1F6B4-200D-2640-FE0F\":\"biking_woman\",\"1F459\":\"bikini\",\"1F9E2\":\"billed_cap\",\"1F426\":\"bird\",\"1F382\":\"birthday\",\"1F9AC\":\"bison\",\"1FAE6\":\"biting_lip\",\"1F426-200D-2B1B\":\"black_bird\",\"1F408-200D-2B1B\":\"black_cat\",\"26AB\":\"black_circle\",\"1F3F4\":\"black_flag\",\"1F5A4\":\"black_heart\",\"1F0CF\":\"black_joker\",\"2B1B\":\"black_large_square\",\"25FE\":\"black_medium_small_square\",\"25FC\":\"black_medium_square\",\"25AA\":\"black_small_square\",\"1F532\":\"black_square_button\",\"1F471-200D-2642-FE0F\":\"blond_haired_man\",\"1F471\":\"blond_haired_person\",\"1F471-200D-2640-FE0F\":[\"blond_haired_woman\",\"blonde_woman\"],\"1F33C\":\"blossom\",\"1F421\":\"blowfish\",\"1F4D8\":\"blue_book\",\"1F699\":\"blue_car\",\"1F499\":\"blue_heart\",\"1F7E6\":\"blue_square\",\"1FAD0\":\"blueberries\",\"1F60A\":\"blush\",\"1F417\":\"boar\",\"26F5\":[\"boat\",\"sailboat\"],\"1F1E7-1F1F4\":\"bolivia\",\"1F4A3\":\"bomb\",\"1F9B4\":\"bone\",\"1F4D6\":[\"book\",\"open_book\"],\"1F516\":\"bookmark\",\"1F4D1\":\"bookmark_tabs\",\"1F4DA\":\"books\",\"1F4A5\":[\"boom\",\"collision\"],\"1FA83\":\"boomerang\",\"1F462\":\"boot\",\"1F1E7-1F1E6\":\"bosnia_herzegovina\",\"1F1E7-1F1FC\":\"botswana\",\"26F9\":\"bouncing_ball_person\",\"1F490\":\"bouquet\",\"1F1E7-1F1FB\":\"bouvet_island\",\"1F647\":\"bow\",\"1F3F9\":\"bow_and_arrow\",\"1F647-200D-2642-FE0F\":\"bowing_man\",\"1F647-200D-2640-FE0F\":\"bowing_woman\",\"1F963\":\"bowl_with_spoon\",\"1F3B3\":\"bowling\",\"1F94A\":\"boxing_glove\",\"1F466\":\"boy\",\"1F9E0\":\"brain\",\"1F1E7-1F1F7\":\"brazil\",\"1F35E\":\"bread\",\"1F931\":\"breast_feeding\",\"1F9F1\":\"bricks\",\"1F470-200D-2640-FE0F\":[\"bride_with_veil\",\"woman_with_veil\"],\"1F309\":\"bridge_at_night\",\"1F4BC\":\"briefcase\",\"1F1EE-1F1F4\":\"british_indian_ocean_territory\",\"1F1FB-1F1EC\":\"british_virgin_islands\",\"1F966\":\"broccoli\",\"1F494\":\"broken_heart\",\"1F9F9\":\"broom\",\"1F7E4\":\"brown_circle\",\"1F90E\":\"brown_heart\",\"1F7EB\":\"brown_square\",\"1F1E7-1F1F3\":\"brunei\",\"1F9CB\":\"bubble_tea\",\"1FAE7\":\"bubbles\",\"1FAA3\":\"bucket\",\"1F41B\":\"bug\",\"1F3D7\":\"building_construction\",\"1F4A1\":\"bulb\",\"1F1E7-1F1EC\":\"bulgaria\",\"1F685\":\"bullettrain_front\",\"1F684\":\"bullettrain_side\",\"1F1E7-1F1EB\":\"burkina_faso\",\"1F32F\":\"burrito\",\"1F1E7-1F1EE\":\"burundi\",\"1F68C\":\"bus\",\"1F574\":\"business_suit_levitating\",\"1F68F\":\"busstop\",\"1F464\":\"bust_in_silhouette\",\"1F465\":\"busts_in_silhouette\",\"1F9C8\":\"butter\",\"1F98B\":\"butterfly\",\"1F335\":\"cactus\",\"1F370\":\"cake\",\"1F4C6\":\"calendar\",\"1F919\":\"call_me_hand\",\"1F4F2\":\"calling\",\"1F1F0-1F1ED\":\"cambodia\",\"1F42B\":\"camel\",\"1F4F7\":\"camera\",\"1F4F8\":\"camera_flash\",\"1F1E8-1F1F2\":\"cameroon\",\"1F3D5\":\"camping\",\"1F1E8-1F1E6\":\"canada\",\"1F1EE-1F1E8\":\"canary_islands\",\"264B\":\"cancer\",\"1F56F\":\"candle\",\"1F36C\":\"candy\",\"1F96B\":\"canned_food\",\"1F6F6\":\"canoe\",\"1F1E8-1F1FB\":\"cape_verde\",\"1F520\":\"capital_abcd\",\"1F697\":[\"car\",\"red_car\"],\"1F5C3\":\"card_file_box\",\"1F4C7\":\"card_index\",\"1F5C2\":\"card_index_dividers\",\"1F1E7-1F1F6\":\"caribbean_netherlands\",\"1F3A0\":\"carousel_horse\",\"1FA9A\":\"carpentry_saw\",\"1F955\":\"carrot\",\"1F938\":\"cartwheeling\",\"1F431\":\"cat\",\"1F408\":\"cat2\",\"1F1F0-1F1FE\":\"cayman_islands\",\"1F4BF\":\"cd\",\"1F1E8-1F1EB\":\"central_african_republic\",\"1F1EA-1F1E6\":\"ceuta_melilla\",\"1F1F9-1F1E9\":\"chad\",\"26D3\":\"chains\",\"1FA91\":\"chair\",\"1F37E\":\"champagne\",\"1F4B9\":\"chart\",\"1F4C9\":\"chart_with_downwards_trend\",\"1F4C8\":\"chart_with_upwards_trend\",\"1F3C1\":\"checkered_flag\",\"1F9C0\":\"cheese\",\"1F352\":\"cherries\",\"1F338\":\"cherry_blossom\",\"265F\":\"chess_pawn\",\"1F330\":\"chestnut\",\"1F414\":\"chicken\",\"1F9D2\":\"child\",\"1F6B8\":\"children_crossing\",\"1F1E8-1F1F1\":\"chile\",\"1F43F\":\"chipmunk\",\"1F36B\":\"chocolate_bar\",\"1F962\":\"chopsticks\",\"1F1E8-1F1FD\":\"christmas_island\",\"1F384\":\"christmas_tree\",\"26EA\":\"church\",\"1F3A6\":\"cinema\",\"1F3AA\":\"circus_tent\",\"1F307\":\"city_sunrise\",\"1F306\":\"city_sunset\",\"1F3D9\":\"cityscape\",\"1F191\":\"cl\",\"1F5DC\":\"clamp\",\"1F44F\":\"clap\",\"1F3AC\":\"clapper\",\"1F3DB\":\"classical_building\",\"1F9D7\":\"climbing\",\"1F9D7-200D-2642-FE0F\":\"climbing_man\",\"1F9D7-200D-2640-FE0F\":\"climbing_woman\",\"1F942\":\"clinking_glasses\",\"1F4CB\":\"clipboard\",\"1F1E8-1F1F5\":\"clipperton_island\",\"1F550\":\"clock1\",\"1F559\":\"clock10\",\"1F565\":\"clock1030\",\"1F55A\":\"clock11\",\"1F566\":\"clock1130\",\"1F55B\":\"clock12\",\"1F567\":\"clock1230\",\"1F55C\":\"clock130\",\"1F551\":\"clock2\",\"1F55D\":\"clock230\",\"1F552\":\"clock3\",\"1F55E\":\"clock330\",\"1F553\":\"clock4\",\"1F55F\":\"clock430\",\"1F554\":\"clock5\",\"1F560\":\"clock530\",\"1F555\":\"clock6\",\"1F561\":\"clock630\",\"1F556\":\"clock7\",\"1F562\":\"clock730\",\"1F557\":\"clock8\",\"1F563\":\"clock830\",\"1F558\":\"clock9\",\"1F564\":\"clock930\",\"1F4D5\":\"closed_book\",\"1F510\":\"closed_lock_with_key\",\"1F302\":\"closed_umbrella\",\"1F329\":\"cloud_with_lightning\",\"26C8\":\"cloud_with_lightning_and_rain\",\"1F327\":\"cloud_with_rain\",\"1F328\":\"cloud_with_snow\",\"1F921\":\"clown_face\",\"1F1E8-1F1F3\":\"cn\",\"1F9E5\":\"coat\",\"1FAB3\":\"cockroach\",\"1F378\":\"cocktail\",\"1F965\":\"coconut\",\"1F1E8-1F1E8\":\"cocos_islands\",\"26B0\":\"coffin\",\"1FA99\":\"coin\",\"1F976\":\"cold_face\",\"1F630\":\"cold_sweat\",\"1F1E8-1F1F4\":\"colombia\",\"1F1F0-1F1F2\":\"comoros\",\"1F9ED\":\"compass\",\"1F4BB\":\"computer\",\"1F5B1\":\"computer_mouse\",\"1F38A\":\"confetti_ball\",\"1F616\":\"confounded\",\"1F615\":\"confused\",\"1F1E8-1F1EC\":\"congo_brazzaville\",\"1F1E8-1F1E9\":\"congo_kinshasa\",\"1F6A7\":\"construction\",\"1F477\":\"construction_worker\",\"1F477-200D-2642-FE0F\":\"construction_worker_man\",\"1F477-200D-2640-FE0F\":\"construction_worker_woman\",\"1F39B\":\"control_knobs\",\"1F3EA\":\"convenience_store\",\"1F9D1-200D-1F373\":\"cook\",\"1F1E8-1F1F0\":\"cook_islands\",\"1F36A\":\"cookie\",\"1F192\":\"cool\",\"1F46E\":[\"cop\",\"police_officer\"],\"00A9\":\"copyright\",\"1FAB8\":\"coral\",\"1F33D\":\"corn\",\"1F1E8-1F1F7\":\"costa_rica\",\"1F1E8-1F1EE\":\"cote_divoire\",\"1F6CB\":\"couch_and_lamp\",\"1F46B\":\"couple\",\"1F491\":\"couple_with_heart\",\"1F468-200D-2764-FE0F-200D-1F468\":\"couple_with_heart_man_man\",\"1F469-200D-2764-FE0F-200D-1F468\":\"couple_with_heart_woman_man\",\"1F469-200D-2764-FE0F-200D-1F469\":\"couple_with_heart_woman_woman\",\"1F48F\":\"couplekiss\",\"1F468-200D-2764-FE0F-200D-1F48B-200D-1F468\":\"couplekiss_man_man\",\"1F469-200D-2764-FE0F-200D-1F48B-200D-1F468\":\"couplekiss_man_woman\",\"1F469-200D-2764-FE0F-200D-1F48B-200D-1F469\":\"couplekiss_woman_woman\",\"1F42E\":\"cow\",\"1F404\":\"cow2\",\"1F920\":\"cowboy_hat_face\",\"1F980\":\"crab\",\"1F58D\":\"crayon\",\"1F4B3\":\"credit_card\",\"1F319\":\"crescent_moon\",\"1F997\":\"cricket\",\"1F3CF\":\"cricket_game\",\"1F1ED-1F1F7\":\"croatia\",\"1F40A\":\"crocodile\",\"1F950\":\"croissant\",\"1F91E\":\"crossed_fingers\",\"1F38C\":\"crossed_flags\",\"1F451\":\"crown\",\"1FA7C\":\"crutch\",\"1F622\":\"cry\",\"1F63F\":\"crying_cat_face\",\"1F52E\":\"crystal_ball\",\"1F1E8-1F1FA\":\"cuba\",\"1F952\":\"cucumber\",\"1F964\":\"cup_with_straw\",\"1F9C1\":\"cupcake\",\"1F498\":\"cupid\",\"1F1E8-1F1FC\":\"curacao\",\"1F94C\":\"curling_stone\",\"1F468-200D-1F9B1\":\"curly_haired_man\",\"1F469-200D-1F9B1\":\"curly_haired_woman\",\"27B0\":\"curly_loop\",\"1F4B1\":\"currency_exchange\",\"1F35B\":\"curry\",\"1F92C\":\"cursing_face\",\"1F36E\":\"custard\",\"1F6C3\":\"customs\",\"1F969\":\"cut_of_meat\",\"1F300\":\"cyclone\",\"1F1E8-1F1FE\":\"cyprus\",\"1F1E8-1F1FF\":\"czech_republic\",\"1F5E1\":\"dagger\",\"1F483\":[\"dancer\",\"woman_dancing\"],\"1F46F\":\"dancers\",\"1F46F-200D-2642-FE0F\":\"dancing_men\",\"1F46F-200D-2640-FE0F\":\"dancing_women\",\"1F361\":\"dango\",\"1F576\":\"dark_sunglasses\",\"1F3AF\":\"dart\",\"1F4A8\":\"dash\",\"1F4C5\":\"date\",\"1F1E9-1F1EA\":\"de\",\"1F9CF-200D-2642-FE0F\":\"deaf_man\",\"1F9CF\":\"deaf_person\",\"1F9CF-200D-2640-FE0F\":\"deaf_woman\",\"1F333\":\"deciduous_tree\",\"1F98C\":\"deer\",\"1F1E9-1F1F0\":\"denmark\",\"1F3EC\":\"department_store\",\"1F3DA\":\"derelict_house\",\"1F3DC\":\"desert\",\"1F3DD\":\"desert_island\",\"1F5A5\":\"desktop_computer\",\"1F575\":\"detective\",\"1F4A0\":\"diamond_shape_with_a_dot_inside\",\"1F1E9-1F1EC\":\"diego_garcia\",\"1F61E\":\"disappointed\",\"1F625\":\"disappointed_relieved\",\"1F978\":\"disguised_face\",\"1F93F\":\"diving_mask\",\"1FA94\":\"diya_lamp\",\"1F4AB\":\"dizzy\",\"1F635\":\"dizzy_face\",\"1F1E9-1F1EF\":\"djibouti\",\"1F9EC\":\"dna\",\"1F6AF\":\"do_not_litter\",\"1F9A4\":\"dodo\",\"1F436\":\"dog\",\"1F415\":\"dog2\",\"1F4B5\":\"dollar\",\"1F38E\":\"dolls\",\"1F42C\":[\"dolphin\",\"flipper\"],\"1F1E9-1F1F2\":\"dominica\",\"1F1E9-1F1F4\":\"dominican_republic\",\"1FACF\":\"donkey\",\"1F6AA\":\"door\",\"1FAE5\":\"dotted_line_face\",\"1F369\":\"doughnut\",\"1F54A\":\"dove\",\"1F409\":\"dragon\",\"1F432\":\"dragon_face\",\"1F457\":\"dress\",\"1F42A\":\"dromedary_camel\",\"1F924\":\"drooling_face\",\"1FA78\":\"drop_of_blood\",\"1F4A7\":\"droplet\",\"1F941\":\"drum\",\"1F986\":\"duck\",\"1F95F\":\"dumpling\",\"1F4C0\":\"dvd\",\"1F4E7\":[\"e-mail\",\"email\"],\"1F985\":\"eagle\",\"1F442\":\"ear\",\"1F33E\":\"ear_of_rice\",\"1F9BB\":\"ear_with_hearing_aid\",\"1F30D\":\"earth_africa\",\"1F30E\":\"earth_americas\",\"1F30F\":\"earth_asia\",\"1F1EA-1F1E8\":\"ecuador\",\"1F95A\":\"egg\",\"1F346\":\"eggplant\",\"1F1EA-1F1EC\":\"egypt\",\"0038-FE0F-20E3\":\"eight\",\"23CF\":\"eject_button\",\"1F1F8-1F1FB\":\"el_salvador\",\"1F50C\":\"electric_plug\",\"1F418\":\"elephant\",\"1F6D7\":\"elevator\",\"1F9DD\":\"elf\",\"1F9DD-200D-2642-FE0F\":\"elf_man\",\"1F9DD-200D-2640-FE0F\":\"elf_woman\",\"1FAB9\":\"empty_nest\",\"1F51A\":\"end\",\"1F3F4-E0067-E0062-E0065-E006E-E0067-E007F\":\"england\",\"1F4E9\":\"envelope_with_arrow\",\"1F1EC-1F1F6\":\"equatorial_guinea\",\"1F1EA-1F1F7\":\"eritrea\",\"1F1EA-1F1F8\":\"es\",\"1F1EA-1F1EA\":\"estonia\",\"1F1EA-1F1F9\":\"ethiopia\",\"1F1EA-1F1FA\":[\"eu\",\"european_union\"],\"1F4B6\":\"euro\",\"1F3F0\":\"european_castle\",\"1F3E4\":\"european_post_office\",\"1F332\":\"evergreen_tree\",\"1F92F\":\"exploding_head\",\"1F611\":\"expressionless\",\"1F441\":\"eye\",\"1F441-FE0F-200D-1F5E8-FE0F\":\"eye_speech_bubble\",\"1F453\":\"eyeglasses\",\"1F440\":\"eyes\",\"1F62E-200D-1F4A8\":\"face_exhaling\",\"1F979\":\"face_holding_back_tears\",\"1F636-200D-1F32B-FE0F\":\"face_in_clouds\",\"1FAE4\":\"face_with_diagonal_mouth\",\"1F915\":\"face_with_head_bandage\",\"1FAE2\":\"face_with_open_eyes_and_hand_over_mouth\",\"1FAE3\":\"face_with_peeking_eye\",\"1F635-200D-1F4AB\":\"face_with_spiral_eyes\",\"1F912\":\"face_with_thermometer\",\"1F926\":\"facepalm\",\"1F44A\":[\"facepunch\",\"fist_oncoming\",\"punch\"],\"1F3ED\":\"factory\",\"1F9D1-200D-1F3ED\":\"factory_worker\",\"1F9DA\":\"fairy\",\"1F9DA-200D-2642-FE0F\":\"fairy_man\",\"1F9DA-200D-2640-FE0F\":\"fairy_woman\",\"1F9C6\":\"falafel\",\"1F1EB-1F1F0\":\"falkland_islands\",\"1F342\":\"fallen_leaf\",\"1F46A\":\"family\",\"1F468-200D-1F466\":\"family_man_boy\",\"1F468-200D-1F466-200D-1F466\":\"family_man_boy_boy\",\"1F468-200D-1F467\":\"family_man_girl\",\"1F468-200D-1F467-200D-1F466\":\"family_man_girl_boy\",\"1F468-200D-1F467-200D-1F467\":\"family_man_girl_girl\",\"1F468-200D-1F468-200D-1F466\":\"family_man_man_boy\",\"1F468-200D-1F468-200D-1F466-200D-1F466\":\"family_man_man_boy_boy\",\"1F468-200D-1F468-200D-1F467\":\"family_man_man_girl\",\"1F468-200D-1F468-200D-1F467-200D-1F466\":\"family_man_man_girl_boy\",\"1F468-200D-1F468-200D-1F467-200D-1F467\":\"family_man_man_girl_girl\",\"1F468-200D-1F469-200D-1F466\":\"family_man_woman_boy\",\"1F468-200D-1F469-200D-1F466-200D-1F466\":\"family_man_woman_boy_boy\",\"1F468-200D-1F469-200D-1F467\":\"family_man_woman_girl\",\"1F468-200D-1F469-200D-1F467-200D-1F466\":\"family_man_woman_girl_boy\",\"1F468-200D-1F469-200D-1F467-200D-1F467\":\"family_man_woman_girl_girl\",\"1F469-200D-1F466\":\"family_woman_boy\",\"1F469-200D-1F466-200D-1F466\":\"family_woman_boy_boy\",\"1F469-200D-1F467\":\"family_woman_girl\",\"1F469-200D-1F467-200D-1F466\":\"family_woman_girl_boy\",\"1F469-200D-1F467-200D-1F467\":\"family_woman_girl_girl\",\"1F469-200D-1F469-200D-1F466\":\"family_woman_woman_boy\",\"1F469-200D-1F469-200D-1F466-200D-1F466\":\"family_woman_woman_boy_boy\",\"1F469-200D-1F469-200D-1F467\":\"family_woman_woman_girl\",\"1F469-200D-1F469-200D-1F467-200D-1F466\":\"family_woman_woman_girl_boy\",\"1F469-200D-1F469-200D-1F467-200D-1F467\":\"family_woman_woman_girl_girl\",\"1F9D1-200D-1F33E\":\"farmer\",\"1F1EB-1F1F4\":\"faroe_islands\",\"23E9\":\"fast_forward\",\"1F4E0\":\"fax\",\"1F628\":\"fearful\",\"1FAB6\":\"feather\",\"1F43E\":[\"feet\",\"paw_prints\"],\"1F575-FE0F-200D-2640-FE0F\":\"female_detective\",\"1F3A1\":\"ferris_wheel\",\"26F4\":\"ferry\",\"1F3D1\":\"field_hockey\",\"1F1EB-1F1EF\":\"fiji\",\"1F5C4\":\"file_cabinet\",\"1F4C1\":\"file_folder\",\"1F4FD\":\"film_projector\",\"1F39E\":\"film_strip\",\"1F1EB-1F1EE\":\"finland\",\"1F525\":\"fire\",\"1F692\":\"fire_engine\",\"1F9EF\":\"fire_extinguisher\",\"1F9E8\":\"firecracker\",\"1F9D1-200D-1F692\":\"firefighter\",\"1F386\":\"fireworks\",\"1F313\":\"first_quarter_moon\",\"1F31B\":\"first_quarter_moon_with_face\",\"1F41F\":\"fish\",\"1F365\":\"fish_cake\",\"1F3A3\":\"fishing_pole_and_fish\",\"270A\":[\"fist\",\"fist_raised\"],\"1F91B\":\"fist_left\",\"1F91C\":\"fist_right\",\"0035-FE0F-20E3\":\"five\",\"1F38F\":\"flags\",\"1F9A9\":\"flamingo\",\"1F526\":\"flashlight\",\"1F97F\":\"flat_shoe\",\"1FAD3\":\"flatbread\",\"269C\":\"fleur_de_lis\",\"1F6EC\":\"flight_arrival\",\"1F6EB\":\"flight_departure\",\"1F4BE\":\"floppy_disk\",\"1F3B4\":\"flower_playing_cards\",\"1F633\":\"flushed\",\"1FA88\":\"flute\",\"1FAB0\":\"fly\",\"1F94F\":\"flying_disc\",\"1F6F8\":\"flying_saucer\",\"1F32B\":\"fog\",\"1F301\":\"foggy\",\"1FAAD\":\"folding_hand_fan\",\"1FAD5\":\"fondue\",\"1F9B6\":\"foot\",\"1F3C8\":\"football\",\"1F463\":\"footprints\",\"1F374\":\"fork_and_knife\",\"1F960\":\"fortune_cookie\",\"26F2\":\"fountain\",\"1F58B\":\"fountain_pen\",\"0034-FE0F-20E3\":\"four\",\"1F340\":\"four_leaf_clover\",\"1F98A\":\"fox_face\",\"1F1EB-1F1F7\":\"fr\",\"1F5BC\":\"framed_picture\",\"1F193\":\"free\",\"1F1EC-1F1EB\":\"french_guiana\",\"1F1F5-1F1EB\":\"french_polynesia\",\"1F1F9-1F1EB\":\"french_southern_territories\",\"1F373\":\"fried_egg\",\"1F364\":\"fried_shrimp\",\"1F35F\":\"fries\",\"1F438\":\"frog\",\"1F626\":\"frowning\",\"1F64D-200D-2642-FE0F\":\"frowning_man\",\"1F64D\":\"frowning_person\",\"1F64D-200D-2640-FE0F\":\"frowning_woman\",\"1F595\":[\"fu\",\"middle_finger\"],\"26FD\":\"fuelpump\",\"1F315\":\"full_moon\",\"1F31D\":\"full_moon_with_face\",\"26B1\":\"funeral_urn\",\"1F1EC-1F1E6\":\"gabon\",\"1F1EC-1F1F2\":\"gambia\",\"1F3B2\":\"game_die\",\"1F9C4\":\"garlic\",\"1F1EC-1F1E7\":[\"gb\",\"uk\"],\"1F48E\":\"gem\",\"264A\":\"gemini\",\"1F9DE\":\"genie\",\"1F9DE-200D-2642-FE0F\":\"genie_man\",\"1F9DE-200D-2640-FE0F\":\"genie_woman\",\"1F1EC-1F1EA\":\"georgia\",\"1F1EC-1F1ED\":\"ghana\",\"1F47B\":\"ghost\",\"1F1EC-1F1EE\":\"gibraltar\",\"1F381\":\"gift\",\"1F49D\":\"gift_heart\",\"1FADA\":\"ginger_root\",\"1F992\":\"giraffe\",\"1F467\":\"girl\",\"1F310\":\"globe_with_meridians\",\"1F9E4\":\"gloves\",\"1F945\":\"goal_net\",\"1F410\":\"goat\",\"1F97D\":\"goggles\",\"26F3\":\"golf\",\"1F3CC\":\"golfing\",\"1F3CC-FE0F-200D-2642-FE0F\":\"golfing_man\",\"1F3CC-FE0F-200D-2640-FE0F\":\"golfing_woman\",\"1FABF\":\"goose\",\"1F98D\":\"gorilla\",\"1F347\":\"grapes\",\"1F1EC-1F1F7\":\"greece\",\"1F34F\":\"green_apple\",\"1F4D7\":\"green_book\",\"1F7E2\":\"green_circle\",\"1F49A\":\"green_heart\",\"1F957\":\"green_salad\",\"1F7E9\":\"green_square\",\"1F1EC-1F1F1\":\"greenland\",\"1F1EC-1F1E9\":\"grenada\",\"1FA76\":\"grey_heart\",\"1F62C\":\"grimacing\",\"1F601\":\"grin\",\"1F600\":\"grinning\",\"1F1EC-1F1F5\":\"guadeloupe\",\"1F1EC-1F1FA\":\"guam\",\"1F482\":\"guard\",\"1F482-200D-2642-FE0F\":\"guardsman\",\"1F482-200D-2640-FE0F\":\"guardswoman\",\"1F1EC-1F1F9\":\"guatemala\",\"1F1EC-1F1EC\":\"guernsey\",\"1F9AE\":\"guide_dog\",\"1F1EC-1F1F3\":\"guinea\",\"1F1EC-1F1FC\":\"guinea_bissau\",\"1F3B8\":\"guitar\",\"1F52B\":\"gun\",\"1F1EC-1F1FE\":\"guyana\",\"1FAAE\":\"hair_pick\",\"1F487\":\"haircut\",\"1F487-200D-2642-FE0F\":\"haircut_man\",\"1F487-200D-2640-FE0F\":\"haircut_woman\",\"1F1ED-1F1F9\":\"haiti\",\"1F354\":\"hamburger\",\"1F528\":\"hammer\",\"1F6E0\":\"hammer_and_wrench\",\"1FAAC\":\"hamsa\",\"1F439\":\"hamster\",\"270B\":[\"hand\",\"raised_hand\"],\"1F92D\":\"hand_over_mouth\",\"1FAF0\":\"hand_with_index_finger_and_thumb_crossed\",\"1F45C\":\"handbag\",\"1F93E\":\"handball_person\",\"1F91D\":\"handshake\",\"1F4A9\":[\"hankey\",\"poop\",\"shit\"],\"0023-FE0F-20E3\":\"hash\",\"1F425\":\"hatched_chick\",\"1F423\":\"hatching_chick\",\"1F3A7\":\"headphones\",\"1FAA6\":\"headstone\",\"1F9D1-200D-2695-FE0F\":\"health_worker\",\"1F649\":\"hear_no_evil\",\"1F1ED-1F1F2\":\"heard_mcdonald_islands\",\"1F49F\":\"heart_decoration\",\"1F60D\":\"heart_eyes\",\"1F63B\":\"heart_eyes_cat\",\"1FAF6\":\"heart_hands\",\"2764-FE0F-200D-1F525\":\"heart_on_fire\",\"1F493\":\"heartbeat\",\"1F497\":\"heartpulse\",\"1F4B2\":\"heavy_dollar_sign\",\"1F7F0\":\"heavy_equals_sign\",\"1F994\":\"hedgehog\",\"1F681\":\"helicopter\",\"1F33F\":\"herb\",\"1F33A\":\"hibiscus\",\"1F506\":\"high_brightness\",\"1F460\":\"high_heel\",\"1F97E\":\"hiking_boot\",\"1F6D5\":\"hindu_temple\",\"1F99B\":\"hippopotamus\",\"1F52A\":[\"hocho\",\"knife\"],\"1F573\":\"hole\",\"1F1ED-1F1F3\":\"honduras\",\"1F36F\":\"honey_pot\",\"1F1ED-1F1F0\":\"hong_kong\",\"1FA9D\":\"hook\",\"1F434\":\"horse\",\"1F3C7\":\"horse_racing\",\"1F3E5\":\"hospital\",\"1F975\":\"hot_face\",\"1F336\":\"hot_pepper\",\"1F32D\":\"hotdog\",\"1F3E8\":\"hotel\",\"231B\":\"hourglass\",\"23F3\":\"hourglass_flowing_sand\",\"1F3E0\":\"house\",\"1F3E1\":\"house_with_garden\",\"1F3D8\":\"houses\",\"1F917\":\"hugs\",\"1F1ED-1F1FA\":\"hungary\",\"1F62F\":\"hushed\",\"1F6D6\":\"hut\",\"1FABB\":\"hyacinth\",\"1F368\":\"ice_cream\",\"1F9CA\":\"ice_cube\",\"1F3D2\":\"ice_hockey\",\"26F8\":\"ice_skate\",\"1F366\":\"icecream\",\"1F1EE-1F1F8\":\"iceland\",\"1F194\":\"id\",\"1FAAA\":\"identification_card\",\"1F250\":\"ideograph_advantage\",\"1F47F\":\"imp\",\"1F4E5\":\"inbox_tray\",\"1F4E8\":\"incoming_envelope\",\"1FAF5\":\"index_pointing_at_the_viewer\",\"1F1EE-1F1F3\":\"india\",\"1F1EE-1F1E9\":\"indonesia\",\"267E\":\"infinity\",\"1F481\":[\"information_desk_person\",\"tipping_hand_person\"],\"1F607\":\"innocent\",\"1F4F1\":\"iphone\",\"1F1EE-1F1F7\":\"iran\",\"1F1EE-1F1F6\":\"iraq\",\"1F1EE-1F1EA\":\"ireland\",\"1F1EE-1F1F2\":\"isle_of_man\",\"1F1EE-1F1F1\":\"israel\",\"1F1EE-1F1F9\":\"it\",\"1F3EE\":[\"izakaya_lantern\",\"lantern\"],\"1F383\":\"jack_o_lantern\",\"1F1EF-1F1F2\":\"jamaica\",\"1F5FE\":\"japan\",\"1F3EF\":\"japanese_castle\",\"1F47A\":\"japanese_goblin\",\"1F479\":\"japanese_ogre\",\"1FAD9\":\"jar\",\"1F456\":\"jeans\",\"1FABC\":\"jellyfish\",\"1F1EF-1F1EA\":\"jersey\",\"1F9E9\":\"jigsaw\",\"1F1EF-1F1F4\":\"jordan\",\"1F602\":\"joy\",\"1F639\":\"joy_cat\",\"1F579\":\"joystick\",\"1F1EF-1F1F5\":\"jp\",\"1F9D1-200D-2696-FE0F\":\"judge\",\"1F939\":\"juggling_person\",\"1F54B\":\"kaaba\",\"1F998\":\"kangaroo\",\"1F1F0-1F1FF\":\"kazakhstan\",\"1F1F0-1F1EA\":\"kenya\",\"1F511\":\"key\",\"1F51F\":\"keycap_ten\",\"1FAAF\":\"khanda\",\"1F6F4\":\"kick_scooter\",\"1F458\":\"kimono\",\"1F1F0-1F1EE\":\"kiribati\",\"1F48B\":\"kiss\",\"1F617\":\"kissing\",\"1F63D\":\"kissing_cat\",\"1F61A\":\"kissing_closed_eyes\",\"1F618\":\"kissing_heart\",\"1F619\":\"kissing_smiling_eyes\",\"1FA81\":\"kite\",\"1F95D\":\"kiwi_fruit\",\"1F9CE-200D-2642-FE0F\":\"kneeling_man\",\"1F9CE\":\"kneeling_person\",\"1F9CE-200D-2640-FE0F\":\"kneeling_woman\",\"1FAA2\":\"knot\",\"1F428\":\"koala\",\"1F201\":\"koko\",\"1F1FD-1F1F0\":\"kosovo\",\"1F1F0-1F1F7\":\"kr\",\"1F1F0-1F1FC\":\"kuwait\",\"1F1F0-1F1EC\":\"kyrgyzstan\",\"1F97C\":\"lab_coat\",\"1F3F7\":\"label\",\"1F94D\":\"lacrosse\",\"1FA9C\":\"ladder\",\"1F41E\":\"lady_beetle\",\"1F1F1-1F1E6\":\"laos\",\"1F535\":\"large_blue_circle\",\"1F537\":\"large_blue_diamond\",\"1F536\":\"large_orange_diamond\",\"1F317\":\"last_quarter_moon\",\"1F31C\":\"last_quarter_moon_with_face\",\"271D\":\"latin_cross\",\"1F1F1-1F1FB\":\"latvia\",\"1F606\":[\"laughing\",\"satisfied\"],\"1F96C\":\"leafy_green\",\"1F343\":\"leaves\",\"1F1F1-1F1E7\":\"lebanon\",\"1F4D2\":\"ledger\",\"1F6C5\":\"left_luggage\",\"1F5E8\":\"left_speech_bubble\",\"21A9\":\"leftwards_arrow_with_hook\",\"1FAF2\":\"leftwards_hand\",\"1FAF7\":\"leftwards_pushing_hand\",\"1F9B5\":\"leg\",\"1F34B\":\"lemon\",\"264C\":\"leo\",\"1F406\":\"leopard\",\"1F1F1-1F1F8\":\"lesotho\",\"1F39A\":\"level_slider\",\"1F1F1-1F1F7\":\"liberia\",\"264E\":\"libra\",\"1F1F1-1F1FE\":\"libya\",\"1F1F1-1F1EE\":\"liechtenstein\",\"1FA75\":\"light_blue_heart\",\"1F688\":\"light_rail\",\"1F517\":\"link\",\"1F981\":\"lion\",\"1F444\":\"lips\",\"1F484\":\"lipstick\",\"1F1F1-1F1F9\":\"lithuania\",\"1F98E\":\"lizard\",\"1F999\":\"llama\",\"1F99E\":\"lobster\",\"1F512\":\"lock\",\"1F50F\":\"lock_with_ink_pen\",\"1F36D\":\"lollipop\",\"1FA98\":\"long_drum\",\"27BF\":\"loop\",\"1F9F4\":\"lotion_bottle\",\"1FAB7\":\"lotus\",\"1F9D8\":\"lotus_position\",\"1F9D8-200D-2642-FE0F\":\"lotus_position_man\",\"1F9D8-200D-2640-FE0F\":\"lotus_position_woman\",\"1F50A\":\"loud_sound\",\"1F4E2\":\"loudspeaker\",\"1F3E9\":\"love_hotel\",\"1F48C\":\"love_letter\",\"1F91F\":\"love_you_gesture\",\"1FAAB\":\"low_battery\",\"1F505\":\"low_brightness\",\"1F9F3\":\"luggage\",\"1FAC1\":\"lungs\",\"1F1F1-1F1FA\":\"luxembourg\",\"1F925\":\"lying_face\",\"24C2\":\"m\",\"1F1F2-1F1F4\":\"macau\",\"1F1F2-1F1F0\":\"macedonia\",\"1F1F2-1F1EC\":\"madagascar\",\"1F50D\":\"mag\",\"1F50E\":\"mag_right\",\"1F9D9\":\"mage\",\"1F9D9-200D-2642-FE0F\":\"mage_man\",\"1F9D9-200D-2640-FE0F\":\"mage_woman\",\"1FA84\":\"magic_wand\",\"1F9F2\":\"magnet\",\"1F004\":\"mahjong\",\"1F4EB\":\"mailbox\",\"1F4EA\":\"mailbox_closed\",\"1F4EC\":\"mailbox_with_mail\",\"1F4ED\":\"mailbox_with_no_mail\",\"1F1F2-1F1FC\":\"malawi\",\"1F1F2-1F1FE\":\"malaysia\",\"1F1F2-1F1FB\":\"maldives\",\"1F575-FE0F-200D-2642-FE0F\":\"male_detective\",\"1F1F2-1F1F1\":\"mali\",\"1F1F2-1F1F9\":\"malta\",\"1F9A3\":\"mammoth\",\"1F468\":\"man\",\"1F468-200D-1F3A8\":\"man_artist\",\"1F468-200D-1F680\":\"man_astronaut\",\"1F9D4-200D-2642-FE0F\":\"man_beard\",\"1F938-200D-2642-FE0F\":\"man_cartwheeling\",\"1F468-200D-1F373\":\"man_cook\",\"1F57A\":\"man_dancing\",\"1F926-200D-2642-FE0F\":\"man_facepalming\",\"1F468-200D-1F3ED\":\"man_factory_worker\",\"1F468-200D-1F33E\":\"man_farmer\",\"1F468-200D-1F37C\":\"man_feeding_baby\",\"1F468-200D-1F692\":\"man_firefighter\",\"1F468-200D-2695-FE0F\":\"man_health_worker\",\"1F468-200D-1F9BD\":\"man_in_manual_wheelchair\",\"1F468-200D-1F9BC\":\"man_in_motorized_wheelchair\",\"1F935-200D-2642-FE0F\":\"man_in_tuxedo\",\"1F468-200D-2696-FE0F\":\"man_judge\",\"1F939-200D-2642-FE0F\":\"man_juggling\",\"1F468-200D-1F527\":\"man_mechanic\",\"1F468-200D-1F4BC\":\"man_office_worker\",\"1F468-200D-2708-FE0F\":\"man_pilot\",\"1F93E-200D-2642-FE0F\":\"man_playing_handball\",\"1F93D-200D-2642-FE0F\":\"man_playing_water_polo\",\"1F468-200D-1F52C\":\"man_scientist\",\"1F937-200D-2642-FE0F\":\"man_shrugging\",\"1F468-200D-1F3A4\":\"man_singer\",\"1F468-200D-1F393\":\"man_student\",\"1F468-200D-1F3EB\":\"man_teacher\",\"1F468-200D-1F4BB\":\"man_technologist\",\"1F472\":\"man_with_gua_pi_mao\",\"1F468-200D-1F9AF\":\"man_with_probing_cane\",\"1F473-200D-2642-FE0F\":\"man_with_turban\",\"1F470-200D-2642-FE0F\":\"man_with_veil\",\"1F34A\":[\"mandarin\",\"orange\",\"tangerine\"],\"1F96D\":\"mango\",\"1F45E\":[\"mans_shoe\",\"shoe\"],\"1F570\":\"mantelpiece_clock\",\"1F9BD\":\"manual_wheelchair\",\"1F341\":\"maple_leaf\",\"1FA87\":\"maracas\",\"1F1F2-1F1ED\":\"marshall_islands\",\"1F94B\":\"martial_arts_uniform\",\"1F1F2-1F1F6\":\"martinique\",\"1F637\":\"mask\",\"1F486\":\"massage\",\"1F486-200D-2642-FE0F\":\"massage_man\",\"1F486-200D-2640-FE0F\":\"massage_woman\",\"1F9C9\":\"mate\",\"1F1F2-1F1F7\":\"mauritania\",\"1F1F2-1F1FA\":\"mauritius\",\"1F1FE-1F1F9\":\"mayotte\",\"1F356\":\"meat_on_bone\",\"1F9D1-200D-1F527\":\"mechanic\",\"1F9BE\":\"mechanical_arm\",\"1F9BF\":\"mechanical_leg\",\"1F396\":\"medal_military\",\"1F3C5\":\"medal_sports\",\"1F4E3\":\"mega\",\"1F348\":\"melon\",\"1FAE0\":\"melting_face\",\"1F4DD\":[\"memo\",\"pencil\"],\"1F93C-200D-2642-FE0F\":\"men_wrestling\",\"2764-FE0F-200D-1FA79\":\"mending_heart\",\"1F54E\":\"menorah\",\"1F6B9\":\"mens\",\"1F9DC-200D-2640-FE0F\":\"mermaid\",\"1F9DC-200D-2642-FE0F\":\"merman\",\"1F9DC\":\"merperson\",\"1F918\":\"metal\",\"1F687\":\"metro\",\"1F1F2-1F1FD\":\"mexico\",\"1F9A0\":\"microbe\",\"1F1EB-1F1F2\":\"micronesia\",\"1F3A4\":\"microphone\",\"1F52C\":\"microscope\",\"1FA96\":\"military_helmet\",\"1F95B\":\"milk_glass\",\"1F30C\":\"milky_way\",\"1F690\":\"minibus\",\"1F4BD\":\"minidisc\",\"1FA9E\":\"mirror\",\"1FAA9\":\"mirror_ball\",\"1F4F4\":\"mobile_phone_off\",\"1F1F2-1F1E9\":\"moldova\",\"1F1F2-1F1E8\":\"monaco\",\"1F911\":\"money_mouth_face\",\"1F4B8\":\"money_with_wings\",\"1F4B0\":\"moneybag\",\"1F1F2-1F1F3\":\"mongolia\",\"1F412\":\"monkey\",\"1F435\":\"monkey_face\",\"1F9D0\":\"monocle_face\",\"1F69D\":\"monorail\",\"1F1F2-1F1EA\":\"montenegro\",\"1F1F2-1F1F8\":\"montserrat\",\"1F314\":[\"moon\",\"waxing_gibbous_moon\"],\"1F96E\":\"moon_cake\",\"1FACE\":\"moose\",\"1F1F2-1F1E6\":\"morocco\",\"1F393\":\"mortar_board\",\"1F54C\":\"mosque\",\"1F99F\":\"mosquito\",\"1F6E5\":\"motor_boat\",\"1F6F5\":\"motor_scooter\",\"1F3CD\":\"motorcycle\",\"1F9BC\":\"motorized_wheelchair\",\"1F6E3\":\"motorway\",\"1F5FB\":\"mount_fuji\",\"26F0\":\"mountain\",\"1F6B5\":\"mountain_bicyclist\",\"1F6B5-200D-2642-FE0F\":\"mountain_biking_man\",\"1F6B5-200D-2640-FE0F\":\"mountain_biking_woman\",\"1F6A0\":\"mountain_cableway\",\"1F69E\":\"mountain_railway\",\"1F3D4\":\"mountain_snow\",\"1F42D\":\"mouse\",\"1F401\":\"mouse2\",\"1FAA4\":\"mouse_trap\",\"1F3A5\":\"movie_camera\",\"1F5FF\":\"moyai\",\"1F1F2-1F1FF\":\"mozambique\",\"1F936\":\"mrs_claus\",\"1F4AA\":\"muscle\",\"1F344\":\"mushroom\",\"1F3B9\":\"musical_keyboard\",\"1F3B5\":\"musical_note\",\"1F3BC\":\"musical_score\",\"1F507\":\"mute\",\"1F9D1-200D-1F384\":\"mx_claus\",\"1F1F2-1F1F2\":\"myanmar\",\"1F485\":\"nail_care\",\"1F4DB\":\"name_badge\",\"1F1F3-1F1E6\":\"namibia\",\"1F3DE\":\"national_park\",\"1F1F3-1F1F7\":\"nauru\",\"1F922\":\"nauseated_face\",\"1F9FF\":\"nazar_amulet\",\"1F454\":\"necktie\",\"274E\":\"negative_squared_cross_mark\",\"1F1F3-1F1F5\":\"nepal\",\"1F913\":\"nerd_face\",\"1FABA\":\"nest_with_eggs\",\"1FA86\":\"nesting_dolls\",\"1F1F3-1F1F1\":\"netherlands\",\"1F610\":\"neutral_face\",\"1F195\":\"new\",\"1F1F3-1F1E8\":\"new_caledonia\",\"1F311\":\"new_moon\",\"1F31A\":\"new_moon_with_face\",\"1F1F3-1F1FF\":\"new_zealand\",\"1F4F0\":\"newspaper\",\"1F5DE\":\"newspaper_roll\",\"23ED\":\"next_track_button\",\"1F196\":\"ng\",\"1F645-200D-2642-FE0F\":[\"ng_man\",\"no_good_man\"],\"1F645-200D-2640-FE0F\":[\"ng_woman\",\"no_good_woman\"],\"1F1F3-1F1EE\":\"nicaragua\",\"1F1F3-1F1EA\":\"niger\",\"1F1F3-1F1EC\":\"nigeria\",\"1F303\":\"night_with_stars\",\"0039-FE0F-20E3\":\"nine\",\"1F977\":\"ninja\",\"1F1F3-1F1FA\":\"niue\",\"1F515\":\"no_bell\",\"1F6B3\":\"no_bicycles\",\"26D4\":\"no_entry\",\"1F6AB\":\"no_entry_sign\",\"1F645\":\"no_good\",\"1F4F5\":\"no_mobile_phones\",\"1F636\":\"no_mouth\",\"1F6B7\":\"no_pedestrians\",\"1F6AD\":\"no_smoking\",\"1F6B1\":\"non-potable_water\",\"1F1F3-1F1EB\":\"norfolk_island\",\"1F1F0-1F1F5\":\"north_korea\",\"1F1F2-1F1F5\":\"northern_mariana_islands\",\"1F1F3-1F1F4\":\"norway\",\"1F443\":\"nose\",\"1F4D3\":\"notebook\",\"1F4D4\":\"notebook_with_decorative_cover\",\"1F3B6\":\"notes\",\"1F529\":\"nut_and_bolt\",\"2B55\":\"o\",\"1F17E\":\"o2\",\"1F30A\":\"ocean\",\"1F419\":\"octopus\",\"1F362\":\"oden\",\"1F3E2\":\"office\",\"1F9D1-200D-1F4BC\":\"office_worker\",\"1F6E2\":\"oil_drum\",\"1F197\":\"ok\",\"1F44C\":\"ok_hand\",\"1F646-200D-2642-FE0F\":\"ok_man\",\"1F646\":\"ok_person\",\"1F646-200D-2640-FE0F\":\"ok_woman\",\"1F5DD\":\"old_key\",\"1F9D3\":\"older_adult\",\"1F474\":\"older_man\",\"1F475\":\"older_woman\",\"1FAD2\":\"olive\",\"1F549\":\"om\",\"1F1F4-1F1F2\":\"oman\",\"1F51B\":\"on\",\"1F698\":\"oncoming_automobile\",\"1F68D\":\"oncoming_bus\",\"1F694\":\"oncoming_police_car\",\"1F696\":\"oncoming_taxi\",\"0031-FE0F-20E3\":\"one\",\"1FA71\":\"one_piece_swimsuit\",\"1F9C5\":\"onion\",\"1F4C2\":\"open_file_folder\",\"1F450\":\"open_hands\",\"1F62E\":\"open_mouth\",\"26CE\":\"ophiuchus\",\"1F4D9\":\"orange_book\",\"1F7E0\":\"orange_circle\",\"1F9E1\":\"orange_heart\",\"1F7E7\":\"orange_square\",\"1F9A7\":\"orangutan\",\"1F9A6\":\"otter\",\"1F4E4\":\"outbox_tray\",\"1F989\":\"owl\",\"1F402\":\"ox\",\"1F9AA\":\"oyster\",\"1F4E6\":\"package\",\"1F4C4\":\"page_facing_up\",\"1F4C3\":\"page_with_curl\",\"1F4DF\":\"pager\",\"1F58C\":\"paintbrush\",\"1F1F5-1F1F0\":\"pakistan\",\"1F1F5-1F1FC\":\"palau\",\"1F1F5-1F1F8\":\"palestinian_territories\",\"1FAF3\":\"palm_down_hand\",\"1F334\":\"palm_tree\",\"1FAF4\":\"palm_up_hand\",\"1F932\":\"palms_up_together\",\"1F1F5-1F1E6\":\"panama\",\"1F95E\":\"pancakes\",\"1F43C\":\"panda_face\",\"1F4CE\":\"paperclip\",\"1F587\":\"paperclips\",\"1F1F5-1F1EC\":\"papua_new_guinea\",\"1FA82\":\"parachute\",\"1F1F5-1F1FE\":\"paraguay\",\"26F1\":\"parasol_on_ground\",\"1F17F\":\"parking\",\"1F99C\":\"parrot\",\"303D\":\"part_alternation_mark\",\"26C5\":\"partly_sunny\",\"1F973\":\"partying_face\",\"1F6F3\":\"passenger_ship\",\"1F6C2\":\"passport_control\",\"23F8\":\"pause_button\",\"1FADB\":\"pea_pod\",\"262E\":\"peace_symbol\",\"1F351\":\"peach\",\"1F99A\":\"peacock\",\"1F95C\":\"peanuts\",\"1F350\":\"pear\",\"1F58A\":\"pen\",\"270F\":\"pencil2\",\"1F427\":\"penguin\",\"1F614\":\"pensive\",\"1F9D1-200D-1F91D-200D-1F9D1\":\"people_holding_hands\",\"1FAC2\":\"people_hugging\",\"1F3AD\":\"performing_arts\",\"1F623\":\"persevere\",\"1F9D1-200D-1F9B2\":\"person_bald\",\"1F9D1-200D-1F9B1\":\"person_curly_hair\",\"1F9D1-200D-1F37C\":\"person_feeding_baby\",\"1F93A\":\"person_fencing\",\"1F9D1-200D-1F9BD\":\"person_in_manual_wheelchair\",\"1F9D1-200D-1F9BC\":\"person_in_motorized_wheelchair\",\"1F935\":\"person_in_tuxedo\",\"1F9D1-200D-1F9B0\":\"person_red_hair\",\"1F9D1-200D-1F9B3\":\"person_white_hair\",\"1FAC5\":\"person_with_crown\",\"1F9D1-200D-1F9AF\":\"person_with_probing_cane\",\"1F473\":\"person_with_turban\",\"1F470\":\"person_with_veil\",\"1F1F5-1F1EA\":\"peru\",\"1F9EB\":\"petri_dish\",\"1F1F5-1F1ED\":\"philippines\",\"260E\":[\"phone\",\"telephone\"],\"26CF\":\"pick\",\"1F6FB\":\"pickup_truck\",\"1F967\":\"pie\",\"1F437\":\"pig\",\"1F416\":\"pig2\",\"1F43D\":\"pig_nose\",\"1F48A\":\"pill\",\"1F9D1-200D-2708-FE0F\":\"pilot\",\"1FA85\":\"pinata\",\"1F90C\":\"pinched_fingers\",\"1F90F\":\"pinching_hand\",\"1F34D\":\"pineapple\",\"1F3D3\":\"ping_pong\",\"1FA77\":\"pink_heart\",\"1F3F4-200D-2620-FE0F\":\"pirate_flag\",\"1F1F5-1F1F3\":\"pitcairn_islands\",\"1F355\":\"pizza\",\"1FAA7\":\"placard\",\"1F6D0\":\"place_of_worship\",\"1F37D\":\"plate_with_cutlery\",\"23EF\":\"play_or_pause_button\",\"1F6DD\":\"playground_slide\",\"1F97A\":\"pleading_face\",\"1FAA0\":\"plunger\",\"1F447\":\"point_down\",\"1F448\":\"point_left\",\"1F449\":\"point_right\",\"261D\":\"point_up\",\"1F446\":\"point_up_2\",\"1F1F5-1F1F1\":\"poland\",\"1F43B-200D-2744-FE0F\":\"polar_bear\",\"1F693\":\"police_car\",\"1F46E-200D-2642-FE0F\":\"policeman\",\"1F46E-200D-2640-FE0F\":\"policewoman\",\"1F429\":\"poodle\",\"1F37F\":\"popcorn\",\"1F1F5-1F1F9\":\"portugal\",\"1F3E3\":\"post_office\",\"1F4EF\":\"postal_horn\",\"1F4EE\":\"postbox\",\"1F6B0\":\"potable_water\",\"1F954\":\"potato\",\"1FAB4\":\"potted_plant\",\"1F45D\":\"pouch\",\"1F357\":\"poultry_leg\",\"1F4B7\":\"pound\",\"1FAD7\":\"pouring_liquid\",\"1F621\":[\"pout\",\"rage\"],\"1F63E\":\"pouting_cat\",\"1F64E\":\"pouting_face\",\"1F64E-200D-2642-FE0F\":\"pouting_man\",\"1F64E-200D-2640-FE0F\":\"pouting_woman\",\"1F64F\":\"pray\",\"1F4FF\":\"prayer_beads\",\"1FAC3\":\"pregnant_man\",\"1FAC4\":\"pregnant_person\",\"1F930\":\"pregnant_woman\",\"1F968\":\"pretzel\",\"23EE\":\"previous_track_button\",\"1F934\":\"prince\",\"1F478\":\"princess\",\"1F5A8\":\"printer\",\"1F9AF\":\"probing_cane\",\"1F1F5-1F1F7\":\"puerto_rico\",\"1F7E3\":\"purple_circle\",\"1F49C\":\"purple_heart\",\"1F7EA\":\"purple_square\",\"1F45B\":\"purse\",\"1F4CC\":\"pushpin\",\"1F6AE\":\"put_litter_in_its_place\",\"1F1F6-1F1E6\":\"qatar\",\"1F430\":\"rabbit\",\"1F407\":\"rabbit2\",\"1F99D\":\"raccoon\",\"1F40E\":\"racehorse\",\"1F3CE\":\"racing_car\",\"1F4FB\":\"radio\",\"1F518\":\"radio_button\",\"1F683\":\"railway_car\",\"1F6E4\":\"railway_track\",\"1F308\":\"rainbow\",\"1F3F3-FE0F-200D-1F308\":\"rainbow_flag\",\"1F91A\":\"raised_back_of_hand\",\"1F928\":\"raised_eyebrow\",\"1F590\":\"raised_hand_with_fingers_splayed\",\"1F64C\":\"raised_hands\",\"1F64B\":\"raising_hand\",\"1F64B-200D-2642-FE0F\":\"raising_hand_man\",\"1F64B-200D-2640-FE0F\":\"raising_hand_woman\",\"1F40F\":\"ram\",\"1F35C\":\"ramen\",\"1F400\":\"rat\",\"1FA92\":\"razor\",\"1F9FE\":\"receipt\",\"23FA\":\"record_button\",\"267B\":\"recycle\",\"1F534\":\"red_circle\",\"1F9E7\":\"red_envelope\",\"1F468-200D-1F9B0\":\"red_haired_man\",\"1F469-200D-1F9B0\":\"red_haired_woman\",\"1F7E5\":\"red_square\",\"00AE\":\"registered\",\"263A\":\"relaxed\",\"1F60C\":\"relieved\",\"1F397\":\"reminder_ribbon\",\"1F501\":\"repeat\",\"1F502\":\"repeat_one\",\"26D1\":\"rescue_worker_helmet\",\"1F6BB\":\"restroom\",\"1F1F7-1F1EA\":\"reunion\",\"1F49E\":\"revolving_hearts\",\"23EA\":\"rewind\",\"1F98F\":\"rhinoceros\",\"1F380\":\"ribbon\",\"1F35A\":\"rice\",\"1F359\":\"rice_ball\",\"1F358\":\"rice_cracker\",\"1F391\":\"rice_scene\",\"1F5EF\":\"right_anger_bubble\",\"1FAF1\":\"rightwards_hand\",\"1FAF8\":\"rightwards_pushing_hand\",\"1F48D\":\"ring\",\"1F6DF\":\"ring_buoy\",\"1FA90\":\"ringed_planet\",\"1F916\":\"robot\",\"1FAA8\":\"rock\",\"1F680\":\"rocket\",\"1F923\":\"rofl\",\"1F644\":\"roll_eyes\",\"1F9FB\":\"roll_of_paper\",\"1F3A2\":\"roller_coaster\",\"1F6FC\":\"roller_skate\",\"1F1F7-1F1F4\":\"romania\",\"1F413\":\"rooster\",\"1F339\":\"rose\",\"1F3F5\":\"rosette\",\"1F6A8\":\"rotating_light\",\"1F4CD\":\"round_pushpin\",\"1F6A3\":\"rowboat\",\"1F6A3-200D-2642-FE0F\":\"rowing_man\",\"1F6A3-200D-2640-FE0F\":\"rowing_woman\",\"1F1F7-1F1FA\":\"ru\",\"1F3C9\":\"rugby_football\",\"1F3C3\":[\"runner\",\"running\"],\"1F3C3-200D-2642-FE0F\":\"running_man\",\"1F3BD\":\"running_shirt_with_sash\",\"1F3C3-200D-2640-FE0F\":\"running_woman\",\"1F1F7-1F1FC\":\"rwanda\",\"1F202\":\"sa\",\"1F9F7\":\"safety_pin\",\"1F9BA\":\"safety_vest\",\"1F376\":\"sake\",\"1F9C2\":\"salt\",\"1FAE1\":\"saluting_face\",\"1F1FC-1F1F8\":\"samoa\",\"1F1F8-1F1F2\":\"san_marino\",\"1F461\":\"sandal\",\"1F96A\":\"sandwich\",\"1F385\":\"santa\",\"1F1F8-1F1F9\":\"sao_tome_principe\",\"1F97B\":\"sari\",\"1F481-200D-2642-FE0F\":[\"sassy_man\",\"tipping_hand_man\"],\"1F481-200D-2640-FE0F\":[\"sassy_woman\",\"tipping_hand_woman\"],\"1F4E1\":\"satellite\",\"1F1F8-1F1E6\":\"saudi_arabia\",\"1F9D6-200D-2642-FE0F\":\"sauna_man\",\"1F9D6\":\"sauna_person\",\"1F9D6-200D-2640-FE0F\":\"sauna_woman\",\"1F995\":\"sauropod\",\"1F3B7\":\"saxophone\",\"1F9E3\":\"scarf\",\"1F3EB\":\"school\",\"1F392\":\"school_satchel\",\"1F9D1-200D-1F52C\":\"scientist\",\"1F982\":\"scorpion\",\"264F\":\"scorpius\",\"1F3F4-E0067-E0062-E0073-E0063-E0074-E007F\":\"scotland\",\"1F631\":\"scream\",\"1F640\":\"scream_cat\",\"1FA9B\":\"screwdriver\",\"1F4DC\":\"scroll\",\"1F9AD\":\"seal\",\"1F4BA\":\"seat\",\"1F648\":\"see_no_evil\",\"1F331\":\"seedling\",\"1F933\":\"selfie\",\"1F1F8-1F1F3\":\"senegal\",\"1F1F7-1F1F8\":\"serbia\",\"1F415-200D-1F9BA\":\"service_dog\",\"0037-FE0F-20E3\":\"seven\",\"1FAA1\":\"sewing_needle\",\"1F1F8-1F1E8\":\"seychelles\",\"1FAE8\":\"shaking_face\",\"1F958\":\"shallow_pan_of_food\",\"1F988\":\"shark\",\"1F367\":\"shaved_ice\",\"1F411\":\"sheep\",\"1F41A\":\"shell\",\"1F6E1\":\"shield\",\"26E9\":\"shinto_shrine\",\"1F6A2\":\"ship\",\"1F455\":[\"shirt\",\"tshirt\"],\"1F6CD\":\"shopping\",\"1F6D2\":\"shopping_cart\",\"1FA73\":\"shorts\",\"1F6BF\":\"shower\",\"1F990\":\"shrimp\",\"1F937\":\"shrug\",\"1F92B\":\"shushing_face\",\"1F1F8-1F1F1\":\"sierra_leone\",\"1F4F6\":\"signal_strength\",\"1F1F8-1F1EC\":\"singapore\",\"1F9D1-200D-1F3A4\":\"singer\",\"1F1F8-1F1FD\":\"sint_maarten\",\"0036-FE0F-20E3\":\"six\",\"1F52F\":\"six_pointed_star\",\"1F6F9\":\"skateboard\",\"1F3BF\":\"ski\",\"26F7\":\"skier\",\"1F480\":\"skull\",\"1F9A8\":\"skunk\",\"1F6F7\":\"sled\",\"1F634\":\"sleeping\",\"1F6CC\":\"sleeping_bed\",\"1F62A\":\"sleepy\",\"1F641\":\"slightly_frowning_face\",\"1F642\":\"slightly_smiling_face\",\"1F3B0\":\"slot_machine\",\"1F9A5\":\"sloth\",\"1F1F8-1F1F0\":\"slovakia\",\"1F1F8-1F1EE\":\"slovenia\",\"1F6E9\":\"small_airplane\",\"1F539\":\"small_blue_diamond\",\"1F538\":\"small_orange_diamond\",\"1F53A\":\"small_red_triangle\",\"1F53B\":\"small_red_triangle_down\",\"1F604\":\"smile\",\"1F638\":\"smile_cat\",\"1F603\":\"smiley\",\"1F63A\":\"smiley_cat\",\"1F972\":\"smiling_face_with_tear\",\"1F970\":\"smiling_face_with_three_hearts\",\"1F608\":\"smiling_imp\",\"1F60F\":\"smirk\",\"1F63C\":\"smirk_cat\",\"1F6AC\":\"smoking\",\"1F40C\":\"snail\",\"1F40D\":\"snake\",\"1F927\":\"sneezing_face\",\"1F3C2\":\"snowboarder\",\"26C4\":\"snowman\",\"1F9FC\":\"soap\",\"1F62D\":\"sob\",\"26BD\":\"soccer\",\"1F9E6\":\"socks\",\"1F94E\":\"softball\",\"1F1F8-1F1E7\":\"solomon_islands\",\"1F1F8-1F1F4\":\"somalia\",\"1F51C\":\"soon\",\"1F198\":\"sos\",\"1F509\":\"sound\",\"1F1FF-1F1E6\":\"south_africa\",\"1F1EC-1F1F8\":\"south_georgia_south_sandwich_islands\",\"1F1F8-1F1F8\":\"south_sudan\",\"1F47E\":\"space_invader\",\"1F35D\":\"spaghetti\",\"1F387\":\"sparkler\",\"1F496\":\"sparkling_heart\",\"1F64A\":\"speak_no_evil\",\"1F508\":\"speaker\",\"1F5E3\":\"speaking_head\",\"1F4AC\":\"speech_balloon\",\"1F6A4\":\"speedboat\",\"1F577\":\"spider\",\"1F578\":\"spider_web\",\"1F5D3\":\"spiral_calendar\",\"1F5D2\":\"spiral_notepad\",\"1F9FD\":\"sponge\",\"1F944\":\"spoon\",\"1F991\":\"squid\",\"1F1F1-1F1F0\":\"sri_lanka\",\"1F1E7-1F1F1\":\"st_barthelemy\",\"1F1F8-1F1ED\":\"st_helena\",\"1F1F0-1F1F3\":\"st_kitts_nevis\",\"1F1F1-1F1E8\":\"st_lucia\",\"1F1F2-1F1EB\":\"st_martin\",\"1F1F5-1F1F2\":\"st_pierre_miquelon\",\"1F1FB-1F1E8\":\"st_vincent_grenadines\",\"1F3DF\":\"stadium\",\"1F9CD-200D-2642-FE0F\":\"standing_man\",\"1F9CD\":\"standing_person\",\"1F9CD-200D-2640-FE0F\":\"standing_woman\",\"2B50\":\"star\",\"1F31F\":\"star2\",\"262A\":\"star_and_crescent\",\"1F929\":\"star_struck\",\"1F320\":\"stars\",\"1F689\":\"station\",\"1F5FD\":\"statue_of_liberty\",\"1F682\":\"steam_locomotive\",\"1FA7A\":\"stethoscope\",\"1F372\":\"stew\",\"23F9\":\"stop_button\",\"1F6D1\":\"stop_sign\",\"23F1\":\"stopwatch\",\"1F4CF\":\"straight_ruler\",\"1F353\":\"strawberry\",\"1F61B\":\"stuck_out_tongue\",\"1F61D\":\"stuck_out_tongue_closed_eyes\",\"1F61C\":\"stuck_out_tongue_winking_eye\",\"1F9D1-200D-1F393\":\"student\",\"1F399\":\"studio_microphone\",\"1F959\":\"stuffed_flatbread\",\"1F1F8-1F1E9\":\"sudan\",\"1F325\":\"sun_behind_large_cloud\",\"1F326\":\"sun_behind_rain_cloud\",\"1F324\":\"sun_behind_small_cloud\",\"1F31E\":\"sun_with_face\",\"1F33B\":\"sunflower\",\"1F60E\":\"sunglasses\",\"1F305\":\"sunrise\",\"1F304\":\"sunrise_over_mountains\",\"1F9B8\":\"superhero\",\"1F9B8-200D-2642-FE0F\":\"superhero_man\",\"1F9B8-200D-2640-FE0F\":\"superhero_woman\",\"1F9B9\":\"supervillain\",\"1F9B9-200D-2642-FE0F\":\"supervillain_man\",\"1F9B9-200D-2640-FE0F\":\"supervillain_woman\",\"1F3C4\":\"surfer\",\"1F3C4-200D-2642-FE0F\":\"surfing_man\",\"1F3C4-200D-2640-FE0F\":\"surfing_woman\",\"1F1F8-1F1F7\":\"suriname\",\"1F363\":\"sushi\",\"1F69F\":\"suspension_railway\",\"1F1F8-1F1EF\":\"svalbard_jan_mayen\",\"1F9A2\":\"swan\",\"1F1F8-1F1FF\":\"swaziland\",\"1F613\":\"sweat\",\"1F4A6\":\"sweat_drops\",\"1F605\":\"sweat_smile\",\"1F1F8-1F1EA\":\"sweden\",\"1F360\":\"sweet_potato\",\"1FA72\":\"swim_brief\",\"1F3CA\":\"swimmer\",\"1F3CA-200D-2642-FE0F\":\"swimming_man\",\"1F3CA-200D-2640-FE0F\":\"swimming_woman\",\"1F1E8-1F1ED\":\"switzerland\",\"1F523\":\"symbols\",\"1F54D\":\"synagogue\",\"1F1F8-1F1FE\":\"syria\",\"1F489\":\"syringe\",\"1F996\":\"t-rex\",\"1F32E\":\"taco\",\"1F389\":\"tada\",\"1F1F9-1F1FC\":\"taiwan\",\"1F1F9-1F1EF\":\"tajikistan\",\"1F961\":\"takeout_box\",\"1FAD4\":\"tamale\",\"1F38B\":\"tanabata_tree\",\"1F1F9-1F1FF\":\"tanzania\",\"1F695\":\"taxi\",\"1F375\":\"tea\",\"1F9D1-200D-1F3EB\":\"teacher\",\"1FAD6\":\"teapot\",\"1F9D1-200D-1F4BB\":\"technologist\",\"1F9F8\":\"teddy_bear\",\"1F4DE\":\"telephone_receiver\",\"1F52D\":\"telescope\",\"1F3BE\":\"tennis\",\"26FA\":\"tent\",\"1F9EA\":\"test_tube\",\"1F1F9-1F1ED\":\"thailand\",\"1F321\":\"thermometer\",\"1F914\":\"thinking\",\"1FA74\":\"thong_sandal\",\"1F4AD\":\"thought_balloon\",\"1F9F5\":\"thread\",\"0033-FE0F-20E3\":\"three\",\"1F3AB\":\"ticket\",\"1F39F\":\"tickets\",\"1F42F\":\"tiger\",\"1F405\":\"tiger2\",\"23F2\":\"timer_clock\",\"1F1F9-1F1F1\":\"timor_leste\",\"1F62B\":\"tired_face\",\"1F1F9-1F1EC\":\"togo\",\"1F6BD\":\"toilet\",\"1F1F9-1F1F0\":\"tokelau\",\"1F5FC\":\"tokyo_tower\",\"1F345\":\"tomato\",\"1F1F9-1F1F4\":\"tonga\",\"1F445\":\"tongue\",\"1F9F0\":\"toolbox\",\"1F9B7\":\"tooth\",\"1FAA5\":\"toothbrush\",\"1F51D\":\"top\",\"1F3A9\":\"tophat\",\"1F32A\":\"tornado\",\"1F1F9-1F1F7\":\"tr\",\"1F5B2\":\"trackball\",\"1F69C\":\"tractor\",\"1F6A5\":\"traffic_light\",\"1F68B\":\"train\",\"1F686\":\"train2\",\"1F68A\":\"tram\",\"1F3F3-FE0F-200D-26A7-FE0F\":\"transgender_flag\",\"26A7\":\"transgender_symbol\",\"1F6A9\":\"triangular_flag_on_post\",\"1F4D0\":\"triangular_ruler\",\"1F531\":\"trident\",\"1F1F9-1F1F9\":\"trinidad_tobago\",\"1F1F9-1F1E6\":\"tristan_da_cunha\",\"1F624\":\"triumph\",\"1F9CC\":\"troll\",\"1F68E\":\"trolleybus\",\"1F3C6\":\"trophy\",\"1F379\":\"tropical_drink\",\"1F420\":\"tropical_fish\",\"1F69A\":\"truck\",\"1F3BA\":\"trumpet\",\"1F337\":\"tulip\",\"1F943\":\"tumbler_glass\",\"1F1F9-1F1F3\":\"tunisia\",\"1F983\":\"turkey\",\"1F1F9-1F1F2\":\"turkmenistan\",\"1F1F9-1F1E8\":\"turks_caicos_islands\",\"1F422\":\"turtle\",\"1F1F9-1F1FB\":\"tuvalu\",\"1F4FA\":\"tv\",\"1F500\":\"twisted_rightwards_arrows\",\"0032-FE0F-20E3\":\"two\",\"1F495\":\"two_hearts\",\"1F46C\":\"two_men_holding_hands\",\"1F46D\":\"two_women_holding_hands\",\"1F239\":\"u5272\",\"1F234\":\"u5408\",\"1F23A\":\"u55b6\",\"1F22F\":\"u6307\",\"1F237\":\"u6708\",\"1F236\":\"u6709\",\"1F235\":\"u6e80\",\"1F21A\":\"u7121\",\"1F238\":\"u7533\",\"1F232\":\"u7981\",\"1F233\":\"u7a7a\",\"1F1FA-1F1EC\":\"uganda\",\"1F1FA-1F1E6\":\"ukraine\",\"1F612\":\"unamused\",\"1F51E\":\"underage\",\"1F984\":\"unicorn\",\"1F1E6-1F1EA\":\"united_arab_emirates\",\"1F1FA-1F1F3\":\"united_nations\",\"1F513\":\"unlock\",\"1F199\":\"up\",\"1F643\":\"upside_down_face\",\"1F1FA-1F1FE\":\"uruguay\",\"1F1FA-1F1F8\":\"us\",\"1F1FA-1F1F2\":\"us_outlying_islands\",\"1F1FB-1F1EE\":\"us_virgin_islands\",\"1F1FA-1F1FF\":\"uzbekistan\",\"270C\":\"v\",\"1F9DB\":\"vampire\",\"1F9DB-200D-2642-FE0F\":\"vampire_man\",\"1F9DB-200D-2640-FE0F\":\"vampire_woman\",\"1F1FB-1F1FA\":\"vanuatu\",\"1F1FB-1F1E6\":\"vatican_city\",\"1F1FB-1F1EA\":\"venezuela\",\"1F6A6\":\"vertical_traffic_light\",\"1F4FC\":\"vhs\",\"1F4F3\":\"vibration_mode\",\"1F4F9\":\"video_camera\",\"1F3AE\":\"video_game\",\"1F1FB-1F1F3\":\"vietnam\",\"1F3BB\":\"violin\",\"264D\":\"virgo\",\"1F30B\":\"volcano\",\"1F3D0\":\"volleyball\",\"1F92E\":\"vomiting_face\",\"1F19A\":\"vs\",\"1F596\":\"vulcan_salute\",\"1F9C7\":\"waffle\",\"1F3F4-E0067-E0062-E0077-E006C-E0073-E007F\":\"wales\",\"1F6B6\":\"walking\",\"1F6B6-200D-2642-FE0F\":\"walking_man\",\"1F6B6-200D-2640-FE0F\":\"walking_woman\",\"1F1FC-1F1EB\":\"wallis_futuna\",\"1F318\":\"waning_crescent_moon\",\"1F316\":\"waning_gibbous_moon\",\"26A0\":\"warning\",\"1F5D1\":\"wastebasket\",\"231A\":\"watch\",\"1F403\":\"water_buffalo\",\"1F93D\":\"water_polo\",\"1F349\":\"watermelon\",\"1F44B\":\"wave\",\"1F312\":\"waxing_crescent_moon\",\"1F6BE\":\"wc\",\"1F629\":\"weary\",\"1F492\":\"wedding\",\"1F3CB\":\"weight_lifting\",\"1F3CB-FE0F-200D-2642-FE0F\":\"weight_lifting_man\",\"1F3CB-FE0F-200D-2640-FE0F\":\"weight_lifting_woman\",\"1F1EA-1F1ED\":\"western_sahara\",\"1F433\":\"whale\",\"1F40B\":\"whale2\",\"1F6DE\":\"wheel\",\"267F\":\"wheelchair\",\"26AA\":\"white_circle\",\"1F3F3\":\"white_flag\",\"1F4AE\":\"white_flower\",\"1F468-200D-1F9B3\":\"white_haired_man\",\"1F469-200D-1F9B3\":\"white_haired_woman\",\"1F90D\":\"white_heart\",\"2B1C\":\"white_large_square\",\"25FD\":\"white_medium_small_square\",\"25FB\":\"white_medium_square\",\"25AB\":\"white_small_square\",\"1F533\":\"white_square_button\",\"1F940\":\"wilted_flower\",\"1F390\":\"wind_chime\",\"1F32C\":\"wind_face\",\"1FA9F\":\"window\",\"1F377\":\"wine_glass\",\"1FABD\":\"wing\",\"1F609\":\"wink\",\"1F6DC\":\"wireless\",\"1F43A\":\"wolf\",\"1F469\":\"woman\",\"1F469-200D-1F3A8\":\"woman_artist\",\"1F469-200D-1F680\":\"woman_astronaut\",\"1F9D4-200D-2640-FE0F\":\"woman_beard\",\"1F938-200D-2640-FE0F\":\"woman_cartwheeling\",\"1F469-200D-1F373\":\"woman_cook\",\"1F926-200D-2640-FE0F\":\"woman_facepalming\",\"1F469-200D-1F3ED\":\"woman_factory_worker\",\"1F469-200D-1F33E\":\"woman_farmer\",\"1F469-200D-1F37C\":\"woman_feeding_baby\",\"1F469-200D-1F692\":\"woman_firefighter\",\"1F469-200D-2695-FE0F\":\"woman_health_worker\",\"1F469-200D-1F9BD\":\"woman_in_manual_wheelchair\",\"1F469-200D-1F9BC\":\"woman_in_motorized_wheelchair\",\"1F935-200D-2640-FE0F\":\"woman_in_tuxedo\",\"1F469-200D-2696-FE0F\":\"woman_judge\",\"1F939-200D-2640-FE0F\":\"woman_juggling\",\"1F469-200D-1F527\":\"woman_mechanic\",\"1F469-200D-1F4BC\":\"woman_office_worker\",\"1F469-200D-2708-FE0F\":\"woman_pilot\",\"1F93E-200D-2640-FE0F\":\"woman_playing_handball\",\"1F93D-200D-2640-FE0F\":\"woman_playing_water_polo\",\"1F469-200D-1F52C\":\"woman_scientist\",\"1F937-200D-2640-FE0F\":\"woman_shrugging\",\"1F469-200D-1F3A4\":\"woman_singer\",\"1F469-200D-1F393\":\"woman_student\",\"1F469-200D-1F3EB\":\"woman_teacher\",\"1F469-200D-1F4BB\":\"woman_technologist\",\"1F9D5\":\"woman_with_headscarf\",\"1F469-200D-1F9AF\":\"woman_with_probing_cane\",\"1F473-200D-2640-FE0F\":\"woman_with_turban\",\"1F45A\":\"womans_clothes\",\"1F452\":\"womans_hat\",\"1F93C-200D-2640-FE0F\":\"women_wrestling\",\"1F6BA\":\"womens\",\"1FAB5\":\"wood\",\"1F974\":\"woozy_face\",\"1F5FA\":\"world_map\",\"1FAB1\":\"worm\",\"1F61F\":\"worried\",\"1F527\":\"wrench\",\"1F93C\":\"wrestling\",\"270D\":\"writing_hand\",\"274C\":\"x\",\"1FA7B\":\"x_ray\",\"1F9F6\":\"yarn\",\"1F971\":\"yawning_face\",\"1F7E1\":\"yellow_circle\",\"1F49B\":\"yellow_heart\",\"1F7E8\":\"yellow_square\",\"1F1FE-1F1EA\":\"yemen\",\"1F4B4\":\"yen\",\"262F\":\"yin_yang\",\"1FA80\":\"yo_yo\",\"1F60B\":\"yum\",\"1F1FF-1F1F2\":\"zambia\",\"1F92A\":\"zany_face\",\"26A1\":\"zap\",\"1F993\":\"zebra\",\"0030-FE0F-20E3\":\"zero\",\"1F1FF-1F1FC\":\"zimbabwe\",\"1F910\":\"zipper_mouth_face\",\"1F9DF\":\"zombie\",\"1F9DF-200D-2642-FE0F\":\"zombie_man\",\"1F9DF-200D-2640-FE0F\":\"zombie_woman\",\"1F4A4\":\"zzz\"}");
 
@@ -379537,7 +380015,7 @@ const CLOJARS_REPO = "https://clojars.org/repo";
 /* harmony import */ var _util_cache_package_with_cache_js__WEBPACK_IMPORTED_MODULE_3__ = __nccwpck_require__(56412);
 /* harmony import */ var _util_http_index_js__WEBPACK_IMPORTED_MODULE_4__ = __nccwpck_require__(10870);
 /* harmony import */ var _util_http_status_js__WEBPACK_IMPORTED_MODULE_5__ = __nccwpck_require__(10714);
-/* harmony import */ var _util_http_got_js__WEBPACK_IMPORTED_MODULE_6__ = __nccwpck_require__(48408);
+/* harmony import */ var _util_http_got_js__WEBPACK_IMPORTED_MODULE_6__ = __nccwpck_require__(8937);
 /* harmony import */ var _util_object_js__WEBPACK_IMPORTED_MODULE_7__ = __nccwpck_require__(9674);
 
 
@@ -379759,7 +380237,7 @@ var GradleVersionDatasource = class GradleVersionDatasource extends datasource/*
 
 /***/ },
 
-/***/ 38363
+/***/ 75891
 (__unused_webpack___webpack_module__, __webpack_exports__, __nccwpck_require__) {
 
 
@@ -379957,6 +380435,8 @@ function filterMap(array, fn) {
 var host_rules = __nccwpck_require__(80269);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/util/http/status.js
 var http_status = __nccwpck_require__(10714);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/http/url-replacements.js + 1 modules
+var url_replacements = __nccwpck_require__(9092);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/util/result.js
 var util_result = __nccwpck_require__(42272);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/util/stats.js
@@ -379980,9 +380460,9 @@ var external_node_buffer_ = __nccwpck_require__(1786);
 // EXTERNAL MODULE: external "node:zlib"
 var external_node_zlib_ = __nccwpck_require__(65713);
 ;// ./node_modules/renovate/node_modules/tar/dist/esm/server/index.min.js
-/* unused harmony import specifier */ var Bs;
-var Ui=Object.defineProperty;var Li=(i,e)=>{for(var t in e)Ui(i,t,{get:e[t],enumerable:!0})};var E=i=>ArrayBuffer.isView(i)&&i[Symbol.toStringTag]==="Uint8Array",rt=i=>Object.prototype.toString.call(i)==="[object ArrayBuffer]",L=i=>typeof i?.size=="number"&&typeof i.stream=="function",Ue=i=>typeof i?.getReader=="function",Ci=new TextDecoder("utf-8",{ignoreBOM:!0}),Di=new TextEncoder,A=i=>{let e=i.length;for(let t=0;t<i.length;t++){let s=i.charCodeAt(t);s<128||(s<2048?e+=1:s>=55296&&s<=56319&&(i.charCodeAt(t+1)&64512)===56320?(e+=2,t++):e+=2)}return e},z=(i,e=0,t=i.length)=>{let s="";for(let n=e;n<t;n++){let r=i[n];if(r>=128)return Ci.decode(i.subarray(e,t));s+=String.fromCharCode(r)}return s},Le=(i,e,t,s)=>{let{written:n}=Di.encodeInto(i,e.subarray(t,t+s));e.fill(0,t+n,t+s)},ot=(i,e,t)=>{for(let s=0;s<i.length;s++)e[t+s]=i.charCodeAt(s)};var At=(i,e)=>{if(Number.isSafeInteger(i))i<0?_i(i,e):Mi(i,e);else throw Error("cannot encode number outside of javascript safe integer range");return e},Mi=(i,e)=>{e[0]=128;for(var t=e.length;t>1;t--)e[t-1]=i&255,i=Math.floor(i/256)},_i=(i,e)=>{e[0]=255;var t=!1;i=i*-1;for(var s=e.length;s>1;s--){var n=i&255;i=Math.floor(i/256),t?e[s-1]=Nt(n):n===0?e[s-1]=0:(t=!0,e[s-1]=zt(n))}},Tt=i=>{let e=i[0],t=e===128?Bi(i.subarray(1,i.length)):e===255?Ii(i):null;if(t===null)throw Error("invalid base256 encoding");if(!Number.isSafeInteger(t))throw Error("parsed number outside of javascript safe integer range");return t},Ii=i=>{for(var e=i.length,t=0,s=!1,n=e-1;n>-1;n--){var r=Number(i[n]),o;s?o=Nt(r):r===0?o=r:(s=!0,o=zt(r)),o!==0&&(t-=o*Math.pow(256,e-n-1))}return t},Bi=i=>{for(var e=i.length,t=0,s=e-1;s>-1;s--){var n=Number(i[s]);n!==0&&(t+=n*Math.pow(256,e-s-1))}return t},Nt=i=>(255^i)&255,zt=i=>(255^i)+1&255;var de=i=>{let e=i.charCodeAt(0)===47,t=[];for(let r of i.split("/"))r===""||r==="."||(r!==".."?t.push(r):t.length&&t[t.length-1]!==".."?t.pop():e||t.push(r));let s=t.length&&i.charCodeAt(i.length-1)===47,n=t.join("/")+(s?"/":"");return e?"/"+n:n||(i.endsWith("/")?"./":".")},ie=(...i)=>de(i.filter(e=>e).join("/")),D=i=>{let e=i.length;for(;e>1&&i.charCodeAt(e-1)===47;)e--;let t=i.lastIndexOf("/",e-1);return t===-1?".":t===0?"/":t===1&&i.charCodeAt(0)===47?"//":i.slice(0,t)},pe=i=>{let e=i.length;for(;e>0&&i.charCodeAt(e-1)===47;)e--;return i.slice(i.lastIndexOf("/",e-1)+1,e)},fe=i=>i.charCodeAt(0)===47,C=(...i)=>{let e="";for(let s=i.length-1;s>=0&&!fe(e);s--){let n=i[s];n&&(e=e?n+"/"+e:n)}let t=de(e);return t.length>1&&t.endsWith("/")?t.slice(0,-1):t},M=(i,e)=>{let t=C(i).split("/"),s=C(e).split("/");t[t.length-1]||t.pop(),s[s.length-1]||s.pop();let n=0;for(;n<t.length&&n<s.length&&t[n]===s[n];)n++;return[...Array.from({length:t.length-n},()=>".."),...s.slice(n)].join("/")};var at={};Li(at,{code:()=>Ce,isCode:()=>ue,isName:()=>$i,name:()=>me,normalFsTypes:()=>Gi});var ue=i=>me.has(i),$i=i=>Ce.has(i),Gi=new Set(["0","","1","2","3","4","5","6","7","D"]),me=new Map([["0","File"],["","OldFile"],["1","Link"],["2","SymbolicLink"],["3","CharacterDevice"],["4","BlockDevice"],["5","Directory"],["6","FIFO"],["7","ContiguousFile"],["g","GlobalExtendedHeader"],["x","ExtendedHeader"],["A","SolarisACL"],["D","GNUDumpDir"],["I","Inode"],["K","NextFileHasLongLinkpath"],["L","NextFileHasLongPath"],["M","ContinuationFile"],["N","OldGnuLongPath"],["S","SparseFile"],["V","TapeVolumeHeader"],["X","OldExtendedHeader"]]),Ce=new Map(Array.from(me).map(i=>[i[1],i[0]]));var Wi=i=>i===void 0||i<0?void 0:i,R=class{cksumValid=!1;needPax=!1;nullBlock=!1;block;path;mode;uid;gid;size;cksum;#e="Unsupported";linkpath;uname;gname;devmaj=0;devmin=0;atime;ctime;mtime;charset;comment;sparse;constructor(e,t=0,s,n){E(e)?this.decode(e,t||0,s,n):e&&this.#t(e)}decode(e,t,s,n){if(t||(t=0),!e||!(e.length>=t+512))throw new Error("need 512 bytes for header");let r=O(e,t+156,1),o=/^[xgXLK]$/.test(r),a=o?void 0:s,c=o?void 0:n;if(this.path=a?.path??O(e,t,100),this.mode=a?.mode??c?.mode??I(e,t+100,8),this.uid=a?.uid??c?.uid??I(e,t+108,8),this.gid=a?.gid??c?.gid??I(e,t+116,8),this.size=Wi(a?.size??Vi(e,t+124)),this.mtime=a?.mtime??c?.mtime??ct(e,t+136,12),this.cksum=I(e,t+148,12),c&&this.#t(c,!0),a&&this.#t(a),ue(r)&&(this.#e=r||"0"),this.#e==="5"&&(this.size=0),this.#e==="0"&&this.path.slice(-1)==="/"&&(this.#e="5"),this.linkpath=O(e,t+157,100),z(e,t+257,t+263)==="ustar\0")if(this.uname=a?.uname??c?.uname??O(e,t+265,32),this.gname=a?.gname??c?.gname??O(e,t+297,32),this.devmaj=a?.devmaj??c?.devmaj??I(e,t+329,8)??0,this.devmin=a?.devmin??c?.devmin??I(e,t+337,8)??0,e[t+475]!==0){let l=O(e,t+345,155);l&&(this.path=l+"/"+this.path)}else{let l=O(e,t+345,130);l&&(this.path=l+"/"+this.path),this.atime=s?.atime??n?.atime??ct(e,t+476,12),this.ctime=s?.ctime??n?.ctime??ct(e,t+488,12)}let h=256;for(let l=t;l<t+148;l++)h+=e[l];for(let l=t+156;l<t+512;l++)h+=e[l];this.cksumValid=h===this.cksum,this.cksum===void 0&&h===256&&(this.nullBlock=!0)}#t(e,t=!1){Object.assign(this,Object.fromEntries(Object.entries(e).filter(([s,n])=>!(n==null||s==="size"&&(t||Number(n)<0)||s==="path"&&t||s==="linkpath"&&t||s==="global"))))}encode(e,t=0){if(e||(e=this.block=new Uint8Array(512)),this.#e==="Unsupported"&&(this.#e="0"),!(e.length>=t+512))throw new Error("need 512 bytes for header");let s=this.ctime||this.atime?130:155,n=ji(this.path||"",s),r=n[0],o=n[1];this.needPax=!!n[2],this.needPax=j(e,t,100,r)||this.needPax,this.needPax=_(e,t+100,8,this.mode)||this.needPax,this.needPax=_(e,t+108,8,this.uid)||this.needPax,this.needPax=_(e,t+116,8,this.gid)||this.needPax,this.needPax=_(e,t+124,12,this.size)||this.needPax,this.needPax=ht(e,t+136,12,this.mtime)||this.needPax,e[t+156]=Number(this.#e.codePointAt(0)),this.needPax=j(e,t+157,100,this.linkpath)||this.needPax,ot("ustar\x0000",e,t+257),this.needPax=j(e,t+265,32,this.uname)||this.needPax,this.needPax=j(e,t+297,32,this.gname)||this.needPax,this.needPax=_(e,t+329,8,this.devmaj)||this.needPax,this.needPax=_(e,t+337,8,this.devmin)||this.needPax,this.needPax=j(e,t+345,s,o)||this.needPax,e[t+475]!==0?this.needPax=j(e,t+345,155,o)||this.needPax:(this.needPax=j(e,t+345,130,o)||this.needPax,this.needPax=ht(e,t+476,12,this.atime)||this.needPax,this.needPax=ht(e,t+488,12,this.ctime)||this.needPax);let a=256;for(let c=t;c<t+148;c++)a+=e[c];for(let c=t+156;c<t+512;c++)a+=e[c];return this.cksum=a,_(e,t+148,8,this.cksum),this.cksumValid=!0,this.needPax}get type(){return this.#e==="Unsupported"?this.#e:me.get(this.#e)}get typeKey(){return this.#e}set type(e){let t=String(Ce.get(e));if(ue(t)||t==="Unsupported")this.#e=t;else if(ue(e))this.#e=e;else throw new TypeError("invalid entry type: "+e)}},ji=(i,e)=>{let s=i,n="",r,o=i.charAt(0)==="/"?"/":".";if(A(s)<100)r=[s,n,!1];else{n=D(s),s=pe(s);do A(s)<=100&&A(n)<=e?r=[s,n,!1]:A(s)>100&&A(n)<=e?r=[s.slice(0,99),n,!0]:(s=ie(pe(n),s),n=D(n));while(n!==o&&r===void 0);r||(r=[i.slice(0,99),"",!0])}return r},O=(i,e,t)=>{let s=e,n=Math.min(e+t,i.length);for(;s<n&&i[s]!==0;)s++;return z(i,e,s)},ct=(i,e,t)=>Yi(I(i,e,t)),Yi=i=>i===void 0?void 0:new Date(i*1e3),I=(i,e,t)=>Number(i[e])&128?qi(i.subarray(e,e+t)):Ki(i,e,t),qi=i=>{try{return Tt(i)}catch{return}},Vi=(i,e)=>{if(Number(i[e])&128)return I(i,e,12);let t=O(i,e,12);return/^ *[0-7]* *$/.test(t)&&i.subarray(e+t.length,e+12).every(s=>s===0)?parseInt(t,8)||0:void 0},Xi=i=>isNaN(i)?void 0:i,Ki=(i,e,t)=>Xi(parseInt(O(i,e,t).trim(),8)),Zi={12:8589934591,8:2097151},_=(i,e,t,s)=>s===void 0?!1:s>Zi[t]||s<0?(At(s,i.subarray(e,e+t)),!0):(Ji(i,e,t,s),!1),Ji=(i,e,t,s)=>ot(Qi(s,t),i,e),Qi=(i,e)=>es(Math.floor(i).toString(8),e),es=(i,e)=>(i.length===e-1?i:"0".repeat(e-i.length-2)+i+" ")+"\0",ht=(i,e,t,s)=>s===void 0?!1:_(i,e,t,Math.floor(s.getTime()/1e3)),j=(i,e,t,s)=>s===void 0?!1:(Le(s,i,e,t),s.length!==A(s)||s.length>t);var Ot=/^\d+$/,Y=class i{atime;mtime;ctime;charset;comment;gid;uid;gname;uname;linkpath;dev;ino;nlink;path;size;mode;sparse;global;constructor(e,t=!1){this.atime=e.atime,this.charset=e.charset,this.comment=e.comment,this.ctime=e.ctime,this.dev=e.dev,this.gid=e.gid,this.global=t,this.gname=e.gname,this.ino=e.ino,this.linkpath=e.linkpath,this.mtime=e.mtime,this.nlink=e.nlink,this.path=e.path,this.size=e.size,this.sparse=e.sparse,this.uid=e.uid,this.uname=e.uname}encode(){let e=this.encodeBody();if(e==="")return new Uint8Array(0);let t=A(e),s=512*Math.ceil(1+t/512),n=new Uint8Array(s);return new R({path:("PaxHeader/"+pe(this.path??"")).slice(0,99),mode:this.mode||420,uid:this.uid,gid:this.gid,size:t,mtime:this.mtime,type:this.global?"GlobalExtendedHeader":"ExtendedHeader",linkpath:"",uname:this.uname||"",gname:this.gname||"",devmaj:0,devmin:0,atime:this.atime,ctime:this.ctime}).encode(n),Le(e,n,512,t),n}encodeBody(){return this.encodeField("path")+this.encodeField("ctime")+this.encodeField("atime")+this.encodeField("dev")+this.encodeField("ino")+this.encodeField("nlink")+this.encodeField("charset")+this.encodeField("comment")+this.encodeField("gid")+this.encodeField("gname")+this.encodeField("linkpath")+this.encodeField("mtime")+this.encodeField("size")+this.encodeField("uid")+this.encodeField("uname")}encodeField(e){if(this[e]===void 0)return"";let t=this[e],s=typeof t=="object"?t.getTime()/1e3:t,n=" "+(e==="dev"||e==="ino"||e==="nlink"?"SCHILY.":"")+e+"="+s+`
-`,r=A(n),o=Math.floor(Math.log(r)/Math.log(10))+1;return r+o>=Math.pow(10,o)&&(o+=1),o+r+n}static parse(e,t,s=!1){return i.parseBytes(new TextEncoder().encode(e),t,s)}static parseBytes(e,t,s=!1){return new i(ts(is(e),t),s)}},ts=(i,e)=>e?Object.assign({},e,i):i,is=i=>{let e=Object.create(null),t=0;for(;t<i.length&&i[t]!==0;){let s=t;for(;s<i.length&&i[s]>=48&&i[s]<=57;)s++;let n=t+Number(z(i,t,s));if(s===t||i[s]!==32||i[s+1]===32||i[s+1]===9||n<=s+1||n>i.length||i[n-1]!==10)throw new Error("invalid PAX record");ss(e,z(i,s+1,n-1)),t=n}return e},ss=(i,e)=>{let t=e.split("=");if(t.length===1)throw new Error("invalid PAX record");let s=t.shift();if(!s)return i;let n=s.replace(/^SCHILY\.(dev|ino|nlink)/,"$1");n.startsWith("GNU.sparse.")&&(i.sparse=!0);let r=t.join("="),o=r.indexOf("\0"),a=o===-1?r:r.slice(0,o);switch(n){case"path":case"linkpath":case"type":case"charset":case"comment":case"gname":case"uname":i[n]=a;break;case"ctime":case"atime":case"mtime":let c=new Date(Number(a)*1e3);isNaN(c.getTime())||(i[n]=c);break;case"size":if(!Ot.test(r)||!Number.isSafeInteger(+r))throw new Error("invalid PAX size");i[n]=+r;break;case"gid":case"uid":case"dev":case"ino":case"nlink":case"mode":if(!Ot.test(a.trim()))break;let h=+a;if(!Number.isSafeInteger(h))break;i[n]=h;break}return i};var T={name:"gzip",headLength:2,detect:i=>i[0]===31&&i[1]===139,decompress:()=>new DecompressionStream("gzip"),compress:i=>{let e=new CompressionStream("gzip");if(!i?.portable)return e;let t=0;return{writable:e.writable,readable:e.readable.pipeThrough(new TransformStream({transform:(s,n)=>{t<=9&&t+s.length>9&&(s[9-t]=255),t+=s.length,n.enqueue(s)}}))}}};var Ft={C:"cwd",f:"file",z:"gzip",P:"preservePaths",U:"unlink","strip-components":"strip",stripComponents:"strip","keep-newer":"newer",keepNewer:"newer","keep-newer-files":"newer",keepNewerFiles:"newer",k:"keep","keep-existing":"keep",keepExisting:"keep",m:"noMtime","no-mtime":"noMtime",p:"preserveOwner",L:"follow",h:"follow",onentry:"onEntry",onReadEntry:"onEntry"},y=i=>{let e=Object.assign(Object.create(null),i);for(let[t,s]of Object.entries(Ft))e[t]!==void 0&&(e[s]??=e[t]),delete e[t];return e.noChmod===!1&&(e.chmod??=!0),delete e.noChmod,e};var F=i=>{if(i.length===1)return i[0].slice();let e=0;for(let n of i)e+=n.length;let t=new Uint8Array(e),s=0;for(let n of i)t.set(n,s),s+=n.length;return t};var k=(i,e)=>Object.assign(Object.create(null),i,e),q=(i,e,t)=>{if(e==null||e===0)return t;if(e===1/0||Number.isInteger(e)&&Number(e)>0)return e;throw new TypeError(`${i} must be a positive integer`)};var ns=new Set(["File","OldFile","ContiguousFile"]),rs=new Set(["File","OldFile","Link","SymbolicLink","CharacterDevice","BlockDevice","Directory","FIFO","ContiguousFile","GNUDumpDir","SparseFile"]),De=i=>i.replaceAll("\\","/"),V=class{header;extended;globalExtended;type;path;mode;uid;gid;uname;gname;size;mtime;atime;ctime;linkpath;devmaj;devmin;dev;ino;nlink;absolute;ignore;invalid=!1;unsupported=!1;constructor(e,t,s,n=!1){if(!e.path)throw new Error("no path provided for tar.ReadEntry");this.header=e,this.extended=t,this.globalExtended=s,this.type=e.sparse&&ns.has(e.type)?"SparseFile":e.type,this.ignore=!rs.has(this.type),this.path=n?De(e.path):e.path,this.mode=e.mode&&e.mode&4095,this.uid=e.uid,this.gid=e.gid,this.uname=e.uname,this.gname=e.gname,this.size=e.size??0,this.mtime=e.mtime,this.atime=e.atime,this.ctime=e.ctime;let r=this.type==="Link"||this.type==="SymbolicLink";this.linkpath=r&&e.linkpath?n?De(e.linkpath):e.linkpath:void 0,this.devmaj=e.devmaj,this.devmin=e.devmin,s&&this.#e(s),t&&(this.#e(t),t.path!=null&&(this.path=n?De(t.path):t.path),r&&t.linkpath!=null&&(this.linkpath=n?De(t.linkpath):t.linkpath))}#e(e){e.uid!=null&&(this.uid=e.uid),e.gid!=null&&(this.gid=e.gid),e.uname!=null&&(this.uname=e.uname),e.gname!=null&&(this.gname=e.gname),e.mtime!=null&&(this.mtime=e.mtime),e.atime!=null&&(this.atime=e.atime),e.ctime!=null&&(this.ctime=e.ctime),e.dev!=null&&(this.dev=e.dev),e.ino!=null&&(this.ino=e.ino),e.nlink!=null&&(this.nlink=e.nlink)}},Pt=new TextDecoder,Ut=i=>{let e="";for(let t of i)e+=Pt.decode(t,{stream:!0});return e+Pt.decode()},Lt=()=>new TypeError("Body has already been consumed"),we=class extends V{#e;#t=!1;#i;constructor(e,t,s,n,r){super(e,t,s,n),this.#e=r}get bodyUsed(){return this.#t}get body(){if(this.#i)return this.#i;let e=!1;return this.#i=new ReadableStream({pull:async t=>{e||(this.#s(),e=!0);let[s]=await this.#n(1);s?t.enqueue(s):t.close()}},{highWaterMark:0})}#s(){if(this.#t)throw Lt();this.#t=!0}#r(e,t=1/0){let s=this.#e;for(;s&&e.length<t;){let n=s.readBody(this);if(n===null)break;if(n===void 0)return!1;e.push(n)}return!0}async#n(e){let t=[];for(;!this.#r(t,e);)await this.#e?.fill();return t}async bytes(){this.#s();let e=[];for(;!this.#r(e);)await this.#e?.fill();return F(e)}async arrayBuffer(){return(await this.bytes()).buffer}async text(){return this.#s(),Ut(await this.#n())}async blob(){return this.#s(),new Blob(await this.#n())}},ye=class extends V{#e;#t=!1;#i;constructor(e,t,s,n,r){super(e,t,s,n),this.#e=r}get bodyUsed(){return this.#t}get body(){return this.#i??=this.#s()}*#s(){this.#r();for(let e;e=this.#e?.readBody(this);)yield e}#r(){if(this.#t)throw Lt();this.#t=!0}#n(){this.#r();let e=[];for(let t;t=this.#e?.readBody(this);)e.push(t);return e}bytes(){return F(this.#n())}arrayBuffer(){return this.bytes().buffer}text(){return Ut(this.#n())}};var Ct=(i,e,t,s)=>(i.file&&(s.file=i.file),s.code=typeof t=="object"&&t.code||e,s.tarCode=e,s),ge=(i,e,t,s={})=>Object.assign(typeof t=="object"?t:new Error(`${e}: ${t}`),Ct(i,e,t,s)),x=(i,e,t,s={})=>{let n=Object.hasOwn(s,"recoverable")&&s.recoverable===!1;if(i.strict||n)throw ge(i,e,t,s);Ct(i,e,t,s),typeof t=="object"&&(s=Object.assign(t,s),t=t.message),i.onwarn?.(e,t,s)};var Dt=0,X=1,Me=2,_e=3,Mt=4,lt={type:"entryEnd"},os={type:"end"},as=new Set(["ExtendedHeader","OldExtendedHeader","GlobalExtendedHeader","NextFileHasLongPath","NextFileHasLongLinkpath"]),cs=new Set(["Link","SymbolicLink","CharacterDevice","BlockDevice","FIFO","TapeVolumeHeader"]),_t=(i,e,t)=>{for(let s=0;s<t;s++)if(!i[e+s*24]||!i[e+s*24+12])return!1;return!0},It=i=>{let e=i.indexOf(0);return z(i,0,e===-1?i.length:e)},B=class{maxMetaEntrySize;position=0;offset=0;#e;#t;#i;#s=[];#r;#n=0;#a;#o=0;#c=Dt;#l;#d;#y;#x=0;#f=0;#p=0;#u;#w;#k;#R;#S;#b=!1;#g;#v=!1;#m=!1;#E=0;constructor(e={},t){e=this.#e=k(e),this.maxMetaEntrySize=e.maxMetaEntrySize||1024*1024,this.#t=e.filter;let s=e.platform==="win32";this.#i=t??((n,r,o)=>new V(n,r,o,s))}warn(e,t,s){x(this.#e,e,t,s)}push(e){this.#b||this.#s.push(e)}end(){this.#b=!0}get bodyRemain(){let e=this.#r,t=this.#c;return t!==Me&&t!==_e||this.#s.length||e&&this.#n<e.length?0:this.#p}skipBody(){this.#m=this.#c===Me,this.offset+=this.#p,this.#f=this.#p=0,this.#A()}next(){if(this.#m)return this.#m=!1,lt;for(;;){let e=this.#r,t=this.#n;if(!e||t===e.length){if(e=this.#r=this.#s.shift(),t=this.#n=0,!e){if(!this.#b||this.#E===2)return;let l=this.#O();if(l)return l}continue}let s=e.length-t,n=this.#c;if(n<=X){let l;if(this.#o===0&&s>=512)this.#n=t+512,l=this.#N(e,t);else{let d=this.#a??=new Uint8Array(512),p=Math.min(512-this.#o,s);if(d.set(e.subarray(t,t+p),this.#o),this.#n=t+p,this.#o+=p,this.#o<512)continue;this.#o=0,l=this.#N(d,0)}if(l)return l;continue}let r=this.#p,o=s<r?s:r,a=this.#f,c=o<a?o:a;this.#n=t+o,this.offset+=o,this.#p=r-o,this.#f=a-c;let h=o===r;if(n===Mt){let l=this.#y;l.set(e.subarray(t,t+c),this.#x),this.#x+=c,h&&(this.#A(),this.#F(l));continue}if(h&&this.#A(),n!==_e){if(c===0){if(h)return lt;continue}return this.#m=h,{type:"body",data:c===e.length?e:e.subarray(t,t+c)}}}}#A(){let e=this.#l;e&&(this.position=this.offset,this.#l=void 0),!e?.invalid&&!this.#v&&(this.#g=!0),this.#v=!1,this.#c=X}#O(){let e=this.#c;if(e>X){let t=this.#l,s=(512-this.#p%512)%512,n=this.#p+s;this.#l=void 0,this.#y=void 0,this.#c=X,!t?.invalid&&!this.#v&&(this.#g=!0),this.#v=!1,this.#m=e===Me,this.warn("TAR_BAD_ARCHIVE",`Truncated input (needed ${n} more bytes, only ${s} available)`,{entry:t,header:this.#d});return}if(this.#m)return this.#m=!1,lt;if(this.#S){this.#S=void 0,this.warn("TAR_BAD_ARCHIVE","Truncated input (in the extension blocks of a GNU sparse header)",{header:this.#d});return}return this.#E===0&&(this.#E=1,(e===Dt||this.#g===!1)&&this.warn("TAR_BAD_ARCHIVE","Unrecognized archive format")),this.#E=2,os}#N(e,t){this.offset+=512,this.#g===void 0&&(this.#g=!1);let s=this.#S;if(s){let f=this.#d;if(!e[t+504])return this.#S=void 0,this.#z(f,s.ex);_t(e,t,21)||this.#h("GNU sparse extension block with an unused extent",f);return}let n=this.#u,r=this.#w,o=this.#k;(r!==void 0||o!==void 0)&&(n=Object.assign(Object.create(null),n),n.path??=r,n.linkpath??=o);let a=new R(e,t,n,this.#R);if(a.nullBlock){this.#b=!0,this.#r=void 0,this.#s.length=0,this.#o=0,this.#c=X;return}let c=a.type,h=as.has(c);if(!a.cksumValid){this.#T(a,"checksum failure",!1);return}let l=z(e,t+257,t+265);e[t+345]&&l.startsWith("ustar")&&l[5]!=="\0"&&l!=="ustar  \0"&&this.#h("prefix with an unknown ustar magic",a);let d=a.size;d===void 0&&this.#h("invalid size",a),(d&&cs.has(c)||c==="Directory"&&n?.size)&&this.#h(`${c} entry with a body`,a),d&&!h&&c!=="GNUDumpDir"&&a.path?.endsWith("/")&&this.#h("entry with a body and a directory name",a);let p=!1;if(e[t+482]){let f=l==="ustar  \0";c==="SparseFile"?((!f||!_t(e,t+386,4))&&this.#h("GNU sparse extension without the GNU magic and 4 extents",a),p=!0):f&&e[t+386]&&this.#h(`GNU sparse extension in a ${c} header`,a)}if(!a.path&&!h){p&&this.#h("path is required",a),this.#T(a,"path is required",!0);return}if((c==="Link"||c==="SymbolicLink")&&!(n?.linkpath??a.linkpath)){this.#T(a,"linkpath required",!0);return}if(this.#d=a,this.#f=d,this.#p=512*Math.ceil(d/512),d||(this.#g=!0),h){d>this.maxMetaEntrySize&&this.#h(`${c} entry larger than maxMetaEntrySize`,a),(c==="NextFileHasLongPath"?r!==void 0:c==="NextFileHasLongLinkpath"?o!==void 0:c!=="GlobalExtendedHeader"&&this.#u)&&this.#h(`two ${c} entries for one entry`,a),this.#u&&c.startsWith("NextFile")&&this.#h(`${c} entry after a PAX header`,a),d>0&&(this.#y=new Uint8Array(d),this.#x=0,this.#c=Mt);return}if(p){this.#S={ex:n};return}return this.#z(a,n)}#z(e,t){let s=e.size;this.#u=this.#w=this.#k=void 0;let n=this.#i(e,t,this.#R);return!n.ignore&&this.#t&&!this.#t(n.path,n)&&(n.ignore=!0),s?(this.#l=n,this.#c=n.ignore?_e:Me):(this.#c=X,this.position=this.offset,this.#m=!n.ignore),{type:"entry",entry:n}}#T(e,t,s){this.#u=this.#w=this.#k=void 0;let n=s?e.size:0;n&&(this.#d=e,this.#f=n,this.#p=512*Math.ceil(n/512),this.#c=_e,this.#v=!0),this.warn("TAR_ENTRY_INVALID",t,{header:e})}#h(e,t){throw this.#b=!0,this.#r=this.#y=void 0,this.#s.length=0,this.#o=0,this.#c=X,this.#E=2,ge(this.#e,"TAR_BAD_ARCHIVE",e,{header:t,recoverable:!1})}#F(e){let t=this.#d,s=t.type;if(s==="NextFileHasLongPath"){this.#w=It(e);return}if(s==="NextFileHasLongLinkpath"){this.#k=It(e);return}let n=s==="GlobalExtendedHeader",r;try{r=Y.parseBytes(e,n?this.#R:void 0,n)}catch(o){this.#h(o.message,t)}if(!n){(r.path!==void 0&&this.#w!==void 0||r.linkpath!==void 0&&this.#k!==void 0)&&this.#h("PAX name after a GNU long name",t),this.#u=r;return}(r.size!==void 0||r.path!==void 0||r.linkpath!==void 0)&&this.#h("size or path in a global PAX header",t),this.#R=r}};var hs=16*1024*1024,Bt=64*1024,ls=1024*1024,Be=Symbol.for("tar.readFile.skip"),Ie=class{pos=0;size=0;#e;#t=Bt;constructor(e){this.#e=q("maxReadSize",e,hs)}next(){let e=Math.min(this.#t,this.#e,this.size-this.pos);return this.#t*=2,e}skip(e){return e<ls||this.pos+e>this.size?!1:(this.pos+=e,this.#t=Bt,!0)}};async function*ds(i,e,t){let s=await i.open(e,"r");try{t.size=(await s.stat()).size;for(let n;n=t.next();){let r=new Uint8Array(n),{bytesRead:o}=await s.read(r,0,n,t.pos);if(!o)break;t.pos+=o,yield o<n?r.subarray(0,o):r}}finally{await s.close().catch(()=>{})}}function*ps(i,e,t){let s=i.openSync(e,"r");try{t.size=i.fstatSync(s).size;for(let n;n=t.next();){let r=new Uint8Array(n),o=i.readSync(s,r,0,n,t.pos);if(!o)break;t.pos+=o,yield o<n?r.subarray(0,o):r}}finally{try{i.closeSync(s)}catch{}}}var H=(i,e,t)=>{let s=new Ie(t);return Object.assign(ds(i,e,s),{[Be]:n=>s.skip(n)})},$=(i,e,t)=>{let s=new Ie(t);return Object.assign(ps(i,e,s),{[Be]:n=>s.skip(n)})};var dt=()=>{},ke=i=>Math.max(512,...i.map(e=>e.headLength)),fs=i=>{try{let e=new R(i);return e.cksumValid||e.nullBlock}catch{return!1}},Se=(i,e,t="")=>i.find(s=>s.detect(e))??(fs(e)?void 0:i.find(s=>s.extensions?.some(n=>t.endsWith(n)))),Ht=i=>typeof i.maxDecompressionRatio=="number"?i.maxDecompressionRatio:1e3,He=(i,e)=>ge(i,"TAR_ABORT",e,{recoverable:!1}),$t=(i,e,t)=>He(i,new Error(`max decompression ratio exceeded: ${e.toFixed(2)} > ${t}`)),us=()=>new TypeError("The body of an entry cannot be read after a later entry"),xe=class{parser;current;ended=!1;constructor(e){this.parser=e}entry(){if(this.current=void 0,this.ended)return null;for(let e;e=this.parser.next();){if(e.type==="end")return this.ended=!0,null;if(e.type==="entry"&&!e.entry.ignore)return this.current=e.entry}}body(e){if(e!==this.current)throw us();let t=this.parser.next();if(t)return t.type==="body"?t.data:(this.current=void 0,null)}},Gt=(i,e)=>{if(i.current)return;let t=i.parser.bodyRemain;t&&e[Be]?.(t)&&i.parser.skipBody()},ms=i=>{if(E(i))return[i].values();if(rt(i))return[new Uint8Array(i)].values();if(L(i)&&(i=i.stream()),Ue(i)){let e=i.getReader();return{next:()=>e.read(),return:()=>e.cancel()}}return Symbol.asyncIterator in i?i[Symbol.asyncIterator]():i[Symbol.iterator]()},S=class{parser;#e;#t;#i;#s;#r;#n;#a=!1;constructor(e,t={}){t=k(t);let s=t.platform==="win32";this.parser=new B(t,(n,r,o)=>new we(n,r,o,s,this)),this.#e=new xe(this.parser),this.#t=t,this.#i=ms(e)}poll(){return this.#a?null:this.#e.entry()}readBody(e){return this.#e.body(e)}fill(){return this.#n??=this.#o()}async#o(){try{let e=this.#s??=await this.#c(this.#i),t=this.#r;this.#r=void 0,e===this.#i&&Gt(this.#e,e);let s=t?{value:t,done:!1}:await e.next();s.done?this.parser.end():this.parser.push(s.value)}finally{this.#n=void 0}}async#c(e){let t=this.#t,s=[...t.codecs??[],T],n=ke(s),r;for(;!r||r.length<n;){let u=await e.next();if(u.done)break;r=r?F([r,u.value]):u.value}let o=r&&Se(s,r,t.file);if(!o)return this.#r=r,e;let a=0,c=0,{readable:h,writable:l}=o.decompress(),d=l.getWriter(),p=h.getReader(),f=!1;(async()=>{try{for(;;){if(await d.ready,f)return;let u=r?{value:r,done:!1}:await e.next();if(r=void 0,f)return;if(u.done)return await d.close();a+=u.value.length,await d.write(u.value)}}catch(u){f||await d.abort(u).catch(dt)}})();let m=Ht(t);return{next:async()=>{let u=await p.read().catch(v=>{throw He(t,v)});if(!u.done){c+=u.value.length;let v=c/a;if(v>m)throw $t(t,v,m)}return u},return:async()=>(f=!0,await p.cancel().catch(dt),await d.abort().catch(dt),await e.return?.(),{value:void 0,done:!0})}}async next(){try{for(;;){let e=this.poll();if(e)return{value:e,done:!1};if(e===null)break;await this.fill()}}catch(e){throw await this.return(),e}return this.return()}async return(){return this.#a||(this.#a=!0,this.#e.current=void 0,await(this.#s??this.#i).return?.()),{value:void 0,done:!0}}[Symbol.asyncIterator](){return this}},b=class{parser;#e;#t;#i;#s;#r;#n=!1;constructor(e,t={}){t=k(t);let s=t.platform==="win32";this.parser=new B(t,(n,r,o)=>new ye(n,r,o,s,this)),this.#e=new xe(this.parser),this.#t=t,this.#i=E(e)?[e].values():rt(e)?[new Uint8Array(e)].values():e[Symbol.iterator]()}readBody(e){for(;;){let t=this.#e.body(e);if(t!==void 0)return t;this.#a()}}#a(){let e=this.#s??=this.#o(this.#i),t=this.#r;this.#r=void 0,e===this.#i&&Gt(this.#e,e);let s=t?{value:t,done:!1}:e.next();s.done?this.parser.end():this.parser.push(s.value)}#o(e){let t=this.#t,s=[...t.codecs??[],T],n=ke(s),r,o;for(;(!r||r.length<n)&&!(o=e.next()).done;)r=r?F([r,o.value]):o.value;let a=r&&Se(s,r,t.file);if(!r||!a)return this.#r=r,e;let{decompressSync:c}=a;if(!c)throw He(t,new Error(`the ${a.name} codec has no decompressSync function`));let h=[r];for(;!(o=e.next()).done;)h.push(o.value);let l=F(h),d=Ht(t),p;try{p=c(l,{maxOutputLength:l.length*d})}catch(w){throw He(t,w)}let f=p.length/l.length;if(f>d)throw $t(t,f,d);return[p].values()}next(){try{for(;;){let e=this.#n?null:this.#e.entry();if(e)return{value:e,done:!1};if(e===null)break;this.#a()}}catch(e){throw this.return(),e}return this.return()}return(){return this.#n||(this.#n=!0,this.#e.current=void 0,(this.#s??this.#i).return?.()),{value:void 0,done:!0}}[Symbol.iterator](){return this}},pt=(i,e)=>new S(i,e),Wt=(i,e)=>new b(i,e);var jt=(i,e,t)=>(i&=4095,t&&(i=(i|384)&-19),e&&(i&256&&(i|=64),i&32&&(i|=8),i&4&&(i|=1)),i);var $e=["|","<",">","?",":"],ft=$e.map(i=>String.fromCodePoint(61440+Number(i.codePointAt(0)))),ws=new Map($e.map((i,e)=>[i,ft[e]])),ys=new Map(ft.map((i,e)=>[i,$e[e]])),ut=i=>$e.reduce((e,t)=>e.split(t).join(ws.get(t)),i),Yt=i=>ft.reduce((e,t)=>e.split(t).join(ys.get(t)),i);var K=i=>i===47||i===92,gs=i=>i>=65&&i<=90||i>=97&&i<=122,G=i=>{let e=i.length,t=0;if(K(i.charCodeAt(0))){if(t=1,K(i.charCodeAt(1))){let s=2,n=s;for(;s<e&&!K(i.charCodeAt(s));)s++;if(s<e&&s!==n){for(n=s;s<e&&K(i.charCodeAt(s));)s++;if(s<e&&s!==n){for(n=s;s<e&&!K(i.charCodeAt(s));)s++;s===e?t=s:s!==n&&(t=s+1)}}}}else gs(i.charCodeAt(0))&&i.charCodeAt(1)===58&&(t=K(i.charCodeAt(2))?3:2);return i.slice(0,t)},be=i=>K(i.charCodeAt(0))||G(i).length===3,Ge=(i,e)=>{let t=be(e)?e:i+"/"+e,s=G(t);return s+C("/",t.slice(s.length)).slice(1)},Vt=i=>{let e=G(i),t=D(i.slice(e.length));return t==="."?e:e+t};var We=i=>{let e="";for(let t;t=G(i);)i.charAt(0)==="/"&&i.slice(0,4)!=="//?/"&&(t="/"),i=i.slice(t.length),e+=t;return[e,i]};var je=i=>new ReadableStream({pull:async e=>{let t=await i.next();t.done?e.close():e.enqueue(t.value)},cancel:async()=>{await i.return?.()}},{highWaterMark:0});var se=i=>{let e=i.length-1,t=-1;for(;e>-1&&i.charAt(e)==="/";)t=e,e--;return t===-1?i:i.slice(0,t)};var xs=new TextEncoder,Xt=(i,e)=>e?se(e)+"/"+i.replace(/^\.(\/|$)/,""):i,ne=class{path;type;mode;uid;gid;uname;gname;size;mtime;atime;ctime;linkpath;dev;ino;nlink;body;absolute;header;constructor(e,t){if(e.type==="Unsupported")throw new Error("writing entry that should be ignored");if(typeof t=="string"&&(t=xs.encode(t)),this.path=e.path,this.type=e.type??"File",this.mode=e.mode,this.uid=e.uid,this.gid=e.gid,this.uname=e.uname,this.gname=e.gname,e.size===void 0&&t!==void 0&&!E(t)&&!L(t))throw new TypeError("a stream body needs the size option");this.size=e.size??(E(t)?t.length:L(t)?t.size:0),this.mtime=e.mtime,this.atime=e.atime,this.ctime=e.ctime,this.linkpath=e.linkpath,this.dev=e.dev,this.ino=e.ino,this.nlink=e.nlink,this.body=t}encode(e={},t=new Uint8Array(512)){e=k(e);let s=Xt(this.path,e.prefix),n=this.type==="Link"&&this.linkpath!==void 0?Xt(this.linkpath,e.prefix):this.linkpath,{uid:r,gid:o,uname:a,gname:c,size:h,mtime:l,atime:d,ctime:p}=this;if(this.header=new R({path:s,linkpath:n,mode:this.mode,uid:r,gid:o,size:h,mtime:l,type:this.type,uname:a,gname:c,atime:d,ctime:p}),!this.header.encode(t)||e.noPax)return[t];let{dev:f,ino:w,nlink:m}=this;return[new Y({atime:d,ctime:p,gid:o,gname:c,mtime:l,path:s,linkpath:n,size:h,uid:r,uname:a,dev:f,ino:w,nlink:m}).encode(),t]}};var ks=16*1024*1024,N=()=>{},ve=i=>512*Math.ceil(i/512),Z=i=>i.replaceAll("\\","/"),mt=i=>`${i.dev}:${i.ino}`,P={bigint:!0},wt=({dev:i,ino:e})=>typeof e=="number"&&!(Number.isSafeInteger(i)&&Number.isSafeInteger(e)),Kt=(i,e)=>typeof i==typeof e?i===e:Number(i)===Number(e),Ye=(i,e)=>Kt(i.dev,e.dev)&&Kt(i.ino,e.ino),Ss=i=>typeof i.size=="number"?i:{isFile:()=>i.isFile(),isDirectory:()=>i.isDirectory(),isSymbolicLink:()=>i.isSymbolicLink(),dev:Number(i.dev),ino:Number(i.ino),nlink:Number(i.nlink),mode:Number(i.mode),uid:Number(i.uid),gid:Number(i.gid),size:Number(i.size),mtime:i.mtime,atime:i.atime,ctime:i.ctime},ti=(i,e)=>typeof i.ino=="bigint"&&typeof e.ino=="bigint"&&!(i.dev===e.dev&&i.ino===e.ino),yt=(i,e)=>Object.assign(new Error(i),{path:e,syscall:"read",code:"EOF"}),ii=(i,e)=>yt(`encountered unexpected EOF: ${i} has fewer than the ${e} bytes of its stat`,i),si=(i,e)=>yt(`did not encounter expected EOF: ${i} has more than the ${e} bytes of its stat`,i),ni=i=>i.absolute??i.path,bs=i=>Object.assign(new Error("writing more data than expected"),{path:ni(i)}),ri=i=>Symbol.asyncIterator in i||Symbol.iterator in i,vs=i=>typeof i.encode=="function",U=class{path;absolute;up;linkpath;ready;constructor(e,t){this.path=e,this.absolute=t}},Ee=class{opt;fs;cwd;win32;big;maxReadSize;header;codec;codecOptions;ended=!1;head;tail;wake;#e=new Map;constructor(e,t){e=this.opt=k(e),this.fs=e.fs,this.win32=e.platform==="win32",(e.bigint??this.win32)&&(this.big=P),this.maxReadSize=q("maxReadSize",e.maxReadSize,ks);let{prefix:s,noPax:n}=e;this.header={prefix:s&&this.win32?Z(s):s,noPax:n};let r=e.cwd&&(this.win32?Z(e.cwd):e.cwd);if(r&&!(this.win32?be:fe)(r))throw new TypeError("cwd must be an absolute path");this.cwd=r&&this.#t(r,"");let o=e,a=["gzip","brotli","zstd","compress"].filter(h=>o[h]);if(a.length>1)throw new TypeError(`${a.join(", ")} are mutually exclusive`);let[c]=a;if(c){let h=e.compress,[l,d]=h?Array.isArray(h)?h:[h]:[[...e.codecs??[],T].find(p=>p.name===c),o[c]];if(!l?.[t])throw new TypeError(`no codec named ${l?.name??c} has a ${t} function`);this.codec=l,this.codecOptions={...typeof d=="object"?d:void 0,...l.name==="gzip"&&e.portable?{portable:!0}:void 0}}}#t(e,t){return this.win32?Ge(e,t):C(e,t)}resolve(e){if(!this.cwd||!this.fs)throw new TypeError("a path needs the cwd and fs options");return this.#t(this.cwd,this.win32?Z(e):e)}add(e){if(this.ended)throw new Error("write after end");if(typeof e!="string")this.push(e);else{let t=this.win32?Z(e):e;this.push(new U(t||"./",this.resolve(t)))}return this}end(){return this.ended=!0,this.wake?.(),this}push(e){let t={item:e};this.tail?this.tail.next=t:this.head=t,this.tail=t,this.wake?.()}shift(){this.head=this.head?.next,this.head||(this.tail=void 0)}needsExact(e){return wt(e)&&(e.isDirectory()?!!this.opt.follow:e.isFile()&&e.nlink>1)}plan(e,t,s){let{filter:n}=this.opt;if(!(n&&!n(e.path,Ss(t)))){if(t.isDirectory()){for(let r=e.up;r;r=r.up)if(r.key===mt(s)){x(this.opt,"TAR_ENTRY_ERROR","directory is its own ancestor",{path:e.path,absolute:e.absolute});return}return"Directory"}if(t.isSymbolicLink())return"SymbolicLink";if(!t.isFile()){x(this.opt,"TAR_ENTRY_UNSUPPORTED","unsupported file type",{path:e.path,absolute:e.absolute});return}if(t.nlink>1){let r=mt(s),o=this.#e.get(r),a=this.cwd;if(o!==e.absolute&&o?.startsWith(a.endsWith("/")?a:a+"/"))return e.linkpath=M(a,o),"Link";this.#e.set(r,e.absolute)}return"File"}}children(e,t,s){let n=e.path==="./"?"":e.path.replace(/\/*$/,"/"),r=e.absolute.endsWith("/")?e.absolute:e.absolute+"/",o=this.opt.follow?{key:mt(s),up:e.up}:void 0;return[...t].sort().map(a=>{let c=new U(n+a,r+a);return c.up=o,c})}missing(e,t){if(t?.code!=="ENOENT")throw t;x(this.opt,"TAR_ENTRY_ERROR",t,{path:e.path,absolute:e.absolute})}changed(e,t){x(this.opt,"TAR_ENTRY_ERROR",t==="Directory"?"directory changed between lstat and readdir":"file changed between lstat and open",{path:e.path,absolute:e.absolute})}pathEntry(e,t,s,n,r){let{processUid:o,processUname:a=""}=this.opt,c=Number(t.uid),h=new ne({path:e.path,type:s,mode:Number(t.mode),uid:c,gid:Number(t.gid),uname:c===o?a:"",size:s==="File"?Number(t.size):0,mtime:t.mtime,atime:t.atime,ctime:t.ctime,linkpath:n&&this.win32?Z(n):n,dev:Number(t.dev),ino:Number(t.ino),nlink:Number(t.nlink)},r);return h.absolute=e.absolute,this.#i(h,!0)}addedEntry(e){if(vs(e))return this.#i(e,!1);let{filter:t}=this.opt;if(!(t&&!t(e.path,e))){if(e.type==="SparseFile"){x(this.opt,"TAR_ENTRY_UNSUPPORTED","unsupported entry type",{entry:e});return}return this.#i(new ne(e,e.body),!1)}}#i(e,t){let{opt:s,win32:n}=this,r=e.type==="Directory";n&&!t&&(e.path=Z(e.path),e.linkpath&&(e.linkpath=Z(e.linkpath)));let[o,a]=s.preservePaths?["",e.path]:We(e.path);return e.path=a,t&&(n&&(e.path=Yt(e.path)),e.path===""&&(e.path="./")),o&&x(s,"TAR_ENTRY_INFO",`stripping ${o} from absolute path`,{entry:e,path:o+e.path}),t&&r&&!e.path.endsWith("/")&&(e.path+="/"),s.portable&&(e.uid=e.gid=e.dev=e.ino=e.nlink=void 0,e.uname=e.gname=void 0,e.atime=e.ctime=void 0),e.mode!==void 0&&(e.mode=jt(e.mode,r,!!s.portable)),e.mtime=s.noMtime||s.portable&&r?void 0:s.mtime||e.mtime,e}},Zt=async(i,e,t,s,n,r)=>{for(;t<e.length&&s<n;){let{bytesRead:o}=await i.read(e,t,e.length-t,s);if(o<=0)throw ii(r,n);if(o>n-s)throw si(r,n);t+=o,s+=o}return s},Jt=(i,e,t,s,n,r,o)=>{for(;s<t.length&&n<r;){let a=i.readSync(e,t,s,t.length-s,n);if(a<=0)throw ii(o,r);if(a>r-n)throw si(o,r);s+=a,n+=a}return n};async function*Es(i){if(E(i))yield i;else if(L(i)||Ue(i)){let e=(L(i)?i.stream():i).getReader();try{for(;;){let t=await e.read();if(t.done)break;yield t.value}}finally{await e.cancel().catch(N)}}else i&&(yield*i)}function*Rs(i){if(E(i))yield i;else if(i&&Symbol.iterator in i)yield*i;else if(i)throw new TypeError("PackSync needs a body that is a string, a Uint8Array, or an iterable")}var oi=(i,e,t)=>{if(t.length>e)throw bs(i);return e-t.length},ai=(i,e)=>{if(e)throw yt("encountered unexpected EOF",ni(i));return new Uint8Array(ve(i.size)-i.size)};async function*Qt(i){if(!i.size)return;let e=i.size;for await(let s of Es(i.body))e=oi(i,e,s),yield s;let t=ai(i,e);t.length&&(yield t)}function*ei(i){if(!i.size)return;let e=i.size;for(let s of Rs(i.body))e=oi(i,e,s),yield s;let t=ai(i,e);t.length&&(yield t)}var Re=class extends Ee{jobs;#e;#t=Promise.resolve();constructor(e={}){super(e,"compress"),this.jobs=q("jobs",this.opt.jobs,4)}async next(){let e=await(this.#e??=this.#i()).next();return e.done?{value:void 0,done:!0}:e}async return(){return this.end(),await this.#e?.return(),{value:void 0,done:!0}}[Symbol.asyncIterator](){return this}#i(){let{codec:e}=this;return e?.compress?this.#s(e.compress(this.codecOptions)):this.#r()}async*#s(e){let t=this.#r(),s,n=je({next:()=>t.next().catch(r=>{throw s={er:r},n.cancel().catch(N),r})}).pipeThrough(e).getReader();try{for(;;){let r=await n.read();if(s)throw s.er;if(r.done)break;yield r.value}}finally{await n.cancel().catch(N),await t.return()}}async*#r(){try{for(;;){let e=this.head;if(!e){if(this.ended)break;await new Promise(s=>this.wake=s);continue}this.#n();let{item:t}=e;if(t instanceof U)yield*this.#c(t);else if(!ri(t))yield*this.#d(t);else for await(let s of t)yield*this.#d(s);this.shift()}yield new Uint8Array(1024)}finally{for(let e=this.head;e;e=e.next){let{item:t}=e;if(!(t instanceof U)||!t.ready)break;await(await t.ready.catch(N))?.handle?.close().catch(N)}}}#n(){let e=this.fs,t=this.head;for(let s=0;t&&s<this.jobs;s++,t=t.next){let n=t.item;if(!(n instanceof U))break;if(n.ready)continue;let r=this.#a(e,n.absolute);r.catch(N);let o=this.#t.then(()=>r).then(([a,c])=>{let h=this.plan(n,a,c);return h&&{load:this.#o(e,n,a,c,h)}},a=>this.missing(n,a));this.#t=o.catch(N),n.ready=o.then(a=>a?.load),n.ready.catch(N)}}async#a(e,t){let{follow:s}=this.opt,{big:n}=this,r=await(s?e.stat(t,n):e.lstat(t,n)),o=this.needsExact(r)?await(s?e.stat(t,P):e.lstat(t,P)):r;return[r,o]}async#o(e,t,s,n,r){let{absolute:o}=t,{follow:a,noDirRecurse:c}=this.opt,h={stat:s,id:n,type:r};if(r==="SymbolicLink")h.linkpath=await e.readlink(o);else if(r==="Directory"&&!c){if(h.names=await e.readdir(o),!a){let l=await e.lstat(o,this.big);h.changed=!l.isDirectory()||!Ye(s,l)}}else if(r==="File"&&s.size){let l=await e.open(o,"r");try{let d=Number(s.size),p=ve(d);!a&&(!Ye(s,await l.stat(this.big))||wt(s)&&ti(await l.stat(P),n===s?await e.lstat(o,P):n))?h.changed=!0:p>this.maxReadSize?h.handle=l:(h.buf=new Uint8Array(512+p),await Zt(l,h.buf,512,0,d,o))}catch(d){throw await l.close().catch(N),d}h.handle||await l.close()}return h}async*#c(e){let t=await e.ready;if(!t)return;let{stat:s,id:n,type:r,names:o,buf:a,handle:c}=t;if(t.changed)return this.changed(e,r);let h=Number(s.size),l=!1;try{let d=a?a.subarray(512,512+h):c&&this.#l(c,h,e.absolute),p=this.pathEntry(e,s,r,t.linkpath??e.linkpath,d);if(o)for(let w of this.children(e,o,n))this.push(w);await this.opt.onWriteEntry?.(p);let f=a&&p.body===d&&p.size===h;yield*p.encode(this.header,f?a:void 0),f||(yield*Qt(p)),l=!0}finally{if(c){t.handle=void 0;let d=c.close();await(l?d:d.catch(N))}}}async*#l(e,t,s){let n=ve(t);for(let r=0;r<t;){let o=new Uint8Array(Math.min(n-r,this.maxReadSize)),a=await Zt(e,o,0,r,t,s);yield o.subarray(0,a-r),r=a}}async*#d(e){let t=this.addedEntry(e);t&&(await this.opt.onWriteEntry?.(t),yield*t.encode(this.header),yield*Qt(t))}},Ae=class extends Ee{#e;constructor(e={}){super(e,"compressSync")}next(){let e=(this.#e??=this.#t()).next();return e.done?{value:void 0,done:!0}:e}return(){return this.ended=!0,this.#e?.return(),{value:void 0,done:!0}}[Symbol.iterator](){return this}*#t(){let{codec:e}=this;if(!e?.compressSync)return yield*this.#i();yield e.compressSync(F([...this.#i()]),this.codecOptions)}*#i(){for(let e;e=this.head;this.shift()){let{item:t}=e;if(t instanceof U){let s=[t];for(let n of s)yield*this.#s(n,s)}else if(!ri(t))yield*this.#n(t);else for(let s of t)yield*this.#n(s)}this.ended=!0,yield new Uint8Array(1024)}*#s(e,t){let s=this.fs,{absolute:n}=e,{follow:r,noDirRecurse:o}=this.opt,{big:a}=this,c;try{c=r?s.statSync(n,a):s.lstatSync(n,a)}catch(u){return this.missing(e,u)}let h=this.needsExact(c)?r?s.statSync(n,P):s.lstatSync(n,P):c,l=this.plan(e,c,h);if(!l)return;let{linkpath:d}=e,p,f,w,m=!1;try{if(l==="SymbolicLink")d=s.readlinkSync(n);else if(l==="Directory"&&!o){let te=s.readdirSync(n);if(!r){let le=s.lstatSync(n,a);if(!le.isDirectory()||!Ye(c,le))return this.changed(e,l)}t.push(...this.children(e,te,h))}else if(l==="File"&&c.size){let te=Number(c.size),le=ve(te);if(w=s.openSync(n,"r"),!r&&(!Ye(c,s.fstatSync(w,a))||wt(c)&&ti(s.fstatSync(w,P),h===c?s.lstatSync(n,P):h)))return this.changed(e,l);le>this.maxReadSize?f=this.#r(s,w,te,n):(p=new Uint8Array(512+le),Jt(s,w,p,512,0,te,n),f=p.subarray(512,512+te))}let u=this.pathEntry(e,c,l,d,f);this.opt.onWriteEntry?.(u);let v=p&&u.body===f&&u.size===Number(c.size);yield*u.encode(this.header,v?p:void 0),v||(yield*ei(u)),m=!0}finally{if(w!==void 0&&!m)try{s.closeSync(w)}catch{}}w!==void 0&&s.closeSync(w)}*#r(e,t,s,n){let r=ve(s);for(let o=0;o<s;){let a=new Uint8Array(Math.min(r-o,this.maxReadSize)),c=Jt(e,t,a,0,o,s,n);yield a.subarray(0,c-o),o=c}}*#n(e){let t=this.addedEntry(e);t&&(this.opt.onWriteEntry?.(t),yield*t.encode(this.header),yield*ei(t))}};var Te=64*1024,qe=4*Te,As=()=>{},gt=(i,e)=>{if(!e?.length)throw new TypeError("no paths specified to add to archive");if(i.file&&!i.fs)throw new TypeError("the file option needs the fs option")},ci=async(i,e,t,s)=>{for(let n=0;n<t;)n+=(await i.write(e,n,t-n,s+n)).bytesWritten},xt=async(i,e,t)=>{let s=new Uint8Array(qe),n=0,r=async()=>{await ci(i,s,n,t),t+=n,n=0};for await(let o of e)(n+o.length>qe||o.length>=Te)&&await r(),o.length>=Te?(await ci(i,o,o.length,t),t+=o.length):(s.set(o,n),n+=o.length);await r()},kt=(i,e,t,s)=>{let n=new Uint8Array(qe),r=0,o=(a,c)=>{for(let h=0;h<c;)h+=i.writeSync(e,a,h,c-h,s+h);s+=c};for(let a of t)(r+a.length>qe||a.length>=Te)&&(o(n,r),r=0),a.length>=Te?o(a,a.length):(n.set(a,r),r+=a.length);o(n,r)},Ts=async(i,e,t,s)=>{let n=await e.open(t,"w",s),r=!1;try{await xt(n,i,0),r=!0}finally{let o=n.close();await(r?o:o.catch(As))}},Ve=(i,e)=>{let{fs:t,strict:s,onwarn:n,codecs:r,platform:o}=i,a=new Re(i);for(let c of e)if(typeof c!="string"||c.charAt(0)!=="@")a.add(c);else{let h=a.resolve(c.slice(1));a.add(new S(H(t,h,i.maxReadSize),{strict:s,onwarn:n,codecs:r,platform:o,file:h}))}return a.end()},St=(i,e)=>{let{strict:t,onwarn:s,codecs:n,platform:r}=i,o=new Ae(i);for(let a of e)if(typeof a!="string"||a.charAt(0)!=="@")o.add(a);else{let c=o.resolve(a.slice(1));o.add(new b($(i.fs,c,i.maxReadSize),{strict:t,onwarn:s,codecs:n,platform:r,file:c}))}return o};function re(i,e){let t=y(i);if(!t.file)return gt(t,e),je(Ve(t,e));try{return gt(t,e),Ts(Ve(t,e),t.fs,t.file,t.mode||438)}catch(s){return Promise.reject(s)}}function Xe(i,e){let t=y(i);gt(t,e);let{file:s}=t,n=t.fs,r=St(t,e);if(!s)return r;let o=n.openSync(s,"w",t.mode||438);try{kt(n,o,r,0)}catch(a){try{n.closeSync(o)}catch{}throw a}n.closeSync(o)}var Ke=i=>i.length>2&&i.startsWith("./")&&i.charAt(2)!=="/"?i.slice(2):i;var J=(i,e)=>{let t=a=>Ke(se(a)),s=new Set(i.map(t)),n=new Set(s),r=0;for(let a of s)r=Math.max(r,a.length);let o=a=>{let c=t(a),h=c.charAt(0)==="/"?"/":".",l=!1;for(let d=c.length;d>0;d=c.lastIndexOf("/",d-1)){if(d>r)continue;let p=c.slice(0,d);if(!(p===h||!s.has(p))&&(l=!0,n.delete(p),!n.size))break}return l};return[(a,c)=>{let h=!e||e(a,c);return o(a)&&h},a=>{for(let c of n)x(a,"TAR_ENTRY_ERROR",`${c}: not found in archive`,{path:c})}]},hi=()=>new TypeError("list needs input, or file and fs"),Ze=async(i,e)=>{let t=y(i),{input:s,file:n,fs:r,onEntry:o}=t,a=s??(n&&r?H(r,n,t.maxReadSize):void 0);if(!a)throw hi();let[c,h]=e?.length?J(e,t.filter):[];c&&(t.filter=c);let l=new S(a,t);try{for(;;){let d=l.poll();if(d===null)break;d===void 0?await l.fill():o&&await o(d)}}finally{await l.return()}h?.(t)},li=(i,e)=>{let t=y(i),{input:s,file:n,fs:r,onEntry:o}=t,a=s??(n&&r?$(r,n,t.maxReadSize):void 0);if(!a)throw hi();let[c,h]=e?.length?J(e,t.filter):[];c&&(t.filter=c);let l=new b(a,t);for(let d of l)o?.(d);h?.(t)};var Ns=()=>{},di=(i,e)=>{if(!i.file)throw new TypeError("file is required");if(!i.fs)throw new TypeError("the file option needs the fs option");let t=[...i.codecs??[],T];if(e?.length)return[t,...J(e,i.filter)];if(i.filter)return[t,i.filter];throw new TypeError("no paths specified to delete")},pi=i=>`${i}.${Math.random().toString(36).slice(2)}.tmp`,bt=async(i,e)=>{let t=y(i),[s,n,r]=di(t,e),{fs:o,file:a,filter:c,maxReadSize:h,...l}=t,d=new Uint8Array(ke(s)),p=0,f=await o.open(a,"r");try{for(let u=1;u>0&&p<d.length;p+=u)u=(await f.read(d,p,d.length-p,p)).bytesRead}finally{await f.close()}let w=(await o.stat(a)).mode&511,m=pi(a);try{await re({...l,fs:o,file:m,mode:w,compress:Se(s,d.subarray(0,p),a),preservePaths:!0,filter:(u,v)=>!n(u,v)},[new S(H(o,a,h),{...l,file:a})]),await o.chmod?.(m,w),r?.(t),await o.rename(m,a)}catch(u){throw await o.unlink(m).catch(Ns),u}},fi=(i,e)=>{let t=y(i),[s,n,r]=di(t,e),{fs:o,file:a,filter:c,maxReadSize:h,...l}=t,d=new Uint8Array(ke(s)),p=0,f=o.openSync(a,"r");try{for(let u=1;u>0&&p<d.length;p+=u)u=o.readSync(f,d,p,d.length-p,p)}finally{o.closeSync(f)}let w=o.statSync(a).mode&511,m=pi(a);try{Xe({...l,fs:o,file:m,mode:w,compress:Se(s,d.subarray(0,p),a),preservePaths:!0,filter:(u,v)=>!n(u,v)},[new b($(o,a,h),{...l,file:a})]),o.chmodSync?.(m,w),r?.(t),o.renameSync(m,a)}catch(u){try{o.unlinkSync(m)}catch{}throw u}};var oe=class extends Error{path;code;syscall="chdir";constructor(e,t){super(`${t}: Cannot cd into '${e}'`),this.path=e,this.code=t}get name(){return"CwdError"}};var W=class extends Error{path;symlink;syscall="symlink";code="TAR_SYMLINK_ERROR";constructor(e,t){super("TAR_SYMLINK_ERROR: Cannot extract through symbolic link"),this.symlink=e,this.path=t}get name(){return"SymlinkError"}};var ui=i=>{let e=i.mode|448,{uid:t,gid:s}=i;return{mode:e,needChmod:(e&i.umask)!==0,owner:typeof t=="number"&&typeof s=="number"&&(t!==i.processUid||s!==i.processGid)?{uid:t,gid:s}:void 0}},mi=(i,e)=>i.endsWith("/")?i+e:i+"/"+e,wi=(i,e)=>{let t=i.replaceAll("\\","/"),s=[e];for(let n=e.length;!t.endsWith(e.slice(0,n));){if(n=e.lastIndexOf("/",n-1),n<=0)return[e];s.push(e.slice(0,n))}return s},yi=async(i,e,t)=>{let{mode:s,needChmod:n,owner:r}=ui(t),{cwd:o}=t,a=[];if(e===o){let c="ENOTDIR";if(!await i.stat(e).then(l=>l.isDirectory(),l=>(c=l?.code||c,!1)))throw new oe(e,c)}else if(t.preserve){let c=await i.mkdir(e,{mode:s,recursive:!0});c&&(a=wi(c,e))}else{let c=M(o,e).split("/"),h=o;for(let l=0;l<c.length;l++){h=mi(h,c[l]);try{await i.mkdir(h,{mode:s})}catch(d){let p=await i.lstat(h).catch(f=>{if(!t.unlink)throw f});if(p?.isDirectory())continue;if(p&&!t.unlink)throw p.isSymbolicLink()?new W(h,h+"/"+c.slice(l+1).join("/")):d;try{p&&await i.unlink(h).catch(f=>{if(f?.code!=="ENOENT")throw f}),await i.mkdir(h,{mode:s})}catch(f){if((await i.lstat(h).catch(()=>{}))?.isDirectory())continue;throw f}}a.push(h)}}if(r)for(let c of a)await i.lchown(c,r.uid,r.gid);n&&await i.chmod(e,s)},gi=(i,e,t)=>{let{mode:s,needChmod:n,owner:r}=ui(t),{cwd:o}=t,a=[];if(e===o){let c="ENOTDIR",h=!1;try{h=i.statSync(e).isDirectory()}catch(l){c=l?.code||c}if(!h)throw new oe(e,c)}else if(t.preserve){let c=i.mkdirSync(e,{mode:s,recursive:!0});c&&(a=wi(c,e))}else{let c=M(o,e).split("/"),h=o;for(let l=0;l<c.length;l++){h=mi(h,c[l]);try{i.mkdirSync(h,{mode:s})}catch(d){let p=i.lstatSync(h);if(p.isDirectory())continue;if(!t.unlink)throw p.isSymbolicLink()?new W(h,h+"/"+c.slice(l+1).join("/")):d;i.unlinkSync(h),i.mkdirSync(h,{mode:s})}a.push(h)}}if(r)for(let c of a)i.lchownSync(c,r.uid,r.gid);n&&i.chmodSync(e,s)};var vt=Object.create(null),xi=1e4,ae=new Set,zs=256,ki=i=>{if(i.length>zs)return i.normalize("NFD").toLocaleLowerCase("en").toLocaleUpperCase("en");ae.has(i)?ae.delete(i):vt[i]=i.normalize("NFD").toLocaleLowerCase("en").toLocaleUpperCase("en"),ae.add(i);let e=vt[i],t=ae.size-xi;if(t>xi/10){for(let s of ae)if(ae.delete(s),delete vt[s],--t<=0)break}return e};var Ne=class{#e={queue:[],name:""};#t=new Map;#i=new Set;#s;constructor(e=!1){this.#s=e}reserve(e,t){return new Promise((s,n)=>{let r=()=>{t().then(()=>{this.#a(r),s()},o=>{this.#a(r),n(o)})};this.#r(e,r)})}#r(e,t){let s=this.#e,n=new Set,r=new Set;for(let o of this.#s?["win32 parallelization disabled"]:e){let a=this.#s?o:se(ie(ki(o))),c=s;for(let h of a==="."?[]:a.split("/")){r.add(c);let l=c.kids??=new Map,d=l.get(h);d||l.set(h,d={queue:[],name:h,up:c}),c=d}n.add(c)}for(let o of n)r.delete(o);this.#t.set(t,{dirs:r,paths:n});for(let o of n)o.queue.push(t);for(let{queue:o}of r){let a=o[o.length-1];a instanceof Set?a.add(t):o.push(new Set([t]))}this.#n(t)}#n(e){let{paths:t,dirs:s}=this.#t.get(e);for(let n of t)if(n.queue[0]!==e)return;for(let{queue:n}of s){let r=n[0];if(!(r instanceof Set)||!r.has(e))return}this.#i.add(e),e()}#a(e){let{paths:t,dirs:s}=this.#t.get(e),n=new Set;for(let{queue:r}of t){r.shift();let o=r[0];if(typeof o=="function")n.add(o);else if(o)for(let a of o)n.add(a)}for(let{queue:r}of s){let o=r[0];o.size>1?o.delete(e):(r.shift(),r.length&&n.add(r[0]))}for(let r of t)for(;r.up&&!r.queue.length&&!r.kids?.size;)r.up.kids?.delete(r.name),r=r.up;this.#i.delete(e),this.#t.delete(e);for(let r of n)this.#n(r)}};var Si=(i,e)=>{if(!i)return()=>"w";let{O_CREAT:t,O_TRUNC:s,O_WRONLY:n,O_NOFOLLOW:r,UV_FS_O_FILEMAP:o}=i,a=s|t|n;if(!e){let h=typeof r=="number"?r|a:"w";return()=>h}if(!o)return()=>"w";let c=o|a;return h=>h<524288?c:"w"};var Os=1024,bi=32768,Fs=16,Je=new Set(["File","OldFile","ContiguousFile"]),ce=new Set(["Directory","GNUDumpDir"]),Ps=new Set(["Link","SymbolicLink"]),vi=(i,e,t)=>i!==void 0?i:e!==void 0&&e===e>>>0?e:t,ze=class{opt;cwd;win32;strip;maxDepth;preservePaths;unlink;keep;newer;noMtime;chmod;uid;gid;preserveOwner;forceChown;processUid;processGid;processUmask;umask;dmode;fmode;writeFlag;resolve;dirname;fatal;constructor(e){let t=this.opt=k(e),s=this.win32=t.platform==="win32";if(this.resolve=s?Ge:C,this.dirname=s?Vt:D,typeof t.cwd!="string")throw new TypeError("cwd is required");let n=s?t.cwd.replaceAll("\\","/"):t.cwd;if(!(s?be:fe)(n))throw new TypeError("cwd must be an absolute path");if(this.cwd=this.resolve(n,""),typeof t.uid=="number"||typeof t.gid=="number"){if(typeof t.uid!="number"||typeof t.gid!="number")throw new TypeError("cannot set owner without number uid and gid");if(t.uid!==t.uid>>>0||t.gid!==t.gid>>>0)throw new TypeError("uid and gid must be unsigned 32-bit integers");if(t.preserveOwner)throw new TypeError("cannot preserve owner in archive and also set owner explicitly");this.uid=t.uid,this.gid=t.gid}this.processUid=t.processUid,this.processGid=t.processGid,this.preserveOwner=t.preserveOwner===void 0&&typeof t.uid!="number"?t.processUid===0:!!t.preserveOwner,this.forceChown=t.forceChown===!0,this.maxDepth=typeof t.maxDepth=="number"?t.maxDepth:Os,this.strip=Number(t.strip)||0,this.preservePaths=!!t.preservePaths,this.unlink=!!t.unlink,this.keep=!!t.keep,this.newer=!!t.newer,this.noMtime=!!t.noMtime,this.chmod=!!t.chmod,this.processUmask=this.chmod?typeof t.processUmask=="number"?t.processUmask:18:0,this.umask=typeof t.umask=="number"?t.umask:this.processUmask,this.dmode=t.dmode||511&~this.umask,this.fmode=t.fmode||438&~this.umask,this.writeFlag=Si(t.fs.constants,s)}warn(e,t,s={}){(e==="TAR_BAD_ARCHIVE"||e==="TAR_ABORT")&&(s.recoverable=!1),s.cwd=this.cwd,x(this.opt,e,t,s)}readerOptions(){return k(this.opt,{strict:!1,onwarn:(e,t,s)=>this.warn(e,t,s)})}entryError(e,t){if(this.fatal?.error===e||e?.name==="CwdError")throw e;this.warn("TAR_ENTRY_ERROR",e,{entry:t})}fail(e){return this.fatal??={error:e},e}#e(e,t){let s=e[t];if(!s||this.preservePaths)return!0;let[n,r]=We(s),o=r.replaceAll("\\","/").split("/");if(o.includes("..")){if(t==="path"||e.type==="Link")return this.warn("TAR_ENTRY_ERROR",`${t} contains '..'`,{entry:e,[t]:s}),!1;let a=o.findIndex(l=>l!==".."&&l!=="."&&l!=="");if(a!==-1&&o.includes("..",a))return this.warn("TAR_ENTRY_ERROR",`${t} contains '..' after a path portion`,{entry:e,[t]:s}),!1;let c=D(de(e.path)),h=de(ie(c,o.join("/")));if(h.startsWith("../")||h==="..")return this.warn("TAR_ENTRY_ERROR",`${t} escapes extraction directory`,{entry:e,[t]:s}),!1}return n&&(e[t]=r,this.warn("TAR_ENTRY_INFO",`stripping ${n} from absolute ${t}`,{entry:e,[t]:s})),!0}check(e){let t=e.path,s=t.split("/");if(this.strip){if(s.length<this.strip)return!1;if(e.type==="Link"){let c=String(e.linkpath).split("/");if(c.length<this.strip)return!1;e.linkpath=c.slice(this.strip).join("/")}if(s.splice(0,this.strip),s.every(c=>c===""))return!1;e.path=s.join("/")}let{maxDepth:n}=this;if(isFinite(n)&&s.length>n)return this.warn("TAR_ENTRY_ERROR","path excessively deep",{entry:e,path:t,depth:s.length,maxDepth:n}),!1;let{linkpath:r}=e;if(r&&isFinite(n)&&r.split("/").length>n)return this.warn("TAR_ENTRY_ERROR","linkpath excessively deep",{entry:e,path:t,linkpath:r,maxDepth:n}),!1;for(let c of["path","linkpath"]){let{length:h}=e[c]??"";if(h>bi)return this.warn("TAR_ENTRY_ERROR",`${c} excessively long`,{entry:e,path:t,length:h,maxLength:bi}),!1}if(!this.#e(e,"path")||!this.#e(e,"linkpath"))return!1;let{cwd:o}=this,a=this.resolve(o,e.path);if(!this.preservePaths&&a!==o&&!a.startsWith(o.endsWith("/")?o:o+"/"))return this.warn("TAR_ENTRY_ERROR","path escaped extraction target",{entry:e,path:e.path,resolvedPath:a,cwd:o}),!1;if(a===o&&!ce.has(e.type))return!1;if(this.win32){let c=G(a);a=c+ut(a.slice(c.length));let h=G(e.path);e.path=h+ut(e.path.slice(h.length))}if(e.absolute=a,typeof e.mode=="number"&&(e.mode&=511),ce.has(e.type))e.mode&&(e.mode|=448);else if(!Je.has(e.type)&&!Ps.has(e.type))return e.unsupported=!0,this.warn("TAR_ENTRY_UNSUPPORTED",`unsupported entry type: ${e.type}`,{entry:e}),!1;return!0}reservedPaths(e){let{path:t,linkpath:s}=e,{cwd:n}=this,r=this.resolve(n,t);return s?[r,this.resolve(e.type==="SymbolicLink"?this.dirname(r):n,s)]:[r]}mkdirOptions(e){return{uid:this.uid,gid:this.gid,processUid:this.processUid,processGid:this.processGid,umask:this.processUmask,preserve:this.preservePaths,unlink:this.unlink,cwd:this.cwd,mode:e}}owner(e){let t=this.forceChown||this.preserveOwner&&(typeof e.uid=="number"&&e.uid!==this.processUid||typeof e.gid=="number"&&e.gid!==this.processGid)||typeof this.uid=="number"&&this.uid!==this.processUid||typeof this.gid=="number"&&this.gid!==this.processGid,s=vi(this.uid,e.uid,this.processUid),n=vi(this.gid,e.gid,this.processGid);return t&&typeof s=="number"&&typeof n=="number"?{uid:s,gid:n}:void 0}times(e){return e.mtime&&!this.noMtime?{atime:e.atime||new Date,mtime:e.mtime}:void 0}skip(e,t){return this.keep||this.newer&&t.mtime>(e.mtime??t.mtime)}isReusable(e,t){return e.type==="File"&&!this.unlink&&t.isFile()&&t.nlink<=1&&!this.win32}linkParts(e,t){let s=String(e.linkpath);return e.type==="Link"?s.split("/"):M(this.cwd,this.resolve(this.dirname(t),s)).split("/")}parentParts(e){let{cwd:t}=this,s=e===t?t:this.dirname(e);return s===t?[]:M(t,s).split("/")}symlinkError(e,t){return new W(e,this.resolve(this.cwd,t.join("/")))}},Ei=i=>i+".DELETE."+Array.from(crypto.getRandomValues(new Uint8Array(16)),e=>e.toString(16).padStart(2,"0")).join(""),Oe=class extends ze{#e;#t;#i;#s=0;#r;#n=!1;#a;constructor(e){super(e),this.#e=this.opt.fs,this.#t=new Ne(this.win32),this.#i=q("jobs",this.opt.jobs,Fs)}async extract(e){let t=new S(e,this.readerOptions()),{onEntry:s}=this.opt,n=!!this.opt.transform;try{for(;!this.fatal;){let r=t.poll();if(r===null)break;if(r===void 0){await t.fill();continue}if(s&&await s(r),r.bodyUsed||!this.check(r))continue;let o=[],a=!n;if(a&&Je.has(r.type))for(;;){let h=t.readBody(r);if(h===null)break;if(h===void 0){a=!1;break}o.push(h)}let c=this.#c(r,o,a?void 0:t);for(a||await c;this.#s>=this.#i;)await this.#o()}}catch(r){this.fail(r)}for(await t.return().catch(r=>this.fail(r));this.#s>0;)await this.#o();if(this.fatal){let{error:r}=this.fatal;throw r&&typeof r=="object"&&"tarCode"in r&&Object.assign(r,{cwd:this.cwd}),r}}#o(){return new Promise(e=>{this.#r=e})}#c(e,t,s){return this.#s++,this.#t.reserve(this.reservedPaths(e),async()=>{try{this.fatal||await this.#y(e,t,s)}catch(n){try{this.entryError(n,e)}catch(r){this.fail(r)}}this.#s--,this.#r?.()})}#l(e,t){return yi(this.#e,e,this.mkdirOptions(t))}#d(){return this.#a??=this.#l(this.cwd,this.dmode).then(()=>{this.#n=!0},e=>{throw this.#a=void 0,e})}async#y(e,t,s){let n=this.#e,r=e.absolute,{cwd:o}=this;if(this.#n||await this.#d(),r!==o){let c=this.dirname(r);c!==o&&await this.#l(c,this.dmode)}let a=await n.lstat(r).catch(()=>{});if(!(a&&this.skip(e,a))){if(a&&!this.isReusable(e,a)&&(a.isDirectory()&&ce.has(e.type)?this.chmod&&e.mode&&(a.mode&4095)!==e.mode&&await n.chmod(r,e.mode):r!==o&&(a.isDirectory()?await n.rmdir(r):await this.#x(r))),Je.has(e.type))return this.#u(e,r,t,s);if(ce.has(e.type))await this.#p(e,r);else{await this.#f(this.linkParts(e,r));let c=String(e.linkpath);e.type==="Link"?await n.link(this.resolve(o,c),r):await n.symlink(c,r)}await this.#f(this.parentParts(r))}}async#x(e){let t=this.#e;if(!this.win32)return t.unlink(e);let s=Ei(e);await t.rename(e,s),await t.unlink(s)}async#f(e){if(this.preservePaths)return;let t=this.cwd;for(let s of e){t=this.resolve(t,s);let n=await this.#e.lstat(t).catch(()=>{});if(!n)return;if(n.isSymbolicLink())throw this.symlinkError(t,e)}}async#p(e,t){let s=this.#e;await this.#l(t,e.mode??this.dmode);let n=this.times(e);n&&await s.lutimes(t,n.atime,n.mtime).catch(()=>{});let r=this.owner(e);r&&await s.lchown(t,r.uid,r.gid).catch(()=>{})}async#u(e,t,s,n){let r=this.#e,o=await r.open(t,this.writeFlag(e.size),e.mode??this.fmode);try{if(await this.#f(this.parentParts(t)),n)await this.#w(e,s,n,o);else for(let h of s)await o.write(h);let a=this.times(e);if(a){let{atime:h,mtime:l}=a;await o.utimes(h,l).catch(async d=>{await r.utimes(t,h,l).catch(()=>{throw d})})}let c=this.owner(e);if(c){let{uid:h,gid:l}=c;await o.chown(h,l).catch(async d=>{await r.chown(t,h,l).catch(()=>{throw d})})}}catch(a){throw await o.close().catch(()=>{}),a}await o.close()}async#w(e,t,s,n){let r=0,o=async()=>{if(r<t.length)return t[r++];try{for(;;){let f=s.readBody(e);if(f!==void 0)return f;await s.fill()}}catch(f){throw this.fail(f)}},a=this.opt.transform?.(e);if(!a){let f,w;try{for(let m;(m=await o())&&(await f,!w);)f=n.write(m).then(()=>{},u=>{w={error:u}})}finally{await f}if(w)throw w.error;return}let c=a.writable.getWriter(),h=a.readable.getReader(),l,d=async f=>{l??={error:f},await h.cancel(f).catch(()=>{}),await c.abort(f).catch(()=>{})},p=(async()=>{try{for(let f;f=await o();)await c.write(f);await c.close()}catch(f){await d(f)}})();try{for(;;){let{done:f,value:w}=await h.read();if(f)break;await n.write(w)}}catch(f){await d(f)}if(await p,l)throw l.error}},Fe=class extends ze{#e;#t=!1;constructor(e){super(e),this.#e=this.opt.fs}extract(e){let t=new b(e,this.readerOptions()),{onEntry:s}=this.opt;try{for(let n of t)if(s?.(n),!n.bodyUsed&&this.check(n))try{this.#s(n,t)}catch(r){this.entryError(r,n)}}catch(n){throw n&&typeof n=="object"&&"tarCode"in n&&Object.assign(n,{cwd:this.cwd}),n}}#i(e,t){gi(this.#e,e,this.mkdirOptions(t))}#s(e,t){let s=this.#e,n=e.absolute,{cwd:r}=this;if(this.#t||(this.#i(r,this.dmode),this.#t=!0),n!==r){let a=this.dirname(n);a!==r&&this.#i(a,this.dmode)}let o;try{o=s.lstatSync(n)}catch{}if(!(o&&this.skip(e,o))){if(o&&!this.isReusable(e,o)&&(o.isDirectory()&&ce.has(e.type)?this.chmod&&e.mode&&(o.mode&4095)!==e.mode&&s.chmodSync(n,e.mode):n!==r&&(o.isDirectory()?s.rmdirSync(n):this.#r(n))),Je.has(e.type))return this.#o(e,n,t);if(ce.has(e.type))this.#a(e,n);else{this.#n(this.linkParts(e,n));let a=String(e.linkpath);e.type==="Link"?s.linkSync(this.resolve(r,a),n):s.symlinkSync(a,n)}this.#n(this.parentParts(n))}}#r(e){let t=this.#e;if(!this.win32)return t.unlinkSync(e);let s=Ei(e);t.renameSync(e,s),t.unlinkSync(s)}#n(e){if(this.preservePaths)return;let t=this.cwd;for(let s of e){t=this.resolve(t,s);let n;try{n=this.#e.lstatSync(t)}catch{return}if(n.isSymbolicLink())throw this.symlinkError(t,e)}}#a(e,t){let s=this.#e;this.#i(t,e.mode??this.dmode);let n=this.times(e);if(n)try{s.lutimesSync(t,n.atime,n.mtime)}catch{}let r=this.owner(e);if(r)try{s.lchownSync(t,r.uid,r.gid)}catch{}}#o(e,t,s){let n=this.#e,r=n.openSync(t,this.writeFlag(e.size),e.mode??this.fmode);try{this.#n(this.parentParts(t));let o=this.opt.transform?.(e);for(;;){let h;try{h=s.readBody(e)}catch(l){throw this.fail(l)}if(!h)break;n.writeSync(r,o?o(h):h)}let a=this.times(e);if(a){let{atime:h,mtime:l}=a;try{n.futimesSync(r,h,l)}catch(d){try{n.utimesSync(t,h,l)}catch{throw d}}}let c=this.owner(e);if(c){let{uid:h,gid:l}=c;try{n.fchownSync(r,h,l)}catch(d){try{n.chownSync(t,h,l)}catch{throw d}}}}catch(o){try{n.closeSync(r)}catch{}throw o}n.closeSync(r)}};var Ri=()=>new TypeError("extract needs input or file"),Qe=async(i,e)=>{let t=y(i),s=t.input??(t.file?H(t.fs,t.file,t.maxReadSize):void 0);if(!s)throw Ri();let[n,r]=e?.length?J(e,t.filter):[];n&&(t.filter=n),await new Oe(t).extract(s),r?.(t)},Ai=(i,e)=>{let t=y(i),s=t.input??(t.file?$(t.fs,t.file,t.maxReadSize):void 0);if(!s)throw Ri();let[n,r]=e?.length?J(e,t.filter):[];n&&(t.filter=n),new Fe(t).extract(s),r?.(t)};var Ti=(/* unused pure expression or super */ null && (64*1024)),Ni=(/* unused pure expression or super */ null && ({})),Us=()=>{},et=()=>new Error("cannot append to compressed archives"),zi=(i,e)=>{let{file:t}=i;if(!t)throw new TypeError("file is required");if(i.gzip||i.brotli||i.zstd||t.endsWith(".br")||t.endsWith(".tbr"))throw new TypeError(et().message);if(!e?.length)throw new TypeError("no paths specified to add/replace")},Pe=class{buf=new Uint8Array(Ti);pos=0;#e;#t;#i;#s;constructor(e,t=[],s){this.#e=e,this.#i=[...t,T],this.#s=s,this.#t=new B({filter:()=>!1,onwarn:()=>{throw Ni}})}get position(){return this.#t.position}get want(){return Math.min(Ti,this.#e-this.pos)}push(e){let t=this.buf.subarray(0,e);if(this.pos===0&&this.#i.some(r=>r.detect(t)))throw et();let s=this.#t;this.pos+=e;let n=0;s.push(t);try{for(let r;r=s.next();){if(r.type!=="entry")return!1;let{entry:o}=r;if(n=s.offset+512*Math.ceil(o.size/512),n>this.#e)return!1;o.mtime&&this.#s?.set(o.path,o.mtime)}this.pos<n&&(s.skipBody(),this.pos=n)}catch(r){if(r!==Ni)throw r;return!1}return e>0&&this.pos<this.#e}},he=async(i,e)=>{let t=y(i);zi(t,e);let{fs:s,file:n}=t,r=Ve(t,e);if(r.codec)throw new TypeError(et().message);let o=await s.open(n,"r+").catch(c=>{if(c?.code!=="ENOENT")throw c;return s.open(n,"w+",t.mode||438)}),a=!1;try{let{size:c}=await o.stat(),h=new Pe(c,t.codecs,t.mtimeCache);for(;h.push((await o.read(h.buf,0,h.want,h.pos)).bytesRead););await xt(o,r,h.position),a=!0}finally{let c=o.close();await(a?c:c.catch(Us))}},tt=(i,e)=>{let t=y(i);zi(t,e);let{fs:s,file:n}=t,r=St(t,e);if(r.codec)throw new TypeError(et().message);let o;try{o=s.openSync(n,"r+")}catch(a){if(a?.code!=="ENOENT")throw a;o=s.openSync(n,"w+",t.mode||438)}try{let{size:a}=s.fstatSync(o),c=new Pe(a,t.codecs,t.mtimeCache);for(;c.push(s.readSync(o,c.buf,0,c.want,c.pos)););kt(s,o,r,c.position)}catch(a){try{s.closeSync(o)}catch{}throw a}s.closeSync(o)};var Ls=(i,e)=>{let t=e.getTime(),s=i.getTime();return(t%1e3===0?Math.floor(s/1e3)*1e3:s)>t},Cs=(i,e)=>{let t=Ke(e);return i.get(e)??i.get(t)??(t.charAt(0)==="/"?void 0:i.get("./"+t))},Oi=i=>{let{filter:e}=i,t=i.mtimeCache??new Map;return{...i,mtimeCache:t,filter:(s,n)=>{if(e&&!e(s,n))return!1;if("isDirectory"in n&&n.isDirectory())return!0;let r=Cs(t,s);return!r||!n.mtime||Ls(n.mtime,r)}}},it=(i,e)=>he(Oi(i),e),Fi=(i,e)=>tt(Oi(i),e);var st=64*1024,nt=(i,e=!1,t)=>{let s,n,r=!1,o=!1,a,c,h=e?new Uint8Array(st):void 0,l=0,d=m=>new Promise(u=>{a=u,i.write(m,()=>u())}),p=async m=>{l&&await d(m.subarray(0,l)),l=0},f=()=>{o=!0,a?.(),c?.()},w=()=>{f(),i.destroy()};return i.pause(),i.on("data",m=>{t?.(m),t=void 0,r=!1,i.pause(),s.enqueue(m)}),i.on("end",()=>{o||s.close()}),i.on("error",m=>{s.error(m),n.error(m),f()}),i.on("close",f),{readable:new ReadableStream({start:m=>{s=m},pull:()=>{r=!0,c?.(),i.resume()},cancel:m=>{n.error(m),w()}},{highWaterMark:0}),writable:new WritableStream({start:m=>{n=m;let{signal:u}=m;u.addEventListener("abort",()=>{s.error(u.reason),w()})},write:async m=>{h?(l+m.length>st&&await p(h),m.length>st?await d(m):(h.set(m,l),l+=m.length)):await d(m),!r&&!o&&await new Promise(u=>c=u)},close:async()=>{h&&await p(h),await new Promise(m=>{a=m,i.end()})}})}},Is=i=>i>=external_node_buffer_.constants.MAX_LENGTH?{}:{maxOutputLength:Math.max(1,Math.floor(i))},Et=(i,e,t,s,n)=>({...i,decompress:()=>nt(t({chunkSize:st})),compress:r=>nt(e(r),!0),decompressSync:(r,{maxOutputLength:o})=>{try{return n(r,Is(o))}catch(a){throw a?.code!=="ERR_BUFFER_TOO_LARGE"?a:new Error(`max decompression ratio exceeded: the output is larger than ${o} bytes`)}},compressSync:s}),Pi=i=>{i[9]=255},Rt=(i=external_node_zlib_)=>{let{createBrotliCompress:e,createBrotliDecompress:t,brotliCompressSync:s,brotliDecompressSync:n,createZstdCompress:r,createZstdDecompress:o,zstdCompressSync:a,zstdDecompressSync:c}=i,l=[{...Et({name:"gzip",headLength:2,detect:d=>d[0]===31&&d[1]===139},i.createGzip,i.createGunzip,i.gzipSync,i.gunzipSync),compress:({portable:d,...p}={})=>nt(i.createGzip(p),!0,d?Pi:void 0),compressSync:(d,{portable:p,...f}={})=>{let w=i.gzipSync(d,f);return p&&Pi(w),w}}];return e&&t&&s&&n&&l.push(Et({name:"brotli",headLength:0,detect:()=>!1,extensions:[".tar.br",".tbr"]},e,t,s,n)),r&&o&&a&&c&&l.push(Et({name:"zstd",headLength:4,detect:d=>d[0]===40&&d[1]===181&&d[2]===47&&d[3]===253},r,o,a,c)),l};var Q=promises_,ee=(/* unused pure expression or super */ null && (Bs)),Gs=process.platform==="win32"?"win32":"posix",Ws=Rt(),g=(i,e,t)=>{let s=y(i);return s.fs??=e,s.platform??=Gs,s.codecs=[...s.codecs??[],...Ws],t&&(s.cwd=(0,external_node_path_.resolve)(s.cwd??""),s.processUid??=process.getuid?.(),s.processGid??=process.getgid?.(),s.processUname??=process.env.USER,s.chmod&&(s.processUmask??=process.umask())),s},Lo=(i,e={})=>pt(i,g(e,Q,!1)),Co=(i,e={})=>Wt(i,g(e,ee,!1)),Do=(i,e)=>Ze(g(i,Q,!1),e),Mo=(i,e)=>li(g(i,ee,!1),e),_o=(i,e)=>Qe(g(i,Q,!0),e),Io=(i,e)=>Ai(g(i,ee,!0),e);function Bo(i,e){return re(g(i,Q,!0),e)}function Ho(i,e){return Xe(g(i,ee,!0),e)}var $o=(i,e)=>he(g(i,Q,!0),e),Go=(i,e)=>tt(g(i,ee,!0),e),Wo=(i,e)=>it(g(i,Q,!0),e),jo=(i,e)=>Fi(g(i,ee,!0),e),Yo=(i,e)=>bt(g(i,Q,!1),e),qo=(i,e)=>fi(g(i,ee,!1),e);
+/* unused harmony import specifier */ var $s;
+var Ci=Object.defineProperty;var Li=(i,e)=>{for(var t in e)Ci(i,t,{get:e[t],enumerable:!0})};var E=i=>ArrayBuffer.isView(i)&&i[Symbol.toStringTag]==="Uint8Array",rt=i=>Object.prototype.toString.call(i)==="[object ArrayBuffer]",P=i=>typeof i?.size=="number"&&typeof i.stream=="function",Fe=i=>typeof i?.getReader=="function",Di=new TextDecoder("utf-8",{ignoreBOM:!0}),Mi=new TextEncoder,U=i=>{let e=i.length;for(let t=0;t<i.length;t++){let s=i.charCodeAt(t);s<128||(s<2048?e+=1:s>=55296&&s<=56319&&(i.charCodeAt(t+1)&64512)===56320?(e+=2,t++):e+=2)}return e},N=(i,e=0,t=i.length)=>{let s="";for(let n=e;n<t;n++){let r=i[n];if(r>=128)return Di.decode(i.subarray(e,t));s+=String.fromCharCode(r)}return s},Pe=(i,e,t,s)=>{let{written:n}=Mi.encodeInto(i,e.subarray(t,t+s));e.fill(0,t+n,t+s)},ot=(i,e,t)=>{for(let s=0;s<i.length;s++)e[t+s]=i.charCodeAt(s)};var At=(i,e)=>{if(Number.isSafeInteger(i))i<0?Ii(i,e):_i(i,e);else throw Error("cannot encode number outside of javascript safe integer range");return e},_i=(i,e)=>{e[0]=128;for(var t=e.length;t>1;t--)e[t-1]=i&255,i=Math.floor(i/256)},Ii=(i,e)=>{e[0]=255;var t=!1;i=i*-1;for(var s=e.length;s>1;s--){var n=i&255;i=Math.floor(i/256),t?e[s-1]=Nt(n):n===0?e[s-1]=0:(t=!0,e[s-1]=zt(n))}},Tt=i=>{let e=i[0],t=e===128?Hi(i.subarray(1,i.length)):e===255?Bi(i):null;if(t===null)throw Error("invalid base256 encoding");if(!Number.isSafeInteger(t))throw Error("parsed number outside of javascript safe integer range");return t},Bi=i=>{for(var e=i.length,t=0,s=!1,n=e-1;n>-1;n--){var r=Number(i[n]),o;s?o=Nt(r):r===0?o=r:(s=!0,o=zt(r)),o!==0&&(t-=o*Math.pow(256,e-n-1))}return t},Hi=i=>{for(var e=i.length,t=0,s=e-1;s>-1;s--){var n=Number(i[s]);n!==0&&(t+=n*Math.pow(256,e-s-1))}return t},Nt=i=>(255^i)&255,zt=i=>(255^i)+1&255;var W=i=>{let e=i.charCodeAt(0)===47,t=[];for(let r of i.split("/"))r===""||r==="."||(r!==".."?t.push(r):t.length&&t[t.length-1]!==".."?t.pop():e||t.push(r));let s=t.length&&i.charCodeAt(i.length-1)===47,n=t.join("/")+(s?"/":"");return e?"/"+n:n||(i.endsWith("/")?"./":".")},Ue=(...i)=>W(i.filter(e=>e).join("/")),L=i=>{let e=i.length;for(;e>1&&i.charCodeAt(e-1)===47;)e--;let t=i.lastIndexOf("/",e-1);return t===-1?".":t===0?"/":t===1&&i.charCodeAt(0)===47?"//":i.slice(0,t)},Ce=i=>{let e=i.length;for(;e>0&&i.charCodeAt(e-1)===47;)e--;return i.slice(i.lastIndexOf("/",e-1)+1,e)},de=i=>i.charCodeAt(0)===47,C=(...i)=>{let e="";for(let s=i.length-1;s>=0&&!de(e);s--){let n=i[s];n&&(e=e?n+"/"+e:n)}let t=W(e);return t.length>1&&t.endsWith("/")?t.slice(0,-1):t},D=(i,e)=>{let t=C(i).split("/"),s=C(e).split("/");t[t.length-1]||t.pop(),s[s.length-1]||s.pop();let n=0;for(;n<t.length&&n<s.length&&t[n]===s[n];)n++;return[...Array.from({length:t.length-n},()=>".."),...s.slice(n)].join("/")};var at={};Li(at,{code:()=>Le,isCode:()=>pe,isName:()=>Gi,name:()=>fe,normalFsTypes:()=>Wi});var pe=i=>fe.has(i),Gi=i=>Le.has(i),Wi=new Set(["0","","1","2","3","4","5","6","7","D"]),fe=new Map([["0","File"],["","OldFile"],["1","Link"],["2","SymbolicLink"],["3","CharacterDevice"],["4","BlockDevice"],["5","Directory"],["6","FIFO"],["7","ContiguousFile"],["g","GlobalExtendedHeader"],["x","ExtendedHeader"],["A","SolarisACL"],["D","GNUDumpDir"],["I","Inode"],["K","NextFileHasLongLinkpath"],["L","NextFileHasLongPath"],["M","ContinuationFile"],["N","OldGnuLongPath"],["S","SparseFile"],["V","TapeVolumeHeader"],["X","OldExtendedHeader"]]),Le=new Map(Array.from(fe).map(i=>[i[1],i[0]]));var ji=i=>i===void 0||i<0?void 0:i,R=class{cksumValid=!1;needPax=!1;nullBlock=!1;block;path;mode;uid;gid;size;cksum;#e="Unsupported";linkpath;uname;gname;devmaj=0;devmin=0;atime;ctime;mtime;charset;comment;sparse;constructor(e,t=0,s,n){E(e)?this.decode(e,t||0,s,n):e&&this.#t(e)}decode(e,t,s,n){if(t||(t=0),!e||!(e.length>=t+512))throw new Error("need 512 bytes for header");let r=M(e,t+156,1),o=/^[xgXLK]$/.test(r),a=o?void 0:s,c=o?void 0:n;if(this.path=a?.path??M(e,t,100),this.mode=a?.mode??c?.mode??Y(e,t+100,8),this.uid=a?.uid??c?.uid??Y(e,t+108,8),this.gid=a?.gid??c?.gid??Y(e,t+116,8),this.size=ji(a?.size??Xi(e,t+124)),this.mtime=a?.mtime??c?.mtime??ct(e,t+136,12),this.cksum=Ki(e,t+148),c&&this.#t(c,!0),a&&this.#t(a),pe(r)&&(this.#e=r||"0"),this.#e==="5"&&(this.size=0),this.#e==="0"&&this.path.slice(-1)==="/"&&(this.#e="5"),this.linkpath=M(e,t+157,100),N(e,t+257,t+263)==="ustar\0")if(this.uname=a?.uname??c?.uname??M(e,t+265,32),this.gname=a?.gname??c?.gname??M(e,t+297,32),this.devmaj=a?.devmaj??c?.devmaj??Y(e,t+329,8)??0,this.devmin=a?.devmin??c?.devmin??Y(e,t+337,8)??0,e[t+475]!==0){let d=M(e,t+345,155);d&&(this.path=d+"/"+this.path)}else{let d=M(e,t+345,130);d&&(this.path=d+"/"+this.path),this.atime=s?.atime??n?.atime??ct(e,t+476,12),this.ctime=s?.ctime??n?.ctime??ct(e,t+488,12)}let h=256,l=0;for(let d=t;d<t+148;d++)h+=e[d],l+=e[d]>>7;for(let d=t+156;d<t+512;d++)h+=e[d],l+=e[d]>>7;this.cksumValid=h===this.cksum||h-256*l===this.cksum,this.cksum===void 0&&h===256&&(this.nullBlock=!0)}#t(e,t=!1){Object.assign(this,Object.fromEntries(Object.entries(e).filter(([s,n])=>!(n==null||s==="size"&&(t||Number(n)<0)||s==="path"&&t||s==="linkpath"&&t||s==="global"))))}encode(e,t=0){if(e||(e=this.block=new Uint8Array(512)),this.#e==="Unsupported"&&(this.#e="0"),!(e.length>=t+512))throw new Error("need 512 bytes for header");let s=this.ctime||this.atime?130:155,n=Yi(this.path||"",s),r=n[0],o=n[1];this.needPax=!!n[2],this.needPax=j(e,t,100,r)||this.needPax,this.needPax=_(e,t+100,8,this.mode)||this.needPax,this.needPax=_(e,t+108,8,this.uid)||this.needPax,this.needPax=_(e,t+116,8,this.gid)||this.needPax,this.needPax=_(e,t+124,12,this.size)||this.needPax,this.needPax=ht(e,t+136,12,this.mtime)||this.needPax,e[t+156]=Number(this.#e.codePointAt(0)),this.needPax=j(e,t+157,100,this.linkpath)||this.needPax,ot("ustar\x0000",e,t+257),this.needPax=j(e,t+265,32,this.uname)||this.needPax,this.needPax=j(e,t+297,32,this.gname)||this.needPax,this.needPax=_(e,t+329,8,this.devmaj)||this.needPax,this.needPax=_(e,t+337,8,this.devmin)||this.needPax,this.needPax=j(e,t+345,s,o)||this.needPax,e[t+475]!==0?this.needPax=j(e,t+345,155,o)||this.needPax:(this.needPax=j(e,t+345,130,o)||this.needPax,this.needPax=ht(e,t+476,12,this.atime)||this.needPax,this.needPax=ht(e,t+488,12,this.ctime)||this.needPax);let a=256;for(let c=t;c<t+148;c++)a+=e[c];for(let c=t+156;c<t+512;c++)a+=e[c];return this.cksum=a,_(e,t+148,8,this.cksum),this.cksumValid=!0,this.needPax}get type(){return this.#e==="Unsupported"?this.#e:fe.get(this.#e)}get typeKey(){return this.#e}set type(e){let t=String(Le.get(e));if(pe(t)||t==="Unsupported")this.#e=t;else if(pe(e))this.#e=e;else throw new TypeError("invalid entry type: "+e)}},Yi=(i,e)=>{if(U(i)<100)return[i,"",!1];let s=i.charAt(0)==="/"?"/":".",n=L(i),r=Ce(i),o=!0;do{if(n.length<=e&&U(n)<=e){if(!o){let a=n.length,c=i.length;for(;i.charCodeAt(a)===47;)a++;for(;c>a&&i.charCodeAt(c-1)===47;)c--;r=W(i.slice(a,c))}return U(r)<=100?[r,n,!1]:[r.slice(0,99),n,!0]}n=L(n),o=!1}while(n!==s);return[i.slice(0,99),"",!0]},M=(i,e,t)=>{let s=e,n=Math.min(e+t,i.length);for(;s<n&&i[s]!==0;)s++;return N(i,e,s)},ct=(i,e,t)=>qi(Y(i,e,t)),qi=i=>i===void 0?void 0:new Date(i*1e3),Y=(i,e,t)=>Number(i[e])&128?Vi(i.subarray(e,e+t)):Ji(i,e,t),Vi=i=>{try{return Tt(i)}catch{return}},Xi=(i,e)=>{if(Number(i[e])&128)return Y(i,e,12);let t=Math.min(e+12,i.length),s=e;for(;s<t&&i[s]===32;)s++;let n=0,r=0;for(;s<t&&(r=i[s]-48)>=0&&r<8;)n=n*8+r,s++;for(;s<t&&i[s]===32;)s++;for(;s<t;)if(i[s++]!==0)return;return n},Ki=(i,e)=>{let t=Math.min(e+8,i.length),s=e;for(;s<t&&Ot(i[s]);)s++;let n=s,r=0,o=0;for(;s<t&&(o=i[s]-48)>=0&&o<8;)r=r*8+o,s++;if(s!==n)return s===t||i[s]===0||Ot(i[s])?r:void 0},Ot=i=>i===32||i>=9&&i<=13,Zi=i=>isNaN(i)?void 0:i,Ji=(i,e,t)=>{let s=Number(i[e])-48;if(!(s>=0&&s<8))return Zi(parseInt(M(i,e,t).trim(),8));let n=Math.min(e+t,i.length),r=0,o=e;for(;o<n&&(s=i[o]-48)>=0&&s<8;)r=r*8+s,o++;return r},Qi={12:8589934591,8:2097151},_=(i,e,t,s)=>s===void 0?!1:s>Qi[t]||s<0?(At(s,i.subarray(e,e+t)),!0):(es(i,e,t,s),!1),es=(i,e,t,s)=>ot(ts(s,t),i,e),ts=(i,e)=>is(Math.floor(i).toString(8),e),is=(i,e)=>(i.length===e-1?i:"0".repeat(e-i.length-2)+i+" ")+"\0",ht=(i,e,t,s)=>s===void 0?!1:_(i,e,t,Math.floor(s.getTime()/1e3)),j=(i,e,t,s)=>s===void 0?!1:(Pe(s,i,e,t),s.length!==U(s)||s.length>t);var Ft=/^\d+$/,q=class i{atime;mtime;ctime;charset;comment;gid;uid;gname;uname;linkpath;dev;ino;nlink;path;size;mode;sparse;global;constructor(e,t=!1){this.atime=e.atime,this.charset=e.charset,this.comment=e.comment,this.ctime=e.ctime,this.dev=e.dev,this.gid=e.gid,this.global=t,this.gname=e.gname,this.ino=e.ino,this.linkpath=e.linkpath,this.mtime=e.mtime,this.nlink=e.nlink,this.path=e.path,this.size=e.size,this.sparse=e.sparse,this.uid=e.uid,this.uname=e.uname}encode(){let e=this.encodeBody();if(e==="")return new Uint8Array(0);let t=U(e),s=512*Math.ceil(1+t/512),n=new Uint8Array(s);return new R({path:("PaxHeader/"+Ce(this.path??"")).slice(0,99),mode:this.mode||420,uid:this.uid,gid:this.gid,size:t,mtime:this.mtime,type:this.global?"GlobalExtendedHeader":"ExtendedHeader",linkpath:"",uname:this.uname||"",gname:this.gname||"",devmaj:0,devmin:0,atime:this.atime,ctime:this.ctime}).encode(n),Pe(e,n,512,t),n}encodeBody(){return this.encodeField("path")+this.encodeField("ctime")+this.encodeField("atime")+this.encodeField("dev")+this.encodeField("ino")+this.encodeField("nlink")+this.encodeField("charset")+this.encodeField("comment")+this.encodeField("gid")+this.encodeField("gname")+this.encodeField("linkpath")+this.encodeField("mtime")+this.encodeField("size")+this.encodeField("uid")+this.encodeField("uname")}encodeField(e){if(this[e]===void 0)return"";let t=this[e],s=typeof t=="object"?t.getTime()/1e3:t,n=" "+(e==="dev"||e==="ino"||e==="nlink"?"SCHILY.":"")+e+"="+s+`
+`,r=U(n),o=Math.floor(Math.log(r)/Math.log(10))+1;return r+o>=Math.pow(10,o)&&(o+=1),o+r+n}static parse(e,t,s=!1){return i.parseBytes(new TextEncoder().encode(e),t,s)}static parseBytes(e,t,s=!1){return new i(ss(ns(e),t),s)}},ss=(i,e)=>e?Object.assign({},e,i):i,ns=i=>{let e=Object.create(null),t=0;for(;t<i.length&&i[t]!==0;){let s=t;for(;s<i.length&&i[s]>=48&&i[s]<=57;)s++;let n=t+Number(N(i,t,s));if(s===t||i[s]!==32||i[s+1]===32||i[s+1]===9||n<=s+1||n>i.length||i[n-1]!==10)throw new Error("invalid PAX record");rs(e,N(i,s+1,n-1)),t=n}return e},rs=(i,e)=>{let t=e.split("=");if(t.length===1)throw new Error("invalid PAX record");let s=t.shift();if(!s)return i;let n=s.replace(/^SCHILY\.(dev|ino|nlink)/,"$1");n.startsWith("GNU.sparse.")&&(i.sparse=!0);let r=t.join("="),o=r.indexOf("\0"),a=o===-1?r:r.slice(0,o);switch(n){case"path":case"linkpath":case"type":case"charset":case"comment":case"gname":case"uname":i[n]=a;break;case"ctime":case"atime":case"mtime":let c=new Date(Number(a)*1e3);isNaN(c.getTime())||(i[n]=c);break;case"size":if(!Ft.test(r)||!Number.isSafeInteger(+r))throw new Error("invalid PAX size");i[n]=+r;break;case"gid":case"uid":case"dev":case"ino":case"nlink":case"mode":if(!Ft.test(a.trim()))break;let h=+a;if(!Number.isSafeInteger(h))break;i[n]=h;break}return i};var A={name:"gzip",headLength:2,detect:i=>i[0]===31&&i[1]===139,decompress:()=>new DecompressionStream("gzip"),compress:i=>{let e=new CompressionStream("gzip");if(!i?.portable)return e;let t=0;return{writable:e.writable,readable:e.readable.pipeThrough(new TransformStream({transform:(s,n)=>{t<=9&&t+s.length>9&&(s[9-t]=255),t+=s.length,n.enqueue(s)}}))}}};var Pt={C:"cwd",f:"file",z:"gzip",P:"preservePaths",U:"unlink","strip-components":"strip",stripComponents:"strip","keep-newer":"newer",keepNewer:"newer","keep-newer-files":"newer",keepNewerFiles:"newer",k:"keep","keep-existing":"keep",keepExisting:"keep",m:"noMtime","no-mtime":"noMtime",p:"preserveOwner",L:"follow",h:"follow",onentry:"onEntry",onReadEntry:"onEntry"},y=i=>{let e=Object.assign(Object.create(null),i);for(let[t,s]of Object.entries(Pt))e[t]!==void 0&&(e[s]??=e[t]),delete e[t];return e.noChmod===!1&&(e.chmod??=!0),delete e.noChmod,e};var z=i=>{if(i.length===1)return new Uint8Array(i[0]);let e=0;for(let n of i)e+=n.length;let t=new Uint8Array(e),s=0;for(let n of i)t.set(n,s),s+=n.length;return t};var k=(i,e)=>Object.assign(Object.create(null),i,e),V=(i,e,t)=>{if(e==null||e===0)return t;if(e===1/0||Number.isInteger(e)&&Number(e)>0)return e;throw new TypeError(`${i} must be a positive integer`)};var os=new Set(["File","OldFile","ContiguousFile"]),as=new Set(["File","OldFile","Link","SymbolicLink","CharacterDevice","BlockDevice","Directory","FIFO","ContiguousFile","GNUDumpDir","SparseFile"]),De=i=>i.replaceAll("\\","/"),X=class{header;extended;globalExtended;type;path;mode;uid;gid;uname;gname;size;mtime;atime;ctime;linkpath;devmaj;devmin;dev;ino;nlink;absolute;ignore;invalid=!1;unsupported=!1;constructor(e,t,s,n=!1){if(!e.path)throw new Error("no path provided for tar.ReadEntry");this.header=e,this.extended=t,this.globalExtended=s,this.type=e.sparse&&os.has(e.type)?"SparseFile":e.type,this.ignore=!as.has(this.type),this.path=n?De(e.path):e.path,this.mode=e.mode&&e.mode&4095,this.uid=e.uid,this.gid=e.gid,this.uname=e.uname,this.gname=e.gname,this.size=e.size??0,this.mtime=e.mtime,this.atime=e.atime,this.ctime=e.ctime;let r=this.type==="Link"||this.type==="SymbolicLink";this.linkpath=r&&e.linkpath?n?De(e.linkpath):e.linkpath:void 0,this.devmaj=e.devmaj,this.devmin=e.devmin,s&&this.#e(s),t&&(this.#e(t),t.path!=null&&(this.path=n?De(t.path):t.path),r&&t.linkpath!=null&&(this.linkpath=n?De(t.linkpath):t.linkpath))}#e(e){e.uid!=null&&(this.uid=e.uid),e.gid!=null&&(this.gid=e.gid),e.uname!=null&&(this.uname=e.uname),e.gname!=null&&(this.gname=e.gname),e.mtime!=null&&(this.mtime=e.mtime),e.atime!=null&&(this.atime=e.atime),e.ctime!=null&&(this.ctime=e.ctime),e.dev!=null&&(this.dev=e.dev),e.ino!=null&&(this.ino=e.ino),e.nlink!=null&&(this.nlink=e.nlink)}},Ut=new TextDecoder,Ct=i=>{let e="";for(let t of i)e+=Ut.decode(t,{stream:!0});return e+Ut.decode()},Lt=()=>new TypeError("Body has already been consumed"),ue=class extends X{#e;#t=!1;#i;constructor(e,t,s,n,r){super(e,t,s,n),this.#e=r}get bodyUsed(){return this.#t}get body(){if(this.#i)return this.#i;let e=!1;return this.#i=new ReadableStream({pull:async t=>{e||(this.#s(),e=!0);let[s]=await this.#n(1);s?t.enqueue(s):t.close()}},{highWaterMark:0})}#s(){if(this.#t)throw Lt();this.#t=!0}#r(e,t=1/0){let s=this.#e;for(;s&&e.length<t;){let n=s.readBody(this);if(n===null)break;if(n===void 0)return!1;e.push(n)}return!0}async#n(e){let t=[];for(;!this.#r(t,e);)await this.#e?.fill();return t}async bytes(){this.#s();let e=[];for(;!this.#r(e);)await this.#e?.fill();return z(e)}async arrayBuffer(){return(await this.bytes()).buffer}async text(){return this.#s(),Ct(await this.#n())}async blob(){return this.#s(),new Blob(await this.#n())}},me=class extends X{#e;#t=!1;#i;constructor(e,t,s,n,r){super(e,t,s,n),this.#e=r}get bodyUsed(){return this.#t}get body(){return this.#i??=this.#s()}*#s(){this.#r();for(let e;e=this.#e?.readBody(this);)yield e}#r(){if(this.#t)throw Lt();this.#t=!0}#n(){this.#r();let e=[];for(let t;t=this.#e?.readBody(this);)e.push(t);return e}bytes(){return z(this.#n())}arrayBuffer(){return this.bytes().buffer}text(){return Ct(this.#n())}};var Dt=(i,e,t,s)=>(i.file&&(s.file=i.file),s.code=typeof t=="object"&&t.code||e,s.tarCode=e,s),we=(i,e,t,s={})=>Object.assign(typeof t=="object"?t:new Error(`${e}: ${t}`),Dt(i,e,t,s)),x=(i,e,t,s={})=>{let n=Object.hasOwn(s,"recoverable")&&s.recoverable===!1;if(i.strict||n)throw we(i,e,t,s);Dt(i,e,t,s),typeof t=="object"&&(s=Object.assign(t,s),t=t.message),i.onwarn?.(e,t,s)};var Mt=0,K=1,Me=2,_e=3,_t=4,lt={type:"entryEnd"},cs={type:"end"},hs=new Set(["ExtendedHeader","OldExtendedHeader","GlobalExtendedHeader","NextFileHasLongPath","NextFileHasLongLinkpath"]),ls=new Set(["Link","SymbolicLink","CharacterDevice","BlockDevice","FIFO","TapeVolumeHeader"]),It=(i,e,t)=>{for(let s=0;s<t;s++)if(!i[e+s*24]||!i[e+s*24+12])return!1;return!0},Bt=i=>{let e=i.indexOf(0);return N(i,0,e===-1?i.length:e)},I=class{maxMetaEntrySize;position=0;offset=0;#e;#t;#i;#s=[];#r;#n=0;#a;#o=0;#c=Mt;#l;#d;#y;#x=0;#f=0;#p=0;#u;#w;#k;#R;#S;#b=!1;#g;#v=!1;#m=!1;#E=0;constructor(e={},t){e=this.#e=k(e),this.maxMetaEntrySize=e.maxMetaEntrySize||1024*1024,this.#t=e.filter;let s=e.platform==="win32";this.#i=t??((n,r,o)=>new X(n,r,o,s))}warn(e,t,s){x(this.#e,e,t,s)}push(e){this.#b||this.#s.push(e)}end(){this.#b=!0}get bodyRemain(){let e=this.#r,t=this.#c;return t!==Me&&t!==_e||this.#s.length||e&&this.#n<e.length?0:this.#p}skipBody(){this.#m=this.#c===Me,this.offset+=this.#p,this.#f=this.#p=0,this.#A()}next(){if(this.#m)return this.#m=!1,lt;for(;;){let e=this.#r,t=this.#n;if(!e||t===e.length){if(e=this.#r=this.#s.shift(),t=this.#n=0,!e){if(!this.#b||this.#E===2)return;let l=this.#O();if(l)return l}continue}let s=e.length-t,n=this.#c;if(n<=K){let l;if(this.#o===0&&s>=512)this.#n=t+512,l=this.#N(e,t);else{let d=this.#a??=new Uint8Array(512),p=Math.min(512-this.#o,s);if(d.set(e.subarray(t,t+p),this.#o),this.#n=t+p,this.#o+=p,this.#o<512)continue;this.#o=0,l=this.#N(d,0)}if(l)return l;continue}let r=this.#p,o=s<r?s:r,a=this.#f,c=o<a?o:a;this.#n=t+o,this.offset+=o,this.#p=r-o,this.#f=a-c;let h=o===r;if(n===_t){let l=this.#y;l.set(e.subarray(t,t+c),this.#x),this.#x+=c,h&&(this.#A(),this.#F(l));continue}if(h&&this.#A(),n!==_e){if(c===0){if(h)return lt;continue}return this.#m=h,{type:"body",data:c===e.length?e:e.subarray(t,t+c)}}}}#A(){let e=this.#l;e&&(this.position=this.offset,this.#l=void 0),!e?.invalid&&!this.#v&&(this.#g=!0),this.#v=!1,this.#c=K}#O(){let e=this.#c;if(e>K){let t=this.#l,s=(512-this.#p%512)%512,n=this.#p+s;this.#l=void 0,this.#y=void 0,this.#c=K,!t?.invalid&&!this.#v&&(this.#g=!0),this.#v=!1,this.#m=e===Me,this.warn("TAR_BAD_ARCHIVE",`Truncated input (needed ${n} more bytes, only ${s} available)`,{entry:t,header:this.#d});return}if(this.#m)return this.#m=!1,lt;if(this.#S){this.#S=void 0,this.warn("TAR_BAD_ARCHIVE","Truncated input (in the extension blocks of a GNU sparse header)",{header:this.#d});return}return this.#E===0&&(this.#E=1,(e===Mt||this.#g===!1)&&this.warn("TAR_BAD_ARCHIVE","Unrecognized archive format")),this.#E=2,cs}#N(e,t){this.offset+=512,this.#g===void 0&&(this.#g=!1);let s=this.#S;if(s){let f=this.#d;if(!e[t+504])return this.#S=void 0,this.#z(f,s.ex);It(e,t,21)||this.#h("GNU sparse extension block with an unused extent",f);return}let n=this.#u,r=this.#w,o=this.#k;(r!==void 0||o!==void 0)&&(n=Object.assign(Object.create(null),n),n.path??=r,n.linkpath??=o);let a=new R(e,t,n,this.#R);if(a.nullBlock){this.#b=!0,this.#r=void 0,this.#s.length=0,this.#o=0,this.#c=K;return}let c=a.type,h=hs.has(c);if(!a.cksumValid){this.#T(a,"checksum failure",!1);return}let l=N(e,t+257,t+265);e[t+345]&&l.startsWith("ustar")&&l[5]!=="\0"&&l!=="ustar  \0"&&this.#h("prefix with an unknown ustar magic",a);let d=a.size;d===void 0&&this.#h("invalid size",a),(d&&ls.has(c)||c==="Directory"&&n?.size)&&this.#h(`${c} entry with a body`,a),d&&!h&&c!=="GNUDumpDir"&&a.path?.endsWith("/")&&this.#h("entry with a body and a directory name",a);let p=!1;if(e[t+482]){let f=l==="ustar  \0";c==="SparseFile"?((!f||!It(e,t+386,4))&&this.#h("GNU sparse extension without the GNU magic and 4 extents",a),p=!0):f&&e[t+386]&&this.#h(`GNU sparse extension in a ${c} header`,a)}if(!a.path&&!h){p&&this.#h("path is required",a),this.#T(a,"path is required",!0);return}if((c==="Link"||c==="SymbolicLink")&&!(n?.linkpath??a.linkpath)){this.#T(a,"linkpath required",!0);return}if(this.#d=a,this.#f=d,this.#p=512*Math.ceil(d/512),d||(this.#g=!0),h){d>this.maxMetaEntrySize&&this.#h(`${c} entry larger than maxMetaEntrySize`,a),(c==="NextFileHasLongPath"?r!==void 0:c==="NextFileHasLongLinkpath"?o!==void 0:c!=="GlobalExtendedHeader"&&this.#u)&&this.#h(`two ${c} entries for one entry`,a),this.#u&&c.startsWith("NextFile")&&this.#h(`${c} entry after a PAX header`,a),d>0&&(this.#y=new Uint8Array(d),this.#x=0,this.#c=_t);return}if(p){this.#S={ex:n};return}return this.#z(a,n)}#z(e,t){let s=e.size;this.#u=this.#w=this.#k=void 0;let n=this.#i(e,t,this.#R);return!n.ignore&&this.#t&&!this.#t(n.path,n)&&(n.ignore=!0),s?(this.#l=n,this.#c=n.ignore?_e:Me):(this.#c=K,this.position=this.offset,this.#m=!n.ignore),{type:"entry",entry:n}}#T(e,t,s){this.#u=this.#w=this.#k=void 0;let n=s?e.size:0;n&&(this.#d=e,this.#f=n,this.#p=512*Math.ceil(n/512),this.#c=_e,this.#v=!0),this.warn("TAR_ENTRY_INVALID",t,{header:e})}#h(e,t){throw this.#b=!0,this.#r=this.#y=void 0,this.#s.length=0,this.#o=0,this.#c=K,this.#E=2,we(this.#e,"TAR_BAD_ARCHIVE",e,{header:t,recoverable:!1})}#F(e){let t=this.#d,s=t.type;if(s==="NextFileHasLongPath"){this.#w=Bt(e);return}if(s==="NextFileHasLongLinkpath"){this.#k=Bt(e);return}let n=s==="GlobalExtendedHeader",r;try{r=q.parseBytes(e,n?this.#R:void 0,n)}catch(o){this.#h(o.message,t)}if(!n){(r.path!==void 0&&this.#w!==void 0||r.linkpath!==void 0&&this.#k!==void 0)&&this.#h("PAX name after a GNU long name",t),this.#u=r;return}(r.size!==void 0||r.path!==void 0||r.linkpath!==void 0)&&this.#h("size or path in a global PAX header",t),this.#R=r}};var ds=16*1024*1024,Ht=64*1024,ps=1024*1024,Be=Symbol.for("tar.readFile.skip"),Ie=class{pos=0;size=0;#e;#t=Ht;constructor(e){this.#e=V("maxReadSize",e,ds)}next(){let e=Math.min(this.#t,this.#e,this.size-this.pos);return this.#t*=2,e}skip(e){return e<ps||this.pos+e>this.size?!1:(this.pos+=e,this.#t=Ht,!0)}};async function*fs(i,e,t){let s=await i.open(e,"r");try{t.size=(await s.stat()).size;for(let n;n=t.next();){let r=new Uint8Array(n),{bytesRead:o}=await s.read(r,0,n,t.pos);if(!o)break;t.pos+=o,yield o<n?r.subarray(0,o):r}}finally{await s.close().catch(()=>{})}}function*us(i,e,t){let s=i.openSync(e,"r");try{t.size=i.fstatSync(s).size;for(let n;n=t.next();){let r=new Uint8Array(n),o=i.readSync(s,r,0,n,t.pos);if(!o)break;t.pos+=o,yield o<n?r.subarray(0,o):r}}finally{try{i.closeSync(s)}catch{}}}var B=(i,e,t)=>{let s=new Ie(t);return Object.assign(fs(i,e,s),{[Be]:n=>s.skip(n)})},H=(i,e,t)=>{let s=new Ie(t);return Object.assign(us(i,e,s),{[Be]:n=>s.skip(n)})};var dt=()=>{},ge=i=>Math.max(512,...i.map(e=>e.headLength)),ms=i=>{try{let e=new R(i);return e.cksumValid||e.nullBlock}catch{return!1}},xe=(i,e,t="")=>i.find(s=>s.detect(e))??(ms(e)?void 0:i.find(s=>s.extensions?.some(n=>t.endsWith(n)))),$t=i=>typeof i.maxDecompressionRatio=="number"?i.maxDecompressionRatio:1e3,He=(i,e)=>we(i,"TAR_ABORT",e,{recoverable:!1}),Gt=(i,e,t)=>He(i,new Error(`max decompression ratio exceeded: ${e.toFixed(2)} > ${t}`)),ws=()=>new TypeError("The body of an entry cannot be read after a later entry"),ye=class{parser;current;ended=!1;constructor(e){this.parser=e}entry(){if(this.current=void 0,this.ended)return null;for(let e;e=this.parser.next();){if(e.type==="end")return this.ended=!0,null;if(e.type==="entry"&&!e.entry.ignore)return this.current=e.entry}}body(e){if(e!==this.current)throw ws();let t=this.parser.next();if(t)return t.type==="body"?t.data:(this.current=void 0,null)}},Wt=(i,e)=>{if(i.current)return;let t=i.parser.bodyRemain;t&&e[Be]?.(t)&&i.parser.skipBody()},ys=i=>{if(E(i))return[i].values();if(rt(i))return[new Uint8Array(i)].values();if(P(i)&&(i=i.stream()),Fe(i)){let e=i.getReader();return{next:()=>e.read(),return:()=>e.cancel()}}return Symbol.asyncIterator in i?i[Symbol.asyncIterator]():i[Symbol.iterator]()},S=class{parser;#e;#t;#i;#s;#r;#n;#a=!1;constructor(e,t={}){t=k(t);let s=t.platform==="win32";this.parser=new I(t,(n,r,o)=>new ue(n,r,o,s,this)),this.#e=new ye(this.parser),this.#t=t,this.#i=ys(e)}poll(){return this.#a?null:this.#e.entry()}readBody(e){return this.#e.body(e)}fill(){return this.#n??=this.#o()}async#o(){try{let e=this.#s??=await this.#c(this.#i),t=this.#r;this.#r=void 0,e===this.#i&&Wt(this.#e,e);let s=t?{value:t,done:!1}:await e.next();s.done?this.parser.end():this.parser.push(s.value)}finally{this.#n=void 0}}async#c(e){let t=this.#t,s=[...t.codecs??[],A],n=ge(s),r;for(;!r||r.length<n;){let u=await e.next();if(u.done)break;r=r?z([r,u.value]):u.value}let o=r&&xe(s,r,t.file);if(!o)return this.#r=r,e;let a=0,c=0,{readable:h,writable:l}=o.decompress(),d=l.getWriter(),p=h.getReader(),f=!1;(async()=>{try{for(;;){if(await d.ready,f)return;let u=r?{value:r,done:!1}:await e.next();if(r=void 0,f)return;if(u.done)return await d.close();a+=u.value.length,await d.write(u.value)}}catch(u){f||await d.abort(u).catch(dt)}})();let m=$t(t);return{next:async()=>{let u=await p.read().catch(v=>{throw He(t,v)});if(!u.done){c+=u.value.length;let v=c/a;if(v>m)throw Gt(t,v,m)}return u},return:async()=>(f=!0,await p.cancel().catch(dt),await d.abort().catch(dt),await e.return?.(),{value:void 0,done:!0})}}async next(){try{for(;;){let e=this.poll();if(e)return{value:e,done:!1};if(e===null)break;await this.fill()}}catch(e){throw await this.return(),e}return this.return()}async return(){return this.#a||(this.#a=!0,this.#e.current=void 0,await(this.#s??this.#i).return?.()),{value:void 0,done:!0}}[Symbol.asyncIterator](){return this}},b=class{parser;#e;#t;#i;#s;#r;#n=!1;constructor(e,t={}){t=k(t);let s=t.platform==="win32";this.parser=new I(t,(n,r,o)=>new me(n,r,o,s,this)),this.#e=new ye(this.parser),this.#t=t,this.#i=E(e)?[e].values():rt(e)?[new Uint8Array(e)].values():e[Symbol.iterator]()}readBody(e){for(;;){let t=this.#e.body(e);if(t!==void 0)return t;this.#a()}}#a(){let e=this.#s??=this.#o(this.#i),t=this.#r;this.#r=void 0,e===this.#i&&Wt(this.#e,e);let s=t?{value:t,done:!1}:e.next();s.done?this.parser.end():this.parser.push(s.value)}#o(e){let t=this.#t,s=[...t.codecs??[],A],n=ge(s),r,o;for(;(!r||r.length<n)&&!(o=e.next()).done;)r=r?z([r,o.value]):o.value;let a=r&&xe(s,r,t.file);if(!r||!a)return this.#r=r,e;let{decompressSync:c}=a;if(!c)throw He(t,new Error(`the ${a.name} codec has no decompressSync function`));let h=[r];for(;!(o=e.next()).done;)h.push(o.value);let l=z(h),d=$t(t),p;try{p=c(l,{maxOutputLength:l.length*d})}catch(w){throw He(t,w)}let f=p.length/l.length;if(f>d)throw Gt(t,f,d);return[p].values()}next(){try{for(;;){let e=this.#n?null:this.#e.entry();if(e)return{value:e,done:!1};if(e===null)break;this.#a()}}catch(e){throw this.return(),e}return this.return()}return(){return this.#n||(this.#n=!0,this.#e.current=void 0,(this.#s??this.#i).return?.()),{value:void 0,done:!0}}[Symbol.iterator](){return this}},pt=(i,e)=>new S(i,e),jt=(i,e)=>new b(i,e);var Yt=(i,e,t)=>(i&=4095,t&&(i=(i|384)&-19),e&&(i&256&&(i|=64),i&32&&(i|=8),i&4&&(i|=1)),i);var $e=["|","<",">","?",":"],ft=$e.map(i=>String.fromCodePoint(61440+Number(i.codePointAt(0)))),gs=new Map($e.map((i,e)=>[i,ft[e]])),xs=new Map(ft.map((i,e)=>[i,$e[e]])),ut=i=>$e.reduce((e,t)=>e.split(t).join(gs.get(t)),i),qt=i=>ft.reduce((e,t)=>e.split(t).join(xs.get(t)),i);var Z=i=>i===47||i===92,ks=i=>i>=65&&i<=90||i>=97&&i<=122,$=i=>{let e=i.length,t=0;if(Z(i.charCodeAt(0))){if(t=1,Z(i.charCodeAt(1))){let s=2,n=s;for(;s<e&&!Z(i.charCodeAt(s));)s++;if(s<e&&s!==n){for(n=s;s<e&&Z(i.charCodeAt(s));)s++;if(s<e&&s!==n){for(n=s;s<e&&!Z(i.charCodeAt(s));)s++;s===e?t=s:s!==n&&(t=s+1)}}}}else ks(i.charCodeAt(0))&&i.charCodeAt(1)===58&&(t=Z(i.charCodeAt(2))?3:2);return i.slice(0,t)},ke=i=>Z(i.charCodeAt(0))||$(i).length===3,Ge=(i,e)=>{let t=ke(e)?e:i+"/"+e,s=$(t);return s+C("/",t.slice(s.length)).slice(1)},Xt=i=>{let e=$(i),t=L(i.slice(e.length));return t==="."?e:e+t};var We=i=>{let e="";for(let t;t=$(i);)i.charAt(0)==="/"&&i.slice(0,4)!=="//?/"&&(t="/"),i=i.slice(t.length),e+=t;return[e,i]};var je=i=>new ReadableStream({pull:async e=>{let t=await i.next();t.done?e.close():e.enqueue(t.value)},cancel:async()=>{await i.return?.()}},{highWaterMark:0});var se=i=>{let e=i.length-1,t=-1;for(;e>-1&&i.charAt(e)==="/";)t=e,e--;return t===-1?i:i.slice(0,t)};var Ss=new TextEncoder,Kt=(i,e)=>e?se(e)+"/"+i.replace(/^\.(\/|$)/,""):i,ne=class{path;type;mode;uid;gid;uname;gname;size;mtime;atime;ctime;linkpath;dev;ino;nlink;body;absolute;header;constructor(e,t){if(e.type==="Unsupported")throw new Error("writing entry that should be ignored");if(typeof t=="string"&&(t=Ss.encode(t)),this.path=e.path,this.type=e.type??"File",this.mode=e.mode,this.uid=e.uid,this.gid=e.gid,this.uname=e.uname,this.gname=e.gname,e.size===void 0&&t!==void 0&&!E(t)&&!P(t))throw new TypeError("a stream body needs the size option");this.size=e.size??(E(t)?t.length:P(t)?t.size:0),this.mtime=e.mtime,this.atime=e.atime,this.ctime=e.ctime,this.linkpath=e.linkpath,this.dev=e.dev,this.ino=e.ino,this.nlink=e.nlink,this.body=t}encode(e={},t=new Uint8Array(512)){e=k(e);let s=Kt(this.path,e.prefix),n=this.type==="Link"&&this.linkpath!==void 0?Kt(this.linkpath,e.prefix):this.linkpath,{uid:r,gid:o,uname:a,gname:c,size:h,mtime:l,atime:d,ctime:p}=this;if(this.header=new R({path:s,linkpath:n,mode:this.mode,uid:r,gid:o,size:h,mtime:l,type:this.type,uname:a,gname:c,atime:d,ctime:p}),!this.header.encode(t)||e.noPax)return[t];let{dev:f,ino:w,nlink:m}=this;return[new q({atime:d,ctime:p,gid:o,gname:c,mtime:l,path:s,linkpath:n,size:h,uid:r,uname:a,dev:f,ino:w,nlink:m}).encode(),t]}};var bs=16*1024*1024,T=()=>{},Se=i=>512*Math.ceil(i/512),J=i=>i.replaceAll("\\","/"),mt=i=>`${i.dev}:${i.ino}`,O={bigint:!0},wt=({dev:i,ino:e})=>typeof e=="number"&&!(Number.isSafeInteger(i)&&Number.isSafeInteger(e)),Zt=(i,e)=>typeof i==typeof e?i===e:Number(i)===Number(e),Ye=(i,e)=>Zt(i.dev,e.dev)&&Zt(i.ino,e.ino),vs=i=>typeof i.size=="number"?i:{isFile:()=>i.isFile(),isDirectory:()=>i.isDirectory(),isSymbolicLink:()=>i.isSymbolicLink(),dev:Number(i.dev),ino:Number(i.ino),nlink:Number(i.nlink),mode:Number(i.mode),uid:Number(i.uid),gid:Number(i.gid),size:Number(i.size),mtime:i.mtime,atime:i.atime,ctime:i.ctime},ii=(i,e)=>typeof i.ino=="bigint"&&typeof e.ino=="bigint"&&!(i.dev===e.dev&&i.ino===e.ino),yt=(i,e)=>Object.assign(new Error(i),{path:e,syscall:"read",code:"EOF"}),si=(i,e)=>yt(`encountered unexpected EOF: ${i} has fewer than the ${e} bytes of its stat`,i),ni=(i,e)=>yt(`did not encounter expected EOF: ${i} has more than the ${e} bytes of its stat`,i),ri=i=>i.absolute??i.path,Es=i=>Object.assign(new Error("writing more data than expected"),{path:ri(i)}),oi=i=>Symbol.asyncIterator in i||Symbol.iterator in i,Rs=i=>typeof i.encode=="function",F=class{path;absolute;up;linkpath;ready;constructor(e,t){this.path=e,this.absolute=t}},be=class{opt;fs;cwd;win32;big;maxReadSize;header;codec;codecOptions;ended=!1;head;tail;wake;#e=new Map;constructor(e,t){e=this.opt=k(e),this.fs=e.fs,this.win32=e.platform==="win32",(e.bigint??this.win32)&&(this.big=O),this.maxReadSize=V("maxReadSize",e.maxReadSize,bs);let{prefix:s,noPax:n}=e;this.header={prefix:s&&this.win32?J(s):s,noPax:n};let r=e.cwd&&(this.win32?J(e.cwd):e.cwd);if(r&&!(this.win32?ke:de)(r))throw new TypeError("cwd must be an absolute path");this.cwd=r&&this.#t(r,"");let o=e,a=["gzip","brotli","zstd","compress"].filter(h=>o[h]);if(a.length>1)throw new TypeError(`${a.join(", ")} are mutually exclusive`);let[c]=a;if(c){let h=e.compress,[l,d]=h?Array.isArray(h)?h:[h]:[[...e.codecs??[],A].find(p=>p.name===c),o[c]];if(!l?.[t])throw new TypeError(`no codec named ${l?.name??c} has a ${t} function`);this.codec=l,this.codecOptions={...typeof d=="object"?d:void 0,...l.name==="gzip"&&e.portable?{portable:!0}:void 0}}}#t(e,t){return this.win32?Ge(e,t):C(e,t)}resolve(e){if(!this.cwd||!this.fs)throw new TypeError("a path needs the cwd and fs options");return this.#t(this.cwd,this.win32?J(e):e)}add(e){if(this.ended)throw new Error("write after end");if(typeof e!="string")this.push(e);else{let t=this.win32?J(e):e;this.push(new F(t||"./",this.resolve(t)))}return this}end(){return this.ended=!0,this.wake?.(),this}push(e){let t={item:e};this.tail?this.tail.next=t:this.head=t,this.tail=t,this.wake?.()}shift(){this.head=this.head?.next,this.head||(this.tail=void 0)}needsExact(e){return wt(e)&&(e.isDirectory()?!!this.opt.follow:e.isFile()&&e.nlink>1)}plan(e,t,s){let{filter:n}=this.opt;if(!(n&&!n(e.path,vs(t)))){if(t.isDirectory()){for(let r=e.up;r;r=r.up)if(r.key===mt(s)){x(this.opt,"TAR_ENTRY_ERROR","directory is its own ancestor",{path:e.path,absolute:e.absolute});return}return"Directory"}if(t.isSymbolicLink())return"SymbolicLink";if(!t.isFile()){x(this.opt,"TAR_ENTRY_UNSUPPORTED","unsupported file type",{path:e.path,absolute:e.absolute});return}if(t.nlink>1){let r=mt(s),o=this.#e.get(r),a=this.cwd;if(o!==e.absolute&&o?.startsWith(a.endsWith("/")?a:a+"/"))return e.linkpath=D(a,o),"Link";this.#e.set(r,e.absolute)}return"File"}}children(e,t,s){let n=e.path==="./"?"":e.path.replace(/\/*$/,"/"),r=e.absolute.endsWith("/")?e.absolute:e.absolute+"/",o=this.opt.follow?{key:mt(s),up:e.up}:void 0;return[...t].sort().map(a=>{let c=new F(n+a,r+a);return c.up=o,c})}missing(e,t){if(t?.code!=="ENOENT")throw t;x(this.opt,"TAR_ENTRY_ERROR",t,{path:e.path,absolute:e.absolute})}changed(e,t){x(this.opt,"TAR_ENTRY_ERROR",t==="Directory"?"directory changed between lstat and readdir":"file changed between lstat and open",{path:e.path,absolute:e.absolute})}pathEntry(e,t,s,n,r){let{processUid:o,processUname:a=""}=this.opt,c=Number(t.uid),h=new ne({path:e.path,type:s,mode:Number(t.mode),uid:c,gid:Number(t.gid),uname:c===o?a:"",size:s==="File"?Number(t.size):0,mtime:t.mtime,atime:t.atime,ctime:t.ctime,linkpath:n&&this.win32?J(n):n,dev:Number(t.dev),ino:Number(t.ino),nlink:Number(t.nlink)},r);return h.absolute=e.absolute,this.#i(h,!0)}addedEntry(e){if(Rs(e))return this.#i(e,!1);let{filter:t}=this.opt;if(!(t&&!t(e.path,e))){if(e.type==="SparseFile"){x(this.opt,"TAR_ENTRY_UNSUPPORTED","unsupported entry type",{entry:e});return}return this.#i(new ne(e,e.body),!1)}}#i(e,t){let{opt:s,win32:n}=this,r=e.type==="Directory";n&&!t&&(e.path=J(e.path),e.linkpath&&(e.linkpath=J(e.linkpath)));let[o,a]=s.preservePaths?["",e.path]:We(e.path);return e.path=a,t&&(n&&(e.path=qt(e.path)),e.path===""&&(e.path="./")),o&&x(s,"TAR_ENTRY_INFO",`stripping ${o} from absolute path`,{entry:e,path:o+e.path}),t&&r&&!e.path.endsWith("/")&&(e.path+="/"),s.portable&&(e.uid=e.gid=e.dev=e.ino=e.nlink=void 0,e.uname=e.gname=void 0,e.atime=e.ctime=void 0),e.mode!==void 0&&(e.mode=Yt(e.mode,r,!!s.portable)),e.mtime=s.noMtime||s.portable&&r?void 0:s.mtime||e.mtime,e}},Jt=async(i,e,t,s,n,r)=>{for(;t<e.length&&s<n;){let{bytesRead:o}=await i.read(e,t,e.length-t,s);if(o<=0)throw si(r,n);if(o>n-s)throw ni(r,n);t+=o,s+=o}return s},Qt=(i,e,t,s,n,r,o)=>{for(;s<t.length&&n<r;){let a=i.readSync(e,t,s,t.length-s,n);if(a<=0)throw si(o,r);if(a>r-n)throw ni(o,r);s+=a,n+=a}return n};async function*As(i){if(E(i))yield i;else if(P(i)||Fe(i)){let e=(P(i)?i.stream():i).getReader();try{for(;;){let t=await e.read();if(t.done)break;yield t.value}}finally{await e.cancel().catch(T)}}else i&&(yield*i)}function*Ts(i){if(E(i))yield i;else if(i&&Symbol.iterator in i)yield*i;else if(i)throw new TypeError("PackSync needs a body that is a string, a Uint8Array, or an iterable")}var ai=(i,e,t)=>{if(t.length>e)throw Es(i);return e-t.length},ci=(i,e)=>{if(e)throw yt("encountered unexpected EOF",ri(i));return new Uint8Array(Se(i.size)-i.size)};async function*ei(i){if(!i.size)return;let e=i.size;for await(let s of As(i.body))e=ai(i,e,s),yield s;let t=ci(i,e);t.length&&(yield t)}function*ti(i){if(!i.size)return;let e=i.size;for(let s of Ts(i.body))e=ai(i,e,s),yield s;let t=ci(i,e);t.length&&(yield t)}var ve=class extends be{jobs;#e;#t=Promise.resolve();constructor(e={}){super(e,"compress"),this.jobs=V("jobs",this.opt.jobs,4)}async next(){let e=await(this.#e??=this.#i()).next();return e.done?{value:void 0,done:!0}:e}async return(){return this.end(),await this.#e?.return(),{value:void 0,done:!0}}[Symbol.asyncIterator](){return this}#i(){let{codec:e}=this;return e?.compress?this.#s(e.compress(this.codecOptions)):this.#r()}async*#s(e){let t=this.#r(),s,n=je({next:()=>t.next().catch(r=>{throw s={er:r},n.cancel().catch(T),r})}).pipeThrough(e).getReader();try{for(;;){let r=await n.read();if(s)throw s.er;if(r.done)break;yield r.value}}finally{await n.cancel().catch(T),await t.return()}}async*#r(){try{for(;;){let e=this.head;if(!e){if(this.ended)break;await new Promise(s=>this.wake=s);continue}this.#n();let{item:t}=e;if(t instanceof F)yield*this.#c(t);else if(!oi(t))yield*this.#d(t);else for await(let s of t)yield*this.#d(s);this.shift()}yield new Uint8Array(1024)}finally{for(let e=this.head;e;e=e.next){let{item:t}=e;if(!(t instanceof F)||!t.ready)break;await(await t.ready.catch(T))?.handle?.close().catch(T)}}}#n(){let e=this.fs,t=this.head;for(let s=0;t&&s<this.jobs;s++,t=t.next){let n=t.item;if(!(n instanceof F))break;if(n.ready)continue;let r=this.#a(e,n.absolute);r.catch(T);let o=this.#t.then(()=>r).then(([a,c])=>{let h=this.plan(n,a,c);return h&&{load:this.#o(e,n,a,c,h)}},a=>this.missing(n,a));this.#t=o.catch(T),n.ready=o.then(a=>a?.load),n.ready.catch(T)}}async#a(e,t){let{follow:s}=this.opt,{big:n}=this,r=await(s?e.stat(t,n):e.lstat(t,n)),o=this.needsExact(r)?await(s?e.stat(t,O):e.lstat(t,O)):r;return[r,o]}async#o(e,t,s,n,r){let{absolute:o}=t,{follow:a,noDirRecurse:c}=this.opt,h={stat:s,id:n,type:r};if(r==="SymbolicLink")h.linkpath=await e.readlink(o);else if(r==="Directory"&&!c){if(h.names=await e.readdir(o),!a){let l=await e.lstat(o,this.big);h.changed=!l.isDirectory()||!Ye(s,l)}}else if(r==="File"&&s.size){let l=await e.open(o,"r");try{let d=Number(s.size),p=Se(d);!a&&(!Ye(s,await l.stat(this.big))||wt(s)&&ii(await l.stat(O),n===s?await e.lstat(o,O):n))?h.changed=!0:p>this.maxReadSize?h.handle=l:(h.buf=new Uint8Array(512+p),await Jt(l,h.buf,512,0,d,o))}catch(d){throw await l.close().catch(T),d}h.handle||await l.close()}return h}async*#c(e){let t=await e.ready;if(!t)return;let{stat:s,id:n,type:r,names:o,buf:a,handle:c}=t;if(t.changed)return this.changed(e,r);let h=Number(s.size),l=!1;try{let d=a?a.subarray(512,512+h):c&&this.#l(c,h,e.absolute),p=this.pathEntry(e,s,r,t.linkpath??e.linkpath,d);if(o)for(let w of this.children(e,o,n))this.push(w);await this.opt.onWriteEntry?.(p);let f=a&&p.body===d&&p.size===h;yield*p.encode(this.header,f?a:void 0),f||(yield*ei(p)),l=!0}finally{if(c){t.handle=void 0;let d=c.close();await(l?d:d.catch(T))}}}async*#l(e,t,s){let n=Se(t);for(let r=0;r<t;){let o=new Uint8Array(Math.min(n-r,this.maxReadSize)),a=await Jt(e,o,0,r,t,s);yield o.subarray(0,a-r),r=a}}async*#d(e){let t=this.addedEntry(e);t&&(await this.opt.onWriteEntry?.(t),yield*t.encode(this.header),yield*ei(t))}},Ee=class extends be{#e;constructor(e={}){super(e,"compressSync")}next(){let e=(this.#e??=this.#t()).next();return e.done?{value:void 0,done:!0}:e}return(){return this.ended=!0,this.#e?.return(),{value:void 0,done:!0}}[Symbol.iterator](){return this}*#t(){let{codec:e}=this;if(!e?.compressSync)return yield*this.#i();yield e.compressSync(z([...this.#i()]),this.codecOptions)}*#i(){for(let e;e=this.head;this.shift()){let{item:t}=e;if(t instanceof F){let s=[t];for(let n of s)yield*this.#s(n,s)}else if(!oi(t))yield*this.#n(t);else for(let s of t)yield*this.#n(s)}this.ended=!0,yield new Uint8Array(1024)}*#s(e,t){let s=this.fs,{absolute:n}=e,{follow:r,noDirRecurse:o}=this.opt,{big:a}=this,c;try{c=r?s.statSync(n,a):s.lstatSync(n,a)}catch(u){return this.missing(e,u)}let h=this.needsExact(c)?r?s.statSync(n,O):s.lstatSync(n,O):c,l=this.plan(e,c,h);if(!l)return;let{linkpath:d}=e,p,f,w,m=!1;try{if(l==="SymbolicLink")d=s.readlinkSync(n);else if(l==="Directory"&&!o){let ie=s.readdirSync(n);if(!r){let le=s.lstatSync(n,a);if(!le.isDirectory()||!Ye(c,le))return this.changed(e,l)}t.push(...this.children(e,ie,h))}else if(l==="File"&&c.size){let ie=Number(c.size),le=Se(ie);if(w=s.openSync(n,"r"),!r&&(!Ye(c,s.fstatSync(w,a))||wt(c)&&ii(s.fstatSync(w,O),h===c?s.lstatSync(n,O):h)))return this.changed(e,l);le>this.maxReadSize?f=this.#r(s,w,ie,n):(p=new Uint8Array(512+le),Qt(s,w,p,512,0,ie,n),f=p.subarray(512,512+ie))}let u=this.pathEntry(e,c,l,d,f);this.opt.onWriteEntry?.(u);let v=p&&u.body===f&&u.size===Number(c.size);yield*u.encode(this.header,v?p:void 0),v||(yield*ti(u)),m=!0}finally{if(w!==void 0&&!m)try{s.closeSync(w)}catch{}}w!==void 0&&s.closeSync(w)}*#r(e,t,s,n){let r=Se(s);for(let o=0;o<s;){let a=new Uint8Array(Math.min(r-o,this.maxReadSize)),c=Qt(e,t,a,0,o,s,n);yield a.subarray(0,c-o),o=c}}*#n(e){let t=this.addedEntry(e);t&&(this.opt.onWriteEntry?.(t),yield*t.encode(this.header),yield*ti(t))}};var Re=64*1024,qe=4*Re,Ns=()=>{},gt=(i,e)=>{if(!e?.length)throw new TypeError("no paths specified to add to archive");if(i.file&&!i.fs)throw new TypeError("the file option needs the fs option")},hi=async(i,e,t,s)=>{for(let n=0;n<t;)n+=(await i.write(e,n,t-n,s+n)).bytesWritten},xt=async(i,e,t)=>{let s=new Uint8Array(qe),n=0,r=async()=>{await hi(i,s,n,t),t+=n,n=0};for await(let o of e)(n+o.length>qe||o.length>=Re)&&await r(),o.length>=Re?(await hi(i,o,o.length,t),t+=o.length):(s.set(o,n),n+=o.length);await r()},kt=(i,e,t,s)=>{let n=new Uint8Array(qe),r=0,o=(a,c)=>{for(let h=0;h<c;)h+=i.writeSync(e,a,h,c-h,s+h);s+=c};for(let a of t)(r+a.length>qe||a.length>=Re)&&(o(n,r),r=0),a.length>=Re?o(a,a.length):(n.set(a,r),r+=a.length);o(n,r)},zs=async(i,e,t,s)=>{let n=await e.open(t,"w",s),r=!1;try{await xt(n,i,0),r=!0}finally{let o=n.close();await(r?o:o.catch(Ns))}},Ve=(i,e)=>{let{fs:t,strict:s,onwarn:n,codecs:r,platform:o}=i,a=new ve(i);for(let c of e)if(typeof c!="string"||c.charAt(0)!=="@")a.add(c);else{let h=a.resolve(c.slice(1));a.add(new S(B(t,h,i.maxReadSize),{strict:s,onwarn:n,codecs:r,platform:o,file:h}))}return a.end()},St=(i,e)=>{let{strict:t,onwarn:s,codecs:n,platform:r}=i,o=new Ee(i);for(let a of e)if(typeof a!="string"||a.charAt(0)!=="@")o.add(a);else{let c=o.resolve(a.slice(1));o.add(new b(H(i.fs,c,i.maxReadSize),{strict:t,onwarn:s,codecs:n,platform:r,file:c}))}return o};function re(i,e){let t=y(i);if(!t.file)return gt(t,e),je(Ve(t,e));try{return gt(t,e),zs(Ve(t,e),t.fs,t.file,t.mode||438)}catch(s){return Promise.reject(s)}}function Xe(i,e){let t=y(i);gt(t,e);let{file:s}=t,n=t.fs,r=St(t,e);if(!s)return r;let o=n.openSync(s,"w",t.mode||438);try{kt(n,o,r,0)}catch(a){try{n.closeSync(o)}catch{}throw a}n.closeSync(o)}var Ke=i=>i.length>2&&i.startsWith("./")&&i.charAt(2)!=="/"?i.slice(2):i;var Q=(i,e)=>{let t=a=>Ke(se(a)),s=new Set(i.map(t)),n=new Set(s),r=0;for(let a of s)r=Math.max(r,a.length);let o=a=>{let c=t(a),h=c.charAt(0)==="/"?"/":".",l=!1;for(let d=c.length;d>0;d=c.lastIndexOf("/",d-1)){if(d>r)continue;let p=c.slice(0,d);if(!(p===h||!s.has(p))&&(l=!0,n.delete(p),!n.size))break}return l};return[(a,c)=>{let h=!e||e(a,c);return o(a)&&h},a=>{for(let c of n)x(a,"TAR_ENTRY_ERROR",`${c}: not found in archive`,{path:c})}]},li=()=>new TypeError("list needs input, or file and fs"),Ze=async(i,e)=>{let t=y(i),{input:s,file:n,fs:r,onEntry:o}=t,a=s??(n&&r?B(r,n,t.maxReadSize):void 0);if(!a)throw li();let[c,h]=e?.length?Q(e,t.filter):[];c&&(t.filter=c);let l=new S(a,t);try{for(;;){let d=l.poll();if(d===null)break;d===void 0?await l.fill():o&&await o(d)}}finally{await l.return()}h?.(t)},di=(i,e)=>{let t=y(i),{input:s,file:n,fs:r,onEntry:o}=t,a=s??(n&&r?H(r,n,t.maxReadSize):void 0);if(!a)throw li();let[c,h]=e?.length?Q(e,t.filter):[];c&&(t.filter=c);let l=new b(a,t);for(let d of l)o?.(d);h?.(t)};var Os=()=>{},pi=(i,e)=>{if(!i.file)throw new TypeError("file is required");if(!i.fs)throw new TypeError("the file option needs the fs option");let t=[...i.codecs??[],A];if(e?.length)return[t,...Q(e,i.filter)];if(i.filter)return[t,i.filter];throw new TypeError("no paths specified to delete")},fi=i=>`${i}.${Math.random().toString(36).slice(2)}.tmp`,bt=async(i,e)=>{let t=y(i),[s,n,r]=pi(t,e),{fs:o,file:a,filter:c,maxReadSize:h,...l}=t,d=new Uint8Array(ge(s)),p=0,f=await o.open(a,"r");try{for(let u=1;u>0&&p<d.length;p+=u)u=(await f.read(d,p,d.length-p,p)).bytesRead}finally{await f.close()}let w=(await o.stat(a)).mode&511,m=fi(a);try{await re({...l,fs:o,file:m,mode:w,compress:xe(s,d.subarray(0,p),a),preservePaths:!0,filter:(u,v)=>!n(u,v)},[new S(B(o,a,h),{...l,file:a})]),await o.chmod?.(m,w),r?.(t),await o.rename(m,a)}catch(u){throw await o.unlink(m).catch(Os),u}},ui=(i,e)=>{let t=y(i),[s,n,r]=pi(t,e),{fs:o,file:a,filter:c,maxReadSize:h,...l}=t,d=new Uint8Array(ge(s)),p=0,f=o.openSync(a,"r");try{for(let u=1;u>0&&p<d.length;p+=u)u=o.readSync(f,d,p,d.length-p,p)}finally{o.closeSync(f)}let w=o.statSync(a).mode&511,m=fi(a);try{Xe({...l,fs:o,file:m,mode:w,compress:xe(s,d.subarray(0,p),a),preservePaths:!0,filter:(u,v)=>!n(u,v)},[new b(H(o,a,h),{...l,file:a})]),o.chmodSync?.(m,w),r?.(t),o.renameSync(m,a)}catch(u){try{o.unlinkSync(m)}catch{}throw u}};var oe=class extends Error{path;code;syscall="chdir";constructor(e,t){super(`${t}: Cannot cd into '${e}'`),this.path=e,this.code=t}get name(){return"CwdError"}};var G=class extends Error{path;symlink;syscall="symlink";code="TAR_SYMLINK_ERROR";constructor(e,t){super("TAR_SYMLINK_ERROR: Cannot extract through symbolic link"),this.symlink=e,this.path=t}get name(){return"SymlinkError"}};var mi=i=>{let e=i.mode|448,{uid:t,gid:s}=i;return{mode:e,needChmod:(e&i.umask)!==0,owner:typeof t=="number"&&typeof s=="number"&&(t!==i.processUid||s!==i.processGid)?{uid:t,gid:s}:void 0}},wi=(i,e)=>i.endsWith("/")?i+e:i+"/"+e,yi=(i,e)=>{let t=i.replaceAll("\\","/"),s=[e];for(let n=e.length;!t.endsWith(e.slice(0,n));){if(n=e.lastIndexOf("/",n-1),n<=0)return[e];s.push(e.slice(0,n))}return s},gi=async(i,e,t)=>{let{mode:s,needChmod:n,owner:r}=mi(t),{cwd:o}=t,a=[];if(e===o){let c="ENOTDIR";if(!await i.stat(e).then(l=>l.isDirectory(),l=>(c=l?.code||c,!1)))throw new oe(e,c)}else if(t.preserve){let c=await i.mkdir(e,{mode:s,recursive:!0});c&&(a=yi(c,e))}else{let c=D(o,e).split("/"),h=o;for(let l=0;l<c.length;l++){h=wi(h,c[l]);try{await i.mkdir(h,{mode:s})}catch(d){let p=await i.lstat(h).catch(f=>{if(!t.unlink)throw f});if(p?.isDirectory())continue;if(p&&!t.unlink)throw p.isSymbolicLink()?new G(h,h+"/"+c.slice(l+1).join("/")):d;try{p&&await i.unlink(h).catch(f=>{if(f?.code!=="ENOENT")throw f}),await i.mkdir(h,{mode:s})}catch(f){if((await i.lstat(h).catch(()=>{}))?.isDirectory())continue;throw f}}a.push(h)}}if(r)for(let c of a)await i.lchown(c,r.uid,r.gid);n&&await i.chmod(e,s)},xi=(i,e,t)=>{let{mode:s,needChmod:n,owner:r}=mi(t),{cwd:o}=t,a=[];if(e===o){let c="ENOTDIR",h=!1;try{h=i.statSync(e).isDirectory()}catch(l){c=l?.code||c}if(!h)throw new oe(e,c)}else if(t.preserve){let c=i.mkdirSync(e,{mode:s,recursive:!0});c&&(a=yi(c,e))}else{let c=D(o,e).split("/"),h=o;for(let l=0;l<c.length;l++){h=wi(h,c[l]);try{i.mkdirSync(h,{mode:s})}catch(d){let p=i.lstatSync(h);if(p.isDirectory())continue;if(!t.unlink)throw p.isSymbolicLink()?new G(h,h+"/"+c.slice(l+1).join("/")):d;i.unlinkSync(h),i.mkdirSync(h,{mode:s})}a.push(h)}}if(r)for(let c of a)i.lchownSync(c,r.uid,r.gid);n&&i.chmodSync(e,s)};var vt=Object.create(null),ki=1e4,ae=new Set,Fs=256,Si=i=>{if(i.length>Fs)return i.normalize("NFD").toLocaleLowerCase("en").toLocaleUpperCase("en");ae.has(i)?ae.delete(i):vt[i]=i.normalize("NFD").toLocaleLowerCase("en").toLocaleUpperCase("en"),ae.add(i);let e=vt[i],t=ae.size-ki;if(t>ki/10){for(let s of ae)if(ae.delete(s),delete vt[s],--t<=0)break}return e};var Ae=class{#e={queue:[],name:""};#t=new Map;#i=new Set;#s;constructor(e=!1){this.#s=e}reserve(e,t){return new Promise((s,n)=>{let r=()=>{t().then(()=>{this.#a(r),s()},o=>{this.#a(r),n(o)})};this.#r(e,r)})}#r(e,t){let s=this.#e,n=new Set,r=new Set;for(let o of this.#s?["win32 parallelization disabled"]:e){let a=this.#s?o:se(Ue(Si(o))),c=s;for(let h of a==="."?[]:a.split("/")){r.add(c);let l=c.kids??=new Map,d=l.get(h);d||l.set(h,d={queue:[],name:h,up:c}),c=d}n.add(c)}for(let o of n)r.delete(o);this.#t.set(t,{dirs:r,paths:n});for(let o of n)o.queue.push(t);for(let{queue:o}of r){let a=o[o.length-1];a instanceof Set?a.add(t):o.push(new Set([t]))}this.#n(t)}#n(e){let{paths:t,dirs:s}=this.#t.get(e);for(let n of t)if(n.queue[0]!==e)return;for(let{queue:n}of s){let r=n[0];if(!(r instanceof Set)||!r.has(e))return}this.#i.add(e),e()}#a(e){let{paths:t,dirs:s}=this.#t.get(e),n=new Set;for(let{queue:r}of t){r.shift();let o=r[0];if(typeof o=="function")n.add(o);else if(o)for(let a of o)n.add(a)}for(let{queue:r}of s){let o=r[0];o.size>1?o.delete(e):(r.shift(),r.length&&n.add(r[0]))}for(let r of t)for(;r.up&&!r.queue.length&&!r.kids?.size;)r.up.kids?.delete(r.name),r=r.up;this.#i.delete(e),this.#t.delete(e);for(let r of n)this.#n(r)}};var bi=(i,e)=>{if(!i)return()=>"w";let{O_CREAT:t,O_TRUNC:s,O_WRONLY:n,O_NOFOLLOW:r,UV_FS_O_FILEMAP:o}=i,a=s|t|n;if(!e){let h=typeof r=="number"?r|a:"w";return()=>h}if(!o)return()=>"w";let c=o|a;return h=>h<524288?c:"w"};var Ps=1024,vi=32768,Us=16,Je=new Set(["File","OldFile","ContiguousFile"]),ce=new Set(["Directory","GNUDumpDir"]),Cs=new Set(["Link","SymbolicLink"]),Ei=(i,e,t)=>i!==void 0?i:e!==void 0&&e===e>>>0?e:t,Te=class{opt;cwd;win32;strip;maxDepth;preservePaths;unlink;keep;newer;noMtime;chmod;uid;gid;preserveOwner;forceChown;processUid;processGid;processUmask;umask;dmode;fmode;writeFlag;resolve;dirname;fatal;constructor(e){let t=this.opt=k(e),s=this.win32=t.platform==="win32";if(this.resolve=s?Ge:C,this.dirname=s?Xt:L,typeof t.cwd!="string")throw new TypeError("cwd is required");let n=s?t.cwd.replaceAll("\\","/"):t.cwd;if(!(s?ke:de)(n))throw new TypeError("cwd must be an absolute path");if(this.cwd=this.resolve(n,""),typeof t.uid=="number"||typeof t.gid=="number"){if(typeof t.uid!="number"||typeof t.gid!="number")throw new TypeError("cannot set owner without number uid and gid");if(t.uid!==t.uid>>>0||t.gid!==t.gid>>>0)throw new TypeError("uid and gid must be unsigned 32-bit integers");if(t.preserveOwner)throw new TypeError("cannot preserve owner in archive and also set owner explicitly");this.uid=t.uid,this.gid=t.gid}this.processUid=t.processUid,this.processGid=t.processGid,this.preserveOwner=t.preserveOwner===void 0&&typeof t.uid!="number"?t.processUid===0:!!t.preserveOwner,this.forceChown=t.forceChown===!0,this.maxDepth=typeof t.maxDepth=="number"?t.maxDepth:Ps,this.strip=Number(t.strip)||0,this.preservePaths=!!t.preservePaths,this.unlink=!!t.unlink,this.keep=!!t.keep,this.newer=!!t.newer,this.noMtime=!!t.noMtime,this.chmod=!!t.chmod,this.processUmask=this.chmod?typeof t.processUmask=="number"?t.processUmask:18:0,this.umask=typeof t.umask=="number"?t.umask:this.processUmask,this.dmode=t.dmode||511&~this.umask,this.fmode=t.fmode||438&~this.umask,this.writeFlag=bi(t.fs.constants,s)}warn(e,t,s={}){(e==="TAR_BAD_ARCHIVE"||e==="TAR_ABORT")&&(s.recoverable=!1),s.cwd=this.cwd,x(this.opt,e,t,s)}readerOptions(){return k(this.opt,{strict:!1,onwarn:(e,t,s)=>this.warn(e,t,s)})}entryError(e,t){if(this.fatal?.error===e||e?.name==="CwdError")throw e;this.warn("TAR_ENTRY_ERROR",e,{entry:t})}fail(e){return this.fatal??={error:e},e}#e(e,t){let s=e[t];if(!s||this.preservePaths)return!0;let[n,r]=We(s),o=r.replaceAll("\\","/").split("/");if(o.includes("..")){if(t==="path"||e.type==="Link")return this.warn("TAR_ENTRY_ERROR",`${t} contains '..'`,{entry:e,[t]:s}),!1;let a=o.findIndex(l=>l!==".."&&l!=="."&&l!=="");if(a!==-1&&o.includes("..",a))return this.warn("TAR_ENTRY_ERROR",`${t} contains '..' after a path portion`,{entry:e,[t]:s}),!1;let c=L(W(e.path)),h=W(Ue(c,o.join("/")));if(h.startsWith("../")||h==="..")return this.warn("TAR_ENTRY_ERROR",`${t} escapes extraction directory`,{entry:e,[t]:s}),!1}return n&&(e[t]=r,this.warn("TAR_ENTRY_INFO",`stripping ${n} from absolute ${t}`,{entry:e,[t]:s})),!0}check(e){let t=e.path,s=t.split("/");if(this.strip){if(s.length<this.strip)return!1;if(e.type==="Link"){let c=String(e.linkpath).split("/");if(c.length<this.strip)return!1;e.linkpath=c.slice(this.strip).join("/")}if(s.splice(0,this.strip),s.every(c=>c===""))return!1;e.path=s.join("/")}let{maxDepth:n}=this;if(isFinite(n)&&s.length>n)return this.warn("TAR_ENTRY_ERROR","path excessively deep",{entry:e,path:t,depth:s.length,maxDepth:n}),!1;let{linkpath:r}=e;if(r&&isFinite(n)&&r.split("/").length>n)return this.warn("TAR_ENTRY_ERROR","linkpath excessively deep",{entry:e,path:t,linkpath:r,maxDepth:n}),!1;for(let c of["path","linkpath"]){let{length:h}=e[c]??"";if(h>vi)return this.warn("TAR_ENTRY_ERROR",`${c} excessively long`,{entry:e,path:t,length:h,maxLength:vi}),!1}if(!this.#e(e,"path")||!this.#e(e,"linkpath"))return!1;let{cwd:o}=this,a=this.resolve(o,e.path);if(!this.preservePaths&&a!==o&&!a.startsWith(o.endsWith("/")?o:o+"/"))return this.warn("TAR_ENTRY_ERROR","path escaped extraction target",{entry:e,path:e.path,resolvedPath:a,cwd:o}),!1;if(a===o&&!ce.has(e.type))return!1;if(this.win32){let c=$(a);a=c+ut(a.slice(c.length));let h=$(e.path);e.path=h+ut(e.path.slice(h.length))}if(e.absolute=a,typeof e.mode=="number"&&(e.mode&=511),ce.has(e.type))e.mode&&(e.mode|=448);else if(!Je.has(e.type)&&!Cs.has(e.type))return e.unsupported=!0,this.warn("TAR_ENTRY_UNSUPPORTED",`unsupported entry type: ${e.type}`,{entry:e}),!1;return!0}reservedPaths(e){let{path:t,linkpath:s}=e,{cwd:n}=this,r=this.resolve(n,t);return s?[r,this.resolve(e.type==="SymbolicLink"?this.dirname(r):n,s)]:[r]}mkdirOptions(e){return{uid:this.uid,gid:this.gid,processUid:this.processUid,processGid:this.processGid,umask:this.processUmask,preserve:this.preservePaths,unlink:this.unlink,cwd:this.cwd,mode:e}}owner(e){let t=this.forceChown||this.preserveOwner&&(typeof e.uid=="number"&&e.uid!==this.processUid||typeof e.gid=="number"&&e.gid!==this.processGid)||typeof this.uid=="number"&&this.uid!==this.processUid||typeof this.gid=="number"&&this.gid!==this.processGid,s=Ei(this.uid,e.uid,this.processUid),n=Ei(this.gid,e.gid,this.processGid);return t&&typeof s=="number"&&typeof n=="number"?{uid:s,gid:n}:void 0}times(e){return e.mtime&&!this.noMtime?{atime:e.atime||new Date,mtime:e.mtime}:void 0}skip(e,t){return this.keep||this.newer&&t.mtime>(e.mtime??t.mtime)}isReusable(e,t){return e.type==="File"&&!this.unlink&&t.isFile()&&t.nlink<=1&&!this.win32}linkParts(e,t){let s=String(e.linkpath);return e.type==="Link"?s.split("/"):D(this.cwd,this.resolve(this.dirname(t),s)).split("/")}parentParts(e){let{cwd:t}=this,s=e===t?t:this.dirname(e);return s===t?[]:D(t,s).split("/")}symlinkError(e,t){return new G(e,this.resolve(this.cwd,t.join("/")))}},Ri=i=>i+".DELETE."+Array.from(crypto.getRandomValues(new Uint8Array(16)),e=>e.toString(16).padStart(2,"0")).join(""),Ne=class extends Te{#e;#t;#i;#s=0;#r;#n=!1;#a;constructor(e){super(e),this.#e=this.opt.fs,this.#t=new Ae(this.win32),this.#i=V("jobs",this.opt.jobs,Us)}async extract(e){let t=new S(e,this.readerOptions()),{onEntry:s}=this.opt,n=!!this.opt.transform;try{for(;!this.fatal;){let r=t.poll();if(r===null)break;if(r===void 0){await t.fill();continue}if(s&&await s(r),r.bodyUsed||!this.check(r))continue;let o=[],a=!n;if(a&&Je.has(r.type))for(;;){let h=t.readBody(r);if(h===null)break;if(h===void 0){a=!1;break}o.push(h)}let c=this.#c(r,o,a?void 0:t);for(a||await c;this.#s>=this.#i;)await this.#o()}}catch(r){this.fail(r)}for(await t.return().catch(r=>this.fail(r));this.#s>0;)await this.#o();if(this.fatal){let{error:r}=this.fatal;throw r&&typeof r=="object"&&"tarCode"in r&&Object.assign(r,{cwd:this.cwd}),r}}#o(){return new Promise(e=>{this.#r=e})}#c(e,t,s){return this.#s++,this.#t.reserve(this.reservedPaths(e),async()=>{try{this.fatal||await this.#y(e,t,s)}catch(n){try{this.entryError(n,e)}catch(r){this.fail(r)}}this.#s--,this.#r?.()})}#l(e,t){return gi(this.#e,e,this.mkdirOptions(t))}#d(){return this.#a??=this.#l(this.cwd,this.dmode).then(()=>{this.#n=!0},e=>{throw this.#a=void 0,e})}async#y(e,t,s){let n=this.#e,r=e.absolute,{cwd:o}=this;if(this.#n||await this.#d(),r!==o){let c=this.dirname(r);c!==o&&await this.#l(c,this.dmode)}let a=await n.lstat(r).catch(()=>{});if(!(a&&this.skip(e,a))){if(a&&!this.isReusable(e,a)&&(a.isDirectory()&&ce.has(e.type)?this.chmod&&e.mode&&(a.mode&4095)!==e.mode&&await n.chmod(r,e.mode):r!==o&&(a.isDirectory()?await n.rmdir(r):await this.#x(r))),Je.has(e.type))return this.#u(e,r,t,s);if(ce.has(e.type))await this.#p(e,r);else{await this.#f(this.linkParts(e,r));let c=String(e.linkpath);e.type==="Link"?await n.link(this.resolve(o,c),r):await n.symlink(c,r)}await this.#f(this.parentParts(r))}}async#x(e){let t=this.#e;if(!this.win32)return t.unlink(e);let s=Ri(e);await t.rename(e,s),await t.unlink(s)}async#f(e){if(this.preservePaths)return;let t=this.cwd;for(let s of e){t=this.resolve(t,s);let n=await this.#e.lstat(t).catch(()=>{});if(!n)return;if(n.isSymbolicLink())throw this.symlinkError(t,e)}}async#p(e,t){let s=this.#e;await this.#l(t,e.mode??this.dmode);let n=this.times(e);n&&await s.lutimes(t,n.atime,n.mtime).catch(()=>{});let r=this.owner(e);r&&await s.lchown(t,r.uid,r.gid).catch(()=>{})}async#u(e,t,s,n){let r=this.#e,o=await r.open(t,this.writeFlag(e.size),e.mode??this.fmode);try{if(await this.#f(this.parentParts(t)),n)await this.#w(e,s,n,o);else for(let h of s)await o.write(h);let a=this.times(e);if(a){let{atime:h,mtime:l}=a;await o.utimes(h,l).catch(async d=>{await r.utimes(t,h,l).catch(()=>{throw d})})}let c=this.owner(e);if(c){let{uid:h,gid:l}=c;await o.chown(h,l).catch(async d=>{await r.chown(t,h,l).catch(()=>{throw d})})}}catch(a){throw await o.close().catch(()=>{}),a}await o.close()}async#w(e,t,s,n){let r=0,o=async()=>{if(r<t.length)return t[r++];try{for(;;){let f=s.readBody(e);if(f!==void 0)return f;await s.fill()}}catch(f){throw this.fail(f)}},a=this.opt.transform?.(e);if(!a){let f,w;try{for(let m;(m=await o())&&(await f,!w);)f=n.write(m).then(()=>{},u=>{w={error:u}})}finally{await f}if(w)throw w.error;return}let c=a.writable.getWriter(),h=a.readable.getReader(),l,d=async f=>{l??={error:f},await h.cancel(f).catch(()=>{}),await c.abort(f).catch(()=>{})},p=(async()=>{try{for(let f;f=await o();)await c.write(f);await c.close()}catch(f){await d(f)}})();try{for(;;){let{done:f,value:w}=await h.read();if(f)break;await n.write(w)}}catch(f){await d(f)}if(await p,l)throw l.error}},ze=class extends Te{#e;#t=!1;constructor(e){super(e),this.#e=this.opt.fs}extract(e){let t=new b(e,this.readerOptions()),{onEntry:s}=this.opt;try{for(let n of t)if(s?.(n),!n.bodyUsed&&this.check(n))try{this.#s(n,t)}catch(r){this.entryError(r,n)}}catch(n){throw n&&typeof n=="object"&&"tarCode"in n&&Object.assign(n,{cwd:this.cwd}),n}}#i(e,t){xi(this.#e,e,this.mkdirOptions(t))}#s(e,t){let s=this.#e,n=e.absolute,{cwd:r}=this;if(this.#t||(this.#i(r,this.dmode),this.#t=!0),n!==r){let a=this.dirname(n);a!==r&&this.#i(a,this.dmode)}let o;try{o=s.lstatSync(n)}catch{}if(!(o&&this.skip(e,o))){if(o&&!this.isReusable(e,o)&&(o.isDirectory()&&ce.has(e.type)?this.chmod&&e.mode&&(o.mode&4095)!==e.mode&&s.chmodSync(n,e.mode):n!==r&&(o.isDirectory()?s.rmdirSync(n):this.#r(n))),Je.has(e.type))return this.#o(e,n,t);if(ce.has(e.type))this.#a(e,n);else{this.#n(this.linkParts(e,n));let a=String(e.linkpath);e.type==="Link"?s.linkSync(this.resolve(r,a),n):s.symlinkSync(a,n)}this.#n(this.parentParts(n))}}#r(e){let t=this.#e;if(!this.win32)return t.unlinkSync(e);let s=Ri(e);t.renameSync(e,s),t.unlinkSync(s)}#n(e){if(this.preservePaths)return;let t=this.cwd;for(let s of e){t=this.resolve(t,s);let n;try{n=this.#e.lstatSync(t)}catch{return}if(n.isSymbolicLink())throw this.symlinkError(t,e)}}#a(e,t){let s=this.#e;this.#i(t,e.mode??this.dmode);let n=this.times(e);if(n)try{s.lutimesSync(t,n.atime,n.mtime)}catch{}let r=this.owner(e);if(r)try{s.lchownSync(t,r.uid,r.gid)}catch{}}#o(e,t,s){let n=this.#e,r=n.openSync(t,this.writeFlag(e.size),e.mode??this.fmode);try{this.#n(this.parentParts(t));let o=this.opt.transform?.(e);for(;;){let h;try{h=s.readBody(e)}catch(l){throw this.fail(l)}if(!h)break;n.writeSync(r,o?o(h):h)}let a=this.times(e);if(a){let{atime:h,mtime:l}=a;try{n.futimesSync(r,h,l)}catch(d){try{n.utimesSync(t,h,l)}catch{throw d}}}let c=this.owner(e);if(c){let{uid:h,gid:l}=c;try{n.fchownSync(r,h,l)}catch(d){try{n.chownSync(t,h,l)}catch{throw d}}}}catch(o){try{n.closeSync(r)}catch{}throw o}n.closeSync(r)}};var Ai=()=>new TypeError("extract needs input or file"),Qe=async(i,e)=>{let t=y(i),s=t.input??(t.file?B(t.fs,t.file,t.maxReadSize):void 0);if(!s)throw Ai();let[n,r]=e?.length?Q(e,t.filter):[];n&&(t.filter=n),await new Ne(t).extract(s),r?.(t)},Ti=(i,e)=>{let t=y(i),s=t.input??(t.file?H(t.fs,t.file,t.maxReadSize):void 0);if(!s)throw Ai();let[n,r]=e?.length?Q(e,t.filter):[];n&&(t.filter=n),new ze(t).extract(s),r?.(t)};var Ni=(/* unused pure expression or super */ null && (64*1024)),zi=(/* unused pure expression or super */ null && ({})),Ls=()=>{},et=()=>new Error("cannot append to compressed archives"),Oi=(i,e)=>{let{file:t}=i;if(!t)throw new TypeError("file is required");if(i.gzip||i.brotli||i.zstd||t.endsWith(".br")||t.endsWith(".tbr"))throw new TypeError(et().message);if(!e?.length)throw new TypeError("no paths specified to add/replace")},Oe=class{buf=new Uint8Array(Ni);pos=0;#e;#t;#i;#s;constructor(e,t=[],s){this.#e=e,this.#i=[...t,A],this.#s=s,this.#t=new I({filter:()=>!1,onwarn:()=>{throw zi}})}get position(){return this.#t.position}get want(){return Math.min(Ni,this.#e-this.pos)}push(e){let t=this.buf.subarray(0,e);if(this.pos===0&&this.#i.some(r=>r.detect(t)))throw et();let s=this.#t;this.pos+=e;let n=0;s.push(t);try{for(let r;r=s.next();){if(r.type!=="entry")return!1;let{entry:o}=r;if(n=s.offset+512*Math.ceil(o.size/512),n>this.#e)return!1;o.mtime&&this.#s?.set(o.path,o.mtime)}this.pos<n&&(s.skipBody(),this.pos=n)}catch(r){if(r!==zi)throw r;return!1}return e>0&&this.pos<this.#e}},he=async(i,e)=>{let t=y(i);Oi(t,e);let{fs:s,file:n}=t,r=Ve(t,e);if(r.codec)throw new TypeError(et().message);let o=await s.open(n,"r+").catch(c=>{if(c?.code!=="ENOENT")throw c;return s.open(n,"w+",t.mode||438)}),a=!1;try{let{size:c}=await o.stat(),h=new Oe(c,t.codecs,t.mtimeCache);for(;h.push((await o.read(h.buf,0,h.want,h.pos)).bytesRead););await xt(o,r,h.position),a=!0}finally{let c=o.close();await(a?c:c.catch(Ls))}},tt=(i,e)=>{let t=y(i);Oi(t,e);let{fs:s,file:n}=t,r=St(t,e);if(r.codec)throw new TypeError(et().message);let o;try{o=s.openSync(n,"r+")}catch(a){if(a?.code!=="ENOENT")throw a;o=s.openSync(n,"w+",t.mode||438)}try{let{size:a}=s.fstatSync(o),c=new Oe(a,t.codecs,t.mtimeCache);for(;c.push(s.readSync(o,c.buf,0,c.want,c.pos)););kt(s,o,r,c.position)}catch(a){try{s.closeSync(o)}catch{}throw a}s.closeSync(o)};var Ds=(i,e)=>{let t=e.getTime(),s=i.getTime();return(t%1e3===0?Math.floor(s/1e3)*1e3:s)>t},Ms=(i,e)=>{let t=Ke(e);return i.get(e)??i.get(t)??(t.charAt(0)==="/"?void 0:i.get("./"+t))},Fi=i=>{let{filter:e}=i,t=i.mtimeCache??new Map;return{...i,mtimeCache:t,filter:(s,n)=>{if(e&&!e(s,n))return!1;if("isDirectory"in n&&n.isDirectory())return!0;let r=Ms(t,s);return!r||!n.mtime||Ds(n.mtime,r)}}},it=(i,e)=>he(Fi(i),e),Pi=(i,e)=>tt(Fi(i),e);var st=64*1024,nt=(i,e=!1,t)=>{let s,n,r=!1,o=!1,a,c,h=e?new Uint8Array(st):void 0,l=0,d=m=>new Promise(u=>{a=u,i.write(m,()=>u())}),p=async m=>{l&&await d(m.subarray(0,l)),l=0},f=()=>{o=!0,a?.(),c?.()},w=()=>{f(),i.destroy()};return i.pause(),i.on("data",m=>{o||(t?.(m),t=void 0,r=!1,i.pause(),s.enqueue(m))}),i.on("end",()=>{o||s.close()}),i.on("error",m=>{s.error(m),n.error(m),f()}),i.on("close",f),{readable:new ReadableStream({start:m=>{s=m},pull:()=>{r=!0,c?.(),i.resume()},cancel:m=>{n.error(m),w()}},{highWaterMark:0}),writable:new WritableStream({start:m=>{n=m;let{signal:u}=m;u.addEventListener("abort",()=>{s.error(u.reason),w()})},write:async m=>{h?(l+m.length>st&&await p(h),m.length>st?await d(m):(h.set(m,l),l+=m.length)):await d(m),!r&&!o&&await new Promise(u=>c=u)},close:async()=>{h&&await p(h),await new Promise(m=>{a=m,i.end()})}})}},Hs=i=>i>=external_node_buffer_.constants.MAX_LENGTH?{}:{maxOutputLength:Math.max(1,Math.floor(i))},Et=(i,e,t,s,n)=>({...i,decompress:()=>nt(t({chunkSize:st})),compress:r=>nt(e(r),!0),decompressSync:(r,{maxOutputLength:o})=>{try{return n(r,Hs(o))}catch(a){throw a?.code!=="ERR_BUFFER_TOO_LARGE"?a:new Error(`max decompression ratio exceeded: the output is larger than ${o} bytes`)}},compressSync:s}),Ui=i=>{i[9]=255},Rt=(i=external_node_zlib_)=>{let{createBrotliCompress:e,createBrotliDecompress:t,brotliCompressSync:s,brotliDecompressSync:n,createZstdCompress:r,createZstdDecompress:o,zstdCompressSync:a,zstdDecompressSync:c}=i,l=[{...Et({name:"gzip",headLength:2,detect:d=>d[0]===31&&d[1]===139},i.createGzip,i.createGunzip,i.gzipSync,i.gunzipSync),compress:({portable:d,...p}={})=>nt(i.createGzip(p),!0,d?Ui:void 0),compressSync:(d,{portable:p,...f}={})=>{let w=i.gzipSync(d,f);return p&&Ui(w),w}}];return e&&t&&s&&n&&l.push(Et({name:"brotli",headLength:0,detect:()=>!1,extensions:[".tar.br",".tbr"]},e,t,s,n)),r&&o&&a&&c&&l.push(Et({name:"zstd",headLength:4,detect:d=>d[0]===40&&d[1]===181&&d[2]===47&&d[3]===253},r,o,a,c)),l};var ee=promises_,te=(/* unused pure expression or super */ null && ($s)),js=process.platform==="win32"?"win32":"posix",Ys=Rt(),g=(i,e,t)=>{let s=y(i);return s.fs??=e,s.platform??=js,s.codecs=[...s.codecs??[],...Ys],t&&(s.cwd=(0,external_node_path_.resolve)(s.cwd??""),s.processUid??=process.getuid?.(),s.processGid??=process.getgid?.(),s.processUname??=process.env.USER,s.chmod&&(s.processUmask??=process.umask())),s},Do=(i,e={})=>pt(i,g(e,ee,!1)),Mo=(i,e={})=>jt(i,g(e,te,!1)),_o=(i,e)=>Ze(g(i,ee,!1),e),Io=(i,e)=>di(g(i,te,!1),e),Bo=(i,e)=>Qe(g(i,ee,!0),e),Ho=(i,e)=>Ti(g(i,te,!0),e);function $o(i,e){return re(g(i,ee,!0),e)}function Go(i,e){return Xe(g(i,te,!0),e)}var Wo=(i,e)=>he(g(i,ee,!0),e),jo=(i,e)=>tt(g(i,te,!0),e),Yo=(i,e)=>it(g(i,ee,!0),e),qo=(i,e)=>Pi(g(i,te,!0),e),Vo=(i,e)=>bt(g(i,ee,!1),e),Xo=(i,e)=>ui(g(i,te,!1),e);
 //# sourceMappingURL=index.min.js.map
 
 // EXTERNAL MODULE: ./node_modules/upath/dist/index.js
@@ -379995,8 +380475,8 @@ var util_fs = __nccwpck_require__(24249);
 var http = __nccwpck_require__(10870);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/util/timestamp.js + 1 modules
 var util_timestamp = __nccwpck_require__(3761);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/util/http/got.js + 40 modules
-var got = __nccwpck_require__(48408);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/http/got.js + 41 modules
+var got = __nccwpck_require__(8937);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/modules/versioning/apk/index.js
 var apk = __nccwpck_require__(53410);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/modules/datasource/datasource.js
@@ -380239,7 +380719,7 @@ var ApkDatasource = class ApkDatasource extends datasource/* Datasource */.y {
 			const readStream = this.http.stream(indexUrl);
 			const writeStream = (0,util_fs/* createCacheWriteStream */.k$)(tarFile);
 			await (0,util_fs/* pipeline */.Tk)(readStream, writeStream);
-			await _o({
+			await Bo({
 				file: tarFile,
 				cwd: cacheDir,
 				filter: (path) => dist/* default.basename */.Ay.basename(path) === "APKINDEX"
@@ -380346,13 +380826,7 @@ var ApkDatasource = class ApkDatasource extends datasource/* Datasource */.y {
 //# sourceMappingURL=index.js.map
 ;// ./node_modules/renovate/node_modules/node-html-parser/dist/index.mjs
 //#region \0rolldown/runtime.js
-var __create = Object.create;
 var __defProp = Object.defineProperty;
-var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-var __getOwnPropNames = Object.getOwnPropertyNames;
-var __getProtoOf = Object.getPrototypeOf;
-var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod), cb = null), mod.exports);
 var __exportAll = (all, no_symbols) => {
 	let target = {};
 	for (var name in all) __defProp(target, name, {
@@ -380362,20 +380836,6 @@ var __exportAll = (all, no_symbols) => {
 	if (!no_symbols) __defProp(target, Symbol.toStringTag, { value: "Module" });
 	return target;
 };
-var __copyProps = (to, from, except, desc) => {
-	if (from && typeof from === "object" || typeof from === "function") for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-		key = keys[i];
-		if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
-			get: ((k) => from[k]).bind(null, key),
-			enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
-		});
-	}
-	return to;
-};
-var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(isNodeMode || !mod || !mod.__esModule || !__hasOwnProp.call(mod, "default") ? __defProp(target, "default", {
-	value: mod,
-	enumerable: true
-}) : target, mod));
 //#endregion
 //#region node_modules/entities/dist/decode-codepoint.js
 const decodeMap = /* @__PURE__ */ new Map([
@@ -380414,7 +380874,7 @@ const decodeMap = /* @__PURE__ */ new Map([
 * point unchanged.
 * @param codePoint Unicode code point to convert.
 */
-function replaceCodePoint(codePoint) {
+function replaceCodePoint$1(codePoint) {
 	var _decodeMap$get;
 	if (codePoint >= 55296 && codePoint <= 57343 || codePoint > 1114111) return 65533;
 	return (_decodeMap$get = decodeMap.get(codePoint)) !== null && _decodeMap$get !== void 0 ? _decodeMap$get : codePoint;
@@ -380516,15 +380976,15 @@ var CharCodes;
 	CharCodes[CharCodes["UPPER_Z"] = 90] = "UPPER_Z";
 })(CharCodes || (CharCodes = {}));
 /** Bit that needs to be set to convert an upper case ASCII character to lower case */
-const TO_LOWER_BIT = 32;
-function isNumber(code) {
+const TO_LOWER_BIT$1 = 32;
+function isNumber$1(code) {
 	return code >= CharCodes.ZERO && code <= CharCodes.NINE;
 }
 function isHexadecimalCharacter(code) {
 	return code >= CharCodes.UPPER_A && code <= CharCodes.UPPER_F || code >= CharCodes.LOWER_A && code <= CharCodes.LOWER_F;
 }
 function isAsciiAlphaNumeric(code) {
-	return code >= CharCodes.UPPER_A && code <= CharCodes.UPPER_Z || code >= CharCodes.LOWER_A && code <= CharCodes.LOWER_Z || isNumber(code);
+	return code >= CharCodes.UPPER_A && code <= CharCodes.UPPER_Z || code >= CharCodes.LOWER_A && code <= CharCodes.LOWER_Z || isNumber$1(code);
 }
 /**
 * Checks if the given character is a valid end character for an entity in an attribute.
@@ -380533,7 +380993,7 @@ function isAsciiAlphaNumeric(code) {
 * See the example in https://html.spec.whatwg.org/multipage/parsing.html#named-character-reference-state
 * @param code Code point to decode.
 */
-function isEntityInAttributeInvalidEnd(code) {
+function isEntityInAttributeInvalidEnd$1(code) {
 	return code === CharCodes.EQUALS || isAsciiAlphaNumeric(code);
 }
 var EntityDecoderState;
@@ -380547,7 +381007,7 @@ var EntityDecoderState;
 /**
 * Decoding mode for named entities.
 */
-var DecodingMode;
+var DecodingMode$1;
 (function(DecodingMode) {
 	/** Entities in text nodes that can end with any character. */
 	DecodingMode[DecodingMode["Legacy"] = 0] = "Legacy";
@@ -380555,7 +381015,7 @@ var DecodingMode;
 	DecodingMode[DecodingMode["Strict"] = 1] = "Strict";
 	/** Entities in attributes have limitations on ending characters. */
 	DecodingMode[DecodingMode["Attribute"] = 2] = "Attribute";
-})(DecodingMode || (DecodingMode = {}));
+})(DecodingMode$1 || (DecodingMode$1 = {}));
 /**
 * Token decoder with support of writing partial entities.
 */
@@ -380603,7 +381063,7 @@ var EntityDecoder = class {
 			this,
 			/** The mode in which the decoder is operating. */
 			"decodeMode",
-			DecodingMode.Strict
+			DecodingMode$1.Strict
 		);
 		_defineProperty(
 			this,
@@ -380664,7 +381124,7 @@ var EntityDecoder = class {
 	*/
 	stateNumericStart(input, offset) {
 		if (offset >= input.length) return -1;
-		if ((input.charCodeAt(offset) | TO_LOWER_BIT) === CharCodes.LOWER_X) {
+		if ((input.charCodeAt(offset) | TO_LOWER_BIT$1) === CharCodes.LOWER_X) {
 			this.state = EntityDecoderState.NumericHex;
 			this.consumed += 1;
 			return this.stateNumericHex(input, offset + 1);
@@ -380683,8 +381143,8 @@ var EntityDecoder = class {
 	stateNumericHex(input, offset) {
 		while (offset < input.length) {
 			const char = input.charCodeAt(offset);
-			if (isNumber(char) || isHexadecimalCharacter(char)) {
-				const digit = char <= CharCodes.NINE ? char - CharCodes.ZERO : (char | TO_LOWER_BIT) - CharCodes.LOWER_A + 10;
+			if (isNumber$1(char) || isHexadecimalCharacter(char)) {
+				const digit = char <= CharCodes.NINE ? char - CharCodes.ZERO : (char | TO_LOWER_BIT$1) - CharCodes.LOWER_A + 10;
 				this.result = this.result * 16 + digit;
 				this.consumed++;
 				offset++;
@@ -380703,7 +381163,7 @@ var EntityDecoder = class {
 	stateNumericDecimal(input, offset) {
 		while (offset < input.length) {
 			const char = input.charCodeAt(offset);
-			if (isNumber(char)) {
+			if (isNumber$1(char)) {
 				this.result = this.result * 10 + (char - CharCodes.ZERO);
 				this.consumed++;
 				offset++;
@@ -380730,8 +381190,8 @@ var EntityDecoder = class {
 			return 0;
 		}
 		if (lastCp === CharCodes.SEMI) this.consumed += 1;
-		else if (this.decodeMode === DecodingMode.Strict) return 0;
-		this.emitCodePoint(replaceCodePoint(this.result), this.consumed);
+		else if (this.decodeMode === DecodingMode$1.Strict) return 0;
+		this.emitCodePoint(replaceCodePoint$1(this.result), this.consumed);
 		if (this.errors) {
 			if (lastCp !== CharCodes.SEMI) this.errors.missingSemicolonAfterCharacterReference();
 			this.errors.validateNumericCharacterReference(this.result);
@@ -380782,12 +381242,12 @@ var EntityDecoder = class {
 			const char = input.charCodeAt(offset);
 			if (char === CharCodes.SEMI && valueLength !== 0 && (current & BinTrieFlags.FLAG13) !== 0) return this.emitNamedEntityData(this.treeIndex, valueLength, this.consumed + this.excess);
 			this.treeIndex = determineBranch(decodeTree, current, this.treeIndex + Math.max(1, valueLength), char);
-			if (this.treeIndex < 0) return this.result === 0 || this.decodeMode === DecodingMode.Attribute && (valueLength === 0 || isEntityInAttributeInvalidEnd(char)) ? 0 : this.emitNotTerminatedNamedEntity();
+			if (this.treeIndex < 0) return this.result === 0 || this.decodeMode === DecodingMode$1.Attribute && (valueLength === 0 || isEntityInAttributeInvalidEnd$1(char)) ? 0 : this.emitNotTerminatedNamedEntity();
 			current = decodeTree[this.treeIndex];
 			valueLength = (current & BinTrieFlags.VALUE_LENGTH) >> 14;
 			if (valueLength !== 0) {
 				if (char === CharCodes.SEMI) return this.emitNamedEntityData(this.treeIndex, valueLength, this.consumed + this.excess);
-				if (this.decodeMode !== DecodingMode.Strict && (current & BinTrieFlags.FLAG13) === 0) {
+				if (this.decodeMode !== DecodingMode$1.Strict && (current & BinTrieFlags.FLAG13) === 0) {
 					this.result = this.treeIndex;
 					this.consumed += this.excess;
 					this.excess = 0;
@@ -380831,7 +381291,7 @@ var EntityDecoder = class {
 	*/
 	end() {
 		switch (this.state) {
-			case EntityDecoderState.NamedEntity: return this.result !== 0 && (this.decodeMode !== DecodingMode.Attribute || this.result === this.treeIndex) ? this.emitNotTerminatedNamedEntity() : 0;
+			case EntityDecoderState.NamedEntity: return this.result !== 0 && (this.decodeMode !== DecodingMode$1.Attribute || this.result === this.treeIndex) ? this.emitNotTerminatedNamedEntity() : 0;
 			case EntityDecoderState.NumericDecimal: return this.emitNumericEntity(0, 2);
 			case EntityDecoderState.NumericHex: return this.emitNumericEntity(0, 3);
 			case EntityDecoderState.NumericStart:
@@ -380905,7 +381365,7 @@ const htmlDecoder = /* #__PURE__ */ getDecoder(htmlDecodeTree);
 * @param mode The decoding mode.
 * @returns The decoded string.
 */
-function decodeHTML(htmlString, mode = DecodingMode.Legacy) {
+function decodeHTML(htmlString, mode = DecodingMode$1.Legacy) {
 	return htmlDecoder(htmlString, mode);
 }
 /**
@@ -380913,12 +381373,12 @@ function decodeHTML(htmlString, mode = DecodingMode.Legacy) {
 * @param htmlAttribute The string to decode.
 * @returns The decoded string.
 */
-function decodeHTMLAttribute(htmlAttribute) {
-	return htmlDecoder(htmlAttribute, DecodingMode.Attribute);
+function decodeHTMLAttribute$1(htmlAttribute) {
+	return htmlDecoder(htmlAttribute, DecodingMode$1.Attribute);
 }
 //#endregion
 //#region node_modules/entities/dist/escape.js
-const xmlCodeMap$1 = /* @__PURE__ */ new Map([
+const xmlCodeMap = /* @__PURE__ */ new Map([
 	[34, "&quot;"],
 	[38, "&amp;"],
 	[39, "&apos;"],
@@ -380930,11 +381390,11 @@ const xmlCodeMap$1 = /* @__PURE__ */ new Map([
 * @param input Input string to encode or decode.
 * @param index Current read position in the input string.
 */
-const getCodePoint$1 = typeof String.prototype.codePointAt === "function" ? (input, index) => input.codePointAt(index) : (c, index) => (c.charCodeAt(index) & 64512) === 55296 ? (c.charCodeAt(index) - 55296) * 1024 + c.charCodeAt(index + 1) - 56320 + 65536 : c.charCodeAt(index);
+const getCodePoint = typeof String.prototype.codePointAt === "function" ? (input, index) => input.codePointAt(index) : (c, index) => (c.charCodeAt(index) & 64512) === 55296 ? (c.charCodeAt(index) - 55296) * 1024 + c.charCodeAt(index + 1) - 56320 + 65536 : c.charCodeAt(index);
 /**
 * Bitset for ASCII characters that need to be escaped in XML.
 */
-const XML_BITSET_VALUE = 1342177476;
+const XML_BITSET_VALUE$1 = 1342177476;
 /**
 * Encodes all non-ASCII characters, as well as characters not valid in XML
 * documents using XML entities. Uses a fast bitset scan instead of RegExp.
@@ -380953,11 +381413,11 @@ function encodeXML$1(input) {
 		if (out === void 0) out = input.substring(0, index);
 		else if (last !== index) out += input.substring(last, index);
 		if (char < 64) {
-			out += xmlCodeMap$1.get(char);
+			out += xmlCodeMap.get(char);
 			last = index + 1;
 			continue;
 		}
-		const cp = getCodePoint$1(input, index);
+		const cp = getCodePoint(input, index);
 		out += `&#x${cp.toString(16)};`;
 		if (cp !== char) index++;
 		last = index + 1;
@@ -380974,7 +381434,7 @@ function encodeXML$1(input) {
 * @returns Function that escapes all characters matched by the given regular
 * expression using the given map of characters to escape to their entities.
 */
-function getEscaper$1(regex, map) {
+function getEscaper(regex, map) {
 	return function escape(data) {
 		let match;
 		let lastIndex = 0;
@@ -380993,13 +381453,13 @@ function getEscaper$1(regex, map) {
 * Note that the output will be character-set dependent.
 * @param data String to escape.
 */
-const escapeUTF8$1 = /* #__PURE__ */ getEscaper$1(/["&'<>]/g, xmlCodeMap$1);
+const escapeUTF8 = /* #__PURE__ */ getEscaper(/["&'<>]/g, xmlCodeMap);
 /**
 * Encodes all characters that have to be escaped in HTML attributes,
 * following {@link https://html.spec.whatwg.org/multipage/parsing.html#escapingString}.
 * @param data String to escape.
 */
-const escapeAttribute$1 = /* #__PURE__ */ getEscaper$1(/["&\u00A0]/g, /* @__PURE__ */ new Map([
+const escapeAttribute$1 = /* #__PURE__ */ getEscaper(/["&\u00A0]/g, /* @__PURE__ */ new Map([
 	[34, "&quot;"],
 	[38, "&amp;"],
 	[160, "&nbsp;"]
@@ -381009,7 +381469,7 @@ const escapeAttribute$1 = /* #__PURE__ */ getEscaper$1(/["&\u00A0]/g, /* @__PURE
 * following {@link https://html.spec.whatwg.org/multipage/parsing.html#escapingString}.
 * @param data String to escape.
 */
-const escapeText$1 = /* #__PURE__ */ getEscaper$1(/[&<>\u00A0]/g, /* @__PURE__ */ new Map([
+const escapeText$1 = /* #__PURE__ */ getEscaper(/[&<>\u00A0]/g, /* @__PURE__ */ new Map([
 	[38, "&amp;"],
 	[60, "&lt;"],
 	[62, "&gt;"],
@@ -381109,7 +381569,7 @@ const HTML_BITSET = /* #__PURE__ */ new Uint32Array([
 ]);
 const XML_BITSET = /* #__PURE__ */ new Uint32Array([
 	0,
-	XML_BITSET_VALUE,
+	XML_BITSET_VALUE$1,
 	0,
 	0
 ]);
@@ -381164,7 +381624,7 @@ function encodeHTMLTrieRe(bitset, input) {
 			node = node.value;
 		}
 		if (node === void 0) {
-			const cp = getCodePoint$1(input, index);
+			const cp = getCodePoint(input, index);
 			out += `&#x${cp.toString(16)};`;
 			if (cp !== char) index++;
 			last = index + 1;
@@ -381227,7 +381687,7 @@ var EncodingMode;
 function encode(input, options = EntityLevel.XML) {
 	const { mode = EncodingMode.Extensive, level = EntityLevel.XML } = typeof options === "number" ? { level: options } : options;
 	switch (mode) {
-		case EncodingMode.UTF8: return escapeUTF8$1(input);
+		case EncodingMode.UTF8: return escapeUTF8(input);
 		case EncodingMode.Attribute: return escapeAttribute$1(input);
 		case EncodingMode.Text: return escapeText$1(input);
 		case EncodingMode.ASCII: return level === EntityLevel.HTML ? encodeNonAsciiHTML(input) : encodeXML$1(input);
@@ -381306,9 +381766,434 @@ var CommentNode = class CommentNode extends Node {
 	}
 };
 //#endregion
-//#region node_modules/domelementtype/lib/esm/index.js
+//#region node_modules/css-select/node_modules/boolbase/dist/index.js
+function trueFunc$1() {
+	return true;
+}
+function falseFunc$1() {
+	return false;
+}
+//#endregion
+//#region node_modules/css-what/dist/types.js
+/** Discriminants for selector token kinds. */
+var SelectorType;
+(function(SelectorType) {
+	SelectorType["Attribute"] = "attribute";
+	SelectorType["Pseudo"] = "pseudo";
+	SelectorType["PseudoElement"] = "pseudo-element";
+	SelectorType["Tag"] = "tag";
+	SelectorType["Universal"] = "universal";
+	SelectorType["Adjacent"] = "adjacent";
+	SelectorType["Child"] = "child";
+	SelectorType["Descendant"] = "descendant";
+	SelectorType["Parent"] = "parent";
+	SelectorType["Sibling"] = "sibling";
+	SelectorType["ColumnCombinator"] = "column-combinator";
+})(SelectorType || (SelectorType = {}));
+/** Operators available for attribute selectors. */
+var AttributeAction;
+(function(AttributeAction) {
+	AttributeAction["Any"] = "any";
+	AttributeAction["Element"] = "element";
+	AttributeAction["End"] = "end";
+	AttributeAction["Equals"] = "equals";
+	AttributeAction["Exists"] = "exists";
+	AttributeAction["Hyphen"] = "hyphen";
+	AttributeAction["Not"] = "not";
+	AttributeAction["Start"] = "start";
+})(AttributeAction || (AttributeAction = {}));
+//#endregion
+//#region node_modules/css-what/dist/parse.js
+const reName = /^[^#\\{}@(]?(?:\\(?:[\da-f]{1,6}\s?|.)|[\w\u00B0-\uFFFF-])+/;
+const reEscape = /\\([\da-f]{1,6}\s?|(\s)|.)/gi;
+var CharCode;
+(function(CharCode) {
+	CharCode[CharCode["LeftParenthesis"] = 40] = "LeftParenthesis";
+	CharCode[CharCode["RightParenthesis"] = 41] = "RightParenthesis";
+	CharCode[CharCode["LeftSquareBracket"] = 91] = "LeftSquareBracket";
+	CharCode[CharCode["RightSquareBracket"] = 93] = "RightSquareBracket";
+	CharCode[CharCode["Comma"] = 44] = "Comma";
+	CharCode[CharCode["Period"] = 46] = "Period";
+	CharCode[CharCode["Colon"] = 58] = "Colon";
+	CharCode[CharCode["SingleQuote"] = 39] = "SingleQuote";
+	CharCode[CharCode["DoubleQuote"] = 34] = "DoubleQuote";
+	CharCode[CharCode["Plus"] = 43] = "Plus";
+	CharCode[CharCode["Tilde"] = 126] = "Tilde";
+	CharCode[CharCode["QuestionMark"] = 63] = "QuestionMark";
+	CharCode[CharCode["ExclamationMark"] = 33] = "ExclamationMark";
+	CharCode[CharCode["Slash"] = 47] = "Slash";
+	CharCode[CharCode["Equal"] = 61] = "Equal";
+	CharCode[CharCode["Dollar"] = 36] = "Dollar";
+	CharCode[CharCode["Pipe"] = 124] = "Pipe";
+	CharCode[CharCode["Circumflex"] = 94] = "Circumflex";
+	CharCode[CharCode["Asterisk"] = 42] = "Asterisk";
+	CharCode[CharCode["GreaterThan"] = 62] = "GreaterThan";
+	CharCode[CharCode["LessThan"] = 60] = "LessThan";
+	CharCode[CharCode["Hash"] = 35] = "Hash";
+	CharCode[CharCode["LowerI"] = 105] = "LowerI";
+	CharCode[CharCode["LowerS"] = 115] = "LowerS";
+	CharCode[CharCode["BackSlash"] = 92] = "BackSlash";
+	CharCode[CharCode["Space"] = 32] = "Space";
+	CharCode[CharCode["Tab"] = 9] = "Tab";
+	CharCode[CharCode["NewLine"] = 10] = "NewLine";
+	CharCode[CharCode["FormFeed"] = 12] = "FormFeed";
+	CharCode[CharCode["CarriageReturn"] = 13] = "CarriageReturn";
+})(CharCode || (CharCode = {}));
+const actionTypes = /* @__PURE__ */ new Map([
+	[CharCode.Tilde, AttributeAction.Element],
+	[CharCode.Circumflex, AttributeAction.Start],
+	[CharCode.Dollar, AttributeAction.End],
+	[CharCode.Asterisk, AttributeAction.Any],
+	[CharCode.ExclamationMark, AttributeAction.Not],
+	[CharCode.Pipe, AttributeAction.Hyphen]
+]);
+const unpackPseudos = /* @__PURE__ */ new Set([
+	"has",
+	"not",
+	"matches",
+	"is",
+	"where",
+	"host",
+	"host-context"
+]);
+/**
+* Pseudo elements defined in CSS Level 1 and CSS Level 2 can be written with
+* a single colon; eg. :before will turn into ::before.
+* @see {@link https://www.w3.org/TR/2018/WD-selectors-4-20181121/#pseudo-element-syntax}
+*/
+const pseudosToPseudoElements = /* @__PURE__ */ new Set([
+	"before",
+	"after",
+	"first-line",
+	"first-letter"
+]);
+/**
+* Checks whether a specific selector is a traversal.
+* This is useful eg. in swapping the order of elements that
+* are not traversals.
+* @param selector Selector to check.
+*/
+function isTraversal$1(selector) {
+	switch (selector.type) {
+		case SelectorType.Adjacent:
+		case SelectorType.Child:
+		case SelectorType.Descendant:
+		case SelectorType.Parent:
+		case SelectorType.Sibling:
+		case SelectorType.ColumnCombinator: return true;
+		case SelectorType.Attribute:
+		case SelectorType.Pseudo:
+		case SelectorType.PseudoElement:
+		case SelectorType.Tag:
+		case SelectorType.Universal: return false;
+	}
+}
+const stripQuotesFromPseudos = /* @__PURE__ */ new Set(["contains", "icontains"]);
+function funescape(_, escaped, escapedWhitespace) {
+	const codePoint = Number.parseInt(escaped, 16);
+	if (Number.isNaN(codePoint) || escapedWhitespace) return escaped;
+	if (codePoint === 0 || codePoint > 1114111) return "�";
+	return String.fromCodePoint(codePoint);
+}
+function unescapeCSS(cssString) {
+	return cssString.replace(reEscape, funescape);
+}
+function isQuote(c) {
+	return c === CharCode.SingleQuote || c === CharCode.DoubleQuote;
+}
+function isWhitespace(c) {
+	return c === CharCode.Space || c === CharCode.Tab || c === CharCode.NewLine || c === CharCode.FormFeed || c === CharCode.CarriageReturn;
+}
+/**
+* Parses `selector`.
+* @param selector Selector to parse.
+* @returns Returns a two-dimensional array.
+* The first dimension represents selectors separated by commas (eg. `sub1, sub2`),
+* the second contains the relevant tokens for that selector.
+*/
+function parse$3(selector) {
+	const subselects = [];
+	const endIndex = parseSelector(subselects, selector, 0);
+	if (endIndex < selector.length) throw new Error(`Unmatched selector: ${selector.slice(endIndex)}`);
+	return subselects;
+}
+function parseSelector(subselects, selector, selectorIndex) {
+	let tokens = [];
+	function getName(offset) {
+		const match = selector.slice(selectorIndex + offset).match(reName);
+		if (!match) throw new Error(`Expected name, found ${selector.slice(selectorIndex)}`);
+		const [name] = match;
+		selectorIndex += offset + name.length;
+		return unescapeCSS(name);
+	}
+	function stripWhitespace(offset) {
+		selectorIndex += offset;
+		while (selectorIndex < selector.length && isWhitespace(selector.charCodeAt(selectorIndex))) selectorIndex++;
+	}
+	function readValueWithParenthesis() {
+		selectorIndex += 1;
+		const start = selectorIndex;
+		for (let counter = 1; selectorIndex < selector.length; selectorIndex++) switch (selector.charCodeAt(selectorIndex)) {
+			case CharCode.BackSlash:
+				selectorIndex += 1;
+				break;
+			case CharCode.LeftParenthesis:
+				counter += 1;
+				break;
+			case CharCode.RightParenthesis:
+				counter -= 1;
+				if (counter === 0) return unescapeCSS(selector.slice(start, selectorIndex++));
+		}
+		throw new Error("Parenthesis not matched");
+	}
+	function ensureNotTraversal() {
+		if (tokens.length > 0 && isTraversal$1(tokens[tokens.length - 1])) throw new Error("Did not expect successive traversals.");
+	}
+	function addTraversal(type) {
+		if (tokens.length > 0 && tokens[tokens.length - 1].type === SelectorType.Descendant) {
+			tokens[tokens.length - 1].type = type;
+			return;
+		}
+		ensureNotTraversal();
+		tokens.push({ type });
+	}
+	function addSpecialAttribute(name, action) {
+		tokens.push({
+			type: SelectorType.Attribute,
+			name,
+			action,
+			value: getName(1),
+			namespace: null,
+			ignoreCase: "quirks"
+		});
+	}
+	/**
+	* We have finished parsing the current part of the selector.
+	*
+	* Remove descendant tokens at the end if they exist,
+	* and return the last index, so that parsing can be
+	* picked up from here.
+	*/
+	function finalizeSubselector() {
+		if (tokens.length > 0 && tokens[tokens.length - 1].type === SelectorType.Descendant) tokens.pop();
+		if (tokens.length === 0) throw new Error("Empty sub-selector");
+		subselects.push(tokens);
+	}
+	stripWhitespace(0);
+	if (selector.length === selectorIndex) return selectorIndex;
+	const stack = [];
+	loop: while (selectorIndex < selector.length) {
+		const firstChar = selector.charCodeAt(selectorIndex);
+		switch (firstChar) {
+			case CharCode.Space:
+			case CharCode.Tab:
+			case CharCode.NewLine:
+			case CharCode.FormFeed:
+			case CharCode.CarriageReturn:
+				if (tokens.length === 0 || tokens[0].type !== SelectorType.Descendant) {
+					ensureNotTraversal();
+					tokens.push({ type: SelectorType.Descendant });
+				}
+				stripWhitespace(1);
+				break;
+			case CharCode.GreaterThan:
+				addTraversal(SelectorType.Child);
+				stripWhitespace(1);
+				break;
+			case CharCode.LessThan:
+				addTraversal(SelectorType.Parent);
+				stripWhitespace(1);
+				break;
+			case CharCode.Tilde:
+				addTraversal(SelectorType.Sibling);
+				stripWhitespace(1);
+				break;
+			case CharCode.Plus:
+				addTraversal(SelectorType.Adjacent);
+				stripWhitespace(1);
+				break;
+			case CharCode.Period:
+				addSpecialAttribute("class", AttributeAction.Element);
+				break;
+			case CharCode.Hash:
+				addSpecialAttribute("id", AttributeAction.Equals);
+				break;
+			case CharCode.LeftSquareBracket: {
+				stripWhitespace(1);
+				let name;
+				let namespace = null;
+				if (selector.charCodeAt(selectorIndex) === CharCode.Pipe) name = getName(1);
+				else if (selector.startsWith("*|", selectorIndex)) {
+					namespace = "*";
+					name = getName(2);
+				} else {
+					name = getName(0);
+					if (selector.charCodeAt(selectorIndex) === CharCode.Pipe && selector.charCodeAt(selectorIndex + 1) !== CharCode.Equal) {
+						namespace = name;
+						name = getName(1);
+					}
+				}
+				while (selector.charCodeAt(selectorIndex) === CharCode.Colon) name += `:${getName(1)}`;
+				stripWhitespace(0);
+				let action = AttributeAction.Exists;
+				const possibleAction = actionTypes.get(selector.charCodeAt(selectorIndex));
+				if (possibleAction) {
+					action = possibleAction;
+					if (selector.charCodeAt(selectorIndex + 1) !== CharCode.Equal) throw new Error("Expected `=`");
+					stripWhitespace(2);
+				} else if (selector.charCodeAt(selectorIndex) === CharCode.Equal) {
+					action = AttributeAction.Equals;
+					stripWhitespace(1);
+				}
+				let value = "";
+				let ignoreCase = null;
+				if (action !== "exists") {
+					if (isQuote(selector.charCodeAt(selectorIndex))) {
+						const quote = selector.charCodeAt(selectorIndex);
+						selectorIndex += 1;
+						const sectionStart = selectorIndex;
+						while (selectorIndex < selector.length && selector.charCodeAt(selectorIndex) !== quote) selectorIndex += selector.charCodeAt(selectorIndex) === CharCode.BackSlash ? 2 : 1;
+						if (selector.charCodeAt(selectorIndex) !== quote) throw new Error("Attribute value didn't end");
+						value = unescapeCSS(selector.slice(sectionStart, selectorIndex));
+						selectorIndex += 1;
+					} else {
+						const valueStart = selectorIndex;
+						while (selectorIndex < selector.length && !isWhitespace(selector.charCodeAt(selectorIndex)) && selector.charCodeAt(selectorIndex) !== CharCode.RightSquareBracket) selectorIndex += selector.charCodeAt(selectorIndex) === CharCode.BackSlash ? 2 : 1;
+						value = unescapeCSS(selector.slice(valueStart, selectorIndex));
+					}
+					stripWhitespace(0);
+					switch (selector.charCodeAt(selectorIndex) | 32) {
+						case CharCode.LowerI:
+							ignoreCase = true;
+							stripWhitespace(1);
+							break;
+						case CharCode.LowerS:
+							ignoreCase = false;
+							stripWhitespace(1);
+					}
+				}
+				if (selector.charCodeAt(selectorIndex) !== CharCode.RightSquareBracket) throw new Error("Attribute selector didn't terminate");
+				selectorIndex += 1;
+				const attributeSelector = {
+					type: SelectorType.Attribute,
+					name,
+					action,
+					value,
+					namespace,
+					ignoreCase
+				};
+				tokens.push(attributeSelector);
+				break;
+			}
+			case CharCode.Colon: {
+				if (selector.charCodeAt(selectorIndex + 1) === CharCode.Colon) {
+					tokens.push({
+						type: SelectorType.PseudoElement,
+						name: getName(2).toLowerCase(),
+						data: selector.charCodeAt(selectorIndex) === CharCode.LeftParenthesis ? readValueWithParenthesis() : null
+					});
+					break;
+				}
+				const name = getName(1).toLowerCase();
+				if (pseudosToPseudoElements.has(name)) {
+					tokens.push({
+						type: SelectorType.PseudoElement,
+						name,
+						data: null
+					});
+					break;
+				}
+				let data = null;
+				if (selector.charCodeAt(selectorIndex) === CharCode.LeftParenthesis) {
+					if (unpackPseudos.has(name)) {
+						if (isQuote(selector.charCodeAt(selectorIndex + 1))) throw new Error(`Pseudo-selector ${name} cannot be quoted`);
+						data = [];
+						stripWhitespace(1);
+						if (selectorIndex === selector.length) throw new Error(`Missing closing parenthesis in :${name} (${selector})`);
+					} else {
+						data = readValueWithParenthesis();
+						if (stripQuotesFromPseudos.has(name)) {
+							const quot = data.charCodeAt(0);
+							if (quot === data.charCodeAt(data.length - 1) && isQuote(quot)) data = data.slice(1, -1);
+						}
+						data = unescapeCSS(data);
+					}
+				}
+				tokens.push({
+					type: SelectorType.Pseudo,
+					name,
+					data
+				});
+				if (Array.isArray(data)) {
+					stack.push({
+						subselects,
+						tokens,
+						name
+					});
+					subselects = data;
+					tokens = [];
+				}
+				break;
+			}
+			case CharCode.Comma:
+				finalizeSubselector();
+				tokens = [];
+				stripWhitespace(1);
+				break;
+			default: {
+				if (selector.startsWith("/*", selectorIndex)) {
+					const endIndex = selector.indexOf("*/", selectorIndex + 2);
+					if (endIndex === -1) throw new Error("Comment was not terminated");
+					selectorIndex = endIndex + 2;
+					if (tokens.length === 0) stripWhitespace(0);
+					break;
+				}
+				let namespace = null;
+				let name;
+				if (firstChar === CharCode.Asterisk) {
+					selectorIndex += 1;
+					name = "*";
+				} else if (firstChar === CharCode.Pipe) {
+					name = "";
+					if (selector.charCodeAt(selectorIndex + 1) === CharCode.Pipe) {
+						addTraversal(SelectorType.ColumnCombinator);
+						stripWhitespace(2);
+						break;
+					}
+				} else if (reName.test(selector.slice(selectorIndex))) name = getName(0);
+				else if (stack.length > 0 && firstChar === CharCode.RightParenthesis) {
+					finalizeSubselector();
+					({subselects, tokens} = stack[stack.length - 1]);
+					stack.pop();
+					selectorIndex += 1;
+					break;
+				} else break loop;
+				if (selector.charCodeAt(selectorIndex) === CharCode.Pipe && selector.charCodeAt(selectorIndex + 1) !== CharCode.Pipe) {
+					namespace = name;
+					if (selector.charCodeAt(selectorIndex + 1) === CharCode.Asterisk) {
+						name = "*";
+						selectorIndex += 2;
+					} else name = getName(1);
+				}
+				tokens.push(name === "*" ? {
+					type: SelectorType.Universal,
+					namespace
+				} : {
+					type: SelectorType.Tag,
+					name,
+					namespace
+				});
+			}
+		}
+	}
+	finalizeSubselector();
+	if (stack.length > 0) throw new Error(`Missing closing parenthesis in :${stack[stack.length - 1].name} (${selector})`);
+	return selectorIndex;
+}
+//#endregion
+//#region node_modules/css-select/node_modules/domhandler/node_modules/domelementtype/dist/index.js
 /** Types of elements found in htmlparser2's DOM */
-var ElementType;
+var ElementType$1;
 (function(ElementType) {
 	/** Type for the root element of a document */
 	ElementType["Root"] = "root";
@@ -381328,33 +382213,24 @@ var ElementType;
 	ElementType["CDATA"] = "cdata";
 	/** Type for <!doctype ...> */
 	ElementType["Doctype"] = "doctype";
-})(ElementType || (ElementType = {}));
+})(ElementType$1 || (ElementType$1 = {}));
 /**
 * Tests whether an element is a tag or not.
-*
-* @param elem Element to test
+* @param element Element to test
+* @param element.type Node type discriminator to check.
 */
-function isTag$2(elem) {
-	return elem.type === ElementType.Tag || elem.type === ElementType.Script || elem.type === ElementType.Style;
+function isTag$2(element) {
+	return element.type === ElementType$1.Tag || element.type === ElementType$1.Script || element.type === ElementType$1.Style;
 }
-/** Type for the root element of a document */
-const Root = ElementType.Root;
-/** Type for Text */
-const Text = ElementType.Text;
-/** Type for <? ... ?> */
-const Directive = ElementType.Directive;
-/** Type for <!-- ... --> */
-const Comment = ElementType.Comment;
-/** Type for <script> tags */
-const Script = ElementType.Script;
-/** Type for <style> tags */
-const Style = ElementType.Style;
-/** Type for Any tag */
-const Tag = ElementType.Tag;
-/** Type for <![CDATA[ ... ]]> */
-const CDATA = ElementType.CDATA;
-/** Type for <!doctype ...> */
-const Doctype = ElementType.Doctype;
+ElementType$1.Root;
+ElementType$1.Text;
+ElementType$1.Directive;
+ElementType$1.Comment;
+ElementType$1.Script;
+ElementType$1.Style;
+ElementType$1.Tag;
+ElementType$1.CDATA;
+ElementType$1.Doctype;
 //#endregion
 //#region \0@oxc-project+runtime@0.147.0/helpers/esm/objectSpread2.js
 function ownKeys(e, r) {
@@ -381379,369 +382255,1323 @@ function _objectSpread2(e) {
 	return e;
 }
 //#endregion
-//#region node_modules/domhandler/lib/esm/node.js
+//#region node_modules/css-select/node_modules/domhandler/dist/node.js
 /**
+* Checks if `node` is an element node.
 * @param node Node to check.
-* @returns `true` if the node is a `Element`, `false` otherwise.
+* @returns `true` if the node is an element node.
 */
 function isTag$1(node) {
 	return isTag$2(node);
 }
 /**
+* Checks if `node` is a CDATA node.
 * @param node Node to check.
-* @returns `true` if the node has the type `CDATA`, `false` otherwise.
+* @returns `true` if the node is a CDATA node.
 */
 function isCDATA(node) {
-	return node.type === ElementType.CDATA;
+	return node.type === ElementType$1.CDATA;
 }
 /**
+* Checks if `node` is a text node.
 * @param node Node to check.
-* @returns `true` if the node has the type `Text`, `false` otherwise.
+* @returns `true` if the node is a text node.
 */
 function isText(node) {
-	return node.type === ElementType.Text;
+	return node.type === ElementType$1.Text;
 }
 /**
+* Checks if `node` is a comment node.
 * @param node Node to check.
-* @returns `true` if the node has the type `Comment`, `false` otherwise.
+* @returns `true` if the node is a comment node.
 */
 function isComment(node) {
-	return node.type === ElementType.Comment;
+	return node.type === ElementType$1.Comment;
 }
 /**
+* Checks if `node` has children.
 * @param node Node to check.
-* @returns `true` if the node has the type `ProcessingInstruction`, `false` otherwise.
-*/
-function isDocument(node) {
-	return node.type === ElementType.Root;
-}
-/**
-* @param node Node to check.
-* @returns `true` if the node has children, `false` otherwise.
+* @returns `true` if the node has children.
 */
 function hasChildren(node) {
-	return Object.prototype.hasOwnProperty.call(node, "children");
+	return Object.hasOwn(node, "children");
 }
 //#endregion
-//#region node_modules/dom-serializer/node_modules/entities/lib/esm/escape.js
-const xmlReplacer = /["&'<>$\x80-\uFFFF]/g;
-const xmlCodeMap = /* @__PURE__ */ new Map([
-	[34, "&quot;"],
-	[38, "&amp;"],
-	[39, "&apos;"],
-	[60, "&lt;"],
-	[62, "&gt;"]
-]);
-const getCodePoint = String.prototype.codePointAt != null ? (str, index) => str.codePointAt(index) : (c, index) => (c.charCodeAt(index) & 64512) === 55296 ? (c.charCodeAt(index) - 55296) * 1024 + c.charCodeAt(index + 1) - 56320 + 65536 : c.charCodeAt(index);
+//#region node_modules/css-select/node_modules/domutils/dist/querying.js
+function filter(isMatch, node, shouldRecurse = true, limit = Number.POSITIVE_INFINITY) {
+	return dist_find(isMatch, Array.isArray(node) ? node : [node], shouldRecurse, limit);
+}
+function dist_find(isMatch, nodes, shouldRecurse, limit) {
+	const result = [];
+	if (limit <= 0) return result;
+	if (!shouldRecurse) {
+		const searchedNodes = Array.isArray(nodes) ? nodes : [nodes];
+		for (let index = 0; index < searchedNodes.length; index++) {
+			const node = searchedNodes[index];
+			if (!isMatch(node)) continue;
+			result.push(node);
+			if (--limit <= 0) break;
+		}
+		return result;
+	}
+	/** Stack of the arrays we are looking at. */
+	const nodeStack = [Array.isArray(nodes) ? nodes : [nodes]];
+	/** Stack of the indices within the arrays. */
+	const indexStack = [0];
+	while (true) {
+		const top = nodeStack.length - 1;
+		if (indexStack[top] >= nodeStack[top].length) {
+			if (indexStack.length === 1) return result;
+			nodeStack.pop();
+			indexStack.pop();
+			continue;
+		}
+		const element = nodeStack[top][indexStack[top]++];
+		if (isMatch(element)) {
+			result.push(element);
+			if (--limit <= 0) return result;
+		}
+		if (hasChildren(element) && element.children.length > 0) {
+			indexStack.push(0);
+			nodeStack.push(element.children);
+		}
+	}
+}
+function findOne$2(isMatch, nodes, shouldRecurse = true) {
+	const searchedNodes = Array.isArray(nodes) ? nodes : [nodes];
+	for (const node of searchedNodes) {
+		if (isTag$1(node) && isMatch(node)) return node;
+		if (!(shouldRecurse && hasChildren(node))) continue;
+		const { children } = node;
+		if (children.length > 0) {
+			const found = findOneNested(isMatch, children, 1);
+			if (found) return found;
+		}
+	}
+	return null;
+}
+/**
+* `findOne` that recurses for the first levels of nesting only.
+*
+* @param isMatch Function to test nodes on.
+* @param nodes Array of nodes to search.
+* @param depth Number of levels above `nodes` that were searched recursively.
+* @returns The first node that passes `isMatch`.
+*/
+function findOneNested(isMatch, nodes, depth) {
+	if (depth > 256) {
+		const root = nodes[Symbol.iterator]();
+		const stack = [{
+			iterator: root,
+			next: root.next
+		}];
+		let found = null;
+		let failure;
+		try {
+			while (stack.length > 0) {
+				const list = stack.pop();
+				const next = Reflect.apply(list.next, list.iterator, []);
+				if (next.done) continue;
+				const node = next.value;
+				stack.push(list);
+				if (isTag$1(node) && isMatch(node)) {
+					found = node;
+					break;
+				}
+				if (!hasChildren(node)) continue;
+				const { children } = node;
+				if (children.length > 0) {
+					const iterator = children[Symbol.iterator]();
+					stack.push({
+						iterator,
+						next: iterator.next
+					});
+				}
+			}
+		} catch (error) {
+			failure = { error };
+		}
+		while (stack.length > 0) try {
+			var _stack$pop, _stack$pop$iterator, _stack$pop$iterator$r;
+			(_stack$pop = stack.pop()) === null || _stack$pop === void 0 || (_stack$pop$iterator$r = (_stack$pop$iterator = _stack$pop.iterator).return) === null || _stack$pop$iterator$r === void 0 || _stack$pop$iterator$r.call(_stack$pop$iterator);
+		} catch (error) {
+			var _failure;
+			(_failure = failure) !== null && _failure !== void 0 || (failure = { error });
+		}
+		if (failure) throw failure.error;
+		return found;
+	}
+	for (const node of nodes) {
+		if (isTag$1(node) && isMatch(node)) return node;
+		if (!hasChildren(node)) continue;
+		const { children } = node;
+		if (children.length > 0) {
+			const found = findOneNested(isMatch, children, depth + 1);
+			if (found) return found;
+		}
+	}
+	return null;
+}
+/**
+* Checks if a tree of nodes contains at least one node passing a test.
+*
+* @category Querying
+* @param isMatch Function to test nodes on.
+* @param nodes Array of nodes to search.
+* @returns Whether a tree of nodes contains at least one node passing the test.
+*/
+function existsOne$1(isMatch, nodes) {
+	return findOne$2(isMatch, nodes) !== null;
+}
+function findAll$2(isMatch, nodes) {
+	const result = [];
+	const nodeStack = [Array.isArray(nodes) ? nodes : [nodes]];
+	const indexStack = [0];
+	while (true) {
+		const top = nodeStack.length - 1;
+		if (indexStack[top] >= nodeStack[top].length) {
+			if (nodeStack.length === 1) return result;
+			nodeStack.pop();
+			indexStack.pop();
+			continue;
+		}
+		const element = nodeStack[top][indexStack[top]++];
+		if (isTag$1(element) && isMatch(element)) result.push(element);
+		if (hasChildren(element) && element.children.length > 0) {
+			indexStack.push(0);
+			nodeStack.push(element.children);
+		}
+	}
+}
+//#endregion
+//#region node_modules/css-select/node_modules/domutils/dist/traversal.js
+/**
+* Get a node's children.
+*
+* @category Traversal
+* @param element Node to get the children of.
+* @returns `element`'s children, or an empty array.
+*/
+function getChildren$1(element) {
+	return hasChildren(element) ? element.children : [];
+}
+function getParent$1(element) {
+	return element.parent || null;
+}
+/**
+* Gets an elements siblings, including the element itself.
+*
+* Attempts to get the children through the element's parent first. If we don't
+* have a parent (the element is a root node), we walk the element's `prev` &
+* `next` to get all remaining nodes.
+*
+* @category Traversal
+* @param element Element to get the siblings of.
+* @returns `element`'s siblings, including `element`.
+*/
+function getSiblings$1(element) {
+	const parent = getParent$1(element);
+	if (parent != null) return getChildren$1(parent);
+	const siblings = [element];
+	let { prev, next } = element;
+	while (prev != null) {
+		siblings.push(prev);
+		({prev} = prev);
+	}
+	if (siblings.length > 1) siblings.reverse();
+	while (next != null) {
+		siblings.push(next);
+		({next} = next);
+	}
+	return siblings;
+}
+/**
+* Gets an attribute from an element.
+*
+* @category Traversal
+* @param element Element to check.
+* @param name Attribute name to retrieve.
+* @returns The element's attribute value, or `undefined`.
+*/
+function getAttributeValue$1(element, name) {
+	const { attribs } = element;
+	return attribs != null && Object.hasOwn(attribs, name) ? attribs[name] : void 0;
+}
+/**
+* Checks whether an element has an attribute.
+*
+* @category Traversal
+* @param element Element to check.
+* @param name Attribute name to look for.
+* @returns Returns whether `element` has the attribute `name`.
+*/
+function hasAttrib$1(element, name) {
+	const { attribs } = element;
+	return attribs != null && Object.hasOwn(attribs, name) && attribs[name] != null;
+}
+/**
+* Get the tag name of an element.
+*
+* @category Traversal
+* @param element The element to get the name for.
+* @returns The tag name of `element`.
+*/
+function getName$1(element) {
+	return element.name;
+}
+/**
+* Returns the next element sibling of a node.
+*
+* @category Traversal
+* @param element The element to get the next sibling of.
+* @returns `element`'s next sibling that is a tag, or `null` if there is no next
+* sibling.
+*/
+function nextElementSibling(element) {
+	let { next } = element;
+	while (next !== null && !isTag$1(next)) ({next} = next);
+	return next;
+}
+/**
+* Returns the previous element sibling of a node.
+*
+* @category Traversal
+* @param element The element to get the previous sibling of.
+* @returns `element`'s previous sibling that is a tag, or `null` if there is no
+* previous sibling.
+*/
+function prevElementSibling(element) {
+	let { prev } = element;
+	while (prev !== null && !isTag$1(prev)) ({prev} = prev);
+	return prev;
+}
+//#endregion
+//#region node_modules/css-select/node_modules/domutils/dist/legacy.js
+/**
+* A map of functions to check nodes against.
+*/
+const Checks = {
+	tag_name(name) {
+		if (typeof name === "function") return (element) => isTag$1(element) && name(element.name);
+		if (name === "*") return isTag$1;
+		return (element) => isTag$1(element) && element.name === name;
+	},
+	tag_type(type) {
+		if (typeof type === "function") return (element) => type(element.type);
+		return (element) => element.type === type;
+	},
+	tag_contains(data) {
+		if (typeof data === "function") return (element) => isText(element) && data(element.data);
+		return (element) => isText(element) && element.data === data;
+	}
+};
+/**
+* Returns a function to check whether a node has an attribute with a particular
+* value.
+*
+* @param attrib Attribute to check.
+* @param value Attribute value to look for.
+* @returns A function to check whether the a node has an attribute with a
+*   particular value.
+*/
+function getAttribCheck(attrib, value) {
+	if (typeof value === "function") return (element) => isTag$1(element) && value(getAttributeValue$1(element, attrib));
+	return (element) => isTag$1(element) && getAttributeValue$1(element, attrib) === value;
+}
+/**
+* Returns a function that returns `true` if either of the input functions
+* returns `true` for a node.
+*
+* @param isFirstMatch First function to combine.
+* @param isSecondMatch Second function to combine.
+* @returns A function taking a node and returning `true` if either of the input
+*   functions returns `true` for the node.
+*/
+function combineFuncs(isFirstMatch, isSecondMatch) {
+	return (element) => isFirstMatch(element) || isSecondMatch(element);
+}
+/**
+* Returns a function that executes all checks in `options` and returns `true`
+* if any of them match a node.
+*
+* @param options An object describing nodes to look for.
+* @returns A function that executes all checks in `options` and returns `true`
+*   if any of them match a node.
+*/
+function compileTest(options) {
+	const funcs = Object.entries(options).map(([key, value]) => Object.hasOwn(Checks, key) ? Checks[key](value) : getAttribCheck(key, value));
+	return funcs.length === 0 ? null : funcs.reduce(combineFuncs);
+}
+/**
+* Checks whether a node matches the description in `options`.
+*
+* @category Legacy Query Functions
+* @param options An object describing nodes to look for.
+* @param node The element to test.
+* @returns Whether the element matches the description in `options`.
+*/
+function testElement(options, node) {
+	const test = compileTest(options);
+	return test ? test(node) : true;
+}
+/**
+* Returns all nodes that match `options`.
+*
+* @category Legacy Query Functions
+* @param options An object describing nodes to look for.
+* @param nodes Nodes to search through.
+* @param shouldRecurse Also consider child nodes.
+* @param limit Maximum number of nodes to return.
+* @returns All nodes that match `options`.
+*/
+function getElements(options, nodes, shouldRecurse, limit = Number.POSITIVE_INFINITY) {
+	const test = compileTest(options);
+	return test ? filter(test, nodes, shouldRecurse, limit) : [];
+}
+/**
+* Returns the node with the supplied ID.
+*
+* @category Legacy Query Functions
+* @param id The unique ID attribute value to look for.
+* @param nodes Nodes to search through.
+* @param shouldRecurse Also consider child nodes.
+* @returns The node with the supplied ID.
+*/
+function getElementById(id, nodes, shouldRecurse = true) {
+	if (!Array.isArray(nodes)) nodes = [nodes];
+	return findOne$2(getAttribCheck("id", id), nodes, shouldRecurse);
+}
+/**
+* Returns all nodes with the supplied `tagName`.
+*
+* @category Legacy Query Functions
+* @param tagName Tag name to search for.
+* @param nodes Nodes to search through.
+* @param shouldRecurse Also consider child nodes.
+* @param limit Maximum number of nodes to return.
+* @returns All nodes with the supplied `tagName`.
+*/
+function getElementsByTagName(tagName, nodes, shouldRecurse = true, limit = Number.POSITIVE_INFINITY) {
+	return filter(Checks["tag_name"](tagName), nodes, shouldRecurse, limit);
+}
+/**
+* Returns all nodes with the supplied `className`.
+*
+* @category Legacy Query Functions
+* @param className Class name to search for.
+* @param nodes Nodes to search through.
+* @param shouldRecurse Also consider child nodes.
+* @param limit Maximum number of nodes to return.
+* @returns All nodes with the supplied `className`.
+*/
+function getElementsByClassName(className, nodes, shouldRecurse = true, limit = Number.POSITIVE_INFINITY) {
+	return filter(getAttribCheck("class", className), nodes, shouldRecurse, limit);
+}
+/**
+* Returns all nodes with the supplied `type`.
+*
+* @category Legacy Query Functions
+* @param type Element type to look for.
+* @param nodes Nodes to search through.
+* @param shouldRecurse Also consider child nodes.
+* @param limit Maximum number of nodes to return.
+* @returns All nodes with the supplied `type`.
+*/
+function getElementsByTagType(type, nodes, shouldRecurse = true, limit = Number.POSITIVE_INFINITY) {
+	return filter(Checks["tag_type"](type), nodes, shouldRecurse, limit);
+}
+//#endregion
+//#region node_modules/css-select/node_modules/domutils/node_modules/domelementtype/dist/index.js
+/** Types of elements found in htmlparser2's DOM */
+var ElementType;
+(function(ElementType) {
+	/** Type for the root element of a document */
+	ElementType["Root"] = "root";
+	/** Type for Text */
+	ElementType["Text"] = "text";
+	/** Type for <? ... ?> */
+	ElementType["Directive"] = "directive";
+	/** Type for <!-- ... --> */
+	ElementType["Comment"] = "comment";
+	/** Type for <script> tags */
+	ElementType["Script"] = "script";
+	/** Type for <style> tags */
+	ElementType["Style"] = "style";
+	/** Type for Any tag */
+	ElementType["Tag"] = "tag";
+	/** Type for <![CDATA[ ... ]]> */
+	ElementType["CDATA"] = "cdata";
+	/** Type for <!doctype ...> */
+	ElementType["Doctype"] = "doctype";
+})(ElementType || (ElementType = {}));
+/** Type for the root element of a document */
+const Root = ElementType.Root;
+/** Type for Text */
+const Text = ElementType.Text;
+/** Type for <? ... ?> */
+const Directive = ElementType.Directive;
+/** Type for <!-- ... --> */
+const Comment = ElementType.Comment;
+/** Type for <script> tags */
+const Script = ElementType.Script;
+/** Type for <style> tags */
+const Style = ElementType.Style;
+/** Type for Any tag */
+const Tag = ElementType.Tag;
+/** Type for <![CDATA[ ... ]]> */
+const CDATA = ElementType.CDATA;
+ElementType.Doctype;
+//#endregion
+//#region node_modules/css-select/node_modules/domutils/node_modules/dom-serializer/node_modules/entities/dist/decode-codepoint.js
+/**
+* C1 Unicode control character reference replacements (code points 128-159).
+* Index i gives the replacement for code point 128+i; 0 means "no replacement".
+*/
+const c1 = [
+	8364,
+	0,
+	8218,
+	402,
+	8222,
+	8230,
+	8224,
+	8225,
+	710,
+	8240,
+	352,
+	8249,
+	338,
+	0,
+	381,
+	0,
+	0,
+	8216,
+	8217,
+	8220,
+	8221,
+	8226,
+	8211,
+	8212,
+	732,
+	8482,
+	353,
+	8250,
+	339,
+	0,
+	382,
+	376
+];
+/**
+* True for NUL, UTF-16 surrogates, and values past U+10FFFF.
+* @param codePoint Unicode code point to check.
+*/
+function isInvalidCodePoint(codePoint) {
+	return codePoint === 0 || codePoint >= 55296 && codePoint <= 57343 || codePoint > 1114111;
+}
+/**
+* Replace the given code point with U+FFFD if it is NUL (0), a surrogate, or
+* outside the valid Unicode range. Code points in the C1 controls range
+* (128-159) are remapped to their Windows-1252 equivalents, following the
+* HTML spec. All other code points are returned unchanged.
+* @param codePoint Unicode code point to convert.
+*/
+function replaceCodePoint(codePoint) {
+	if (isInvalidCodePoint(codePoint)) return 65533;
+	if (codePoint >= 128 && codePoint <= 159) return c1[codePoint - 128] || codePoint;
+	return codePoint;
+}
+/**
+* Convert the code point of a decoded numeric entity to a string, replacing
+* invalid values.
+*
+* Fast path for plain BMP code points: [1..0x7F] and [0xA0..0xD7FF] pass
+* `replaceCodePoint` unchanged (no NUL, C1 remap, surrogate, or out-of-range
+* handling) and fit a single charCode. 0xd760 = 0xD800 (the first surrogate)
+* - 0xA0.
+* @param codePoint Unicode code point to convert.
+*/
+function codePointToString(codePoint) {
+	return codePoint - 1 >>> 0 < 127 || codePoint - 160 >>> 0 < 55136 ? String.fromCharCode(codePoint) : String.fromCodePoint(replaceCodePoint(codePoint));
+}
+//#endregion
+//#region node_modules/css-select/node_modules/domutils/node_modules/dom-serializer/node_modules/entities/dist/generated/decode-data-html.js
+/**
+* Serialized decode data; the format is documented in
+* `src/internal/decode-data-format.ts`. `[0]` is one-byte data (all char
+* codes <= 0xFF: header, front-coded name suffixes, per-name metadata,
+* cuckoo choice bits); `[1]` holds the replacement values.
+*/
+const htmlDecodeData = ["Q=¨`p0AEligMPacutebrevecircyfrgravelphamacrndogonpfpplyFunctionringscrsigntildeumlBackslashrvwedcyecausernoullistafropfrevescrumpeqCHcyOPYacutepitalDifferentialDyleyscaronedilirconintdotedillanterDotfrhiircleDotMinusPlusTimeslockwiseContourIntegralseCurlyDoubleQuoteQuoteolonengruentinttourIntegralpfroductunterClockwiseContourIntegralrossscrupCapDDotrahdJcyScyZcyaggerrrshvcaronyeltafriacriticalAcuteDotubleAcuteGraveTildemondfferentialDopftDotEqualubleContourIntegralDotwnArrowLeftArrowRightArrowTeeongLeftArrowRightArrowRightArrowRightArrowTeeUpArrowDownArrowVerticalBarwnArrowBarUpArrowBreveLeftRightVectorTeeVectorVectorBarRightTeeVectorVectorBarTeeArrowarrowscrtrokENGTHacutecaronircydotfrgravelementmacrptySmallSquareVerySmallSquareogonpfpsilonqualTildeilibriumscrimtaumlxistsponentialEFcyfrilledSmallSquareVerySmallSquareopfrAlluriertrfscrGJcyTammadbrevecedilircydotfrgopfreaterEqualLessFullEqualGreaterLessSlantEqualTildescrtHARDcyacektcircfrilbertSpaceopfrizontalLinescrtrokumpDownHumpEqualIEcyJligOcyacutecircydotfrgravemacrginaryIpliesntegralrsectionvisibleCommaTimesogonpftascrtildeukcymlJcircyfropfscrercyukcyKHcyJcyappacedilyfropfscrLJcyTacutembdangplacetrfrrcaronedilyeftAngleBracketrrowBarRightArrowCeilingDoubleBracketwnTeeVectorVectorBarFloorRightArrowVectorTeeArrowVectorriangleBarEqualUpDownVectorTeeVectorVectorBarVectorBararrowrightarrowssEqualGreaterFullEqualGreaterLessSlantEqualTildefrleftarrowmidotongLeftArrowRightArrowRightArrowleftarrowrightarrowrightarrowpfwerLeftArrowRightArrowscrhtroktMapcyediumSpacellintrffrinusPlusopfscruNJcyacutecaronedilyegativeMediumSpaceThickSpacenSpaceVeryThinSpacestedGreaterGreaterLessLesswLinefroBreaknBreakingSpacepftCongruentupCapDoubleVerticalBarElementqualTildexistsGreaterEqualFullEqualGreaterLessSlantEqualTildeHumpDownHumpEqualLeftTriangleBarEqualssEqualGreaterLessSlantEqualTildeNestedGreaterGreaterLessLessPrecedesEqualSlantEqualReverseElementightTriangleBarEqualSquareSubsetEqualpersetEqualubsetEqualcceedsEqualSlantEqualTildepersetEqualTildeEqualFullEqualTildeVerticalBarscrtildeuOEligacutecircydblacfrgravemacregaicronopfpenCurlyDoubleQuoteQuoterscrlashtildemesumlverBarraceketParenthesisPartialDcyfrhiilusMinusoincareplanepfrecedesEqualSlantEqualTildeimeoductportionalscriQUOTfropfscrRBarrEGacutengrrtlcaronedilyeverseElementquilibriumUpEquilibriumfrhoightAngleBracketrrowBarLeftArrowCeilingDoubleBracketwnTeeVectorVectorBarFloorTeeArrowVectorriangleBarEqualUpDownVectorTeeVectorVectorBarVectorBararrowopfundImpliesrightarrowscrhuleDelayedSHCHcycyOFTcyacutecaronedilircyfrhortDownArrowLeftArrowRightArrowUpArrowigmamallCircleopfqrtuareIntersectionSubsetEqualpersetEqualUnionscrtarubsetEqualcceedsEqualSlantEqualTildehThatmpersetEqualsetTHORNRADESHcycyabucaronedilyfrhereforetaickSpacenSpaceildeEqualFullEqualTildeopfripleDotscrtrokUacuterrocirbrcyevecircydblacfrgravemacrnderBarraceketParenthesisionPlusogonpfpArrowBarDownArrowDownArrowEquilibriumTeeArrowarrowdownarrowperLeftArrowRightArrowsilonringscrtildeumlVDashbarcydashleerbarticalBarLineSeparatorTildeyThinSpacefropfscrvdashWcircedgefropfscrXfriopfscrYAcyIcyUcyacutecircyfropfscrumlZHcyacutecaronydoteroWidthSpacetafropfscraacutebrevecEdircuteyeligfrgravelefsymphphamacrlgpndanddslopevgelemsdaabcdefghrtvbdsphtzarrogonpfpEacireidosproxeqringscrtympeqtildeumlwconintintbNotackcongepsilonprimesimeqrveewedgebrktbrkcongydquoecausemptyvpsirnoutahweenfrigcapircupodotplustimessqcuptartriangledownupuplusveewedgekarowlacklozengesquaretriangledownleftrightnkk12434ocknequivotopfttomwtiexDLRlrHDUduULRlrVHLRhlrboxdLRlrhDUduminusplustimesuLRlrvHLRhlrprimerevevbarscremiimeolbhsubulletmpEeqcacutepandbrcupcapupdotsretoncapsronedilircupssmdotedilmptyvnterdotfrhcyeckmarkiirEceqlearrowleftrightdRSastcircdashefnintmidscirlubsuitoloneqmmatpfnlementxesngdotintpfrodysrrarrossscrubepetdotudarrlreprsclarrppbrcapcapupdotorsrarrmlyeqprecsuccveewedgerenvearrowleftrightveewedwconintintylctydArrHaraggerlethrrshvbkarowlaccaronydaggerrrotseqegltamptyvfishtrharlriamondsuitsegammasinvideontimesonxjcylcornropollarpfteqdotminusplussquareublebarwedgewnarrowdownarrowsharpoonleftrightrbkarowcornropscryoltroktdotrifuarrharwanglezcyigrarreDDototacutestercaronircolonydotefDotrgravesdotlinterslsdotmacrptysetvsp134ngspogonpfparsllussilonvqcircolonsimlantgtrlessualsestivDDvparslrDotarrscrdotimtahumlroxclistpectationonentialefallingdotseqcyemalefiligligligriligjliglatligtnsnofopfrallkvpartintrac123456823534584556878slownscrgElacutemmadpbrevecircydotelqqslantsccdotollesfrggimeljcylEajnEapproxeqqsimopfravescrimeltccirdotlParquestrapproxrrdoteqlessqlesslesssimvertneqqnEhArrairsplfmiltrdcyrcirwbarcirceartsuitlliprconfrksearowwarowoarrmthtokleftarrowrightarrowpfrbarscrlashtrokybullpheniacutecircyecyxclffrgraveiiintntnfinotajligmacrgelinepartthofpedncarefintieodottcalegersrcallarhkprodocygonpftaprodquestscrinEdotsvvtildeukcymljcircyfrmathopfscrercyukcykappavcedilyfrgreenhcyjcyopfscrlAarrrrtailBarrEgHaracuteemptyvgranmbdangdlepquorrbfsfshklpplsimtltailesbarrbrkracekkeslducaronedililubydcaquorrdharusharsheftarrowtailharpoondownupleftarrowsrightarrowsharpoonssquigarrowthreetimesgqqslantsccdotorgessapproxdoteqgtrqgtrgtrsimfishtloorrgEhardulblkjcylarrcornerhardtrimidotoustachenEapproxeqqsimoangrrbrkngleftarrowrightarrowmapstorightarrowoparrowleftrightparflustimeswastbarzengefparltrarrcornerhardmtrisaquocrhimegqbuortroktccirdothreeimeslarrquestrPariefurdsharuharvertneqqnEmDDotacrletesepstodownleftuprkercommaydasheasuredanglefrhoicrodastcirdotnusbdulcpdrnplusodelspfpscrtposultimapmapnGgtvLeftarrowrightarrowltvRightarrowVDashdashablacutengpEidosproxturalsbspumpecapronedilongdotupydasheArrarhkrowdotquivsearimxistsfrgEeqqslantssimtrhArrarrparisdvjcylArrEarrdreftarrowrightarrowqqslantsssimtriemidopftinEdotvabcnivabcparallelsltolintrcueeceqrArrarrcwightarrowtriesccueerhortmidparallelimeqmidparqsubepeubEeseteqqcceqpEeseteqqtglildelgrianglelefteqrightequmerospvDashHarrapdashgetinfinlArretrierArrtriesimwArrarhkrownearoSacutestcircydashblacivotsoldeligfcirrgonravethbarmintlarrcirrossinetmacregaicrondnusopfparerplusrarrderoffmigoforslopevscrlasholtildemesasumlvbarparallelsimltcyercntiodmilptenkfrhivmmatoneitchforkvlanckhkvusacirbcirdouemnsimtwomointintpfundrEapcueecapproxcurlyeqeqnapproxeqqsimsimimesnEapsimodfalarlinesurfptosimurelscriuncspqfrintopfprimescruaternionsintesteqotrAarrrrtailBarrHaraceutedicemptyvngdelequorrapbfscfshklpplsimtlwtailionalsbarrbrkracekkeslducaronedililubydcaldharquorshealinepartsctgfishtloorrhardulovightarrowtailharpoondownupleftarrowsharpoonsrightarrowssquigarrowthreetimesngsingdotseqlarrharmmoustachenmidoangrrbrkparflustimespargtpolintrarrsaquocrhqbuorthreeimesriefltriuluharxsacutebquocEaproncueedilircnEapsimpolintsimydotbeeArrarhkrowctmiswartminusnxtfrownharpchcyyortmidparallelyigmafvmdoteqgElEneplusrarrlarrmallsetminusshpeparslidletesoftcylbarpfpadesuitrqcapsupssubeseteqpesetequareffrarrscretmnmiletarftarfraightepsilonphinsubEdotedotmultnEeplusrarrseteqqneqqimubpccapproxcurlyeqeqnapproxeqqsimsimmngp123EdotsubedothsolublarrmultnEeplusseteqqneqqimubpwArrarhkrownwarzligtargetubrkcaronedilydotelrecfrhere4foretasymvickapproxsimnspkapsimornildemesbardntoeapbotcirforksaprimeradeiangledownlefteqqrighteqdoteminusplussbtimepeziumscryhcytrokwixtoheadleftarrowrightarrowuArrHaracuterrbrcyevecircydarrblacharfishtrgraveharlrblklcornerroptrimacrlogonpfparrowdownarrowharpoonleftrightlussihlonuparrowsrcornerropingtriscrtdotilderifuarrmlwanglevArrBarvDashangrtrepsilonkappanothingphiiroptorhosigmaubsetneqqpsetneqqthetariangleleftrightcydasheebareqlliprbartfrltrinsubpopfproprtriscrubnEepnEezigzagwcircedbargeqierpfropfpreathscrxcapircupdtrifrhArrarrilArrarrmapnisodotpflustimerArrarrscrqcupuplustriveewedgeyacuteycircyenfricyopfscrucymlzacutecaronydoteetrftafrhcyigrarropfscrwjnjC(D%D($(D'%$$ED($'$'$%$'%E$/D'$F%'D(D&#,%%&&$%$)%+%%$E$F$'$&$(#'D&$(%$&4%($(E'%&%($&$)%*$%$%$+)()')($:&5-($'($%*&&&/%%&)%@$'$F$%&&#%%)$&$&$&$(%%%&$(%$$%&%$E$2.&0,.(.(&'%.$F%$&&&(%6)&+*),---&*/1---)-.&)*+,).%*,&,*'('2+,+)1&'1,)2&'&*('($F%'#&D%D($(E&%$$&$ED($)$'%1(2$'%E$)$'((&+$&%%$%D&$(%-#&$E$3)2$F%'%+$&#'D$$'($$($(%&%$$&$E$$$F$./'*,***'*-*($F$$#)$'%$$'$%$.$&%/$&%'$.'(#'$'$&D(D'%$$&$%D($$%&&*%($%&('+%/,($'%E%%$&$($'E%#(%$$E$F$F%'$'#'$&$'$(%$$E$F$F#'D$$(%'%%%+%%$(%'%$$2(',&,-'*'0).+)1&'('-,)'&*(*)(*/&/('/),))/&')-&'('-%1','*'''-'($E$$%+$($/+-'-',+-'-%E%/(-$&%$%'$$#&$%$-%*$E$+$F$&$$#'$($(%'%$$5+-.)+0%5)+%($E$)%1%%%$&,'(&4&*''+H'(&*-(-L-J-'-M-(&O*H&/2F2((%*(***G*M*(&W,K&+.H.-&1'/3F3(&O2(.I4('H,(().H.-.H(I.(&(+(+,+(&.$FD($$#(D(D'%$$($ED($'%&%($F$6,($$$FE'D(&&D&$)('+&'.#+$%$E$%$$$+$/%%$$%)+(+-+(%&%(&*-%$F%$C'$E$&$F#(D%$(%%%%'%$(%'%$$$%/+-*0$%$%$3)'-&-,(*(0*.,)2&(((&+(+))*0&0((/*,*)0&().&(($&%-$-$&%$$-#)%%$($($$%'%'%&%$$E$0(,(-(*$'$-$F$&%')/))/(+)1()($F$&$%&&)(%)+(+-+(&(%$%$&(+(&&C($'$'%%$%%$$(%'%$$E$+&%%K&)$'(((,(($F$+$F%'C)%%''$'&&D'%$$($ED($'$*)',&(.%&('$'%E$)*&*,%,%.%&((%(%,%/(-%%'&$'$F$(D&#($&$%$'($$%%'&$'*+'+,+(&-$E$F$F$(#($'$E$F$F#F$$$F$F#'$&$&D($'%$$E$F$F$&#'$($(%$$&$0%%$%$&$FC)$($$%D%$E&E&%$D'$$%DD($)&%%&$'&%E$$%&&&$&(&$%$&$&%&&)%*$*$*$*$*$*$*$&%(%*$&&'$&'$'%E$$%$%'%$%%%%%')%D'$F%$%&(%D(D&$*%&#'$*'*'('&*%%'&&)%$&''$'%$$'$()$%(%&%'%%&$&'$E$('&'%&''''(&('&&/.%&(&&&($($.()(+0'0'0(&%%&'$&%%&$E&G%%$F%$&&%'%&'$'$'$&$'$'$'$'$&%'$'$'$&$'$'$'$'$'$'$&&&%'$'$'$&$'$'$'$'$&(&'&(&%'$'$'$&$'$'$'$'$'$'$$($'E'$F%&%%'$%%'$''$&'%%%'$'$($#)%$&&&(&&'%&&&D%&&%$'&&E'%&%&(%$&D'%(E%'($E$&%&('%$$%&$&$'%'..()%*$*&*'*'&$&(&&&'$'(&$'($)$%&($&$'%'))&%%'&&&%E&&F$'%$'%&$F%%'$&$'$$'$))$%&&%%')$%$&(&&'%&&&%&D%')$&+*'(&((F&&.-(%&%&$*%&$(#'$&$(%'%%%%'$$)%&$(%$$$%(&%%(D%%&%($(%D$''$$&'&*''$%$%(%&%$F&)*&&$&$(&&$(%E%$&%(&&(&'&)%/%*'-'..($*%'&&$F&$%%%'$'%%'$$'%&$)$&%)#(%%D(%'$(%%G$%'%$$&$$$'%D$$E'%$&&$$%)%$%$&&$'%&(&($%%'%($$%%%$'%E$&'%%&%%'&'$$(&'%&&**'%'&&&%(%%)$'%&$&%&%%$%E$D&%%$&%&%,&,#0$%$($(%&&&%D$'$G$&%&%&$&$F%'&$'$$*D(($H$($($($'%($G%($($'%'%($'%&%%&$F#%%$$(%&($%$$($'%$$&$$%$%$&$&(%$&%&&)$*$&D'%$E$$%$$'$&$$%$%$%$$%%%''%$&$'$%&$F$'$&%%'$'$D$%%&%%&%'%(%*'%&&&)((&'&&$K%E#'$(%%%'%'&$'&'$$&$'$()&%'%'$E$*&($'%'%.'-%E%'$F%'%'$(%'C)$$E&%$$&E&$%%DD($$%'&%%'%&$'$'&%''''&%%%%&$$%'%&(&%'%$&&&(''&(&'$&%&%E%%$'D($F%%'$'&'$($'$$$%'$'E%#(%$$E$'$F$F%'$'#(($$(%$$E$($&$&$F$F#(%%%'$'$$%$$&$(%)%'%'%%'$'%%$E&%%'$(%'%'%'%'%'&'%%$&&&$'D$'%&%'($&%'&)$$(%'&%%%%$$&%&($%(&(%%$$%*,''..%'-'-1$,+,-'-%$%$&$&(%$&%&&)$*$&D'%&*'&'()''&'&$(%'%D$$%$$''$($%&$&$$%&%)%'%&$(%')'$%%%''%$&$'$%&$'&%%&%.+-')'-%.,(%&&D&&%(%'&&%$&'&$$&'%$'%)%&($%$%&$(%E%$%%'$'$%%&%($%'D$%%&%%&%'%'%'%(%'&$'$'$$*&'$K%E#(D&%%&$'&%$&&)')')%%'$(%$$'$/$E$%D'%$&&&&F&%&($($)$$&%%$($(%E$$$F%'$$%)%&#F%D&D$,(-%D%D&D$-$(%'$'%'%E%$&D&E&%&'%&(%*$D&%F(D$&&&%'%&(F%%%$$'$$%&%''$(%%F%'%'&E%')$$E$E%$&$'D'H&D%&%$&$$'%&%&$$%$&$%$$&$'%D%&%%%$&*(-&$'D'H&D'$%&%$&%($$&$FE$&%(D(F(%)$)$&%(%)$)$$&'('E'D%(%$&&&D'$(E$'%&(D(D%,%&($$%&&&D&D%*)+%%'$($%&%&%((%%%'D'$'F*%,D&%(E&$'D'$'F*%,D$&E'%%%.0%,(1%$$%$&&&%$(%'%E%'%E&D%(%'&D&D'F%'&G%F$'%''$(%%'#%D(%%$&G$%$$'%'%%%%%'$'$'%D$&E'%$$'%$$&$'%&&'%&%$$'%&%(&$&&$F$&%&%&$$%&%$&%(%F$F$%'%%%(%$$&E'%%D(&&)%D&$'#&F$''&&'$&$$%$(&&&&&$&'$E$%&$%'%&$$%*%$$()$'%%%'''$'&'%($'$G%'&'&$$$*%EE&$$%$%%%&%$&$')'*'%'*(&(&'&%&($%%&%&&%%&(''''&$'%%&%'$F%$$(#F$&$F$($F$-'&%&(%E%#(%%%'$'$&$F&&%&%)%%'$'$'%E&%%'%'$(%'$'%'%'%'%'&'%'$%'&%('$'%&%'($&%'&)$$(%'&%%%%$$&%(%&($%%$&'&'''$%%E$$(%'%D$''$($%$&$$,-'(./%(-,+(.(-(-%%%-$'%&%$$()'$'$'&%%&%&&D&&%($&'%%)$'$(%E%$%%&%($$(%'%%'$'$''$)$$#)$'$$%$%%&&%&%$&&%&%%&%&&%)%&%$$&'$'$$'%''$(%E%%%%'%)'$%%$E&&$'%'&$%)(+E$$'($($%$&&&$'$&$'$&$'$&%&'&'$'$/&&%)%%&%%$&$'D$(%$&$'%%E$()&&$$'(D&%(D%&($(&+%'$($(&+%%$&&($&$$'$F%'%'%'$&'$%0+&&%$%&$&&&$'&&'&%'$&'&'&&)%+$)&,$'%'%($%%')'*'%'*(&(&'&%$%%%$F$F$F$&$&&'&&$'&&'(%&'&'&%'$&'&&)%+$)&,$'%'%($$'%''$(%%'D'#)%$$&$(%'%$$&$($E$(('&%(&($%,(&&&%&&&E&$'E&($)%($%%$&%$&&&&&D'&%%$($'%)+'+'/%+$+(0%&&&$&(&'&%&'%)$F&$%&%'$'%1*-#'$&D(%%$'&&D'%$$'%'%&$(%DD($''$%&$()%&&%&$'E$$'%E$)%,%.,(%&%%'$'&%+$()%&&%&%&$F$'%'%%'$$'E%$)#'$&'$$'$(%+&(&*&&'$'(&$'%&('K/D(J/D&('..($%$'$%&&&%%'%'&$$E$'$G'D$F$'$'$F%G(D&F(D$)#($(&%($%'$E$F$$$$%'$F#'%&%%$'$E$'%&$$$'%&$&$&$'%E&&%'$'%&$F%'$(%&$&$(C)&$$'%$D%$E$&$F$F$&E%#)$(%$$&$(%%$E$&$)$F$F$%%%0@0000H8H40H000047P00P@001000@0B0HP@:H9T8P000LB8d@800@I0<110000QQ8400P10030005940@410020000Q02000@0200000@P0101@8000440400000000808000000000@00000000P`0000000040400@0004<000000000008000030000000000P020T400020@0@00000000000000000000000000P0000000400400000400220080000100000000000000000P000000000000P000000@00402000000000@00000000000000000000040000000000000", "Æ&ÁĂÂА𝔄ÀΑĀ⩓Ą𝔸⁡Å𝒜≔ÃÄ∖⫧⌆Б∵ℬΒ𝔅𝔹˘ℬ≎Ч©Ć⋒ⅅℭČÇĈ∰Ċ¸·ℭΧ⊙⊖⊕⊗∲”’∷⩴≡∯∮ℂ∐∳⨯𝒞⋓≍ⅅ⤑ЂЅЏ‡↡⫤ĎД∇Δ𝔇´˙˝`˜⋄ⅆ𝔻¨⃜≐∯¨⇓⇐⇔⫤⟸⟺⟹⇒⊨⇑⇕∥↓⤓⇵̑⥐⥞↽⥖⥟⇁⥗⊤↧⇓𝒟ĐŊÐÉĚÊЭĖ𝔈È∈Ē◻▫Ę𝔼Ε⩵≂⇌ℰ⩳ΗË∃ⅇФ𝔉◼▪𝔽∀ℱℱЃ>ΓϜĞĢĜГĠ𝔊⋙𝔾≥⋛≧⪢≷⩾≳𝒢≫Ъˇ^Ĥℌℋℍ─ℋĦ≎≏ЕĲЁÍÎИİℑÌℑĪⅈ⇒∬∫⋂⁣⁢Į𝕀ΙℐĨІÏĴЙ𝔍𝕁𝒥ЈЄХЌΚĶК𝔎𝕂𝒦Љ<ĹΛ⟪ℒ↞ĽĻЛ⟨←⇤⇆⌈⟦⥡⇃⥙⌊↔⥎⊣↤⥚⊲⧏⊴⥑⥠↿⥘↼⥒⇐⇔⋚≦≶⪡⩽≲𝔏⋘⇚Ŀ⟵⟷⟶⟸⟺⟹𝕃↙↘ℒ↰Ł≪⤅М ℳ𝔐∓𝕄ℳΜЊŃŇŅН​​​​≫≪\n𝔑⁠\xA0ℕ⫬≢≭∦∉≠≂̸∄≯≱≧̸≫̸≹⩾̸≵≎̸≏̸⋪⧏̸⋬≮≰≸≪̸⩽̸≴⪢̸⪡̸⊀⪯̸⋠∌⋫⧐̸⋭⊏̸⋢⊐̸⋣⊂⃒⊈⊁⪰̸⋡≿̸⊃⃒⊉≁≄≇≉∤𝒩ÑΝŒÓÔОŐ𝔒ÒŌΩΟ𝕆“‘⩔𝒪ØÕ⨷Ö‾⏞⎴⏜∂П𝔓ΦΠ±ℌℙ⪻≺⪯≼≾″∏∷∝𝒫Ψ\"𝔔ℚ𝒬⤐®Ŕ⟫↠⤖ŘŖРℜ∋⇋⥯ℜΡ⟩→⇥⇄⌉⟧⥝⇂⥕⌋⊢↦⥛⊳⧐⊵⥏⥜↾⥔⇀⥓⇒ℝ⥰⇛ℛ↱⧴ЩШЬŚ⪼ŠŞŜС𝔖↓←→↑Σ∘𝕊√□⊓⊏⊑⊐⊒⊔𝒮⋆⋐⋐⊆≻⪰≽≿∋∑⋑⊃⊇⋑Þ™ЋЦ	ΤŤŢТ𝔗∴Θ   ∼≃≅≈𝕋⃛𝒯ŦÚ↟⥉ЎŬÛУŰ𝔘ÙŪ_⏟⎵⏝⋃⊎Ų𝕌↑⤒⇅↕⥮⊥↥⇑⇕↖↗ϒΥŮ𝒰ŨÜ⊫⫫В⊩⫦⋁‖‖∣|❘≀ 𝔙𝕍𝒱⊪Ŵ⋀𝔚𝕎𝒲𝔛Ξ𝕏𝒳ЯЇЮÝŶЫ𝔜𝕐𝒴ŸЖŹŽЗŻ​Ζℨℤ𝒵áă∾∾̳∿â´аæ⁡𝔞àℵℵαā⨿&∧⩕⩜⩘⩚∠⦤∠∡⦨⦩⦪⦫⦬⦭⦮⦯∟⊾⦝∢Å⍼ą𝕒≈⩰⩯≊≋'≈≊å𝒶*≈≍ãä∳⨑⫭≌϶‵∽⋍⊽⌅⌅⎵⎶≌б„∵∵⦰϶ℬβℶ≬𝔟⋂◯⋃⨀⨁⨂⨆★▽△⨄⋁⋀⤍⧫▪▴▾◂▸␣▒░▓█=⃥≡⃥⌐𝕓⊥⊥⋈╗╔╖╓═╦╩╤╧╝╚╜╙║╬╣╠╫╢╟⧉╕╒┐┌─╥╨┬┴⊟⊞⊠╛╘┘└│╪╡╞┼┤├‵˘¦𝒷⁏∽⋍\\⧅⟈••≎⪮≏≏ć∩⩄⩉⩋⩇⩀∩︀⁁ˇ⩍čçĉ⩌⩐ċ¸⦲¢·𝔠ч✓✓χ○⧃ˆ≗↺↻®Ⓢ⊛⊚⊝≗⨐⫯⧂♣♣:≔≔,@∁∘∁ℂ≅⩭∮𝕔∐©℗↵✗𝒸⫏⫑⫐⫒⋯⤸⤵⋞⋟↶⤽∪⩈⩆⩊⊍⩅∪︀↷⤼⋞⋟⋎⋏¤↶↷⋎⋏∲∱⌭⇓⥥†ℸ↓‐⊣⤏˝ďдⅆ‡⇊⩷°δ⦱⥿𝔡⇃⇂⋄⋄♦♦¨ϝ⋲÷÷⋇⋇ђ⌞⌍$𝕕˙≐≑∸∔⊡⌆↓⇊⇃⇂⤐⌟⌌𝒹ѕ⧶đ⋱▿▾⇵⥯⦦џ⟿⩷≑é⩮ě≖ê≕эėⅇ≒𝔢⪚è⪖⪘⪙⏧ℓ⪕⪗ē∅∅∅   ŋ ę𝕖⋕⧣⩱εεϵ≖≕≂⪖⪕=≟≡⩸⧥≓⥱ℯ≐≂ηðë€!∃ℰⅇ≒ф♀ﬃﬀﬄ𝔣ﬁfj♭ﬂ▱ƒ𝕗∀⋔⫙⨍½⅓¼⅕⅙⅛⅔⅖¾⅗⅜⅘⅚⅝⅞⁄⌢𝒻≧⪌ǵγϝ⪆ğĝгġ≥⋛≥≧⩾⩾⪩⪀⪂⪄⋛︀⪔𝔤≫⋙ℷѓ≷⪒⪥⪤≩⪊⪊⪈⪈≩⋧𝕘`ℊ≳⪎⪐>⪧⩺⋗⦕⩼⪆⥸⋗⋛⪌≷≳≩︀≩︀⇔ ½ℋъ↔⥈↭ℏĥ♥♥…⊹𝔥⤥⤦⇿∻↩↪𝕙―𝒽ℏħ⁃‐í⁣îие¡⇔𝔦ìⅈ⨌∭⧜℩ĳīℑℐℑı⊷Ƶ∈℅∞⧝ı∫⊺ℤ⊺⨗⨼ёį𝕚ι⨼¿𝒾∈⋹⋵⋴⋳∈⁢ĩіïĵй𝔧ȷ𝕛𝒿јєκϰķк𝔨ĸхќ𝕜𝓀⇚⇐⤛⤎≦⪋⥢ĺ⦴ℒλ⟨⦑⟨⪅«←⇤⤟⤝↩↫⤹⥳↢⪫⤙⪭⪭︀⤌❲{[⦋⦏⦍ľļ⌈{л⤶“„⥧⥋↲≤←↢↽↼⇇↔⇆⇋↭⋋⋚≤≦⩽⩽⪨⩿⪁⪃⋚︀⪓⪅⋖⋚⪋≶≲⥼⌊𝔩≶⪑↽↼⥪▄љ≪⇇⌞⥫◺ŀ⎰⎰≨⪉⪉⪇⪇≨⋦⟬⇽⟦⟵⟷⟼⟶↫↬⦅𝕝⨭⨴∗_◊◊⧫(⦓⇆⌟⇋⥭‎⊿‹𝓁↰≲⪍⪏[‘‚ł<⪦⩹⋖⋋⋉⥶⩻⦖◃⊴◂⥊⥦≨︀≨︀∺¯♂✠✠↦↦↧↤↥▮⨩м—∡𝔪℧µ∣*⫰·−⊟∸⨪⫛…∓⊧𝕞∓𝓂∾μ⊸⊸⋙̸≫⃒≫̸⇍⇎⋘̸≪⃒≪̸⇏⊯⊮∇ń∠⃒≉⩰̸≋̸ŉ≉♮♮ℕ\xA0≎̸≏̸⩃ňņ≇⩭̸⩂н–≠⇗⤤↗↗≐̸≢⤨≂̸∄∄𝔫≧̸≱≱≧̸⩾̸⩾̸≵≯≯⇎↮⫲∋⋼⋺∋њ⇍≦̸↚‥≰↚↮≰≦̸⩽̸⩽̸≮≴≮⋪⋬∤𝕟¬∉⋹̸⋵̸∉⋷⋶∌∌⋾⋽∦∦⫽⃥∂̸⨔⊀⋠⪯̸⊀⪯̸⇏↛⤳̸↝̸↛⋫⋭⊁⋡⪰̸𝓃∤∦≁≄≄∤∦⋢⋣⊄⫅̸⊈⊂⃒⊈⫅̸⊁⪰̸⊅⫆̸⊉⊃⃒⊉⫆̸≹ñ≸⋪⋬⋫⋭ν#№ ⊭⤄≍⃒⊬≥⃒>⃒⧞⤂≤⃒<⃒⊴⃒⤃⊵⃒∼⃒⇖⤣↖↖⤧Ⓢó⊛⊚ôо⊝ő⨸⊙⦼œ⦿𝔬˛ò⧁⦵Ω∮↺⦾⦻‾⧀ōωο⦶⊖𝕠⦷⦹⊕∨↻⩝ℴℴªº⊶⩖⩗⩛ℴø⊘õ⊗⨶ö⌽∥¶∥⫳⫽∂п%.‰⊥‱𝔭φϕℳ☎π⋔ϖℏℎℏ+⨣⊞⨢∔⨥⩲±⨦⨧±⨕𝕡£≺⪳⪷≼⪯≺⪷≼⪯⪹⪵⋨≾′ℙ⪵⪹⋨∏⌮⌒⌓∝∝≾⊰𝓅ψ 𝔮⨌𝕢⁗𝓆ℍ⨖?≟\"⇛⇒⤜⤏⥤∽̱ŕ√⦳⟩⦒⦥⟩»→⥵⇥⤠⤳⤞↪↬⥅⥴↣↝⤚∶ℚ⤍❳}]⦌⦎⦐řŗ⌉}р⤷⥩””↳ℜℛℜℝ▭®⥽⌋𝔯⇁⇀⥬ρϱ→↣⇁⇀⇄⇌⇉↝⋌˚≓⇄⇌‏⎱⎱⫮⟭⇾⟧⦆𝕣⨮⨵)⦔⨒⇉›𝓇↱]’’⋌⋊▹⊵▸⧎⥨℞ś‚≻⪴⪸š≽⪰şŝ⪶⪺⋩⨓≿с⋅⊡⩦⇘⤥↘↘§;⤩∖∖✶𝔰⌢♯щш∣∥­σςς∼⩪≃≃⪞⪠⪝⪟≆⨤⥲←∖⨳⧤∣⌣⪪⪬⪬︀ь/⧄⌿𝕤♠♠∥⊓⊓︀⊔⊔︀⊏⊑⊏⊑⊐⊒⊐⊒□□▪▪→𝓈∖⌣⋆☆★ϵϕ¯⊂⫅⪽⊆⫃⫁⫋⊊⪿⥹⊂⊆⫅⊊⫋⫇⫕⫓≻⪸≽⪰⪺⪶⋩≿∑♪⊃¹²³⫆⪾⫘⊇⫄⟉⫗⥻⫂⫌⊋⫀⊃⊇⫆⊋⫌⫈⫔⫖⇙⤦↙↙⤪ß⌖τ⎴ťţт⃛⌕𝔱∴∴θϑϑ≈∼ ≈∼þ˜×⊠⨱⨰∭⤨⊤⌶⫱𝕥⫚⤩‴™▵▿◃⊴≜▹⊵◬≜⨺⨹⧍⨻⏢𝓉цћŧ≬↞↠⇑⥣ú↑ўŭûу⇅ű⥮⥾𝔲ù↿↾▀⌜⌜⌏◸ū¨ų𝕦↑↕↿↾⊎υϒυ⇈⌝⌝⌎ů◹𝓊⋰ũ▵▴⇈ü⦧⇕⫨⫩⊨⦜ϵϰ∅ϕϖ∝↕ϱς⊊︀⫋︀⊋︀⫌︀ϑ⊲⊳в⊢∨⊻≚⋮||𝔳⊲⊂⃒⊃⃒𝕧∝⊳𝓋⫋︀⊊︀⫌︀⊋︀⦚ŵ⩟∧≙℘𝔴𝕨℘≀≀𝓌⋂◯⋃▽𝔵⟺⟷ξ⟸⟵⟼⋻⨀𝕩⨁⨂⟹⟶𝓍⨆⨄△⋁⋀ýяŷы¥𝔶ї𝕪𝓎юÿźžзżℨζ𝔷ж⇝𝕫𝓏‍‌"];
+/** Multiplier deriving the first candidate bucket from a key. */
+const BUCKET_HASH_1 = 2654435761;
+/** Multiplier deriving the second candidate bucket from a key. */
+const BUCKET_HASH_2 = 2246822507;
+/** Size of the (c0,c1) class table (10-bit index). */
+const PAIR_TABLE_SIZE = 1024;
+/**
+* Map an alphanumeric char code to 6 bits (1..62); 0 = not alphanumeric.
+* Used for the key's last-character field.
+*/
+const CHAR_REMAP = (() => {
+	const remap = /* @__PURE__ */ new Uint8Array(128);
+	for (let code = 48; code <= 57; code++) remap[code] = code - 47;
+	for (let code = 65; code <= 90; code++) remap[code] = code - 54;
+	for (let code = 97; code <= 122; code++) remap[code] = code - 60;
+	return remap;
+})();
+/**
+* The exact 32-bit key for a name occurring at `nameStart` with `length`
+* chars. Covers the first two and last two characters plus the length;
+* middle characters are verified separately against the names blob.
+*
+* The hot decoder inlines this computation; tests assert both stay in sync
+* by looking every entity up through the public API.
+* @param text Text containing the name.
+* @param nameStart Index of the name's first character.
+* @param length Length of the name.
+*/
+function exactKey(text, nameStart, length) {
+	return text.charCodeAt(nameStart) << 25 | text.charCodeAt(nameStart + 1) << 18 | text.charCodeAt(nameStart + length - 2) << 11 | CHAR_REMAP[text.charCodeAt(nameStart + length - 1)] << 5 | length;
+}
+/**
+* The 10-bit (c0,c1) class index used by the probe front end. The function
+* was chosen by exhaustive search over load-free mixers for minimal
+* candidate-set collisions on the real entity set.
+* @param c0 First char code of the candidate name.
+* @param c1 Second char code.
+*/
+function pairIndex(c0, c1) {
+	return (c0 * 3 << 3 ^ c1) & 1023;
+}
+/**
+* First candidate bucket for a key in a table of `buckets` buckets.
+* @param key Exact key.
+* @param buckets Bucket count.
+*/
+function bucketOne(key, buckets) {
+	return (Math.imul(key, BUCKET_HASH_1) >>> 16) * buckets >>> 16;
+}
+/**
+* Second candidate bucket for a key.
+* @param key Exact key.
+* @param buckets Bucket count.
+*/
+function bucketTwo(key, buckets) {
+	return (Math.imul(key, BUCKET_HASH_2) >>> 16) * buckets >>> 16;
+}
+/**
+* Build the lookup structures from a serialized dataset.
+* @param packed Serialized decode data, see `decode-data-format.ts`.
+*/
+function initDecodeData(packed) {
+	const [data, values] = packed;
+	const nameCount = data.charCodeAt(0) - 48 << 6 | data.charCodeAt(1) - 48;
+	const suffixesLength = data.charCodeAt(2) - 48 << 6 | data.charCodeAt(3) - 48;
+	const buckets = data.charCodeAt(4) - 48 << 6 | data.charCodeAt(5) - 48;
+	const metaStart = 6 + suffixesLength;
+	const choicesStart = metaStart + 2 * nameCount;
+	const slotCount = 2 * buckets;
+	const keys = new Int32Array(slotCount);
+	const slotMidOff = new Uint16Array(slotCount);
+	const slotValue = new Uint16Array(slotCount);
+	const lengthBits = new Uint32Array(PAIR_TABLE_SIZE);
+	const middleOffsets = /* @__PURE__ */ new Map();
+	const middles = [];
+	let name = "";
+	let suffixOffset = 6;
+	let valueOffset = 0;
+	for (let index = 0; index < nameCount; index++) {
+		const meta0 = data.charCodeAt(metaStart + 2 * index) - 35;
+		const meta1 = data.charCodeAt(metaStart + 2 * index + 1) - 35;
+		const prefixLength = meta0 & 31;
+		const length = prefixLength + (meta1 & 31);
+		const valueLength = (meta1 >> 5) + 1;
+		name = name.slice(0, prefixLength) + data.slice(suffixOffset, suffixOffset + length - prefixLength);
+		suffixOffset += length - prefixLength;
+		const key = exactKey(name, 0, length);
+		let slot = 2 * ((data.charCodeAt(choicesStart + Math.floor(index / 6)) - 48 & 1 << index % 6) === 0 ? bucketOne : bucketTwo)(key, buckets);
+		if (keys[slot] !== 0) slot += 1;
+		keys[slot] = key;
+		if (length > 4) {
+			const middle = name.slice(2, length - 2);
+			const existing = middleOffsets.get(middle);
+			if (existing === void 0) {
+				middleOffsets.set(middle, middles.length);
+				slotMidOff[slot] = middles.length;
+				for (let middleIndex = 0; middleIndex < middle.length; middleIndex += 2) middles.push(middle.charCodeAt(middleIndex) | middle.charCodeAt(middleIndex + 1) << 16);
+			} else slotMidOff[slot] = existing;
+		}
+		const pair = pairIndex(name.charCodeAt(0), name.charCodeAt(1));
+		lengthBits[pair] |= length <= 16 ? 1 << length - 2 : 32768;
+		if ((meta0 & 32) !== 0) lengthBits[pair] |= 1 << length - 2 + 16;
+		slotValue[slot] = valueOffset << 2 | valueLength - 1 | (meta0 & 32) >> 4;
+		valueOffset += valueLength;
+	}
+	return {
+		keys,
+		buckets,
+		slotMidOff,
+		slotValue,
+		values,
+		lengthBits,
+		middles: new Uint32Array(middles)
+	};
+}
+//#endregion
+//#region node_modules/css-select/node_modules/domutils/node_modules/dom-serializer/node_modules/entities/dist/decode.js
+const CHAR_AMP = 38;
+const CHAR_NUM = 35;
+const CHAR_SEMI = 59;
+const CHAR_EQUALS = 61;
+const CHAR_ZERO = 48;
+const CHAR_LOWER_A = 97;
+const CHAR_LOWER_X = 120;
+const CHAR_UPPER_A = 65;
+/** Bit that needs to be set to convert an upper case ASCII character to lower case */
+const TO_LOWER_BIT = 32;
+/**
+* Unsigned subtraction trick: (code - lo) >>> 0 wraps negatives to large
+* values, so a single `<=` covers the entire [lo..hi] range check.
+* @param code Code point to check.
+*/
+function isNumber(code) {
+	return code - CHAR_ZERO >>> 0 <= 9;
+}
+function isAlphaNumeric(code) {
+	return isNumber(code) || (code | TO_LOWER_BIT) - CHAR_LOWER_A >>> 0 <= 25;
+}
+/**
+* Checks if the given character is a valid end character for an entity in an attribute.
+*
+* Attribute values that aren't terminated properly aren't parsed, and shouldn't lead to a parser error.
+* See the example in https://html.spec.whatwg.org/multipage/parsing.html#named-character-reference-state
+* @param code Code point to check.
+*/
+function isEntityInAttributeInvalidEnd(code) {
+	return code === CHAR_EQUALS || isAlphaNumeric(code);
+}
+/**
+* Decoding mode for named entities.
+*/
+var DecodingMode;
+(function(DecodingMode) {
+	/** Entities in text nodes that can end with any character. */
+	DecodingMode[DecodingMode["Legacy"] = 0] = "Legacy";
+	/** Only allow entities terminated with a semicolon. */
+	DecodingMode[DecodingMode["Strict"] = 1] = "Strict";
+	/** Entities in attributes have limitations on ending characters. */
+	DecodingMode[DecodingMode["Attribute"] = 2] = "Attribute";
+})(DecodingMode || (DecodingMode = {}));
+/** Decode data for HTML entities. */
+const htmlDecode = /* #__PURE__ */ initDecodeData(htmlDecodeData);
+const htmlKeys = /* #__PURE__ */ (() => htmlDecode.keys)();
+const htmlBuckets = /* #__PURE__ */ (() => htmlDecode.buckets)();
+const htmlSlotMidOff = /* #__PURE__ */ (() => htmlDecode.slotMidOff)();
+const htmlLengthBits = /* #__PURE__ */ (() => htmlDecode.lengthBits)();
+const htmlMiddles = /* #__PURE__ */ (() => htmlDecode.middles)();
+/** Hoisted for the specialized HTML cores; see `emitHtmlValue`. */
+const htmlSlotValue = /* #__PURE__ */ (() => htmlDecode.slotValue)();
+const htmlValues = /* #__PURE__ */ (() => htmlDecode.values)();
+/**
+* The replacement string for a packed `slotValue` entry. Most values need
+* just one UTF-16 code unit.
+* @param packed Replacement offset, legacy flag, and length from `htmlSlotValue`.
+*/
+function emitHtmlValue(packed) {
+	const off = packed >> 2;
+	return (packed & 1) === 0 ? htmlValues.charAt(off) : htmlValues.slice(off, off + (packed & 1) + 1);
+}
+/**
+* Find the slot matching `text[start..start+length)`, or -1. A match proves
+* every character of the span (exact key + middle comparison).
+* @param text Input text.
+* @param start Start of the span in `text`.
+* @param length Length of the span.
+*/
+function findSlotHtml(text, start, length) {
+	const c0 = text.charCodeAt(start);
+	const c1 = text.charCodeAt(start + 1);
+	const c2 = text.charCodeAt(start + length - 2);
+	const c3 = text.charCodeAt(start + length - 1);
+	if ((c0 | c1 | c2 | c3) > 127) return -1;
+	const key = c0 << 25 | c1 << 18 | c2 << 11 | CHAR_REMAP[c3] << 5 | length;
+	let slot = 2 * ((Math.imul(key, BUCKET_HASH_1) >>> 16) * htmlBuckets >>> 16);
+	for (let attempt = 0;; attempt++) {
+		if (htmlKeys[slot] === key && (length <= 4 || isMidMatchHtml(slot, text, start, length))) return slot;
+		if (htmlKeys[slot + 1] === key && (length <= 4 || isMidMatchHtml(slot + 1, text, start, length))) return slot + 1;
+		if (attempt === 1) return -1;
+		slot = 2 * ((Math.imul(key, BUCKET_HASH_2) >>> 16) * htmlBuckets >>> 16);
+	}
+}
+/**
+* Compare the middle characters (positions 2..length-3) of the candidate at
+* `slot` against the input. The key already proves the outer characters and
+* the length. Names of length at most four are accepted by the caller.
+* @param slot Slot of the candidate.
+* @param text Input text.
+* @param start Start of the span in `text`.
+* @param length Length of the span.
+*/
+function isMidMatchHtml(slot, text, start, length) {
+	let wordIndex = htmlSlotMidOff[slot];
+	let index = start + 2;
+	const end = start + length - 2;
+	while (index + 1 < end) {
+		if ((text.charCodeAt(index) | text.charCodeAt(index + 1) << 16) !== htmlMiddles[wordIndex++]) return false;
+		index += 2;
+	}
+	return index === end || text.charCodeAt(index) === (htmlMiddles[wordIndex] & 65535);
+}
+/**
+* `parseNumericEntity` packs its two results into one integer:
+* `(consumed << CONSUMED_SHIFT) | codePoint`. The code point occupies the low
+* 21 bits (max 0x110000, clamped before packing); `consumed` takes the upper
+* 11 bits and is read back with `>>> CONSUMED_SHIFT`, so the sign bit set by a
+* large `consumed` is harmless. The maximum consumed field is reserved for
+* long references, whose full length is stored in `longNumericConsumed`.
+* A zero return means "no numeric entity".
+*/
+const NUMERIC_CONSUMED_SHIFT = 21;
+const NUMERIC_CODE_POINT_MASK = 2097151;
+const NUMERIC_CONSUMED_OVERFLOW = 2047;
+/** Full length, including `&`, when the packed consumed field overflows. */
+let longNumericConsumed = 0;
+/**
+* Recover the consumed count before the next numeric parse can overwrite
+* `longNumericConsumed`. This avoids allocating a tuple for each reference.
+* @param packed Packed result of `parseNumericEntity`.
+*/
+function unpackConsumed(packed) {
+	const consumed = packed >>> NUMERIC_CONSUMED_SHIFT;
+	return consumed === NUMERIC_CONSUMED_OVERFLOW ? longNumericConsumed : consumed;
+}
+/** ASCII digit values; 0xff marks characters outside the hexadecimal range. */
+const numericDigits = /* #__PURE__ */ (() => {
+	const digits = (/* @__PURE__ */ new Uint8Array(128)).fill(255);
+	for (let digit = 0; digit < 10; digit++) digits[CHAR_ZERO + digit] = digit;
+	for (let digit = 0; digit < 6; digit++) {
+		digits[CHAR_UPPER_A + digit] = digit + 10;
+		digits[CHAR_LOWER_A + digit] = digit + 10;
+	}
+	return digits;
+})();
+/**
+* Parse a numeric entity starting right after the `#`. In legacy mode the
+* terminating semicolon is optional. Returns the number of characters
+* consumed (counting the `&` and `#`) packed with the code point (see
+* the packing constants above), or 0 if there is no valid numeric entity at this
+* position.
+* @param input Input string.
+* @param offset Index right after the `#`.
+* @param isStrict Whether a terminating semicolon is required.
+*/
+function parseNumericEntity(input, offset, isStrict) {
+	const inputLength = input.length;
+	let index = offset;
+	let codePoint = 0;
+	let digitsStart;
+	if ((input.charCodeAt(index) | TO_LOWER_BIT) === CHAR_LOWER_X) {
+		index += 1;
+		digitsStart = index;
+		while (index < inputLength) {
+			const char = input.charCodeAt(index);
+			if (char >= 128) break;
+			const digit = numericDigits[char];
+			if (digit <= 15) {
+				codePoint = codePoint * 16 + digit;
+				index++;
+			} else break;
+		}
+	} else {
+		digitsStart = index;
+		while (index < inputLength) {
+			const char = input.charCodeAt(index);
+			if (char >= 128) break;
+			const digit = numericDigits[char];
+			if (digit <= 9) {
+				codePoint = codePoint * 10 + digit;
+				index++;
+			} else break;
+		}
+	}
+	if (index === digitsStart) return 0;
+	if (codePoint > 1114111) codePoint = 1114112;
+	let consumed = index - offset + 2;
+	if (index < inputLength && input.charCodeAt(index) === CHAR_SEMI) consumed += 1;
+	else if (isStrict) return 0;
+	if (consumed >= NUMERIC_CONSUMED_OVERFLOW) {
+		longNumericConsumed = consumed;
+		consumed = NUMERIC_CONSUMED_OVERFLOW;
+	}
+	return consumed << NUMERIC_CONSUMED_SHIFT | codePoint;
+}
+/**
+* Find the longest legacy (semicolon-less) match for the name starting at
+* `start`, using the per-class legacy length bits. Returns
+* `slot << 3 | matchLength`, or -1 if there is no match. Only called after
+* the exact probes failed (the miss path).
+* @param input Input text.
+* @param start Start of the name.
+* @param maxLength Number of available run characters.
+*/
+function findLegacySlot(input, start, maxLength) {
+	let legacy = htmlLengthBits[pairIndex(input.charCodeAt(start), input.charCodeAt(start + 1))] >>> 16 & 31;
+	while (legacy !== 0) {
+		const top = 31 - Math.clz32(legacy);
+		legacy ^= 1 << top;
+		if (top + 2 > maxLength) continue;
+		const slot = findSlotHtml(input, start, top + 2);
+		if (slot >= 0 && (htmlSlotValue[slot] & 2) !== 0) return slot << 3 | top + 2;
+	}
+	return -1;
+}
+/**
+* Match a class containing long names without probing all its shorter lengths.
+* The 32-character window bounds the scan even for invalid or unterminated runs.
+* Returns `(slot << 6) | consumed`, excluding the `&`, or -1 on a miss.
+* @param input Input containing the candidate name.
+* @param start Start of the name.
+* @param mode Decoding mode, including the rules for legacy matches.
+*/
+function findLongClassMatch(input, start, mode) {
+	const length = input.slice(start, start + 32).indexOf(";");
+	if (length - 2 >>> 0 <= 29) {
+		const slot = findSlotHtml(input, start, length);
+		if (slot >= 0) return slot << 6 | length + 1;
+	}
+	if (mode !== DecodingMode.Strict) {
+		const packed = findLegacySlot(input, start, Math.min(31, input.length - start));
+		if (packed >= 0) {
+			const length = packed & 7;
+			if (mode !== DecodingMode.Attribute || start + length >= input.length || !isEntityInAttributeInvalidEnd(input.charCodeAt(start + length))) return packed >> 3 << 6 | length;
+		}
+	}
+	return -1;
+}
+/**
+* The next `&` to resume from after emitting a replacement, given the index
+* just past it. A leaf the decoders call after every emit: the common
+* adjacent-entity case (`&amp;&lt;`) skips the `indexOf` C++ call.
+* @param input Input text.
+* @param last Index just past the entity that was emitted.
+*/
+function nextOffset(input, last) {
+	if (last >= input.length) return -1;
+	return input.charCodeAt(last) === CHAR_AMP ? last : input.indexOf("&", last);
+}
+/**
+* Synchronous HTML decoder, shared by all three decoding modes.
+* @param input String to decode.
+* @param mode Decoding mode for named entities.
+*/
+function decodeHtmlText(input, mode) {
+	const isLegacyAllowed = mode !== DecodingMode.Strict;
+	let offset = input.indexOf("&");
+	if (offset < 0) return input;
+	const inputLength = input.length;
+	let result = "";
+	let last = 0;
+	do {
+		const start = offset + 1;
+		if (start + 1 >= inputLength) break;
+		const c0 = input.charCodeAt(start);
+		if (c0 === CHAR_AMP) {
+			offset = start;
+			continue;
+		}
+		if (c0 === CHAR_NUM) {
+			const packed = parseNumericEntity(input, start + 1, !isLegacyAllowed);
+			const consumed = unpackConsumed(packed);
+			if (consumed === 0) offset = input.indexOf("&", start);
+			else {
+				if (last !== offset) result += input.slice(last, offset);
+				result += codePointToString(packed & NUMERIC_CODE_POINT_MASK);
+				last = offset + consumed;
+				offset = nextOffset(input, last);
+			}
+			continue;
+		}
+		const bits = htmlLengthBits[pairIndex(c0, input.charCodeAt(start + 1))];
+		if ((bits & 32768) !== 0) {
+			const packed = findLongClassMatch(input, start, mode);
+			if (packed >= 0) {
+				if (last !== offset) result += input.slice(last, offset);
+				result += emitHtmlValue(htmlSlotValue[packed >> 6]);
+				last = start + (packed & 63);
+				offset = nextOffset(input, last);
+			} else offset = input.indexOf("&", start);
+			continue;
+		}
+		let probed = bits & 32767;
+		let matched = -1;
+		while (probed !== 0) {
+			const low = probed & -probed;
+			probed ^= low;
+			const length = 33 - Math.clz32(low);
+			const end = start + length;
+			if (end > inputLength) break;
+			const isTerminated = end < inputLength && input.charCodeAt(end) === CHAR_SEMI;
+			if (!(isTerminated || isLegacyAllowed && (bits >>> length + 14 & 1) !== 0)) continue;
+			const slot = findSlotHtml(input, start, length);
+			if (slot < 0) continue;
+			if (isTerminated) {
+				matched = slot << 6 | 32 | length + 1;
+				break;
+			}
+			if ((htmlSlotValue[slot] & 2) !== 0) matched = slot << 6 | length;
+		}
+		if (matched >= 0) {
+			const length = matched & 31;
+			if ((matched & 32) !== 0 || mode !== DecodingMode.Attribute || start + length >= inputLength || !isEntityInAttributeInvalidEnd(input.charCodeAt(start + length))) {
+				if (last !== offset) result += input.slice(last, offset);
+				result += emitHtmlValue(htmlSlotValue[matched >> 6]);
+				last = start + length;
+				offset = nextOffset(input, last);
+				continue;
+			}
+		}
+		offset = input.indexOf("&", start + 1);
+	} while (offset >= 0);
+	return result + input.slice(last);
+}
+/**
+* Decodes an HTML string in an attribute.
+* @param htmlAttribute The string to decode.
+* @returns The decoded string.
+*/
+function decodeHTMLAttribute(htmlAttribute) {
+	return decodeHtmlText(htmlAttribute, DecodingMode.Attribute);
+}
+//#endregion
+//#region node_modules/css-select/node_modules/domutils/node_modules/dom-serializer/node_modules/entities/dist/escape.js
+/**
+* Get the named reference for an XML special character or U+00A0.
+* @param char Code unit matched by one of the escape regexes.
+*/
+function getEscape(char) {
+	return char === 34 ? "&quot;" : char === 38 ? "&amp;" : char === 39 ? "&apos;" : char === 60 ? "&lt;" : char === 62 ? "&gt;" : "&nbsp;";
+}
+/**
+* Matches exactly the characters `encodeXML` escapes: the five XML special
+* characters plus every non-ASCII code unit (lone surrogates included — no
+* `u` flag). Kept in sync with `XML_BITSET_VALUE`.
+*
+* Shared with `encodeNonAsciiHTML` in `encode.ts`. Because the regex is
+* stateful (`g` flag), every call site must set `lastIndex` before use.
+*/
+const xmlEncodeRegex = /["&'<>\u0080-\uFFFF]/g;
+/**
+* Whether `code` (a UTF-16 code unit) is escaped by {@link encodeXML}: a
+* non-ASCII unit, or one of the five XML specials flagged in
+* `XML_BITSET_VALUE` (which is only meaningful for code units 32-63).
+* @param code Code unit to test.
+*/
+function isXmlEscapable(code) {
+	return code >= 128 || code >= 32 && code < 64 && (1342177476 >>> code & 1) === 1;
+}
 /**
 * Encodes all non-ASCII characters, as well as characters not valid in XML
 * documents using XML entities.
 *
-* If a character has no equivalent entity, a
-* numeric hexadecimal reference (eg. `&#xfc;`) will be used.
+* If a character has no equivalent entity, a numeric decimal reference
+* (eg. `&#252;`) will be used.
+* @param input Input string to encode.
 */
-function encodeXML(str) {
-	let ret = "";
-	let lastIdx = 0;
-	let match;
-	while ((match = xmlReplacer.exec(str)) !== null) {
-		const i = match.index;
-		const char = str.charCodeAt(i);
-		const next = xmlCodeMap.get(char);
-		if (next !== void 0) {
-			ret += str.substring(lastIdx, i) + next;
-			lastIdx = i + 1;
-		} else {
-			ret += `${str.substring(lastIdx, i)}&#x${getCodePoint(str, i).toString(16)};`;
-			lastIdx = xmlReplacer.lastIndex += Number((char & 64512) === 55296);
+function encodeXML(input) {
+	const { length } = input;
+	let out;
+	let last = 0;
+	let index = 0;
+	while (index < length) {
+		const char = input.charCodeAt(index);
+		if (!isXmlEscapable(char)) {
+			const bound = Math.min(index + 32, length);
+			let next = index + 1;
+			while (next < bound && !isXmlEscapable(input.charCodeAt(next))) next++;
+			if (next < bound) {
+				index = next;
+				continue;
+			}
+			if (next >= length) break;
+			xmlEncodeRegex.lastIndex = next;
+			if (!xmlEncodeRegex.test(input)) break;
+			index = xmlEncodeRegex.lastIndex - 1;
+			continue;
 		}
+		if (out === void 0) out = input.substring(0, index);
+		else if (last !== index) out += input.substring(last, index);
+		if (char < 64) {
+			out += getEscape(char);
+			last = index += 1;
+			continue;
+		}
+		const cp = input.codePointAt(index);
+		out += `&#${cp};`;
+		if (cp !== char) index++;
+		last = index += 1;
 	}
-	return ret + str.substr(lastIdx);
+	if (out === void 0) return input;
+	if (last < length) out += input.substr(last);
+	return out;
 }
 /**
-* Creates a function that escapes all characters matched by the given regular
-* expression using the given map of characters to escape to their entities.
-*
-* @param regex Regular expression to match characters to escape.
-* @param map Map of characters to escape to their entities.
-*
-* @returns Function that escapes all characters matched by the given regular
-* expression using the given map of characters to escape to their entities.
+* Escape `data` using `re`, mapping each matched character to its entity.
+* Every match is one UTF-16 code unit, so its index is `lastIndex - 1`.
+* @param re Global regex matching exactly the characters to escape
+*   (`"`, `&`, `'`, `<`, `>`, `\u00A0` at most).
+* @param data String to escape.
 */
-function getEscaper(regex, map) {
-	return function escape(data) {
-		let match;
-		let lastIdx = 0;
-		let result = "";
-		while (match = regex.exec(data)) {
-			if (lastIdx !== match.index) result += data.substring(lastIdx, match.index);
-			result += map.get(match[0].charCodeAt(0));
-			lastIdx = match.index + 1;
-		}
-		return result + data.substring(lastIdx);
-	};
+function escapeWithRegex(re, data) {
+	re.lastIndex = 0;
+	if (!re.test(data)) return data;
+	let out = "";
+	let last = 0;
+	do {
+		const index = re.lastIndex - 1;
+		if (last !== index) out += data.substring(last, index);
+		const char = data.charCodeAt(index);
+		out += getEscape(char);
+		last = index + 1;
+	} while (re.test(data));
+	return out + data.substring(last);
 }
+const attributeEscapeRegex = /["&<>\u{A0}]/gu;
 /**
 * Encodes all characters that have to be escaped in HTML attributes,
 * following {@link https://html.spec.whatwg.org/multipage/parsing.html#escapingString}.
-*
 * @param data String to escape.
 */
-const escapeAttribute = getEscaper(/["&\u00A0]/g, /* @__PURE__ */ new Map([
-	[34, "&quot;"],
-	[38, "&amp;"],
-	[160, "&nbsp;"]
-]));
+function escapeAttribute(data) {
+	return escapeWithRegex(attributeEscapeRegex, data);
+}
+const textEscapeRegex = /[&<>\u{A0}]/gu;
 /**
 * Encodes all characters that have to be escaped in HTML text,
 * following {@link https://html.spec.whatwg.org/multipage/parsing.html#escapingString}.
-*
 * @param data String to escape.
 */
-const escapeText = getEscaper(/[&<>\u00A0]/g, /* @__PURE__ */ new Map([
-	[38, "&amp;"],
-	[60, "&lt;"],
-	[62, "&gt;"],
-	[160, "&nbsp;"]
-]));
+function escapeText(data) {
+	return escapeWithRegex(textEscapeRegex, data);
+}
 //#endregion
-//#region node_modules/dom-serializer/lib/esm/foreignNames.js
-const elementNames = new Map([
-	"altGlyph",
-	"altGlyphDef",
-	"altGlyphItem",
-	"animateColor",
-	"animateMotion",
-	"animateTransform",
-	"clipPath",
-	"feBlend",
-	"feColorMatrix",
-	"feComponentTransfer",
-	"feComposite",
-	"feConvolveMatrix",
-	"feDiffuseLighting",
-	"feDisplacementMap",
-	"feDistantLight",
-	"feDropShadow",
-	"feFlood",
-	"feFuncA",
-	"feFuncB",
-	"feFuncG",
-	"feFuncR",
-	"feGaussianBlur",
-	"feImage",
-	"feMerge",
-	"feMergeNode",
-	"feMorphology",
-	"feOffset",
-	"fePointLight",
-	"feSpecularLighting",
-	"feSpotLight",
-	"feTile",
-	"feTurbulence",
-	"foreignObject",
-	"glyphRef",
-	"linearGradient",
-	"radialGradient",
-	"textPath"
-].map((val) => [val.toLowerCase(), val]));
-const attributeNames = new Map([
-	"definitionURL",
-	"attributeName",
-	"attributeType",
-	"baseFrequency",
-	"baseProfile",
-	"calcMode",
-	"clipPathUnits",
-	"diffuseConstant",
-	"edgeMode",
-	"filterUnits",
-	"glyphRef",
-	"gradientTransform",
-	"gradientUnits",
-	"kernelMatrix",
-	"kernelUnitLength",
-	"keyPoints",
-	"keySplines",
-	"keyTimes",
-	"lengthAdjust",
-	"limitingConeAngle",
-	"markerHeight",
-	"markerUnits",
-	"markerWidth",
-	"maskContentUnits",
-	"maskUnits",
-	"numOctaves",
-	"pathLength",
-	"patternContentUnits",
-	"patternTransform",
-	"patternUnits",
-	"pointsAtX",
-	"pointsAtY",
-	"pointsAtZ",
-	"preserveAlpha",
-	"preserveAspectRatio",
-	"primitiveUnits",
-	"refX",
-	"refY",
-	"repeatCount",
-	"repeatDur",
-	"requiredExtensions",
-	"requiredFeatures",
-	"specularConstant",
-	"specularExponent",
-	"spreadMethod",
-	"startOffset",
-	"stdDeviation",
-	"stitchTiles",
-	"surfaceScale",
-	"systemLanguage",
-	"tableValues",
-	"targetX",
-	"targetY",
-	"textLength",
-	"viewBox",
-	"viewTarget",
-	"xChannelSelector",
-	"yChannelSelector",
-	"zoomAndPan"
-].map((val) => [val.toLowerCase(), val]));
-//#endregion
-//#region node_modules/dom-serializer/lib/esm/index.js
+//#region node_modules/css-select/node_modules/domutils/node_modules/dom-serializer/dist/foreign-names.js
 /**
-* Mixed-case SVG and MathML tags & attributes
-* recognized by the HTML parser.
-*
+* Mixed-case SVG and MathML element names recognized in foreign content.
 * @see https://html.spec.whatwg.org/multipage/parsing.html#parsing-main-inforeign
 */
-const unencodedElements = /* @__PURE__ */ new Set([
-	"style",
-	"script",
-	"xmp",
-	"iframe",
-	"noembed",
-	"noframes",
-	"plaintext",
-	"noscript"
-]);
-function replaceQuotes(value) {
-	return value.replace(/"/g, "&quot;");
-}
+const elementNames = new Map("altGlyph altGlyphDef altGlyphItem animateColor animateMotion animateTransform clipPath feBlend feColorMatrix feComponentTransfer feComposite feConvolveMatrix feDiffuseLighting feDisplacementMap feDistantLight feDropShadow feFlood feFuncA feFuncB feFuncG feFuncR feGaussianBlur feImage feMerge feMergeNode feMorphology feOffset fePointLight feSpecularLighting feSpotLight feTile feTurbulence foreignObject glyphRef linearGradient radialGradient textPath".split(" ").map((name) => [name.toLowerCase(), name]));
 /**
-* Format attributes
+* Mixed-case SVG and MathML attribute names recognized in foreign content.
+* @see https://html.spec.whatwg.org/multipage/parsing.html#parsing-main-inforeign
 */
-function formatAttributes(attributes, opts) {
-	var _a;
-	if (!attributes) return;
-	const encode = ((_a = opts.encodeEntities) !== null && _a !== void 0 ? _a : opts.decodeEntities) === false ? replaceQuotes : opts.xmlMode || opts.encodeEntities !== "utf8" ? encodeXML : escapeAttribute;
-	return Object.keys(attributes).map((key) => {
-		var _a, _b;
-		const value = (_a = attributes[key]) !== null && _a !== void 0 ? _a : "";
-		if (opts.xmlMode === "foreign") key = (_b = attributeNames.get(key)) !== null && _b !== void 0 ? _b : key;
-		if (!opts.emptyAttrs && !opts.xmlMode && value === "") return key;
-		return `${key}="${encode(value)}"`;
-	}).join(" ");
-}
+const attributeNames = new Map("definitionURL attributeName attributeType baseFrequency baseProfile calcMode clipPathUnits diffuseConstant edgeMode filterUnits glyphRef gradientTransform gradientUnits kernelMatrix kernelUnitLength keyPoints keySplines keyTimes lengthAdjust limitingConeAngle markerHeight markerUnits markerWidth maskContentUnits maskUnits numOctaves pathLength patternContentUnits patternTransform patternUnits pointsAtX pointsAtY pointsAtZ preserveAlpha preserveAspectRatio primitiveUnits refX refY repeatCount repeatDur requiredExtensions requiredFeatures specularConstant specularExponent spreadMethod startOffset stdDeviation stitchTiles surfaceScale systemLanguage tableValues targetX targetY textLength viewBox viewTarget xChannelSelector yChannelSelector zoomAndPan".split(" ").map((name) => [name.toLowerCase(), name]));
+//#endregion
+//#region node_modules/css-select/node_modules/domutils/node_modules/dom-serializer/dist/index.js
+/** Elements whose text content is never entity-encoded. */
+const unencodedElements = new Set("style script xmp iframe noembed noframes plaintext".split(" "));
+/** HTML void elements — they cannot have children. */
+const voidElements = new Set("area base basefont br col command embed frame hr img input isindex keygen link meta param source track wbr".split(" "));
+/** Elements that switch the parser into foreign (XML-like) mode. */
+const foreignElements = /* @__PURE__ */ new Set(["svg", "math"]);
 /**
-* Self-enclosing tags
+* Foreign-mode integration points: children of these elements are parsed
+* as HTML again, not as foreign content. Used as one set when the
+* `xmlMode: "foreign"` option leaves the namespace unknown.
 */
-const singleTag = /* @__PURE__ */ new Set([
-	"area",
-	"base",
-	"basefont",
-	"br",
-	"col",
-	"command",
-	"embed",
-	"frame",
-	"hr",
-	"img",
-	"input",
-	"isindex",
-	"keygen",
-	"link",
-	"meta",
-	"param",
-	"source",
-	"track",
-	"wbr"
-]);
-/**
-* Renders a DOM node or an array of DOM nodes to a string.
-*
-* Can be thought of as the equivalent of the `outerHTML` of the passed node(s).
-*
-* @param node Node to be rendered.
-* @param options Changes serialization behavior
-*/
-function render(node, options = {}) {
-	const nodes = "length" in node ? node : [node];
-	let output = "";
-	for (let i = 0; i < nodes.length; i++) output += renderNode(nodes[i], options);
-	return output;
-}
-function renderNode(node, options) {
-	switch (node.type) {
-		case Root: return render(node.children, options);
-		case Doctype:
-		case Directive: return renderDirective(node);
-		case Comment: return renderComment(node);
-		case CDATA: return renderCdata(node);
-		case Script:
-		case Style:
-		case Tag: return renderTag(node, options);
-		case Text: return renderText(node, options);
-	}
-}
-const foreignModeIntegrationPoints = /* @__PURE__ */ new Set([
+const foreignModeIntegrationPoints = new Set("mi mo mn ms mtext annotation-xml foreignObject desc title".split(" "));
+/** MathML integration points; `annotation-xml` depends on its `encoding`. */
+const mathIntegrationPoints = /* @__PURE__ */ new Set([
 	"mi",
 	"mo",
 	"mn",
 	"ms",
-	"mtext",
-	"annotation-xml",
-	"foreignObject",
-	"desc",
-	"title"
+	"mtext"
 ]);
-const foreignElements = /* @__PURE__ */ new Set(["svg", "math"]);
-function renderTag(elem, opts) {
-	var _a;
-	if (opts.xmlMode === "foreign") {
-		elem.name = (_a = elementNames.get(elem.name)) !== null && _a !== void 0 ? _a : elem.name;
-		if (elem.parent && foreignModeIntegrationPoints.has(elem.parent.name)) opts = _objectSpread2(_objectSpread2({}, opts), {}, { xmlMode: false });
-	}
-	if (!opts.xmlMode && foreignElements.has(elem.name)) opts = _objectSpread2(_objectSpread2({}, opts), {}, { xmlMode: "foreign" });
-	let tag = `<${elem.name}`;
-	const attribs = formatAttributes(elem.attribs, opts);
-	if (attribs) tag += ` ${attribs}`;
-	if (elem.children.length === 0 && (opts.xmlMode ? opts.selfClosingTags !== false : opts.selfClosingTags && singleTag.has(elem.name))) {
-		if (!opts.xmlMode) tag += " ";
-		tag += "/>";
-	} else {
-		tag += ">";
-		if (elem.children.length > 0) tag += render(elem.children, opts);
-		if (opts.xmlMode || !singleTag.has(elem.name)) tag += `</${elem.name}>`;
-	}
-	return tag;
+/** `encoding` values that make MathML `annotation-xml` an HTML integration point. */
+const reHtmlEncoding = /^(?:text\/html|application\/xhtml\+xml)$/i;
+/**
+* Renders a DOM node or an array of DOM nodes to a string.
+*
+* Can be thought of as the equivalent of the `outerHTML` of the passed
+* node(s).
+* @param node Node to be rendered.
+* @param options Changes serialization behavior
+*/
+function render(node, options = {}) {
+	var _options$xmlMode;
+	let nodes = "length" in node ? node : [node];
+	const first = nodes.length === 1 ? nodes[0] : void 0;
+	if ((first === null || first === void 0 ? void 0 : first.type) === Root) nodes = first.children;
+	if (nodes.length === 0) return "";
+	const xmlMode = (_options$xmlMode = options.xmlMode) !== null && _options$xmlMode !== void 0 ? _options$xmlMode : false;
+	return renderChildren(nodes, options, xmlMode);
 }
-function renderDirective(elem) {
-	return `<${elem.data}>`;
+/**
+* Render an array of child nodes (skips the single-node wrapping in `render`).
+* @param nodes The child nodes to render.
+* @param options The serialization options.
+* @param mode The XML mode to use.
+*/
+function renderChildren(nodes, options, mode) {
+	let output = "";
+	let index = 0;
+	let close = "";
+	let stack;
+	let htmlAnnotations;
+	while (true) {
+		siblings: while (index < nodes.length) {
+			const node = nodes[index++];
+			switch (node.type) {
+				case Tag:
+				case Script:
+				case Style: {
+					const element = node;
+					let xmlMode = mode;
+					if (typeof xmlMode === "string") {
+						if (xmlMode === "foreign") {
+							var _elementNames$get;
+							element.name = (_elementNames$get = elementNames.get(element.name)) !== null && _elementNames$get !== void 0 ? _elementNames$get : element.name;
+						}
+						const parent = element.parent;
+						if (parent) {
+							if (options.xmlMode === "foreign") {
+								if (foreignModeIntegrationPoints.has(parent.name)) xmlMode = false;
+							} else if (xmlMode === "foreign") switch (parent.name) {
+								case "foreignObject":
+								case "desc":
+								case "title": xmlMode = false;
+							}
+							else if (mathIntegrationPoints.has(parent.name) && element.name !== "mglyph" && element.name !== "malignmark") xmlMode = false;
+							else if (parent.name === "annotation-xml") {
+								if (element.name === "svg") xmlMode = "foreign";
+								else {
+									let isHtml = htmlAnnotations === null || htmlAnnotations === void 0 ? void 0 : htmlAnnotations.get(parent);
+									if (isHtml === void 0) {
+										isHtml = hasHtmlEncoding(parent.attribs, options);
+										if (parent.children.length > 1) {
+											var _htmlAnnotations;
+											(_htmlAnnotations = htmlAnnotations) !== null && _htmlAnnotations !== void 0 || (htmlAnnotations = /* @__PURE__ */ new Map());
+											htmlAnnotations.set(parent, isHtml);
+										}
+									}
+									if (isHtml) xmlMode = false;
+								}
+							}
+						}
+					}
+					if (!xmlMode && foreignElements.has(element.name)) xmlMode = element.name === "math" && options.xmlMode !== "foreign" ? "math" : "foreign";
+					const { name, children } = element;
+					const isVoid = !xmlMode && voidElements.has(name);
+					let tag = `<${name}${formatAttributes(element.attribs, options, xmlMode)}`;
+					if (children.length === 0 && (xmlMode ? options.selfClosingTags !== false || xmlMode !== true && name === "br" : options.selfClosingTags && isVoid)) tag += xmlMode ? "/>" : " />";
+					else {
+						tag += ">";
+						if (children.length === 1 && children[0].type === Text) {
+							tag += renderText(children[0], options, xmlMode);
+							if (!isVoid) tag += `</${name}>`;
+						} else if (children.length > 0) {
+							const end = isVoid ? "" : `</${name}>`;
+							if (index < nodes.length) {
+								stack = {
+									nodes,
+									index,
+									mode,
+									close,
+									parent: stack
+								};
+								close = end;
+							} else close = end + close;
+							nodes = children;
+							index = 0;
+							mode = xmlMode;
+						} else if (!isVoid) tag += `</${name}>`;
+					}
+					output += tag;
+					continue siblings;
+				}
+				case Root:
+					if (index < nodes.length) {
+						stack = {
+							nodes,
+							index,
+							mode,
+							close,
+							parent: stack
+						};
+						close = "";
+					}
+					nodes = node.children;
+					index = 0;
+					continue siblings;
+				default: output += renderNode(node, options, mode);
+			}
+		}
+		output += close;
+		if (!stack) return output;
+		({nodes, index, mode, close, parent: stack} = stack);
+	}
 }
-function renderText(elem, opts) {
-	var _a;
-	let data = elem.data || "";
-	if (((_a = opts.encodeEntities) !== null && _a !== void 0 ? _a : opts.decodeEntities) !== false && !(!opts.xmlMode && elem.parent && unencodedElements.has(elem.parent.name))) data = opts.xmlMode || opts.encodeEntities !== "utf8" ? encodeXML(data) : escapeText(data);
+function renderNode(node, options, xmlMode) {
+	switch (node.type) {
+		case Directive: return `<${node.data}>`;
+		case Comment: return `<!--${node.data}-->`;
+		case CDATA: return `<![CDATA[${node.children[0].data}]]>`;
+		case Text: return renderText(node, options, xmlMode);
+	}
+}
+function renderText(element, options, xmlMode) {
+	var _options$encodeEntiti;
+	const data = element.data || "";
+	if (((_options$encodeEntiti = options.encodeEntities) !== null && _options$encodeEntiti !== void 0 ? _options$encodeEntiti : options.decodeEntities) !== false && !(!xmlMode && element.parent && unencodedElements.has(element.parent.name))) return (xmlMode || options.encodeEntities !== "utf8" ? encodeXML : escapeText)(data);
 	return data;
 }
-function renderCdata(elem) {
-	return `<![CDATA[${elem.children[0].data}]]>`;
+function replaceQuotes(value) {
+	return value.replaceAll("\"", "&quot;");
 }
-function renderComment(elem) {
-	return `<!--${elem.data}-->`;
+/**
+* Whether the first `encoding` attribute, its name in any case, makes MathML
+* `annotation-xml` an HTML integration point.
+* @param attributes The attributes of the `annotation-xml` element.
+* @param options Options of the render, which decide how the value is written.
+*/
+function hasHtmlEncoding(attributes, options) {
+	for (const key in attributes) {
+		var _options$encodeEntiti2;
+		if (!Object.hasOwn(attributes, key) || key.toLowerCase() !== "encoding") continue;
+		let value = String(attributes[key]);
+		if (((_options$encodeEntiti2 = options.encodeEntities) !== null && _options$encodeEntiti2 !== void 0 ? _options$encodeEntiti2 : options.decodeEntities) === false) value = decodeHTMLAttribute(value);
+		return value === "text/html" || value === "application/xhtml+xml" || reHtmlEncoding.test(value);
+	}
+	return false;
+}
+/**
+* Serialize an element's attribute map to a string.
+*
+* Returns a string with a leading space before each attribute, or an
+* empty string if there are no attributes. This convention lets the
+* caller unconditionally concatenate the result onto the tag name.
+* @param attributes
+* @param options
+* @param xmlMode
+*/
+function formatAttributes(attributes, options, xmlMode) {
+	var _options$encodeEntiti3, _options$emptyAttrs;
+	if (!attributes) return "";
+	const encode = ((_options$encodeEntiti3 = options.encodeEntities) !== null && _options$encodeEntiti3 !== void 0 ? _options$encodeEntiti3 : options.decodeEntities) === false ? replaceQuotes : xmlMode || options.encodeEntities !== "utf8" ? encodeXML : escapeAttribute;
+	const isForeign = typeof xmlMode === "string";
+	const isShowEmpty = !!((_options$emptyAttrs = options.emptyAttrs) !== null && _options$emptyAttrs !== void 0 ? _options$emptyAttrs : xmlMode);
+	let result = "";
+	for (const key in attributes) {
+		var _attributeNames$get;
+		if (!Object.hasOwn(attributes, key)) continue;
+		const value = attributes[key];
+		const k = isForeign ? (_attributeNames$get = attributeNames.get(key)) !== null && _attributeNames$get !== void 0 ? _attributeNames$get : key : key;
+		result += !isShowEmpty && (value == null || value === "") ? ` ${k}` : ` ${k}="${encode(value == null ? "" : String(value))}"`;
+	}
+	return result;
 }
 //#endregion
-//#region node_modules/domutils/lib/esm/stringify.js
+//#region node_modules/css-select/node_modules/domutils/dist/stringify.js
 /**
 * @category Stringify
 * @deprecated Use the `dom-serializer` module directly.
@@ -381771,11 +383601,7 @@ function getInnerHTML(node, options) {
 * @returns `node`'s inner text.
 */
 function getText$1(node) {
-	if (Array.isArray(node)) return node.map(getText$1).join("");
-	if (isTag$1(node)) return node.name === "br" ? "\n" : getText$1(node.children);
-	if (isCDATA(node)) return getText$1(node.children);
-	if (isText(node)) return node.data;
-	return "";
+	return collectText(node, "getText");
 }
 /**
 * Get a node's text content. Ignores comments.
@@ -381786,10 +383612,7 @@ function getText$1(node) {
 * @see {@link https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent}
 */
 function textContent(node) {
-	if (Array.isArray(node)) return node.map(textContent).join("");
-	if (hasChildren(node) && !isComment(node)) return textContent(node.children);
-	if (isText(node)) return node.data;
-	return "";
+	return collectText(node, "textContent");
 }
 /**
 * Get a node's inner text, ignoring `<script>` and `<style>` tags. Ignores comments.
@@ -381801,495 +383624,369 @@ function textContent(node) {
 */
 function innerText(node) {
 	if (Array.isArray(node)) return node.map(innerText).join("");
-	if (hasChildren(node) && (node.type === ElementType.Tag || isCDATA(node))) return innerText(node.children);
+	return collectText(node.type === ElementType.Root ? node.children : node, "innerText");
+}
+/**
+* Concatenates the text of `node` and its descendants.
+*
+* @param node Node or nodes to read; holes in sparse arrays are skipped.
+* @param rule The text function whose rules apply to each node.
+* @returns The text of `node`.
+*/
+function collectText(node, rule) {
+	let nodes = Array.isArray(node) ? node : readNode(node, rule);
+	if (typeof nodes === "string") return nodes;
+	let end = nodes.length;
+	if (end === 0) return "";
+	let text = "";
+	let parts = end > 1024 ? [] : void 0;
+	const parents = [];
+	const indices = [];
+	const ends = [];
+	let depth = 0;
+	let index = 0;
+	while (true) {
+		if (index >= end) {
+			if (depth === 0) return parts ? parts.join("") : text;
+			nodes = parents[--depth];
+			index = indices[depth];
+			end = ends[depth];
+			continue;
+		}
+		const current = nodes[index++];
+		if (current === void 0) continue;
+		const result = readNode(current, rule);
+		if (typeof result === "string") {
+			if (parts) {
+				if (result.length > 0) parts.push(result);
+			} else text += result;
+		} else if (result.length > 0) {
+			if (index < end) {
+				parents[depth] = nodes;
+				indices[depth] = index;
+				ends[depth++] = end;
+			}
+			nodes = result;
+			end = nodes.length;
+			index = 0;
+			if (!parts && end > 1024) parts = [text];
+		}
+	}
+}
+/**
+* @param node Node to read.
+* @param rule The text function whose rules apply.
+* @returns The text of `node` itself, or the children its text is made of.
+*/
+function readNode(node, rule) {
 	if (isText(node)) return node.data;
-	return "";
+	if (rule === "getText") {
+		if (isTag$1(node)) return node.name === "br" ? "\n" : node.children;
+		return isCDATA(node) ? node.children : "";
+	}
+	if (rule === "textContent") return !isComment(node) && hasChildren(node) ? node.children : "";
+	return (node.type === ElementType.Tag || isCDATA(node)) && hasChildren(node) ? node.children : "";
 }
 //#endregion
-//#region node_modules/domutils/lib/esm/traversal.js
+//#region node_modules/css-select/node_modules/domutils/dist/feeds.js
 /**
-* Get a node's children.
+* Get the feed object from the root of a DOM tree.
 *
-* @category Traversal
-* @param elem Node to get the children of.
-* @returns `elem`'s children, or an empty array.
+* @category Feeds
+* @param document The DOM to extract the feed from.
+* @returns The feed.
 */
-function getChildren$1(elem) {
-	return hasChildren(elem) ? elem.children : [];
-}
-/**
-* Get a node's parent.
-*
-* @category Traversal
-* @param elem Node to get the parent of.
-* @returns `elem`'s parent node, or `null` if `elem` is a root node.
-*/
-function getParent$1(elem) {
-	return elem.parent || null;
-}
-/**
-* Gets an elements siblings, including the element itself.
-*
-* Attempts to get the children through the element's parent first. If we don't
-* have a parent (the element is a root node), we walk the element's `prev` &
-* `next` to get all remaining nodes.
-*
-* @category Traversal
-* @param elem Element to get the siblings of.
-* @returns `elem`'s siblings, including `elem`.
-*/
-function getSiblings$1(elem) {
-	const parent = getParent$1(elem);
-	if (parent != null) return getChildren$1(parent);
-	const siblings = [elem];
-	let { prev, next } = elem;
-	while (prev != null) {
-		siblings.unshift(prev);
-		({prev} = prev);
-	}
-	while (next != null) {
-		siblings.push(next);
-		({next} = next);
-	}
-	return siblings;
-}
-/**
-* Gets an attribute from an element.
-*
-* @category Traversal
-* @param elem Element to check.
-* @param name Attribute name to retrieve.
-* @returns The element's attribute value, or `undefined`.
-*/
-function getAttributeValue$1(elem, name) {
-	var _a;
-	return (_a = elem.attribs) === null || _a === void 0 ? void 0 : _a[name];
-}
-/**
-* Checks whether an element has an attribute.
-*
-* @category Traversal
-* @param elem Element to check.
-* @param name Attribute name to look for.
-* @returns Returns whether `elem` has the attribute `name`.
-*/
-function hasAttrib$1(elem, name) {
-	return elem.attribs != null && Object.prototype.hasOwnProperty.call(elem.attribs, name) && elem.attribs[name] != null;
-}
-/**
-* Get the tag name of an element.
-*
-* @category Traversal
-* @param elem The element to get the name for.
-* @returns The tag name of `elem`.
-*/
-function getName$1(elem) {
-	return elem.name;
-}
-/**
-* Returns the next element sibling of a node.
-*
-* @category Traversal
-* @param elem The element to get the next sibling of.
-* @returns `elem`'s next sibling that is a tag, or `null` if there is no next
-* sibling.
-*/
-function nextElementSibling(elem) {
-	let { next } = elem;
-	while (next !== null && !isTag$1(next)) ({next} = next);
-	return next;
-}
-/**
-* Returns the previous element sibling of a node.
-*
-* @category Traversal
-* @param elem The element to get the previous sibling of.
-* @returns `elem`'s previous sibling that is a tag, or `null` if there is no
-* previous sibling.
-*/
-function prevElementSibling(elem) {
-	let { prev } = elem;
-	while (prev !== null && !isTag$1(prev)) ({prev} = prev);
-	return prev;
-}
-//#endregion
-//#region node_modules/domutils/lib/esm/manipulation.js
-/**
-* Remove an element from the dom
-*
-* @category Manipulation
-* @param elem The element to be removed
-*/
-function removeElement(elem) {
-	if (elem.prev) elem.prev.next = elem.next;
-	if (elem.next) elem.next.prev = elem.prev;
-	if (elem.parent) {
-		const childs = elem.parent.children;
-		const childsIndex = childs.lastIndexOf(elem);
-		if (childsIndex >= 0) childs.splice(childsIndex, 1);
-	}
-	elem.next = null;
-	elem.prev = null;
-	elem.parent = null;
-}
-/**
-* Replace an element in the dom
-*
-* @category Manipulation
-* @param elem The element to be replaced
-* @param replacement The element to be added
-*/
-function replaceElement(elem, replacement) {
-	const prev = replacement.prev = elem.prev;
-	if (prev) prev.next = replacement;
-	const next = replacement.next = elem.next;
-	if (next) next.prev = replacement;
-	const parent = replacement.parent = elem.parent;
-	if (parent) {
-		const childs = parent.children;
-		childs[childs.lastIndexOf(elem)] = replacement;
-		elem.parent = null;
-	}
-}
-/**
-* Append a child to an element.
-*
-* @category Manipulation
-* @param parent The element to append to.
-* @param child The element to be added as a child.
-*/
-function appendChild(parent, child) {
-	removeElement(child);
-	child.next = null;
-	child.parent = parent;
-	if (parent.children.push(child) > 1) {
-		const sibling = parent.children[parent.children.length - 2];
-		sibling.next = child;
-		child.prev = sibling;
-	} else child.prev = null;
-}
-/**
-* Append an element after another.
-*
-* @category Manipulation
-* @param elem The element to append after.
-* @param next The element be added.
-*/
-function append(elem, next) {
-	removeElement(next);
-	const { parent } = elem;
-	const currNext = elem.next;
-	next.next = currNext;
-	next.prev = elem;
-	elem.next = next;
-	next.parent = parent;
-	if (currNext) {
-		currNext.prev = next;
-		if (parent) {
-			const childs = parent.children;
-			childs.splice(childs.lastIndexOf(currNext), 0, next);
-		}
-	} else if (parent) parent.children.push(next);
-}
-/**
-* Prepend a child to an element.
-*
-* @category Manipulation
-* @param parent The element to prepend before.
-* @param child The element to be added as a child.
-*/
-function prependChild(parent, child) {
-	removeElement(child);
-	child.parent = parent;
-	child.prev = null;
-	if (parent.children.unshift(child) !== 1) {
-		const sibling = parent.children[1];
-		sibling.prev = child;
-		child.next = sibling;
-	} else child.next = null;
-}
-/**
-* Prepend an element before another.
-*
-* @category Manipulation
-* @param elem The element to prepend before.
-* @param prev The element be added.
-*/
-function prepend(elem, prev) {
-	removeElement(prev);
-	const { parent } = elem;
-	if (parent) {
-		const childs = parent.children;
-		childs.splice(childs.indexOf(elem), 0, prev);
-	}
-	if (elem.prev) elem.prev.next = prev;
-	prev.parent = parent;
-	prev.prev = elem.prev;
-	prev.next = elem;
-	elem.prev = prev;
-}
-//#endregion
-//#region node_modules/domutils/lib/esm/querying.js
-/**
-* Search a node and its children for nodes passing a test function. If `node` is not an array, it will be wrapped in one.
-*
-* @category Querying
-* @param test Function to test nodes on.
-* @param node Node to search. Will be included in the result set if it matches.
-* @param recurse Also consider child nodes.
-* @param limit Maximum number of nodes to return.
-* @returns All nodes passing `test`.
-*/
-function filter(test, node, recurse = true, limit = Infinity) {
-	return dist_find(test, Array.isArray(node) ? node : [node], recurse, limit);
-}
-/**
-* Search an array of nodes and their children for nodes passing a test function.
-*
-* @category Querying
-* @param test Function to test nodes on.
-* @param nodes Array of nodes to search.
-* @param recurse Also consider child nodes.
-* @param limit Maximum number of nodes to return.
-* @returns All nodes passing `test`.
-*/
-function dist_find(test, nodes, recurse, limit) {
-	const result = [];
-	/** Stack of the arrays we are looking at. */
-	const nodeStack = [Array.isArray(nodes) ? nodes : [nodes]];
-	/** Stack of the indices within the arrays. */
-	const indexStack = [0];
-	for (;;) {
-		if (indexStack[0] >= nodeStack[0].length) {
-			if (indexStack.length === 1) return result;
-			nodeStack.shift();
-			indexStack.shift();
+function getFeed(document) {
+	const feedRoot = getOneElement(isValidFeed, document);
+	if (!feedRoot) return null;
+	const isAtom = feedRoot.name === "feed";
+	const itemName = isAtom ? "entry" : "item";
+	const items = [];
+	const lists = [feedRoot.children];
+	const indices = [0];
+	while (lists.length > 0) {
+		const top = lists.length - 1;
+		if (indices[top] >= lists[top].length) {
+			lists.pop();
+			indices.pop();
 			continue;
 		}
-		const elem = nodeStack[0][indexStack[0]++];
-		if (test(elem)) {
-			result.push(elem);
-			if (--limit <= 0) return result;
-		}
-		if (recurse && hasChildren(elem) && elem.children.length > 0) {
-			indexStack.unshift(0);
-			nodeStack.unshift(elem.children);
+		const node = lists[top][indices[top]++];
+		if (isTag$1(node) && node.name === itemName) items.push(node);
+		else if (hasChildren(node)) {
+			lists.push(node.children);
+			indices.push(0);
 		}
 	}
+	if (isAtom) return getAtomFeed(feedRoot, items);
+	return getRssFeed(feedRoot, items);
 }
 /**
-* Finds the first element inside of an array that matches a test function. This is an alias for `Array.prototype.find`.
+* Parse an Atom feed.
 *
-* @category Querying
-* @param test Function to test nodes on.
-* @param nodes Array of nodes to search.
-* @returns The first node in the array that passes `test`.
-* @deprecated Use `Array.prototype.find` directly.
+* @param feedRoot The root of the feed.
+* @param items The entries of the feed.
+* @returns The parsed feed.
 */
-function findOneChild(test, nodes) {
-	return nodes.find(test);
+function getAtomFeed(feedRoot, items) {
+	const childs = feedRoot.children;
+	const feed = {
+		type: "atom",
+		items: items.map((item) => {
+			const { children } = item;
+			const entry = { media: getMediaElements(children) };
+			addConditionally(entry, "id", "id", children);
+			addConditionally(entry, "title", "title", children);
+			const href = getAtomLink(children);
+			if (href) entry.link = href;
+			const description = fetch("summary", children) || fetch("content", children);
+			if (description) entry.description = description;
+			const pubDate = fetch("published", children) || fetch("updated", children);
+			if (pubDate) entry.pubDate = new Date(pubDate);
+			return entry;
+		})
+	};
+	addConditionally(feed, "id", "id", childs);
+	addConditionally(feed, "title", "title", childs);
+	const href = getAtomLink(childs);
+	if (href) feed.link = href;
+	addConditionally(feed, "description", "subtitle", childs);
+	const updated = fetch("updated", childs);
+	if (updated) feed.updated = new Date(updated);
+	const author = getAtomFeedAuthorEmail(childs);
+	if (author) feed.author = author;
+	return feed;
 }
 /**
-* Finds one element in a tree that passes a test.
+* Get the email of the feed's author: the first direct feed author with an
+* email, else the first author with one inside the feed's other elements.
 *
-* @category Querying
-* @param test Function to test nodes on.
-* @param nodes Node or array of nodes to search.
-* @param recurse Also consider child nodes.
-* @returns The first node that passes `test`.
+* In HTML mode, an element written self-closing, such as
+* `<category term="x"/>`, stays open around the elements after it, so the
+* feed's author can end up inside it. Authors of entries and of embedded
+* feeds, and authors inside authors, are never used.
+*
+* @param nodes Children of the feed.
+* @returns The email, if any.
 */
-function findOne$1(test, nodes, recurse = true) {
-	const searchedNodes = Array.isArray(nodes) ? nodes : [nodes];
-	for (let i = 0; i < searchedNodes.length; i++) {
-		const node = searchedNodes[i];
-		if (isTag$1(node) && test(node)) return node;
-		if (recurse && hasChildren(node) && node.children.length > 0) {
-			const found = findOne$1(test, node.children, true);
-			if (found) return found;
-		}
+function getAtomFeedAuthorEmail(nodes) {
+	for (const node of nodes) {
+		if (!isTag$1(node) || node.name !== "author") continue;
+		const email = getAuthorEmail(node);
+		if (email) return email;
 	}
-	return null;
-}
-/**
-* Checks if a tree of nodes contains at least one node passing a test.
-*
-* @category Querying
-* @param test Function to test nodes on.
-* @param nodes Array of nodes to search.
-* @returns Whether a tree of nodes contains at least one node passing the test.
-*/
-function existsOne$1(test, nodes) {
-	return (Array.isArray(nodes) ? nodes : [nodes]).some((node) => isTag$1(node) && test(node) || hasChildren(node) && existsOne$1(test, node.children));
-}
-/**
-* Search an array of nodes and their children for elements passing a test function.
-*
-* Same as `find`, but limited to elements and with less options, leading to reduced complexity.
-*
-* @category Querying
-* @param test Function to test nodes on.
-* @param nodes Array of nodes to search.
-* @returns All nodes passing `test`.
-*/
-function findAll$1(test, nodes) {
-	const result = [];
-	const nodeStack = [Array.isArray(nodes) ? nodes : [nodes]];
-	const indexStack = [0];
-	for (;;) {
-		if (indexStack[0] >= nodeStack[0].length) {
-			if (nodeStack.length === 1) return result;
-			nodeStack.shift();
-			indexStack.shift();
+	const stack = [];
+	let children = nodes;
+	let index = 0;
+	while (true) {
+		if (index === children.length) {
+			const frame = stack.pop();
+			if (!frame) return void 0;
+			({children, index} = frame);
 			continue;
 		}
-		const elem = nodeStack[0][indexStack[0]++];
-		if (isTag$1(elem) && test(elem)) result.push(elem);
-		if (hasChildren(elem) && elem.children.length > 0) {
-			indexStack.unshift(0);
-			nodeStack.unshift(elem.children);
+		const node = children[index++];
+		if (isTag$1(node)) {
+			const { name } = node;
+			if (name === "entry" || name === "feed") continue;
+			if (name === "author") {
+				if (children !== nodes) {
+					const email = getAuthorEmail(node);
+					if (email) return email;
+				}
+				continue;
+			}
+		} else if (!hasChildren(node)) continue;
+		const descendants = node.children;
+		if (descendants.length === 0) continue;
+		if (index < children.length) stack.push({
+			children,
+			index
+		});
+		children = descendants;
+		index = 0;
+	}
+}
+/**
+* Get the email of an Atom author. In HTML mode, an element written
+* self-closing before the email stays open, so the email can end up inside
+* it; authors inside the author are skipped, also within the email's text.
+*
+* @param author The author element.
+* @returns The email, or an empty string.
+*/
+function getAuthorEmail(author) {
+	const stack = [author];
+	let isInEmail = false;
+	let text = "";
+	for (let node = stack.pop(); node; node = stack.pop()) {
+		if (isInEmail) {
+			if (isText(node)) text += node.data;
+		} else if (isTag$1(node) && node.name === "email") {
+			isInEmail = true;
+			stack.length = 0;
+		}
+		if (!hasChildren(node)) continue;
+		const { children } = node;
+		for (let index = children.length - 1; index >= 0; index--) {
+			const child = children[index];
+			if (!isTag$1(child) || child.name !== "author") stack.push(child);
 		}
 	}
-}
-//#endregion
-//#region node_modules/domutils/lib/esm/legacy.js
-/**
-* A map of functions to check nodes against.
-*/
-const Checks = {
-	tag_name(name) {
-		if (typeof name === "function") return (elem) => isTag$1(elem) && name(elem.name);
-		else if (name === "*") return isTag$1;
-		return (elem) => isTag$1(elem) && elem.name === name;
-	},
-	tag_type(type) {
-		if (typeof type === "function") return (elem) => type(elem.type);
-		return (elem) => elem.type === type;
-	},
-	tag_contains(data) {
-		if (typeof data === "function") return (elem) => isText(elem) && data(elem.data);
-		return (elem) => isText(elem) && elem.data === data;
-	}
-};
-/**
-* Returns a function to check whether a node has an attribute with a particular
-* value.
-*
-* @param attrib Attribute to check.
-* @param value Attribute value to look for.
-* @returns A function to check whether the a node has an attribute with a
-*   particular value.
-*/
-function getAttribCheck(attrib, value) {
-	if (typeof value === "function") return (elem) => isTag$1(elem) && value(elem.attribs[attrib]);
-	return (elem) => isTag$1(elem) && elem.attribs[attrib] === value;
+	return trimCopy(text);
 }
 /**
-* Returns a function that returns `true` if either of the input functions
-* returns `true` for a node.
+* Parse a RSS feed.
 *
-* @param a First function to combine.
-* @param b Second function to combine.
-* @returns A function taking a node and returning `true` if either of the input
-*   functions returns `true` for the node.
+* @param feedRoot The root of the feed.
+* @param items The items of the feed.
+* @returns The parsed feed.
 */
-function combineFuncs(a, b) {
-	return (elem) => a(elem) || b(elem);
+function getRssFeed(feedRoot, items) {
+	var _getOneElement$childr, _getOneElement;
+	const childs = (_getOneElement$childr = (_getOneElement = getOneElement("channel", feedRoot.children)) === null || _getOneElement === void 0 ? void 0 : _getOneElement.children) !== null && _getOneElement$childr !== void 0 ? _getOneElement$childr : [];
+	const feed = {
+		type: feedRoot.name.substr(0, 3),
+		id: "",
+		items: items.map((item) => {
+			const { children } = item;
+			const entry = { media: getMediaElements(children) };
+			addConditionally(entry, "id", "guid", children);
+			addConditionally(entry, "title", "title", children);
+			addConditionally(entry, "link", "link", children);
+			addConditionally(entry, "description", "description", children);
+			const pubDate = fetch("pubDate", children) || fetch("dc:date", children);
+			if (pubDate) entry.pubDate = new Date(pubDate);
+			return entry;
+		})
+	};
+	addConditionally(feed, "title", "title", childs);
+	addConditionally(feed, "link", "link", childs);
+	addConditionally(feed, "description", "description", childs);
+	const updated = fetch("lastBuildDate", childs);
+	if (updated) feed.updated = new Date(updated);
+	addConditionally(feed, "author", "managingEditor", childs, true);
+	return feed;
 }
+const MEDIA_KEYS_STRING = [
+	"url",
+	"type",
+	"lang"
+];
+const MEDIA_NUMBERS = [
+	["fileSize", Number.parseInt],
+	["bitrate", Number.parseFloat],
+	["framerate", Number.parseFloat],
+	["samplingrate", Number.parseFloat],
+	["channels", Number.parseInt],
+	["duration", Number.parseFloat],
+	["height", Number.parseInt],
+	["width", Number.parseInt]
+];
 /**
-* Returns a function that executes all checks in `options` and returns `true`
-* if any of them match a node.
+* Get all media elements of a feed item.
 *
-* @param options An object describing nodes to look for.
-* @returns A function that executes all checks in `options` and returns `true`
-*   if any of them match a node.
+* @param where Nodes to search in.
+* @returns Media elements.
 */
-function compileTest(options) {
-	const funcs = Object.keys(options).map((key) => {
-		const value = options[key];
-		return Object.prototype.hasOwnProperty.call(Checks, key) ? Checks[key](value) : getAttribCheck(key, value);
+function getMediaElements(where) {
+	return getElementsByTagName("media:content", where).map((element) => {
+		const { attribs } = element;
+		const media = {
+			medium: attribs["medium"],
+			isDefault: !!attribs["isDefault"]
+		};
+		for (const attrib of MEDIA_KEYS_STRING) {
+			const value = attribs[attrib];
+			if (value) media[attrib] = value;
+		}
+		for (const [attrib, parse] of MEDIA_NUMBERS) {
+			const value = attribs[attrib];
+			if (value) media[attrib] = parse(value, 10);
+		}
+		if (attribs["expression"]) media.expression = attribs["expression"];
+		return media;
 	});
-	return funcs.length === 0 ? null : funcs.reduce(combineFuncs);
 }
 /**
-* Checks whether a node matches the description in `options`.
+* Get one element by tag name.
 *
-* @category Legacy Query Functions
-* @param options An object describing nodes to look for.
-* @param node The element to test.
-* @returns Whether the element matches the description in `options`.
+* @param tagName Tag name to look for
+* @param node Node to search in
+* @returns The element or null
 */
-function testElement(options, node) {
-	const test = compileTest(options);
-	return test ? test(node) : true;
+function getOneElement(tagName, node) {
+	return getElementsByTagName(tagName, node, true, 1)[0];
+}
+const ATOM_ALTERNATE = "http://www.iana.org/assignments/relation/alternate";
+/**
+* Get the page an Atom feed or entry points to: the first `alternate` link
+* (a link without `rel` is `alternate`, and RFC 4287 also writes it as an
+* IANA URI), else the first link.
+*
+* @param nodes Children of the feed or entry.
+* @returns The link's `href`, if any.
+*/
+function getAtomLink(nodes) {
+	let first;
+	for (const node of nodes) {
+		var _first;
+		if (!isTag$1(node) || node.name !== "link") continue;
+		const { rel: relation } = node.attribs;
+		if (!relation || relation === "alternate" || relation === ATOM_ALTERNATE) return node.attribs["href"];
+		(_first = first) !== null && _first !== void 0 || (first = node);
+	}
+	return first === null || first === void 0 ? void 0 : first.attribs["href"];
 }
 /**
-* Returns all nodes that match `options`.
+* Get the text content of an element with a certain tag name.
 *
-* @category Legacy Query Functions
-* @param options An object describing nodes to look for.
-* @param nodes Nodes to search through.
-* @param recurse Also consider child nodes.
-* @param limit Maximum number of nodes to return.
-* @returns All nodes that match `options`.
+* @param tagName Tag name to look for.
+* @param where Node to search in.
+* @param shouldRecurse Whether to recurse into child nodes.
+* @returns The text content of the element.
 */
-function getElements(options, nodes, recurse, limit = Infinity) {
-	const test = compileTest(options);
-	return test ? filter(test, nodes, recurse, limit) : [];
+function fetch(tagName, where, shouldRecurse = false) {
+	return trimCopy(textContent(getElementsByTagName(tagName, where, shouldRecurse, 1)));
 }
 /**
-* Returns the node with the supplied ID.
+* Trim the text of a feed field.
 *
-* @category Legacy Query Functions
-* @param id The unique ID attribute value to look for.
-* @param nodes Nodes to search through.
-* @param recurse Also consider child nodes.
-* @returns The node with the supplied ID.
+* @param text The text to trim.
+* @returns The trimmed text.
 */
-function getElementById(id, nodes, recurse = true) {
-	if (!Array.isArray(nodes)) nodes = [nodes];
-	return findOne$1(getAttribCheck("id", id), nodes, recurse);
+function trimCopy(text) {
+	const trimmed = text.trim();
+	return trimmed.length === text.length ? trimmed : ` ${trimmed}`.slice(1);
 }
 /**
-* Returns all nodes with the supplied `tagName`.
+* Adds a property to an object if it has a value.
 *
-* @category Legacy Query Functions
-* @param tagName Tag name to search for.
-* @param nodes Nodes to search through.
-* @param recurse Also consider child nodes.
-* @param limit Maximum number of nodes to return.
-* @returns All nodes with the supplied `tagName`.
+* @param object Object to be extended.
+* @param property Property name.
+* @param tagName Tag name that contains the conditionally added property.
+* @param where Element to search for the property.
+* @param shouldRecurse Whether to recurse into child nodes.
 */
-function getElementsByTagName(tagName, nodes, recurse = true, limit = Infinity) {
-	return filter(Checks["tag_name"](tagName), nodes, recurse, limit);
+function addConditionally(object, property, tagName, where, shouldRecurse = false) {
+	const value = fetch(tagName, where, shouldRecurse);
+	if (value) object[property] = value;
 }
 /**
-* Returns all nodes with the supplied `className`.
+* Checks if an element is a feed root node.
 *
-* @category Legacy Query Functions
-* @param className Class name to search for.
-* @param nodes Nodes to search through.
-* @param recurse Also consider child nodes.
-* @param limit Maximum number of nodes to return.
-* @returns All nodes with the supplied `className`.
+* @param value The name of the element to check.
+* @returns Whether an element is a feed root node.
 */
-function getElementsByClassName(className, nodes, recurse = true, limit = Infinity) {
-	return filter(getAttribCheck("class", className), nodes, recurse, limit);
-}
-/**
-* Returns all nodes with the supplied `type`.
-*
-* @category Legacy Query Functions
-* @param type Element type to look for.
-* @param nodes Nodes to search through.
-* @param recurse Also consider child nodes.
-* @param limit Maximum number of nodes to return.
-* @returns All nodes with the supplied `type`.
-*/
-function getElementsByTagType(type, nodes, recurse = true, limit = Infinity) {
-	return filter(Checks["tag_type"](type), nodes, recurse, limit);
+function isValidFeed(value) {
+	return [
+		"rss",
+		"feed",
+		"rdf:RDF"
+	].includes(value);
 }
 //#endregion
-//#region node_modules/domutils/lib/esm/helpers.js
+//#region node_modules/css-select/node_modules/domutils/dist/helpers.js
 /**
 * Given an array of nodes, remove any member that is contained by another
 * member.
@@ -382299,23 +383996,26 @@ function getElementsByTagType(type, nodes, recurse = true, limit = Infinity) {
 * @returns Remaining nodes that aren't contained by other nodes.
 */
 function removeSubsets$1(nodes) {
-	let idx = nodes.length;
-	while (--idx >= 0) {
-		const node = nodes[idx];
-		if (idx > 0 && nodes.lastIndexOf(node, idx - 1) >= 0) {
-			nodes.splice(idx, 1);
-			continue;
-		}
-		for (let ancestor = node.parent; ancestor; ancestor = ancestor.parent) if (nodes.includes(ancestor)) {
-			nodes.splice(idx, 1);
-			break;
+	if (nodes.length < 2) return nodes;
+	const members = new Set(nodes);
+	const known = /* @__PURE__ */ new Map();
+	let kept = 0;
+	for (const node of members) {
+		let ancestor = node.parent;
+		while (ancestor && !members.has(ancestor) && !known.has(ancestor)) ancestor = ancestor.parent;
+		const isContained = ancestor !== null && (members.has(ancestor) || known.get(ancestor) === true);
+		for (let walked = node.parent; walked && walked !== ancestor; walked = walked.parent) known.set(walked, isContained);
+		if (!isContained) {
+			if (nodes[kept] !== node) nodes[kept] = node;
+			kept++;
 		}
 	}
+	if (kept !== nodes.length) nodes.length = kept;
 	return nodes;
 }
 /**
 * @category Helpers
-* @see {@link http://dom.spec.whatwg.org/#dom-node-comparedocumentposition}
+* @see {@link https://dom.spec.whatwg.org/#dom-node-comparedocumentposition}
 */
 var DocumentPosition;
 (function(DocumentPosition) {
@@ -382341,38 +384041,41 @@ var DocumentPosition;
 * > relative order of attribute nodes is implementation-dependent.
 *
 * Source:
-* http://www.w3.org/TR/DOM-Level-3-Core/glossary.html#dt-document-order
+* https://www.w3.org/TR/DOM-Level-3-Core/glossary.html#dt-document-order
 *
 * @category Helpers
 * @param nodeA The first node to use in the comparison
 * @param nodeB The second node to use in the comparison
 * @returns A bitmask describing the input nodes' relative position.
 *
-* See http://dom.spec.whatwg.org/#dom-node-comparedocumentposition for
+* See https://dom.spec.whatwg.org/#dom-node-comparedocumentposition for
 * a description of these values.
 */
 function compareDocumentPosition(nodeA, nodeB) {
+	if (nodeA === nodeB) return 0;
 	const aParents = [];
 	const bParents = [];
-	if (nodeA === nodeB) return 0;
 	let current = hasChildren(nodeA) ? nodeA : nodeA.parent;
 	while (current) {
-		aParents.unshift(current);
+		aParents.push(current);
 		current = current.parent;
 	}
 	current = hasChildren(nodeB) ? nodeB : nodeB.parent;
 	while (current) {
-		bParents.unshift(current);
+		bParents.push(current);
 		current = current.parent;
 	}
-	const maxIdx = Math.min(aParents.length, bParents.length);
-	let idx = 0;
-	while (idx < maxIdx && aParents[idx] === bParents[idx]) idx++;
-	if (idx === 0) return DocumentPosition.DISCONNECTED;
-	const sharedParent = aParents[idx - 1];
+	let a = aParents.length - 1;
+	let b = bParents.length - 1;
+	while (a >= 0 && b >= 0 && aParents[a] === bParents[b]) {
+		a--;
+		b--;
+	}
+	if (a === aParents.length - 1) return DocumentPosition.DISCONNECTED;
+	const sharedParent = aParents[a + 1];
 	const siblings = sharedParent.children;
-	const aSibling = aParents[idx];
-	const bSibling = bParents[idx];
+	const aSibling = a >= 0 ? aParents[a] : nodeA;
+	const bSibling = b >= 0 ? bParents[b] : nodeB;
 	if (siblings.indexOf(aSibling) > siblings.indexOf(bSibling)) {
 		if (sharedParent === nodeB) return DocumentPosition.FOLLOWING | DocumentPosition.CONTAINED_BY;
 		return DocumentPosition.FOLLOWING;
@@ -382390,176 +384093,267 @@ function compareDocumentPosition(nodeA, nodeB) {
 * @returns Collection of unique nodes, sorted in document order.
 */
 function uniqueSort(nodes) {
-	nodes = nodes.filter((node, i, arr) => !arr.includes(node, i + 1));
+	const lastIndex = /* @__PURE__ */ new Map();
+	for (let index = 0; index < nodes.length; index++) if (index in nodes) lastIndex.set(nodes[index], index);
+	nodes = nodes.filter((node, index) => lastIndex.get(node) === index);
+	if (nodes.length >= 32) {
+		const roots = [];
+		climb: for (const node of nodes) {
+			let child = node;
+			while (true) {
+				const { parent } = child;
+				if (parent === null) {
+					roots.push(child);
+					continue climb;
+				}
+				const known = lastIndex.get(parent);
+				if (known !== void 0) {
+					if (typeof known === "number") lastIndex.set(parent, known < 0 ? known - 1 : parent);
+					else if (known !== parent) lastIndex.set(parent, -2);
+					continue climb;
+				}
+				lastIndex.set(parent, child);
+				child = parent;
+			}
+		}
+		const sorted = [];
+		const rootOf = /* @__PURE__ */ new Map();
+		const stack = [];
+		const links = [];
+		walk: for (const root of roots) {
+			let node = root;
+			let next = lastIndex.get(root);
+			while (true) {
+				while (typeof next === "object" && next !== null && next !== node) {
+					node = next;
+					next = lastIndex.get(node);
+				}
+				if (next === void 0 || next === null) break walk;
+				let count = Number.POSITIVE_INFINITY;
+				if (typeof next === "number" && next < 0) count = -next;
+				else {
+					if (roots.length > 1) {
+						rootOf.set(node, root);
+						lastIndex.set(node, sorted.length);
+					}
+					sorted.push(node);
+					if (next !== node) count = 0;
+				}
+				if (count > 0 && hasChildren(node)) {
+					const { children } = node;
+					const start = stack.length;
+					for (let index = 0; count > 0 && index < children.length; index++) {
+						const child = children[index];
+						const link = lastIndex.get(child);
+						if (link !== void 0) {
+							if (link === null || child.parent !== node) break walk;
+							lastIndex.set(child, null);
+							stack.push(child);
+							links.push(link);
+							count--;
+						}
+					}
+					for (let a = start, b = stack.length - 1; a < b; a++, b--) {
+						const child = stack[a];
+						stack[a] = stack[b];
+						stack[b] = child;
+						const link = links[a];
+						links[a] = links[b];
+						links[b] = link;
+					}
+				}
+				const found = stack.pop();
+				if (found === void 0) continue walk;
+				node = found;
+				next = links.pop();
+			}
+		}
+		if (sorted.length === nodes.length) {
+			if (roots.length === 1) return sorted;
+			nodes.sort((a, b) => rootOf.get(a) === rootOf.get(b) ? lastIndex.get(a) - lastIndex.get(b) : 0);
+			return nodes;
+		}
+	}
 	nodes.sort((a, b) => {
 		const relative = compareDocumentPosition(a, b);
 		if (relative & DocumentPosition.PRECEDING) return -1;
-		else if (relative & DocumentPosition.FOLLOWING) return 1;
+		if (relative & DocumentPosition.FOLLOWING) return 1;
 		return 0;
 	});
 	return nodes;
 }
 //#endregion
-//#region node_modules/domutils/lib/esm/feeds.js
+//#region node_modules/css-select/node_modules/domutils/dist/manipulation.js
 /**
-* Get the feed object from the root of a DOM tree.
+* Remove an element from the dom
 *
-* @category Feeds
-* @param doc - The DOM to to extract the feed from.
-* @returns The feed.
+* @category Manipulation
+* @param element The element to be removed.
 */
-function getFeed(doc) {
-	const feedRoot = getOneElement(isValidFeed, doc);
-	return !feedRoot ? null : feedRoot.name === "feed" ? getAtomFeed(feedRoot) : getRssFeed(feedRoot);
+function removeElement(element) {
+	if (element.prev) element.prev.next = element.next;
+	if (element.next) element.next.prev = element.prev;
+	if (element.parent) {
+		const childs = element.parent.children;
+		const childsIndex = childs.lastIndexOf(element);
+		if (childsIndex !== -1) childs.splice(childsIndex, 1);
+	}
+	element.next = null;
+	element.prev = null;
+	element.parent = null;
 }
 /**
-* Parse an Atom feed.
+* Check whether `node` is `target` itself or one of its ancestors.
 *
-* @param feedRoot The root of the feed.
-* @returns The parsed feed.
+* The walk up from `target` stops at `node`'s parent, and after as many steps
+* as `node` has descendants, so it is bounded by the smaller of the two.
+* Ancestors are read from the `parent` links, so the check covers linked
+* trees: a cycle through a child passed to a domhandler constructor, which
+* has no `parent` link, is not detected.
+*
+* @param node The potential ancestor.
+* @param target The node to start from.
+* @returns Whether `node` is `target` or one of its ancestors.
 */
-function getAtomFeed(feedRoot) {
-	var _a;
-	const childs = feedRoot.children;
-	const feed = {
-		type: "atom",
-		items: getElementsByTagName("entry", childs).map((item) => {
-			var _a;
-			const { children } = item;
-			const entry = { media: getMediaElements(children) };
-			addConditionally(entry, "id", "id", children);
-			addConditionally(entry, "title", "title", children);
-			const href = (_a = getOneElement("link", children)) === null || _a === void 0 ? void 0 : _a.attribs["href"];
-			if (href) entry.link = href;
-			const description = fetch("summary", children) || fetch("content", children);
-			if (description) entry.description = description;
-			const pubDate = fetch("updated", children);
-			if (pubDate) entry.pubDate = new Date(pubDate);
-			return entry;
-		})
-	};
-	addConditionally(feed, "id", "id", childs);
-	addConditionally(feed, "title", "title", childs);
-	const href = (_a = getOneElement("link", childs)) === null || _a === void 0 ? void 0 : _a.attribs["href"];
-	if (href) feed.link = href;
-	addConditionally(feed, "description", "subtitle", childs);
-	const updated = fetch("updated", childs);
-	if (updated) feed.updated = new Date(updated);
-	addConditionally(feed, "author", "email", childs, true);
-	return feed;
+function isInclusiveAncestor(node, target) {
+	if (!("children" in node)) return node === target;
+	let list = node.children;
+	let index = 0;
+	let pending;
+	for (let current = target; current !== null && current !== node.parent; current = current.parent) {
+		if (current === node) return true;
+		if (index === list.length) {
+			const next = pending === null || pending === void 0 ? void 0 : pending.pop();
+			if (next === void 0) return false;
+			list = next;
+			index = 0;
+		}
+		const descendant = list[index++];
+		if ("children" in descendant && descendant.children.length > 0) {
+			if (index === list.length) {
+				list = descendant.children;
+				index = 0;
+			} else {
+				var _pending;
+				(_pending = pending) !== null && _pending !== void 0 || (pending = []);
+				pending.push(descendant.children);
+			}
+		}
+	}
+	return false;
 }
 /**
-* Parse a RSS feed.
+* Replace an element in the dom
 *
-* @param feedRoot The root of the feed.
-* @returns The parsed feed.
+* @category Manipulation
+* @param element The element to be replaced.
+* @param replacement The element to be added
 */
-function getRssFeed(feedRoot) {
-	var _a, _b;
-	const childs = (_b = (_a = getOneElement("channel", feedRoot.children)) === null || _a === void 0 ? void 0 : _a.children) !== null && _b !== void 0 ? _b : [];
-	const feed = {
-		type: feedRoot.name.substr(0, 3),
-		id: "",
-		items: getElementsByTagName("item", feedRoot.children).map((item) => {
-			const { children } = item;
-			const entry = { media: getMediaElements(children) };
-			addConditionally(entry, "id", "guid", children);
-			addConditionally(entry, "title", "title", children);
-			addConditionally(entry, "link", "link", children);
-			addConditionally(entry, "description", "description", children);
-			const pubDate = fetch("pubDate", children) || fetch("dc:date", children);
-			if (pubDate) entry.pubDate = new Date(pubDate);
-			return entry;
-		})
-	};
-	addConditionally(feed, "title", "title", childs);
-	addConditionally(feed, "link", "link", childs);
-	addConditionally(feed, "description", "description", childs);
-	const updated = fetch("lastBuildDate", childs);
-	if (updated) feed.updated = new Date(updated);
-	addConditionally(feed, "author", "managingEditor", childs, true);
-	return feed;
-}
-const MEDIA_KEYS_STRING = [
-	"url",
-	"type",
-	"lang"
-];
-const MEDIA_KEYS_INT = [
-	"fileSize",
-	"bitrate",
-	"framerate",
-	"samplingrate",
-	"channels",
-	"duration",
-	"height",
-	"width"
-];
-/**
-* Get all media elements of a feed item.
-*
-* @param where Nodes to search in.
-* @returns Media elements.
-*/
-function getMediaElements(where) {
-	return getElementsByTagName("media:content", where).map((elem) => {
-		const { attribs } = elem;
-		const media = {
-			medium: attribs["medium"],
-			isDefault: !!attribs["isDefault"]
-		};
-		for (const attrib of MEDIA_KEYS_STRING) if (attribs[attrib]) media[attrib] = attribs[attrib];
-		for (const attrib of MEDIA_KEYS_INT) if (attribs[attrib]) media[attrib] = parseInt(attribs[attrib], 10);
-		if (attribs["expression"]) media.expression = attribs["expression"];
-		return media;
-	});
+function replaceElement(element, replacement) {
+	if (isInclusiveAncestor(replacement, element)) return;
+	removeElement(replacement);
+	replacement.prev = element.prev;
+	if (replacement.prev) replacement.prev.next = replacement;
+	replacement.next = element.next;
+	if (replacement.next) replacement.next.prev = replacement;
+	replacement.parent = element.parent;
+	if (replacement.parent) {
+		const { children } = replacement.parent;
+		const elementIndex = children.lastIndexOf(element);
+		if (elementIndex === -1) return;
+		children[elementIndex] = replacement;
+		element.parent = null;
+	}
+	element.prev = null;
+	element.next = null;
 }
 /**
-* Get one element by tag name.
+* Append a child to an element.
 *
-* @param tagName Tag name to look for
-* @param node Node to search in
-* @returns The element or null
+* @category Manipulation
+* @param parent The element to append to.
+* @param child The element to be added as a child.
 */
-function getOneElement(tagName, node) {
-	return getElementsByTagName(tagName, node, true, 1)[0];
+function appendChild(parent, child) {
+	if (isInclusiveAncestor(child, parent)) return;
+	removeElement(child);
+	child.next = null;
+	child.parent = parent;
+	parent.children.push(child);
+	if (parent.children.length > 1) {
+		const sibling = parent.children[parent.children.length - 2];
+		sibling.next = child;
+		child.prev = sibling;
+	} else child.prev = null;
 }
 /**
-* Get the text content of an element with a certain tag name.
+* Append an element after another.
 *
-* @param tagName Tag name to look for.
-* @param where Node to search in.
-* @param recurse Whether to recurse into child nodes.
-* @returns The text content of the element.
+* @category Manipulation
+* @param element The element to append after.
+* @param next The element be added.
 */
-function fetch(tagName, where, recurse = false) {
-	return textContent(getElementsByTagName(tagName, where, recurse, 1)).trim();
+function append(element, next) {
+	if (isInclusiveAncestor(next, element)) return;
+	removeElement(next);
+	const { parent } = element;
+	const currentNext = element.next;
+	next.next = currentNext;
+	next.prev = element;
+	element.next = next;
+	next.parent = parent;
+	if (currentNext) {
+		currentNext.prev = next;
+		if (parent) {
+			const childs = parent.children;
+			childs.splice(childs.lastIndexOf(currentNext), 0, next);
+		}
+	} else if (parent) parent.children.push(next);
 }
 /**
-* Adds a property to an object if it has a value.
+* Prepend a child to an element.
 *
-* @param obj Object to be extended
-* @param prop Property name
-* @param tagName Tag name that contains the conditionally added property
-* @param where Element to search for the property
-* @param recurse Whether to recurse into child nodes.
+* @category Manipulation
+* @param parent The element to prepend before.
+* @param child The element to be added as a child.
 */
-function addConditionally(obj, prop, tagName, where, recurse = false) {
-	const val = fetch(tagName, where, recurse);
-	if (val) obj[prop] = val;
+function prependChild(parent, child) {
+	if (isInclusiveAncestor(child, parent)) return;
+	removeElement(child);
+	child.parent = parent;
+	child.prev = null;
+	parent.children.unshift(child);
+	if (parent.children.length === 1) child.next = null;
+	else {
+		const [, sibling] = parent.children;
+		sibling.prev = child;
+		child.next = sibling;
+	}
 }
 /**
-* Checks if an element is a feed root node.
+* Prepend an element before another.
 *
-* @param value The name of the element to check.
-* @returns Whether an element is a feed root node.
+* @category Manipulation
+* @param element The element to prepend before.
+* @param previous The element to be added.
 */
-function isValidFeed(value) {
-	return value === "rss" || value === "feed" || value === "rdf:RDF";
+function prepend(element, previous) {
+	if (isInclusiveAncestor(previous, element)) return;
+	removeElement(previous);
+	const { parent } = element;
+	if (parent) {
+		const childs = parent.children;
+		childs.splice(childs.indexOf(element), 0, previous);
+	}
+	if (element.prev) element.prev.next = previous;
+	previous.parent = parent;
+	previous.prev = element.prev;
+	previous.next = element;
+	element.prev = previous;
 }
 //#endregion
-//#region node_modules/domutils/lib/esm/index.js
-var esm_exports = /* @__PURE__ */ __exportAll({
+//#region node_modules/css-select/node_modules/domutils/dist/index.js
+var dist_exports = /* @__PURE__ */ __exportAll({
 	DocumentPosition: () => DocumentPosition,
 	append: () => append,
 	appendChild: () => appendChild,
@@ -382567,9 +384361,8 @@ var esm_exports = /* @__PURE__ */ __exportAll({
 	existsOne: () => existsOne$1,
 	filter: () => filter,
 	find: () => dist_find,
-	findAll: () => findAll$1,
-	findOne: () => findOne$1,
-	findOneChild: () => findOneChild,
+	findAll: () => findAll$2,
+	findOne: () => findOne$2,
 	getAttributeValue: () => getAttributeValue$1,
 	getChildren: () => getChildren$1,
 	getElementById: () => getElementById,
@@ -382585,13 +384378,7 @@ var esm_exports = /* @__PURE__ */ __exportAll({
 	getSiblings: () => getSiblings$1,
 	getText: () => getText$1,
 	hasAttrib: () => hasAttrib$1,
-	hasChildren: () => hasChildren,
 	innerText: () => innerText,
-	isCDATA: () => isCDATA,
-	isComment: () => isComment,
-	isDocument: () => isDocument,
-	isTag: () => isTag$1,
-	isText: () => isText,
 	nextElementSibling: () => nextElementSibling,
 	prepend: () => prepend,
 	prependChild: () => prependChild,
@@ -382604,578 +384391,7 @@ var esm_exports = /* @__PURE__ */ __exportAll({
 	uniqueSort: () => uniqueSort
 });
 //#endregion
-//#region node_modules/boolbase/index.js
-var require_boolbase = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	module.exports = {
-		trueFunc: function trueFunc() {
-			return true;
-		},
-		falseFunc: function falseFunc() {
-			return false;
-		}
-	};
-}));
-//#endregion
-//#region node_modules/css-what/lib/commonjs/types.js
-var require_types = /* @__PURE__ */ __commonJSMin(((exports) => {
-	Object.defineProperty(exports, "__esModule", { value: true });
-	exports.AttributeAction = exports.IgnoreCaseMode = exports.SelectorType = void 0;
-	(function(SelectorType) {
-		SelectorType["Attribute"] = "attribute";
-		SelectorType["Pseudo"] = "pseudo";
-		SelectorType["PseudoElement"] = "pseudo-element";
-		SelectorType["Tag"] = "tag";
-		SelectorType["Universal"] = "universal";
-		SelectorType["Adjacent"] = "adjacent";
-		SelectorType["Child"] = "child";
-		SelectorType["Descendant"] = "descendant";
-		SelectorType["Parent"] = "parent";
-		SelectorType["Sibling"] = "sibling";
-		SelectorType["ColumnCombinator"] = "column-combinator";
-	})(exports.SelectorType || (exports.SelectorType = {}));
-	/**
-	* Modes for ignore case.
-	*
-	* This could be updated to an enum, and the object is
-	* the current stand-in that will allow code to be updated
-	* without big changes.
-	*/
-	exports.IgnoreCaseMode = {
-		Unknown: null,
-		QuirksMode: "quirks",
-		IgnoreCase: true,
-		CaseSensitive: false
-	};
-	(function(AttributeAction) {
-		AttributeAction["Any"] = "any";
-		AttributeAction["Element"] = "element";
-		AttributeAction["End"] = "end";
-		AttributeAction["Equals"] = "equals";
-		AttributeAction["Exists"] = "exists";
-		AttributeAction["Hyphen"] = "hyphen";
-		AttributeAction["Not"] = "not";
-		AttributeAction["Start"] = "start";
-	})(exports.AttributeAction || (exports.AttributeAction = {}));
-}));
-//#endregion
-//#region node_modules/css-what/lib/commonjs/parse.js
-var require_parse = /* @__PURE__ */ __commonJSMin(((exports) => {
-	Object.defineProperty(exports, "__esModule", { value: true });
-	exports.parse = exports.isTraversal = void 0;
-	var types_1 = require_types();
-	var reName = /^[^\\#]?(?:\\(?:[\da-f]{1,6}\s?|.)|[\w\-\u00b0-\uFFFF])+/;
-	var reEscape = /\\([\da-f]{1,6}\s?|(\s)|.)/gi;
-	var actionTypes = /* @__PURE__ */ new Map([
-		[126, types_1.AttributeAction.Element],
-		[94, types_1.AttributeAction.Start],
-		[36, types_1.AttributeAction.End],
-		[42, types_1.AttributeAction.Any],
-		[33, types_1.AttributeAction.Not],
-		[124, types_1.AttributeAction.Hyphen]
-	]);
-	var unpackPseudos = /* @__PURE__ */ new Set([
-		"has",
-		"not",
-		"matches",
-		"is",
-		"where",
-		"host",
-		"host-context"
-	]);
-	/**
-	* Checks whether a specific selector is a traversal.
-	* This is useful eg. in swapping the order of elements that
-	* are not traversals.
-	*
-	* @param selector Selector to check.
-	*/
-	function isTraversal(selector) {
-		switch (selector.type) {
-			case types_1.SelectorType.Adjacent:
-			case types_1.SelectorType.Child:
-			case types_1.SelectorType.Descendant:
-			case types_1.SelectorType.Parent:
-			case types_1.SelectorType.Sibling:
-			case types_1.SelectorType.ColumnCombinator: return true;
-			default: return false;
-		}
-	}
-	exports.isTraversal = isTraversal;
-	var stripQuotesFromPseudos = /* @__PURE__ */ new Set(["contains", "icontains"]);
-	function funescape(_, escaped, escapedWhitespace) {
-		var high = parseInt(escaped, 16) - 65536;
-		return high !== high || escapedWhitespace ? escaped : high < 0 ? String.fromCharCode(high + 65536) : String.fromCharCode(high >> 10 | 55296, high & 1023 | 56320);
-	}
-	function unescapeCSS(str) {
-		return str.replace(reEscape, funescape);
-	}
-	function isQuote(c) {
-		return c === 39 || c === 34;
-	}
-	function isWhitespace(c) {
-		return c === 32 || c === 9 || c === 10 || c === 12 || c === 13;
-	}
-	/**
-	* Parses `selector`, optionally with the passed `options`.
-	*
-	* @param selector Selector to parse.
-	* @param options Options for parsing.
-	* @returns Returns a two-dimensional array.
-	* The first dimension represents selectors separated by commas (eg. `sub1, sub2`),
-	* the second contains the relevant tokens for that selector.
-	*/
-	function parse(selector) {
-		var subselects = [];
-		var endIndex = parseSelector(subselects, "".concat(selector), 0);
-		if (endIndex < selector.length) throw new Error("Unmatched selector: ".concat(selector.slice(endIndex)));
-		return subselects;
-	}
-	exports.parse = parse;
-	function parseSelector(subselects, selector, selectorIndex) {
-		var tokens = [];
-		function getName(offset) {
-			var match = selector.slice(selectorIndex + offset).match(reName);
-			if (!match) throw new Error("Expected name, found ".concat(selector.slice(selectorIndex)));
-			var name = match[0];
-			selectorIndex += offset + name.length;
-			return unescapeCSS(name);
-		}
-		function stripWhitespace(offset) {
-			selectorIndex += offset;
-			while (selectorIndex < selector.length && isWhitespace(selector.charCodeAt(selectorIndex))) selectorIndex++;
-		}
-		function readValueWithParenthesis() {
-			selectorIndex += 1;
-			var start = selectorIndex;
-			var counter = 1;
-			for (; counter > 0 && selectorIndex < selector.length; selectorIndex++) if (selector.charCodeAt(selectorIndex) === 40 && !isEscaped(selectorIndex)) counter++;
-			else if (selector.charCodeAt(selectorIndex) === 41 && !isEscaped(selectorIndex)) counter--;
-			if (counter) throw new Error("Parenthesis not matched");
-			return unescapeCSS(selector.slice(start, selectorIndex - 1));
-		}
-		function isEscaped(pos) {
-			var slashCount = 0;
-			while (selector.charCodeAt(--pos) === 92) slashCount++;
-			return (slashCount & 1) === 1;
-		}
-		function ensureNotTraversal() {
-			if (tokens.length > 0 && isTraversal(tokens[tokens.length - 1])) throw new Error("Did not expect successive traversals.");
-		}
-		function addTraversal(type) {
-			if (tokens.length > 0 && tokens[tokens.length - 1].type === types_1.SelectorType.Descendant) {
-				tokens[tokens.length - 1].type = type;
-				return;
-			}
-			ensureNotTraversal();
-			tokens.push({ type });
-		}
-		function addSpecialAttribute(name, action) {
-			tokens.push({
-				type: types_1.SelectorType.Attribute,
-				name,
-				action,
-				value: getName(1),
-				namespace: null,
-				ignoreCase: "quirks"
-			});
-		}
-		/**
-		* We have finished parsing the current part of the selector.
-		*
-		* Remove descendant tokens at the end if they exist,
-		* and return the last index, so that parsing can be
-		* picked up from here.
-		*/
-		function finalizeSubselector() {
-			if (tokens.length && tokens[tokens.length - 1].type === types_1.SelectorType.Descendant) tokens.pop();
-			if (tokens.length === 0) throw new Error("Empty sub-selector");
-			subselects.push(tokens);
-		}
-		stripWhitespace(0);
-		if (selector.length === selectorIndex) return selectorIndex;
-		loop: while (selectorIndex < selector.length) {
-			var firstChar = selector.charCodeAt(selectorIndex);
-			switch (firstChar) {
-				case 32:
-				case 9:
-				case 10:
-				case 12:
-				case 13:
-					if (tokens.length === 0 || tokens[0].type !== types_1.SelectorType.Descendant) {
-						ensureNotTraversal();
-						tokens.push({ type: types_1.SelectorType.Descendant });
-					}
-					stripWhitespace(1);
-					break;
-				case 62:
-					addTraversal(types_1.SelectorType.Child);
-					stripWhitespace(1);
-					break;
-				case 60:
-					addTraversal(types_1.SelectorType.Parent);
-					stripWhitespace(1);
-					break;
-				case 126:
-					addTraversal(types_1.SelectorType.Sibling);
-					stripWhitespace(1);
-					break;
-				case 43:
-					addTraversal(types_1.SelectorType.Adjacent);
-					stripWhitespace(1);
-					break;
-				case 46:
-					addSpecialAttribute("class", types_1.AttributeAction.Element);
-					break;
-				case 35:
-					addSpecialAttribute("id", types_1.AttributeAction.Equals);
-					break;
-				case 91:
-					stripWhitespace(1);
-					var name_1 = void 0;
-					var namespace = null;
-					if (selector.charCodeAt(selectorIndex) === 124) name_1 = getName(1);
-					else if (selector.startsWith("*|", selectorIndex)) {
-						namespace = "*";
-						name_1 = getName(2);
-					} else {
-						name_1 = getName(0);
-						if (selector.charCodeAt(selectorIndex) === 124 && selector.charCodeAt(selectorIndex + 1) !== 61) {
-							namespace = name_1;
-							name_1 = getName(1);
-						}
-					}
-					stripWhitespace(0);
-					var action = types_1.AttributeAction.Exists;
-					var possibleAction = actionTypes.get(selector.charCodeAt(selectorIndex));
-					if (possibleAction) {
-						action = possibleAction;
-						if (selector.charCodeAt(selectorIndex + 1) !== 61) throw new Error("Expected `=`");
-						stripWhitespace(2);
-					} else if (selector.charCodeAt(selectorIndex) === 61) {
-						action = types_1.AttributeAction.Equals;
-						stripWhitespace(1);
-					}
-					var value = "";
-					var ignoreCase = null;
-					if (action !== "exists") {
-						if (isQuote(selector.charCodeAt(selectorIndex))) {
-							var quote = selector.charCodeAt(selectorIndex);
-							var sectionEnd = selectorIndex + 1;
-							while (sectionEnd < selector.length && (selector.charCodeAt(sectionEnd) !== quote || isEscaped(sectionEnd))) sectionEnd += 1;
-							if (selector.charCodeAt(sectionEnd) !== quote) throw new Error("Attribute value didn't end");
-							value = unescapeCSS(selector.slice(selectorIndex + 1, sectionEnd));
-							selectorIndex = sectionEnd + 1;
-						} else {
-							var valueStart = selectorIndex;
-							while (selectorIndex < selector.length && (!isWhitespace(selector.charCodeAt(selectorIndex)) && selector.charCodeAt(selectorIndex) !== 93 || isEscaped(selectorIndex))) selectorIndex += 1;
-							value = unescapeCSS(selector.slice(valueStart, selectorIndex));
-						}
-						stripWhitespace(0);
-						var forceIgnore = selector.charCodeAt(selectorIndex) | 32;
-						if (forceIgnore === 115) {
-							ignoreCase = false;
-							stripWhitespace(1);
-						} else if (forceIgnore === 105) {
-							ignoreCase = true;
-							stripWhitespace(1);
-						}
-					}
-					if (selector.charCodeAt(selectorIndex) !== 93) throw new Error("Attribute selector didn't terminate");
-					selectorIndex += 1;
-					var attributeSelector = {
-						type: types_1.SelectorType.Attribute,
-						name: name_1,
-						action,
-						value,
-						namespace,
-						ignoreCase
-					};
-					tokens.push(attributeSelector);
-					break;
-				case 58:
-					if (selector.charCodeAt(selectorIndex + 1) === 58) {
-						tokens.push({
-							type: types_1.SelectorType.PseudoElement,
-							name: getName(2).toLowerCase(),
-							data: selector.charCodeAt(selectorIndex) === 40 ? readValueWithParenthesis() : null
-						});
-						continue;
-					}
-					var name_2 = getName(1).toLowerCase();
-					var data = null;
-					if (selector.charCodeAt(selectorIndex) === 40) {
-						if (unpackPseudos.has(name_2)) {
-							if (isQuote(selector.charCodeAt(selectorIndex + 1))) throw new Error("Pseudo-selector ".concat(name_2, " cannot be quoted"));
-							data = [];
-							selectorIndex = parseSelector(data, selector, selectorIndex + 1);
-							if (selector.charCodeAt(selectorIndex) !== 41) throw new Error("Missing closing parenthesis in :".concat(name_2, " (").concat(selector, ")"));
-							selectorIndex += 1;
-						} else {
-							data = readValueWithParenthesis();
-							if (stripQuotesFromPseudos.has(name_2)) {
-								var quot = data.charCodeAt(0);
-								if (quot === data.charCodeAt(data.length - 1) && isQuote(quot)) data = data.slice(1, -1);
-							}
-							data = unescapeCSS(data);
-						}
-					}
-					tokens.push({
-						type: types_1.SelectorType.Pseudo,
-						name: name_2,
-						data
-					});
-					break;
-				case 44:
-					finalizeSubselector();
-					tokens = [];
-					stripWhitespace(1);
-					break;
-				default:
-					if (selector.startsWith("/*", selectorIndex)) {
-						var endIndex = selector.indexOf("*/", selectorIndex + 2);
-						if (endIndex < 0) throw new Error("Comment was not terminated");
-						selectorIndex = endIndex + 2;
-						if (tokens.length === 0) stripWhitespace(0);
-						break;
-					}
-					var namespace = null;
-					var name_3 = void 0;
-					if (firstChar === 42) {
-						selectorIndex += 1;
-						name_3 = "*";
-					} else if (firstChar === 124) {
-						name_3 = "";
-						if (selector.charCodeAt(selectorIndex + 1) === 124) {
-							addTraversal(types_1.SelectorType.ColumnCombinator);
-							stripWhitespace(2);
-							break;
-						}
-					} else if (reName.test(selector.slice(selectorIndex))) name_3 = getName(0);
-					else break loop;
-					if (selector.charCodeAt(selectorIndex) === 124 && selector.charCodeAt(selectorIndex + 1) !== 124) {
-						namespace = name_3;
-						if (selector.charCodeAt(selectorIndex + 1) === 42) {
-							name_3 = "*";
-							selectorIndex += 2;
-						} else name_3 = getName(1);
-					}
-					tokens.push(name_3 === "*" ? {
-						type: types_1.SelectorType.Universal,
-						namespace
-					} : {
-						type: types_1.SelectorType.Tag,
-						name: name_3,
-						namespace
-					});
-			}
-		}
-		finalizeSubselector();
-		return selectorIndex;
-	}
-}));
-//#endregion
-//#region node_modules/css-what/lib/commonjs/stringify.js
-var require_stringify = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __spreadArray = exports && exports.__spreadArray || function(to, from, pack) {
-		if (pack || arguments.length === 2) {
-			for (var i = 0, l = from.length, ar; i < l; i++) if (ar || !(i in from)) {
-				if (!ar) ar = Array.prototype.slice.call(from, 0, i);
-				ar[i] = from[i];
-			}
-		}
-		return to.concat(ar || Array.prototype.slice.call(from));
-	};
-	Object.defineProperty(exports, "__esModule", { value: true });
-	exports.stringify = void 0;
-	var types_1 = require_types();
-	var attribValChars = ["\\", "\""];
-	var pseudoValChars = __spreadArray(__spreadArray([], attribValChars, true), ["(", ")"], false);
-	var charsToEscapeInAttributeValue = new Set(attribValChars.map(function(c) {
-		return c.charCodeAt(0);
-	}));
-	var charsToEscapeInPseudoValue = new Set(pseudoValChars.map(function(c) {
-		return c.charCodeAt(0);
-	}));
-	var charsToEscapeInName = new Set(__spreadArray(__spreadArray([], pseudoValChars, true), [
-		"~",
-		"^",
-		"$",
-		"*",
-		"+",
-		"!",
-		"|",
-		":",
-		"[",
-		"]",
-		" ",
-		"."
-	], false).map(function(c) {
-		return c.charCodeAt(0);
-	}));
-	/**
-	* Turns `selector` back into a string.
-	*
-	* @param selector Selector to stringify.
-	*/
-	function stringify(selector) {
-		return selector.map(function(token) {
-			return token.map(stringifyToken).join("");
-		}).join(", ");
-	}
-	exports.stringify = stringify;
-	function stringifyToken(token, index, arr) {
-		switch (token.type) {
-			case types_1.SelectorType.Child: return index === 0 ? "> " : " > ";
-			case types_1.SelectorType.Parent: return index === 0 ? "< " : " < ";
-			case types_1.SelectorType.Sibling: return index === 0 ? "~ " : " ~ ";
-			case types_1.SelectorType.Adjacent: return index === 0 ? "+ " : " + ";
-			case types_1.SelectorType.Descendant: return " ";
-			case types_1.SelectorType.ColumnCombinator: return index === 0 ? "|| " : " || ";
-			case types_1.SelectorType.Universal: return token.namespace === "*" && index + 1 < arr.length && "name" in arr[index + 1] ? "" : "".concat(getNamespace(token.namespace), "*");
-			case types_1.SelectorType.Tag: return getNamespacedName(token);
-			case types_1.SelectorType.PseudoElement: return "::".concat(escapeName(token.name, charsToEscapeInName)).concat(token.data === null ? "" : "(".concat(escapeName(token.data, charsToEscapeInPseudoValue), ")"));
-			case types_1.SelectorType.Pseudo: return ":".concat(escapeName(token.name, charsToEscapeInName)).concat(token.data === null ? "" : "(".concat(typeof token.data === "string" ? escapeName(token.data, charsToEscapeInPseudoValue) : stringify(token.data), ")"));
-			case types_1.SelectorType.Attribute:
-				if (token.name === "id" && token.action === types_1.AttributeAction.Equals && token.ignoreCase === "quirks" && !token.namespace) return "#".concat(escapeName(token.value, charsToEscapeInName));
-				if (token.name === "class" && token.action === types_1.AttributeAction.Element && token.ignoreCase === "quirks" && !token.namespace) return ".".concat(escapeName(token.value, charsToEscapeInName));
-				var name_1 = getNamespacedName(token);
-				if (token.action === types_1.AttributeAction.Exists) return "[".concat(name_1, "]");
-				return "[".concat(name_1).concat(getActionValue(token.action), "=\"").concat(escapeName(token.value, charsToEscapeInAttributeValue), "\"").concat(token.ignoreCase === null ? "" : token.ignoreCase ? " i" : " s", "]");
-		}
-	}
-	function getActionValue(action) {
-		switch (action) {
-			case types_1.AttributeAction.Equals: return "";
-			case types_1.AttributeAction.Element: return "~";
-			case types_1.AttributeAction.Start: return "^";
-			case types_1.AttributeAction.End: return "$";
-			case types_1.AttributeAction.Any: return "*";
-			case types_1.AttributeAction.Not: return "!";
-			case types_1.AttributeAction.Hyphen: return "|";
-			case types_1.AttributeAction.Exists: throw new Error("Shouldn't be here");
-		}
-	}
-	function getNamespacedName(token) {
-		return "".concat(getNamespace(token.namespace)).concat(escapeName(token.name, charsToEscapeInName));
-	}
-	function getNamespace(namespace) {
-		return namespace !== null ? "".concat(namespace === "*" ? "*" : escapeName(namespace, charsToEscapeInName), "|") : "";
-	}
-	function escapeName(str, charsToEscape) {
-		var lastIdx = 0;
-		var ret = "";
-		for (var i = 0; i < str.length; i++) if (charsToEscape.has(str.charCodeAt(i))) {
-			ret += "".concat(str.slice(lastIdx, i), "\\").concat(str.charAt(i));
-			lastIdx = i + 1;
-		}
-		return ret.length > 0 ? ret + str.slice(lastIdx) : str;
-	}
-}));
-//#endregion
-//#region node_modules/css-what/lib/commonjs/index.js
-var require_commonjs = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
-		if (k2 === void 0) k2 = k;
-		var desc = Object.getOwnPropertyDescriptor(m, k);
-		if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
-			enumerable: true,
-			get: function() {
-				return m[k];
-			}
-		};
-		Object.defineProperty(o, k2, desc);
-	}) : (function(o, m, k, k2) {
-		if (k2 === void 0) k2 = k;
-		o[k2] = m[k];
-	}));
-	var __exportStar = exports && exports.__exportStar || function(m, exports$1) {
-		for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports$1, p)) __createBinding(exports$1, m, p);
-	};
-	Object.defineProperty(exports, "__esModule", { value: true });
-	exports.stringify = exports.parse = exports.isTraversal = void 0;
-	__exportStar(require_types(), exports);
-	var parse_1 = require_parse();
-	Object.defineProperty(exports, "isTraversal", {
-		enumerable: true,
-		get: function() {
-			return parse_1.isTraversal;
-		}
-	});
-	Object.defineProperty(exports, "parse", {
-		enumerable: true,
-		get: function() {
-			return parse_1.parse;
-		}
-	});
-	var stringify_1 = require_stringify();
-	Object.defineProperty(exports, "stringify", {
-		enumerable: true,
-		get: function() {
-			return stringify_1.stringify;
-		}
-	});
-}));
-//#endregion
-//#region node_modules/css-select/lib/esm/sort.js
-var import_boolbase = /* @__PURE__ */ __toESM(require_boolbase(), 1);
-var import_commonjs = require_commonjs();
-const procedure = /* @__PURE__ */ new Map([
-	[import_commonjs.SelectorType.Universal, 50],
-	[import_commonjs.SelectorType.Tag, 30],
-	[import_commonjs.SelectorType.Attribute, 1],
-	[import_commonjs.SelectorType.Pseudo, 0]
-]);
-function isTraversal(token) {
-	return !procedure.has(token.type);
-}
-const attributes = /* @__PURE__ */ new Map([
-	[import_commonjs.AttributeAction.Exists, 10],
-	[import_commonjs.AttributeAction.Equals, 8],
-	[import_commonjs.AttributeAction.Not, 7],
-	[import_commonjs.AttributeAction.Start, 6],
-	[import_commonjs.AttributeAction.End, 6],
-	[import_commonjs.AttributeAction.Any, 5]
-]);
-/**
-* Sort the parts of the passed selector,
-* as there is potential for optimization
-* (some types of selectors are faster than others)
-*
-* @param arr Selector to sort
-*/
-function sortByProcedure(arr) {
-	const procs = arr.map(getProcedure);
-	for (let i = 1; i < arr.length; i++) {
-		const procNew = procs[i];
-		if (procNew < 0) continue;
-		for (let j = i - 1; j >= 0 && procNew < procs[j]; j--) {
-			const token = arr[j + 1];
-			arr[j + 1] = arr[j];
-			arr[j] = token;
-			procs[j + 1] = procs[j];
-			procs[j] = procNew;
-		}
-	}
-}
-function getProcedure(token) {
-	var _a, _b;
-	let proc = (_a = procedure.get(token.type)) !== null && _a !== void 0 ? _a : -1;
-	if (token.type === import_commonjs.SelectorType.Attribute) {
-		proc = (_b = attributes.get(token.action)) !== null && _b !== void 0 ? _b : 4;
-		if (token.action === import_commonjs.AttributeAction.Equals && token.name === "id") proc = 9;
-		if (token.ignoreCase) proc >>= 1;
-	} else if (token.type === import_commonjs.SelectorType.Pseudo) {
-		if (!token.data) proc = 3;
-		else if (token.name === "has" || token.name === "contains") proc = 0;
-		else if (Array.isArray(token.data)) {
-			proc = Math.min(...token.data.map((d) => Math.min(...d.map(getProcedure))));
-			if (proc < 0) proc = 0;
-		} else proc = 2;
-	}
-	return proc;
-}
-//#endregion
-//#region node_modules/css-select/lib/esm/attributes.js
+//#region node_modules/css-select/dist/attributes.js
 /**
 * All reserved characters in a regex, used for escaping.
 *
@@ -383183,13 +384399,12 @@ function getProcedure(token) {
 * https://github.com/slevithan/xregexp/blob/95eeebeb8fac8754d54eafe2b4743661ac1cf028/src/xregexp.js#L794
 */
 const reChars = /[-[\]{}()*+?.,\\^$|#\s]/g;
+const whitespaceRe = /\s/;
 function escapeRegex(value) {
 	return value.replace(reChars, "\\$&");
 }
 /**
 * Attributes that are case-insensitive in HTML.
-*
-* @private
 * @see https://html.spec.whatwg.org/multipage/semantics-other.html#case-sensitivity-of-selectors
 */
 const caseInsensitiveAttributes = /* @__PURE__ */ new Set([
@@ -383253,175 +384468,260 @@ const attributeRules = {
 		let { value } = data;
 		if (shouldIgnoreCase(data, options)) {
 			value = value.toLowerCase();
-			return (elem) => {
-				const attr = adapter.getAttributeValue(elem, name);
-				return attr != null && attr.length === value.length && attr.toLowerCase() === value && next(elem);
+			return (element) => {
+				const attribute = adapter.getAttributeValue(element, name);
+				return attribute != null && attribute.length === value.length && attribute.toLowerCase() === value && next(element);
 			};
 		}
-		return (elem) => adapter.getAttributeValue(elem, name) === value && next(elem);
+		return (element) => adapter.getAttributeValue(element, name) === value && next(element);
 	},
 	hyphen(next, data, options) {
 		const { adapter } = options;
 		const { name } = data;
 		let { value } = data;
-		const len = value.length;
+		const { length } = value;
 		if (shouldIgnoreCase(data, options)) {
 			value = value.toLowerCase();
-			return function hyphenIC(elem) {
-				const attr = adapter.getAttributeValue(elem, name);
-				return attr != null && (attr.length === len || attr.charAt(len) === "-") && attr.substr(0, len).toLowerCase() === value && next(elem);
+			return function hyphenIC(element) {
+				const attribute = adapter.getAttributeValue(element, name);
+				return attribute != null && (attribute.length === length || attribute.charAt(length) === "-") && attribute.substr(0, length).toLowerCase() === value && next(element);
 			};
 		}
-		return function hyphen(elem) {
-			const attr = adapter.getAttributeValue(elem, name);
-			return attr != null && (attr.length === len || attr.charAt(len) === "-") && attr.substr(0, len) === value && next(elem);
+		return function hyphen(element) {
+			const attribute = adapter.getAttributeValue(element, name);
+			return attribute != null && (attribute.length === length || attribute.charAt(length) === "-") && attribute.substr(0, length) === value && next(element);
 		};
 	},
 	element(next, data, options) {
 		const { adapter } = options;
 		const { name, value } = data;
-		if (/\s/.test(value)) return import_boolbase.default.falseFunc;
+		if (whitespaceRe.test(value)) return falseFunc$1;
 		const regex = new RegExp(`(?:^|\\s)${escapeRegex(value)}(?:$|\\s)`, shouldIgnoreCase(data, options) ? "i" : "");
-		return function element(elem) {
-			const attr = adapter.getAttributeValue(elem, name);
-			return attr != null && attr.length >= value.length && regex.test(attr) && next(elem);
+		return function element(node) {
+			const attribute = adapter.getAttributeValue(node, name);
+			return attribute != null && attribute.length >= value.length && regex.test(attribute) && next(node);
 		};
 	},
 	exists(next, { name }, { adapter }) {
-		return (elem) => adapter.hasAttrib(elem, name) && next(elem);
+		return (element) => adapter.hasAttrib(element, name) && next(element);
 	},
 	start(next, data, options) {
 		const { adapter } = options;
 		const { name } = data;
 		let { value } = data;
-		const len = value.length;
-		if (len === 0) return import_boolbase.default.falseFunc;
+		const { length } = value;
+		if (length === 0) return falseFunc$1;
 		if (shouldIgnoreCase(data, options)) {
 			value = value.toLowerCase();
-			return (elem) => {
-				const attr = adapter.getAttributeValue(elem, name);
-				return attr != null && attr.length >= len && attr.substr(0, len).toLowerCase() === value && next(elem);
+			return (element) => {
+				const attribute = adapter.getAttributeValue(element, name);
+				return attribute != null && attribute.length >= length && attribute.substr(0, length).toLowerCase() === value && next(element);
 			};
 		}
-		return (elem) => {
-			var _a;
-			return !!((_a = adapter.getAttributeValue(elem, name)) === null || _a === void 0 ? void 0 : _a.startsWith(value)) && next(elem);
+		return (element) => {
+			var _adapter$getAttribute;
+			return !!((_adapter$getAttribute = adapter.getAttributeValue(element, name)) === null || _adapter$getAttribute === void 0 ? void 0 : _adapter$getAttribute.startsWith(value)) && next(element);
 		};
 	},
 	end(next, data, options) {
 		const { adapter } = options;
 		const { name } = data;
 		let { value } = data;
-		const len = -value.length;
-		if (len === 0) return import_boolbase.default.falseFunc;
+		const length = -value.length;
+		if (length === 0) return falseFunc$1;
 		if (shouldIgnoreCase(data, options)) {
 			value = value.toLowerCase();
-			return (elem) => {
-				var _a;
-				return ((_a = adapter.getAttributeValue(elem, name)) === null || _a === void 0 ? void 0 : _a.substr(len).toLowerCase()) === value && next(elem);
+			return (element) => {
+				var _adapter$getAttribute2;
+				return ((_adapter$getAttribute2 = adapter.getAttributeValue(element, name)) === null || _adapter$getAttribute2 === void 0 ? void 0 : _adapter$getAttribute2.substr(length).toLowerCase()) === value && next(element);
 			};
 		}
-		return (elem) => {
-			var _a;
-			return !!((_a = adapter.getAttributeValue(elem, name)) === null || _a === void 0 ? void 0 : _a.endsWith(value)) && next(elem);
+		return (element) => {
+			var _adapter$getAttribute3;
+			return !!((_adapter$getAttribute3 = adapter.getAttributeValue(element, name)) === null || _adapter$getAttribute3 === void 0 ? void 0 : _adapter$getAttribute3.endsWith(value)) && next(element);
 		};
 	},
 	any(next, data, options) {
 		const { adapter } = options;
 		const { name, value } = data;
-		if (value === "") return import_boolbase.default.falseFunc;
+		if (value === "") return falseFunc$1;
 		if (shouldIgnoreCase(data, options)) {
 			const regex = new RegExp(escapeRegex(value), "i");
-			return function anyIC(elem) {
-				const attr = adapter.getAttributeValue(elem, name);
-				return attr != null && attr.length >= value.length && regex.test(attr) && next(elem);
+			return function anyIC(element) {
+				const attribute = adapter.getAttributeValue(element, name);
+				return attribute != null && attribute.length >= value.length && regex.test(attribute) && next(element);
 			};
 		}
-		return (elem) => {
-			var _a;
-			return !!((_a = adapter.getAttributeValue(elem, name)) === null || _a === void 0 ? void 0 : _a.includes(value)) && next(elem);
+		return (element) => {
+			var _adapter$getAttribute4;
+			return !!((_adapter$getAttribute4 = adapter.getAttributeValue(element, name)) === null || _adapter$getAttribute4 === void 0 ? void 0 : _adapter$getAttribute4.includes(value)) && next(element);
 		};
 	},
 	not(next, data, options) {
 		const { adapter } = options;
 		const { name } = data;
 		let { value } = data;
-		if (value === "") return (elem) => !!adapter.getAttributeValue(elem, name) && next(elem);
-		else if (shouldIgnoreCase(data, options)) {
+		if (value === "") return (element) => !!adapter.getAttributeValue(element, name) && next(element);
+		if (shouldIgnoreCase(data, options)) {
 			value = value.toLowerCase();
-			return (elem) => {
-				const attr = adapter.getAttributeValue(elem, name);
-				return (attr == null || attr.length !== value.length || attr.toLowerCase() !== value) && next(elem);
+			return (element) => {
+				const attribute = adapter.getAttributeValue(element, name);
+				return (attribute == null || attribute.length !== value.length || attribute.toLowerCase() !== value) && next(element);
 			};
 		}
-		return (elem) => adapter.getAttributeValue(elem, name) !== value && next(elem);
+		return (element) => adapter.getAttributeValue(element, name) !== value && next(element);
 	}
 };
 //#endregion
-//#region node_modules/nth-check/lib/esm/parse.js
-const whitespace = /* @__PURE__ */ new Set([
-	9,
-	10,
-	12,
-	13,
-	32
-]);
-const ZERO = "0".charCodeAt(0);
-const NINE = "9".charCodeAt(0);
+//#region node_modules/css-select/dist/helpers/querying.js
 /**
-* Parses an expression.
-*
-* @throws An `Error` if parsing fails.
-* @returns An array containing the integer step size and the integer offset of the nth rule.
-* @example nthCheck.parse("2n+3"); // returns [2, 3]
+* Find all elements matching the query. If not in XML mode, the query will ignore
+* the contents of `<template>` elements.
+* @param query - Function that returns true if the element matches the query.
+* @param nodes - Nodes to query. If a node is an element, its children will be queried.
+* @param options - Options for querying the document.
+* @returns All matching elements.
 */
-function parse$4(formula) {
-	formula = formula.trim().toLowerCase();
-	if (formula === "even") return [2, 0];
-	else if (formula === "odd") return [2, 1];
-	let idx = 0;
-	let a = 0;
-	let sign = readSign();
-	let number = readNumber();
-	if (idx < formula.length && formula.charAt(idx) === "n") {
-		idx++;
-		a = sign * (number !== null && number !== void 0 ? number : 1);
-		skipWhitespace();
-		if (idx < formula.length) {
-			sign = readSign();
-			skipWhitespace();
-			number = readNumber();
-		} else sign = number = 0;
-	}
-	if (number === null || idx < formula.length) throw new Error(`n-th rule couldn't be parsed ('${formula}')`);
-	return [a, sign * number];
-	function readSign() {
-		if (formula.charAt(idx) === "-") {
-			idx++;
-			return -1;
+function findAll$1(query, nodes, options) {
+	const { adapter, xmlMode = false } = options;
+	const result = [];
+	/** Stack of the arrays we are looking at. */
+	const nodeStack = [nodes];
+	/** Stack of the indices within the arrays. */
+	const indexStack = [0];
+	for (;;) {
+		if (indexStack[0] >= nodeStack[0].length) {
+			if (nodeStack.length === 1) return result;
+			nodeStack.shift();
+			indexStack.shift();
+			continue;
 		}
-		if (formula.charAt(idx) === "+") idx++;
-		return 1;
-	}
-	function readNumber() {
-		const start = idx;
-		let value = 0;
-		while (idx < formula.length && formula.charCodeAt(idx) >= ZERO && formula.charCodeAt(idx) <= NINE) {
-			value = value * 10 + (formula.charCodeAt(idx) - ZERO);
-			idx++;
+		const element = nodeStack[0][indexStack[0]++];
+		if (!adapter.isTag(element)) continue;
+		if (query(element)) result.push(element);
+		if (xmlMode || adapter.getName(element) !== "template") {
+			const children = adapter.getChildren(element);
+			if (children.length > 0) {
+				nodeStack.unshift(children);
+				indexStack.unshift(0);
+			}
 		}
-		return idx === start ? null : value;
-	}
-	function skipWhitespace() {
-		while (idx < formula.length && whitespace.has(formula.charCodeAt(idx))) idx++;
 	}
 }
+/**
+* Find the first element matching the query. If not in XML mode, the query will ignore
+* the contents of `<template>` elements.
+* @param query - Function that returns true if the element matches the query.
+* @param nodes - Nodes to query. If a node is an element, its children will be queried.
+* @param options - Options for querying the document.
+* @returns The first matching element, or null if there was no match.
+*/
+function findOne$1(query, nodes, options) {
+	const { adapter, xmlMode = false } = options;
+	/** Stack of the arrays we are looking at. */
+	const nodeStack = [nodes];
+	/** Stack of the indices within the arrays. */
+	const indexStack = [0];
+	for (;;) {
+		if (indexStack[0] >= nodeStack[0].length) {
+			if (nodeStack.length === 1) return null;
+			nodeStack.shift();
+			indexStack.shift();
+			continue;
+		}
+		const element = nodeStack[0][indexStack[0]++];
+		if (!adapter.isTag(element)) continue;
+		if (query(element)) return element;
+		if (xmlMode || adapter.getName(element) !== "template") {
+			const children = adapter.getChildren(element);
+			if (children.length > 0) {
+				nodeStack.unshift(children);
+				indexStack.unshift(0);
+			}
+		}
+	}
+}
+/**
+* Get all element siblings after the provided node.
+* @param element Element candidate being tested.
+* @param adapter Adapter implementation used for DOM operations.
+*/
+function getNextSiblings(element, adapter) {
+	const siblings = adapter.getSiblings(element);
+	if (siblings.length <= 1) return [];
+	const elementIndex = siblings.indexOf(element);
+	if (elementIndex === -1 || elementIndex === siblings.length - 1) return [];
+	return siblings.slice(elementIndex + 1).filter(adapter.isTag);
+}
+/**
+* Get the parent element of a node.
+* @param node Node to inspect.
+* @param adapter Adapter implementation used for DOM operations.
+*/
+function getElementParent(node, adapter) {
+	const parent = adapter.getParent(node);
+	return parent != null && adapter.isTag(parent) ? parent : null;
+}
 //#endregion
-//#region node_modules/nth-check/lib/esm/compile.js
+//#region node_modules/css-select/dist/pseudo-selectors/aliases.js
+/**
+* Only text controls can be made read-only, since for other controls (such
+* as checkboxes and buttons) there is no useful distinction between being
+* read-only and being disabled.
+* @see {@link https://html.spec.whatwg.org/multipage/input.html#attr-input-readonly}
+*/
+const textControl = "input:is([type=text i],[type=search i],[type=url i],[type=tel i],[type=email i],[type=password i],[type=date i],[type=month i],[type=week i],[type=time i],[type=datetime-local i],[type=number i])";
+/**
+* Aliases are pseudos that are expressed as selectors.
+*/
+const aliases = {
+	"any-link": ":is(a, area, link)[href]",
+	link: ":any-link:not(:visited)",
+	disabled: `:is(
+        :is(button, input, select, textarea, optgroup, option)[disabled],
+        optgroup[disabled] > option,
+        fieldset[disabled]:not(fieldset[disabled] legend:first-of-type *)
+    )`,
+	enabled: ":is(button, input, select, textarea, optgroup, option, fieldset):not(:disabled)",
+	checked: ":is(:is(input[type=radio], input[type=checkbox])[checked], :selected)",
+	required: ":is(input, select, textarea)[required]",
+	optional: ":is(input, select, textarea):not([required])",
+	"read-only": `[readonly]:is(textarea, ${textControl})`,
+	"read-write": `:not([readonly]):is(textarea, ${textControl})`,
+	/**
+	* `:selected` matches option elements that have the `selected` attribute,
+	* or are the first option element in a select element that does not have
+	* the `multiple` attribute and does not have any option elements with the
+	* `selected` attribute.
+	* @see https://html.spec.whatwg.org/multipage/form-elements.html#concept-option-selectedness
+	*/
+	selected: "option:is([selected], select:not([multiple]):not(:has(> option[selected])) > :first-of-type)",
+	checkbox: "[type=checkbox]",
+	file: "[type=file]",
+	password: "[type=password]",
+	radio: "[type=radio]",
+	reset: "[type=reset]",
+	image: "[type=image]",
+	submit: "[type=submit]",
+	parent: ":not(:empty)",
+	header: ":is(h1, h2, h3, h4, h5, h6)",
+	button: ":is(button, input[type=button])",
+	input: ":is(input, textarea, select, button)",
+	text: "input:is(:not([type!='']), [type=text])"
+};
+//#endregion
+//#region node_modules/nth-check/node_modules/boolbase/dist/index.js
+function trueFunc() {
+	return true;
+}
+function falseFunc() {
+	return false;
+}
+//#endregion
+//#region node_modules/nth-check/dist/compile.js
 /**
 * Returns a function that checks if an elements index matches the given rule
 * highly optimized to return the fastest solution.
-*
 * @param parsed A tuple [a, b], as returned by `parse`.
 * @returns A highly optimized function that returns whether an index matches the nth-check.
 * @example
@@ -383438,19 +384738,82 @@ function parse$4(formula) {
 * check(6); // `true`
 * ```
 */
-function compile$2(parsed) {
+function compile$1(parsed) {
 	const a = parsed[0];
 	const b = parsed[1] - 1;
-	if (b < 0 && a <= 0) return import_boolbase.default.falseFunc;
+	if (b < 0 && a <= 0) return falseFunc;
 	if (a === -1) return (index) => index <= b;
 	if (a === 0) return (index) => index === b;
-	if (a === 1) return b < 0 ? import_boolbase.default.trueFunc : (index) => index >= b;
+	if (a === 1) return b < 0 ? trueFunc : (index) => index >= b;
 	const absA = Math.abs(a);
-	const bMod = (b % absA + absA) % absA;
-	return a > 1 ? (index) => index >= b && index % absA === bMod : (index) => index <= b && index % absA === bMod;
+	const bModulo = (b % absA + absA) % absA;
+	return a > 1 ? (index) => index >= b && index % absA === bModulo : (index) => index <= b && index % absA === bModulo;
 }
 //#endregion
-//#region node_modules/nth-check/lib/esm/index.js
+//#region node_modules/nth-check/dist/parse.js
+const whitespace = /* @__PURE__ */ new Set([
+	9,
+	10,
+	12,
+	13,
+	32
+]);
+const ZERO = "0".charCodeAt(0);
+const NINE = "9".charCodeAt(0);
+/**
+* Parses an expression.
+* @param formula CSS nth-formula to parse.
+* @throws {Error} An `Error` if parsing fails.
+* @returns An array containing the integer step size and the integer offset of the nth rule.
+* @example nthCheck.parse("2n+3"); // returns [2, 3]
+*/
+function parse$2(formula) {
+	formula = formula.trim().toLowerCase();
+	switch (formula) {
+		case "even": return [2, 0];
+		case "odd": return [2, 1];
+	}
+	let index = 0;
+	let a = 0;
+	let sign = readSign();
+	let number = readNumber();
+	if (index < formula.length && formula.charAt(index) === "n") {
+		var _number;
+		index++;
+		a = sign * ((_number = number) !== null && _number !== void 0 ? _number : 1);
+		skipWhitespace();
+		if (index < formula.length) {
+			sign = readSign();
+			skipWhitespace();
+			number = readNumber();
+		} else sign = number = 0;
+	}
+	if (number === null || index < formula.length) throw new Error(`n-th rule couldn't be parsed ('${formula}')`);
+	return [a, sign * number];
+	function readSign() {
+		switch (formula.charAt(index)) {
+			case "-":
+				index++;
+				return -1;
+			case "+": index++;
+		}
+		return 1;
+	}
+	function readNumber() {
+		const start = index;
+		let value = 0;
+		while (index < formula.length && formula.charCodeAt(index) >= ZERO && formula.charCodeAt(index) <= NINE) {
+			value = value * 10 + (formula.charCodeAt(index) - ZERO);
+			index++;
+		}
+		return index === start ? null : value;
+	}
+	function skipWhitespace() {
+		while (index < formula.length && whitespace.has(formula.charCodeAt(index))) index++;
+	}
+}
+//#endregion
+//#region node_modules/nth-check/dist/index.js
 /**
 * Parses and compiles a formula to a highly optimized function.
 * Combination of {@link parse} and {@link compile}.
@@ -383461,7 +384824,6 @@ function compile$2(parsed) {
 * whether or not the passed _index_ matches the formula.
 *
 * Note: The nth-rule starts counting at `1`, the returned function at `0`.
-*
 * @param formula The formula to compile.
 * @example
 * const check = nthCheck("2n+3");
@@ -383475,97 +384837,178 @@ function compile$2(parsed) {
 * check(6); // `true`
 */
 function nthCheck(formula) {
-	return compile$2(parse$4(formula));
+	return compile$1(parse$2(formula));
 }
 //#endregion
-//#region node_modules/css-select/lib/esm/pseudo-selectors/filters.js
-function getChildFunc(next, adapter) {
-	return (elem) => {
-		const parent = adapter.getParent(elem);
-		return parent != null && adapter.isTag(parent) && next(elem);
+//#region node_modules/css-select/dist/helpers/cache.js
+/**
+* Some selectors such as `:contains` and (non-relative) `:has` will only be
+* able to match elements if their parents match the selector (as they contain
+* a subset of the elements that the parent contains).
+*
+* This function wraps the given `matches` function in a function that caches
+* the results of the parent elements, so that the `matches` function only
+* needs to be called once for each subtree.
+* @param next Matcher to run after this matcher succeeds.
+* @param options Configuration object for cache behavior.
+* @param options.adapter Adapter implementation used for DOM access.
+* @param options.cacheResults Whether results should be memoized by input root.
+* @param matches Compiled matcher function to wrap with caching.
+*/
+function cacheParentResults(next, { adapter, cacheResults }, matches) {
+	if (cacheResults === false || typeof WeakMap === "undefined") return (element) => next(element) && matches(element);
+	const resultCache = /* @__PURE__ */ new WeakMap();
+	function addResultToCache(element) {
+		const result = matches(element);
+		resultCache.set(element, result);
+		return result;
+	}
+	return function cachedMatcher(element) {
+		if (!next(element)) return false;
+		if (resultCache.has(element)) {
+			var _resultCache$get;
+			return (_resultCache$get = resultCache.get(element)) !== null && _resultCache$get !== void 0 ? _resultCache$get : false;
+		}
+		let node = element;
+		do {
+			const parent = getElementParent(node, adapter);
+			if (parent === null) return addResultToCache(element);
+			node = parent;
+		} while (!resultCache.has(node));
+		return resultCache.get(node) ? addResultToCache(element) : false;
 	};
 }
+//#endregion
+//#region \0@oxc-project+runtime@0.147.0/helpers/esm/objectWithoutPropertiesLoose.js
+function _objectWithoutPropertiesLoose(r, e) {
+	if (null == r) return {};
+	var t = {};
+	for (var n in r) if ({}.hasOwnProperty.call(r, n)) {
+		if (e.includes(n)) continue;
+		t[n] = r[n];
+	}
+	return t;
+}
+//#endregion
+//#region \0@oxc-project+runtime@0.147.0/helpers/esm/objectWithoutProperties.js
+function _objectWithoutProperties(e, t) {
+	if (null == e) return {};
+	var o, r, i = _objectWithoutPropertiesLoose(e, t);
+	if (Object.getOwnPropertySymbols) {
+		var s = Object.getOwnPropertySymbols(e);
+		for (r = 0; r < s.length; r++) o = s[r], t.includes(o) || {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]);
+	}
+	return i;
+}
+//#endregion
+//#region node_modules/css-select/dist/helpers/options.js
+const _excluded = ["context", "rootFunc"];
+/**
+* Create a copy of options, omitting `context` and `rootFunc`.
+*
+* This is used when compiling nested selectors (e.g. inside `:is`, `:not`,
+* `:nth-child(… of S)`) so that the parent compilation state doesn't leak.
+*/
+function copyOptions(options) {
+	const { context: _, rootFunc: __ } = options;
+	return _objectWithoutProperties(options, _excluded);
+}
+//#endregion
+//#region node_modules/css-select/dist/pseudo-selectors/filters.js
+/**
+* RFC 4647 extended filtering with pre-split subtags.
+* @param tag - Lowercased subtags of the element's language value.
+* @param range - Lowercased subtags of the language range to match against.
+*/
+function extendedFilter(tag, range) {
+	if (range[0] !== "*" && range[0] !== tag[0]) return false;
+	let tagIndex = 1;
+	for (let rangeIndex = 1; rangeIndex < range.length; rangeIndex++) {
+		if (range[rangeIndex] === "*") continue;
+		while (tagIndex < tag.length && tag[tagIndex] !== range[rangeIndex]) if (tag[tagIndex++].length <= 1) return false;
+		if (tagIndex >= tag.length) return false;
+		tagIndex++;
+	}
+	return true;
+}
+/** @see {@link https://www.w3.org/TR/selectors-4/#the-nth-child-pseudo} */
+const nthOfRegex = new RegExp("^(.+?)\\s+of\\s+(.+)$", "is");
+function compileNth(reverse, ofType) {
+	return function nth(next, rule, options, context, compileToken) {
+		const { adapter, equals } = options;
+		const ofMatch = ofType ? null : rule.match(nthOfRegex);
+		const nthCheck$1 = nthCheck(ofMatch ? ofMatch[1].trim() : rule);
+		if (nthCheck$1 === falseFunc$1) return falseFunc$1;
+		const ofSelector = ofMatch && compileToken ? compileToken(parse$3(ofMatch[2].trim()), copyOptions(options), context) : void 0;
+		if (ofSelector === falseFunc$1) return falseFunc$1;
+		if (nthCheck$1 === trueFunc$1 && !ofSelector) return (element) => getElementParent(element, adapter) !== null && next(element);
+		const shouldCount = ofSelector ? (_element, sibling) => ofSelector(sibling) : ofType ? (element, sibling) => adapter.getName(sibling) === adapter.getName(element) : trueFunc$1;
+		if (reverse) return function nthLast(element) {
+			if (ofSelector && !ofSelector(element)) return false;
+			const siblings = adapter.getSiblings(element);
+			let pos = 0;
+			for (let index = siblings.length - 1; index >= 0; index--) {
+				const sibling = siblings[index];
+				if (equals(element, sibling)) break;
+				if (adapter.isTag(sibling) && shouldCount(element, sibling)) pos++;
+			}
+			return nthCheck$1(pos) && next(element);
+		};
+		return function nth(element) {
+			if (ofSelector && !ofSelector(element)) return false;
+			const siblings = adapter.getSiblings(element);
+			let pos = 0;
+			for (const sibling of siblings) {
+				if (equals(element, sibling)) break;
+				if (adapter.isTag(sibling) && shouldCount(element, sibling)) pos++;
+			}
+			return nthCheck$1(pos) && next(element);
+		};
+	};
+}
+/**
+* Pre-compiled pseudo filters.
+*/
 const filters = {
-	contains(next, text, { adapter }) {
-		return function contains(elem) {
-			return next(elem) && adapter.getText(elem).includes(text);
-		};
+	contains(next, text, options) {
+		const { getText } = options.adapter;
+		return cacheParentResults(next, options, (element) => getText(element).includes(text));
 	},
-	icontains(next, text, { adapter }) {
+	icontains(next, text, options) {
 		const itext = text.toLowerCase();
-		return function icontains(elem) {
-			return next(elem) && adapter.getText(elem).toLowerCase().includes(itext);
-		};
+		const { getText } = options.adapter;
+		return cacheParentResults(next, options, (element) => getText(element).toLowerCase().includes(itext));
 	},
-	"nth-child"(next, rule, { adapter, equals }) {
-		const func = nthCheck(rule);
-		if (func === import_boolbase.default.falseFunc) return import_boolbase.default.falseFunc;
-		if (func === import_boolbase.default.trueFunc) return getChildFunc(next, adapter);
-		return function nthChild(elem) {
-			const siblings = adapter.getSiblings(elem);
-			let pos = 0;
-			for (let i = 0; i < siblings.length; i++) {
-				if (equals(elem, siblings[i])) break;
-				if (adapter.isTag(siblings[i])) pos++;
-			}
-			return func(pos) && next(elem);
-		};
-	},
-	"nth-last-child"(next, rule, { adapter, equals }) {
-		const func = nthCheck(rule);
-		if (func === import_boolbase.default.falseFunc) return import_boolbase.default.falseFunc;
-		if (func === import_boolbase.default.trueFunc) return getChildFunc(next, adapter);
-		return function nthLastChild(elem) {
-			const siblings = adapter.getSiblings(elem);
-			let pos = 0;
-			for (let i = siblings.length - 1; i >= 0; i--) {
-				if (equals(elem, siblings[i])) break;
-				if (adapter.isTag(siblings[i])) pos++;
-			}
-			return func(pos) && next(elem);
-		};
-	},
-	"nth-of-type"(next, rule, { adapter, equals }) {
-		const func = nthCheck(rule);
-		if (func === import_boolbase.default.falseFunc) return import_boolbase.default.falseFunc;
-		if (func === import_boolbase.default.trueFunc) return getChildFunc(next, adapter);
-		return function nthOfType(elem) {
-			const siblings = adapter.getSiblings(elem);
-			let pos = 0;
-			for (let i = 0; i < siblings.length; i++) {
-				const currentSibling = siblings[i];
-				if (equals(elem, currentSibling)) break;
-				if (adapter.isTag(currentSibling) && adapter.getName(currentSibling) === adapter.getName(elem)) pos++;
-			}
-			return func(pos) && next(elem);
-		};
-	},
-	"nth-last-of-type"(next, rule, { adapter, equals }) {
-		const func = nthCheck(rule);
-		if (func === import_boolbase.default.falseFunc) return import_boolbase.default.falseFunc;
-		if (func === import_boolbase.default.trueFunc) return getChildFunc(next, adapter);
-		return function nthLastOfType(elem) {
-			const siblings = adapter.getSiblings(elem);
-			let pos = 0;
-			for (let i = siblings.length - 1; i >= 0; i--) {
-				const currentSibling = siblings[i];
-				if (equals(elem, currentSibling)) break;
-				if (adapter.isTag(currentSibling) && adapter.getName(currentSibling) === adapter.getName(elem)) pos++;
-			}
-			return func(pos) && next(elem);
-		};
-	},
+	"nth-child": compileNth(false, false),
+	"nth-last-child": compileNth(true, false),
+	"nth-of-type": compileNth(false, true),
+	"nth-last-of-type": compileNth(true, true),
 	root(next, _rule, { adapter }) {
-		return (elem) => {
-			const parent = adapter.getParent(elem);
-			return (parent == null || !adapter.isTag(parent)) && next(elem);
-		};
+		return (element) => getElementParent(element, adapter) === null && next(element);
 	},
 	scope(next, rule, options, context) {
 		const { equals } = options;
 		if (!context || context.length === 0) return filters["root"](next, rule, options);
-		if (context.length === 1) return (elem) => equals(context[0], elem) && next(elem);
-		return (elem) => context.includes(elem) && next(elem);
+		if (context.length === 1) return (element) => equals(context[0], element) && next(element);
+		return (element) => context.includes(element) && next(element);
+	},
+	lang(next, code, { adapter }) {
+		const ranges = code.split(",").map((r) => r.trim()).filter((r) => r.length > 0).map((r) => r.replace(/^['"]|['"]$/g, "").toLowerCase().split("-"));
+		return function lang(element) {
+			let node = element;
+			while (node != null) {
+				var _adapter$getAttribute;
+				const value = (_adapter$getAttribute = adapter.getAttributeValue(node, "xml:lang")) !== null && _adapter$getAttribute !== void 0 ? _adapter$getAttribute : adapter.getAttributeValue(node, "lang");
+				if (value != null) {
+					if (!value) return ranges.some((r) => r[0] === "") && next(element);
+					const tag = value.toLowerCase().split("-");
+					return ranges.some((r) => extendedFilter(tag, r)) && next(element);
+				}
+				const parent = adapter.getParent(node);
+				node = parent != null && adapter.isTag(parent) ? parent : null;
+			}
+			return ranges.some((r) => r[0] === "") && next(element);
+		};
 	},
 	hover: dynamicStatePseudo("isHovered"),
 	visited: dynamicStatePseudo("isVisited"),
@@ -383573,133 +385016,168 @@ const filters = {
 };
 /**
 * Dynamic state pseudos. These depend on optional Adapter methods.
-*
 * @param name The name of the adapter method to call.
 * @returns Pseudo for the `filters` object.
 */
 function dynamicStatePseudo(name) {
 	return function dynamicPseudo(next, _rule, { adapter }) {
-		const func = adapter[name];
-		if (typeof func !== "function") return import_boolbase.default.falseFunc;
-		return function active(elem) {
-			return func(elem) && next(elem);
+		const filterFunction = adapter[name];
+		if (typeof filterFunction !== "function") return falseFunc$1;
+		return function active(element) {
+			return filterFunction(element) && next(element);
 		};
 	};
 }
 //#endregion
-//#region node_modules/css-select/lib/esm/pseudo-selectors/pseudos.js
+//#region node_modules/css-select/dist/pseudo-selectors/pseudos.js
+/**
+* CSS limits the characters considered as whitespace to space, tab & line
+* feed. We add carriage returns as htmlparser2 doesn't normalize them to
+* line feeds.
+* @see {@link https://www.w3.org/TR/css-text-3/#white-space}
+*/
+const isDocumentWhiteSpace = /^[ \t\r\n]*$/;
+/** Runtime pseudo selector implementations. */
 const pseudos = {
-	empty(elem, { adapter }) {
-		return !adapter.getChildren(elem).some((elem) => adapter.isTag(elem) || adapter.getText(elem) !== "");
+	empty(element, { adapter }) {
+		const children = adapter.getChildren(element);
+		return children.every((element) => !adapter.isTag(element)) && children.every((element) => isDocumentWhiteSpace.test(adapter.getText(element)));
 	},
-	"first-child"(elem, { adapter, equals }) {
-		if (adapter.prevElementSibling) return adapter.prevElementSibling(elem) == null;
-		const firstChild = adapter.getSiblings(elem).find((elem) => adapter.isTag(elem));
-		return firstChild != null && equals(elem, firstChild);
+	"first-child"(element, { adapter, equals }) {
+		if (adapter.prevElementSibling) return adapter.prevElementSibling(element) == null;
+		const firstChild = adapter.getSiblings(element).find((sibling) => adapter.isTag(sibling));
+		return firstChild != null && equals(element, firstChild);
 	},
-	"last-child"(elem, { adapter, equals }) {
-		const siblings = adapter.getSiblings(elem);
-		for (let i = siblings.length - 1; i >= 0; i--) {
-			if (equals(elem, siblings[i])) return true;
-			if (adapter.isTag(siblings[i])) break;
+	"last-child"(element, { adapter, equals }) {
+		const siblings = adapter.getSiblings(element);
+		for (let index = siblings.length - 1; index >= 0; index--) {
+			if (equals(element, siblings[index])) return true;
+			if (adapter.isTag(siblings[index])) break;
 		}
 		return false;
 	},
-	"first-of-type"(elem, { adapter, equals }) {
-		const siblings = adapter.getSiblings(elem);
-		const elemName = adapter.getName(elem);
-		for (let i = 0; i < siblings.length; i++) {
-			const currentSibling = siblings[i];
-			if (equals(elem, currentSibling)) return true;
-			if (adapter.isTag(currentSibling) && adapter.getName(currentSibling) === elemName) break;
+	"first-of-type"(element, { adapter, equals }) {
+		const siblings = adapter.getSiblings(element);
+		const elementName = adapter.getName(element);
+		for (const currentSibling of siblings) {
+			if (equals(element, currentSibling)) return true;
+			if (adapter.isTag(currentSibling) && adapter.getName(currentSibling) === elementName) break;
 		}
 		return false;
 	},
-	"last-of-type"(elem, { adapter, equals }) {
-		const siblings = adapter.getSiblings(elem);
-		const elemName = adapter.getName(elem);
-		for (let i = siblings.length - 1; i >= 0; i--) {
-			const currentSibling = siblings[i];
-			if (equals(elem, currentSibling)) return true;
-			if (adapter.isTag(currentSibling) && adapter.getName(currentSibling) === elemName) break;
+	"last-of-type"(element, { adapter, equals }) {
+		const siblings = adapter.getSiblings(element);
+		const elementName = adapter.getName(element);
+		for (let index = siblings.length - 1; index >= 0; index--) {
+			const currentSibling = siblings[index];
+			if (equals(element, currentSibling)) return true;
+			if (adapter.isTag(currentSibling) && adapter.getName(currentSibling) === elementName) break;
 		}
 		return false;
 	},
-	"only-of-type"(elem, { adapter, equals }) {
-		const elemName = adapter.getName(elem);
-		return adapter.getSiblings(elem).every((sibling) => equals(elem, sibling) || !adapter.isTag(sibling) || adapter.getName(sibling) !== elemName);
+	"only-of-type"(element, { adapter, equals }) {
+		const elementName = adapter.getName(element);
+		return adapter.getSiblings(element).every((sibling) => equals(element, sibling) || !adapter.isTag(sibling) || adapter.getName(sibling) !== elementName);
 	},
-	"only-child"(elem, { adapter, equals }) {
-		return adapter.getSiblings(elem).every((sibling) => equals(elem, sibling) || !adapter.isTag(sibling));
+	"only-child"(element, { adapter, equals }) {
+		return adapter.getSiblings(element).every((sibling) => equals(element, sibling) || !adapter.isTag(sibling));
 	}
 };
-function verifyPseudoArgs(func, name, subselect, argIndex) {
+/**
+* Validate pseudo selector argument arity.
+* @param pseudoClassCondition Pseudo-function implementation to wrap.
+* @param name Name of the pseudo selector.
+* @param subselect Subselector passed to the pseudo-function.
+* @param argumentIndex Index of the argument parser to apply.
+*/
+function verifyPseudoArguments(pseudoClassCondition, name, subselect, argumentIndex) {
 	if (subselect === null) {
-		if (func.length > argIndex) throw new Error(`Pseudo-class :${name} requires an argument`);
-	} else if (func.length === argIndex) throw new Error(`Pseudo-class :${name} doesn't have any arguments`);
+		if (pseudoClassCondition.length > argumentIndex) throw new Error(`Pseudo-class :${name} requires an argument`);
+	} else if (pseudoClassCondition.length === argumentIndex) throw new Error(`Pseudo-class :${name} doesn't have any arguments`);
 }
 //#endregion
-//#region node_modules/css-select/lib/esm/pseudo-selectors/aliases.js
+//#region node_modules/css-select/dist/helpers/selectors.js
 /**
-* Aliases are pseudos that are expressed as selectors.
+* Check whether a selector token performs traversal.
+* @param token Selector token(s) to compile.
 */
-const aliases = {
-	"any-link": ":is(a, area, link)[href]",
-	link: ":any-link:not(:visited)",
-	disabled: `:is(
-        :is(button, input, select, textarea, optgroup, option)[disabled],
-        optgroup[disabled] > option,
-        fieldset[disabled]:not(fieldset[disabled] legend:first-of-type *)
-    )`,
-	enabled: ":not(:disabled)",
-	checked: ":is(:is(input[type=radio], input[type=checkbox])[checked], option:selected)",
-	required: ":is(input, select, textarea)[required]",
-	optional: ":is(input, select, textarea):not([required])",
-	selected: "option:is([selected], select:not([multiple]):not(:has(> option[selected])) > :first-of-type)",
-	checkbox: "[type=checkbox]",
-	file: "[type=file]",
-	password: "[type=password]",
-	radio: "[type=radio]",
-	reset: "[type=reset]",
-	image: "[type=image]",
-	submit: "[type=submit]",
-	parent: ":not(:empty)",
-	header: ":is(h1, h2, h3, h4, h5, h6)",
-	button: ":is(button, input[type=button])",
-	input: ":is(input, textarea, select, button)",
-	text: "input:is(:not([type!='']), [type=text])"
-};
+function isTraversal(token) {
+	return token.type === "_flexibleDescendant" || isTraversal$1(token);
+}
+/**
+* Sort the parts of the passed selector, as there is potential for
+* optimization (some types of selectors are faster than others).
+* @param array Selector to sort
+*/
+function sortRules(array) {
+	const ratings = array.map(getQuality);
+	for (let index = 1; index < array.length; index++) {
+		const procNew = ratings[index];
+		if (procNew < 0) continue;
+		for (let currentIndex = index; currentIndex > 0 && procNew < ratings[currentIndex - 1]; currentIndex--) {
+			const token = array[currentIndex];
+			array[currentIndex] = array[currentIndex - 1];
+			array[currentIndex - 1] = token;
+			ratings[currentIndex] = ratings[currentIndex - 1];
+			ratings[currentIndex - 1] = procNew;
+		}
+	}
+}
+function getAttributeQuality(token) {
+	switch (token.action) {
+		case AttributeAction.Exists: return 10;
+		case AttributeAction.Equals: return token.name === "id" ? 9 : 8;
+		case AttributeAction.Not: return 7;
+		case AttributeAction.Start: return 6;
+		case AttributeAction.End: return 6;
+		case AttributeAction.Any: return 5;
+		case AttributeAction.Hyphen: return 4;
+		case AttributeAction.Element: return 3;
+	}
+}
+/**
+* Determine the quality of the passed token. The higher the number, the
+* faster the token is to execute.
+* @param token Token to get the quality of.
+* @returns The token's quality.
+*/
+function getQuality(token) {
+	switch (token.type) {
+		case SelectorType.Universal: return 50;
+		case SelectorType.Tag: return 30;
+		case SelectorType.Attribute: return Math.floor(getAttributeQuality(token) / (token.ignoreCase ? 2 : 1));
+		case SelectorType.Pseudo: return token.data ? token.name === "has" || token.name === "contains" || token.name === "icontains" ? 0 : Array.isArray(token.data) ? Math.max(0, Math.min(...token.data.map((d) => Math.min(...d.map(getQuality))))) : 2 : 3;
+		default: return -1;
+	}
+}
+/**
+* Check whether a token or nested token includes `:scope`.
+* @param t Selector token under inspection.
+*/
+function includesScopePseudo(t) {
+	return t.type === SelectorType.Pseudo && (t.name === "scope" || Array.isArray(t.data) && t.data.some((data) => data.some(includesScopePseudo)));
+}
 //#endregion
-//#region node_modules/css-select/lib/esm/pseudo-selectors/subselects.js
+//#region node_modules/css-select/dist/pseudo-selectors/subselects.js
 /** Used as a placeholder for :has. Will be replaced with the actual element. */
 const PLACEHOLDER_ELEMENT = {};
-function ensureIsTag(next, adapter) {
-	if (next === import_boolbase.default.falseFunc) return import_boolbase.default.falseFunc;
-	return (elem) => adapter.isTag(elem) && next(elem);
-}
-function getNextSiblings(elem, adapter) {
-	const siblings = adapter.getSiblings(elem);
-	if (siblings.length <= 1) return [];
-	const elemIndex = siblings.indexOf(elem);
-	if (elemIndex < 0 || elemIndex === siblings.length - 1) return [];
-	return siblings.slice(elemIndex + 1).filter(adapter.isTag);
-}
-function copyOptions(options) {
-	return {
-		xmlMode: !!options.xmlMode,
-		lowerCaseAttributeNames: !!options.lowerCaseAttributeNames,
-		lowerCaseTags: !!options.lowerCaseTags,
-		quirksMode: !!options.quirksMode,
-		cacheResults: !!options.cacheResults,
-		pseudos: options.pseudos,
-		adapter: options.adapter,
-		equals: options.equals
-	};
+/**
+* Check if the selector has any properties that rely on the current element.
+* If not, we can cache the result of the selector.
+*
+* We can't cache selectors that start with a traversal (e.g. `>`, `+`, `~`),
+* or include a `:scope`.
+* @param selector - The selector to check.
+* @returns Whether the selector has any properties that rely on the current element.
+*/
+function hasDependsOnCurrentElement(selector) {
+	return selector.some((sel) => sel.length > 0 && (isTraversal(sel[0]) || sel.some(includesScopePseudo)));
 }
 const is$1 = (next, token, options, context, compileToken) => {
-	const func = compileToken(token, copyOptions(options), context);
-	return func === import_boolbase.default.trueFunc ? next : func === import_boolbase.default.falseFunc ? import_boolbase.default.falseFunc : (elem) => func(elem) && next(elem);
+	const compiledToken = compileToken(token, copyOptions(options), context);
+	return compiledToken === trueFunc$1 ? next : compiledToken === falseFunc$1 ? falseFunc$1 : (element) => compiledToken(element) && next(element);
 };
+/** Pseudo selectors that compile nested selectors. */
 const subselects = {
 	is: is$1,
 	/**
@@ -383708,279 +385186,313 @@ const subselects = {
 	matches: is$1,
 	where: is$1,
 	not(next, token, options, context, compileToken) {
-		const func = compileToken(token, copyOptions(options), context);
-		return func === import_boolbase.default.falseFunc ? next : func === import_boolbase.default.trueFunc ? import_boolbase.default.falseFunc : (elem) => !func(elem) && next(elem);
+		const compiledToken = compileToken(token, copyOptions(options), context);
+		return compiledToken === falseFunc$1 ? next : compiledToken === trueFunc$1 ? falseFunc$1 : (element) => !compiledToken(element) && next(element);
 	},
 	has(next, subselect, options, _context, compileToken) {
 		const { adapter } = options;
-		const opts = copyOptions(options);
-		opts.relativeSelector = true;
+		const copiedOptions = copyOptions(options);
+		copiedOptions.relativeSelector = true;
 		const context = subselect.some((s) => s.some(isTraversal)) ? [PLACEHOLDER_ELEMENT] : void 0;
-		const compiled = compileToken(subselect, opts, context);
-		if (compiled === import_boolbase.default.falseFunc) return import_boolbase.default.falseFunc;
-		const hasElement = ensureIsTag(compiled, adapter);
-		if (context && compiled !== import_boolbase.default.trueFunc) {
-			const { shouldTestNextSiblings = false } = compiled;
-			return (elem) => {
-				if (!next(elem)) return false;
-				context[0] = elem;
-				const childs = adapter.getChildren(elem);
-				const nextElements = shouldTestNextSiblings ? [...childs, ...getNextSiblings(elem, adapter)] : childs;
-				return adapter.existsOne(hasElement, nextElements);
-			};
-		}
-		return (elem) => next(elem) && adapter.existsOne(hasElement, adapter.getChildren(elem));
+		const skipCache = hasDependsOnCurrentElement(subselect);
+		const compiled = compileToken(subselect, copiedOptions, context);
+		if (compiled === falseFunc$1) return falseFunc$1;
+		if (context && compiled !== trueFunc$1) return skipCache ? (element) => {
+			if (!next(element)) return false;
+			context[0] = element;
+			const childs = adapter.getChildren(element);
+			return findOne$1(compiled, compiled.shouldTestNextSiblings ? [...childs, ...getNextSiblings(element, adapter)] : childs, options) !== null;
+		} : cacheParentResults(next, options, (element) => {
+			context[0] = element;
+			return findOne$1(compiled, adapter.getChildren(element), options) !== null;
+		});
+		const hasOne = (element) => findOne$1(compiled, adapter.getChildren(element), options) !== null;
+		return skipCache ? (element) => next(element) && hasOne(element) : cacheParentResults(next, options, hasOne);
 	}
 };
 //#endregion
-//#region node_modules/css-select/lib/esm/pseudo-selectors/index.js
+//#region node_modules/css-select/dist/pseudo-selectors/index.js
+/**
+* Compile a pseudo selector into an executable query function.
+* @param next Matcher to run after this matcher succeeds.
+* @param selector Selector used to match elements.
+* @param options Options that control this operation.
+* @param context Context nodes used to scope selector matching.
+* @param compileToken Function used to compile nested selector tokens.
+*/
 function compilePseudoSelector(next, selector, options, context, compileToken) {
-	var _a;
+	var _options$pseudos;
 	const { name, data } = selector;
 	if (Array.isArray(data)) {
 		if (!(name in subselects)) throw new Error(`Unknown pseudo-class :${name}(${data})`);
 		return subselects[name](next, data, options, context, compileToken);
 	}
-	const userPseudo = (_a = options.pseudos) === null || _a === void 0 ? void 0 : _a[name];
+	const userPseudo = (_options$pseudos = options.pseudos) === null || _options$pseudos === void 0 ? void 0 : _options$pseudos[name];
 	const stringPseudo = typeof userPseudo === "string" ? userPseudo : aliases[name];
 	if (typeof stringPseudo === "string") {
 		if (data != null) throw new Error(`Pseudo ${name} doesn't have any arguments`);
-		const alias = (0, import_commonjs.parse)(stringPseudo);
+		const alias = parse$3(stringPseudo);
 		return subselects["is"](next, alias, options, context, compileToken);
 	}
 	if (typeof userPseudo === "function") {
-		verifyPseudoArgs(userPseudo, name, data, 1);
-		return (elem) => userPseudo(elem, data) && next(elem);
+		verifyPseudoArguments(userPseudo, name, data, 1);
+		return (element) => userPseudo(element, data) && next(element);
 	}
-	if (name in filters) return filters[name](next, data, options, context);
+	if (name in filters) return filters[name](next, data, options, context, compileToken);
 	if (name in pseudos) {
 		const pseudo = pseudos[name];
-		verifyPseudoArgs(pseudo, name, data, 2);
-		return (elem) => pseudo(elem, options, data) && next(elem);
+		verifyPseudoArguments(pseudo, name, data, 2);
+		return (element) => pseudo(element, options, data) && next(element);
 	}
 	throw new Error(`Unknown pseudo-class :${name}`);
 }
 //#endregion
-//#region node_modules/css-select/lib/esm/general.js
-function getElementParent(node, adapter) {
-	const parent = adapter.getParent(node);
-	if (parent && adapter.isTag(parent)) return parent;
-	return null;
-}
-function compileGeneralSelector(next, selector, options, context, compileToken) {
-	const { adapter, equals } = options;
+//#region node_modules/css-select/dist/general.js
+/**
+* Compile a single selector token.
+* @param next Matcher to run after this matcher succeeds.
+* @param selector Selector used to match elements.
+* @param options Options that control this operation.
+* @param context Context nodes used to scope selector matching.
+* @param compileToken Function used to compile nested selector tokens.
+* @param hasExpensiveSubselector Whether the selector contains expensive subselectors.
+*/
+function compileGeneralSelector(next, selector, options, context, compileToken, hasExpensiveSubselector) {
+	const { adapter, equals, cacheResults } = options;
 	switch (selector.type) {
-		case import_commonjs.SelectorType.PseudoElement: throw new Error("Pseudo-elements are not supported by css-select");
-		case import_commonjs.SelectorType.ColumnCombinator: throw new Error("Column combinators are not yet supported by css-select");
-		case import_commonjs.SelectorType.Attribute:
+		case SelectorType.PseudoElement: throw new Error("Pseudo-elements are not supported by css-select");
+		case SelectorType.ColumnCombinator: throw new Error("Column combinators are not yet supported by css-select");
+		case SelectorType.Attribute:
 			if (selector.namespace != null) throw new Error("Namespaced attributes are not yet supported by css-select");
 			if (!options.xmlMode || options.lowerCaseAttributeNames) selector.name = selector.name.toLowerCase();
 			return attributeRules[selector.action](next, selector, options);
-		case import_commonjs.SelectorType.Pseudo: return compilePseudoSelector(next, selector, options, context, compileToken);
-		case import_commonjs.SelectorType.Tag: {
+		case SelectorType.Pseudo: return compilePseudoSelector(next, selector, options, context, compileToken);
+		case SelectorType.Tag: {
 			if (selector.namespace != null) throw new Error("Namespaced tag names are not yet supported by css-select");
 			let { name } = selector;
 			if (!options.xmlMode || options.lowerCaseTags) name = name.toLowerCase();
-			return function tag(elem) {
-				return adapter.getName(elem) === name && next(elem);
+			return function tag(element) {
+				return adapter.getName(element) === name && next(element);
 			};
 		}
-		case import_commonjs.SelectorType.Descendant: {
-			if (options.cacheResults === false || typeof WeakSet === "undefined") return function descendant(elem) {
-				let current = elem;
+		case SelectorType.Descendant: {
+			if (!hasExpensiveSubselector || cacheResults === false || typeof WeakMap === "undefined") return function descendant(element) {
+				let current = element;
 				while (current = getElementParent(current, adapter)) if (next(current)) return true;
 				return false;
 			};
-			const isFalseCache = /* @__PURE__ */ new WeakSet();
-			return function cachedDescendant(elem) {
-				let current = elem;
-				while (current = getElementParent(current, adapter)) if (!isFalseCache.has(current)) {
-					if (adapter.isTag(current) && next(current)) return true;
-					isFalseCache.add(current);
+			const resultCache = /* @__PURE__ */ new WeakMap();
+			return function cachedDescendant(element) {
+				let current = element;
+				let result;
+				while (current = getElementParent(current, adapter)) {
+					const cached = resultCache.get(current);
+					if (cached === void 0) {
+						var _result;
+						(_result = result) !== null && _result !== void 0 || (result = { matches: false });
+						result.matches = next(current);
+						resultCache.set(current, result);
+						if (result.matches) return true;
+					} else {
+						if (result) result.matches = cached.matches;
+						return cached.matches;
+					}
 				}
 				return false;
 			};
 		}
-		case "_flexibleDescendant": return function flexibleDescendant(elem) {
-			let current = elem;
-			do
+		case "_flexibleDescendant": return function flexibleDescendant(element) {
+			let current = element;
+			do {
 				if (next(current)) return true;
-			while (current = getElementParent(current, adapter));
+				current = getElementParent(current, adapter);
+			} while (current);
 			return false;
 		};
-		case import_commonjs.SelectorType.Parent: return function parent(elem) {
-			return adapter.getChildren(elem).some((elem) => adapter.isTag(elem) && next(elem));
+		case SelectorType.Parent: return function parent(element) {
+			return adapter.getChildren(element).some((element) => adapter.isTag(element) && next(element));
 		};
-		case import_commonjs.SelectorType.Child: return function child(elem) {
-			const parent = adapter.getParent(elem);
-			return parent != null && adapter.isTag(parent) && next(parent);
+		case SelectorType.Child: return function child(element) {
+			const parent = getElementParent(element, adapter);
+			return parent !== null && next(parent);
 		};
-		case import_commonjs.SelectorType.Sibling: return function sibling(elem) {
-			const siblings = adapter.getSiblings(elem);
-			for (let i = 0; i < siblings.length; i++) {
-				const currentSibling = siblings[i];
-				if (equals(elem, currentSibling)) break;
+		case SelectorType.Sibling: return function sibling(element) {
+			const siblings = adapter.getSiblings(element);
+			for (const currentSibling of siblings) {
+				if (equals(element, currentSibling)) break;
 				if (adapter.isTag(currentSibling) && next(currentSibling)) return true;
 			}
 			return false;
 		};
-		case import_commonjs.SelectorType.Adjacent:
-			if (adapter.prevElementSibling) return function adjacent(elem) {
-				const previous = adapter.prevElementSibling(elem);
+		case SelectorType.Adjacent:
+			if (adapter.prevElementSibling) return function adjacent(element) {
+				const previous = adapter.prevElementSibling(element);
 				return previous != null && next(previous);
 			};
-			return function adjacent(elem) {
-				const siblings = adapter.getSiblings(elem);
+			return function adjacent(element) {
+				const siblings = adapter.getSiblings(element);
 				let lastElement;
-				for (let i = 0; i < siblings.length; i++) {
-					const currentSibling = siblings[i];
-					if (equals(elem, currentSibling)) break;
+				for (const currentSibling of siblings) {
+					if (equals(element, currentSibling)) break;
 					if (adapter.isTag(currentSibling)) lastElement = currentSibling;
 				}
 				return !!lastElement && next(lastElement);
 			};
-		case import_commonjs.SelectorType.Universal:
+		case SelectorType.Universal:
 			if (selector.namespace != null && selector.namespace !== "*") throw new Error("Namespaced universal selectors are not yet supported by css-select");
 			return next;
 	}
 }
 //#endregion
-//#region node_modules/css-select/lib/esm/compile.js
-/**
-* Compiles a selector to an executable function.
-*
-* @param selector Selector to compile.
-* @param options Compilation options.
-* @param context Optional context for the selector.
-*/
-function compile$1(selector, options, context) {
-	return ensureIsTag(compileUnsafe(selector, options, context), options.adapter);
-}
-function compileUnsafe(selector, options, context) {
-	return compileToken(typeof selector === "string" ? (0, import_commonjs.parse)(selector) : selector, options, context);
-}
-function includesScopePseudo(t) {
-	return t.type === import_commonjs.SelectorType.Pseudo && (t.name === "scope" || Array.isArray(t.data) && t.data.some((data) => data.some(includesScopePseudo)));
-}
-const DESCENDANT_TOKEN = { type: import_commonjs.SelectorType.Descendant };
+//#region node_modules/css-select/dist/compile.js
+const DESCENDANT_TOKEN = { type: SelectorType.Descendant };
 const FLEXIBLE_DESCENDANT_TOKEN = { type: "_flexibleDescendant" };
 const SCOPE_TOKEN = {
-	type: import_commonjs.SelectorType.Pseudo,
+	type: SelectorType.Pseudo,
 	name: "scope",
 	data: null
 };
 function absolutize(token, { adapter }, context) {
-	const hasContext = !!(context === null || context === void 0 ? void 0 : context.every((e) => {
-		const parent = adapter.isTag(e) && adapter.getParent(e);
-		return e === PLACEHOLDER_ELEMENT || parent && adapter.isTag(parent);
-	}));
+	const hasContext = !!(context === null || context === void 0 ? void 0 : context.every((element) => element === PLACEHOLDER_ELEMENT || adapter.isTag(element) && getElementParent(element, adapter) !== null));
 	for (const t of token) {
-		if (t.length > 0 && isTraversal(t[0]) && t[0].type !== import_commonjs.SelectorType.Descendant) {} else if (hasContext && !t.some(includesScopePseudo)) t.unshift(DESCENDANT_TOKEN);
+		if (t.length > 0 && isTraversal(t[0]) && t[0].type !== SelectorType.Descendant) {} else if (hasContext && !t.some(includesScopePseudo)) t.unshift(DESCENDANT_TOKEN);
 		else continue;
 		t.unshift(SCOPE_TOKEN);
 	}
 }
-function compileToken(token, options, context) {
-	var _a;
-	token.forEach(sortByProcedure);
-	context = (_a = options.context) !== null && _a !== void 0 ? _a : context;
+/**
+* Compile a parsed selector token into an executable query function.
+* @param token Selector token(s) to compile.
+* @param options Options that control this operation.
+* @param compilationContext Compilation context for relative selector handling.
+*/
+function compileToken(token, options, compilationContext) {
+	for (const rules of token) sortRules(rules);
+	const { context = compilationContext, rootFunc: rootFunction = trueFunc$1 } = options;
 	const isArrayContext = Array.isArray(context);
 	const finalContext = context && (Array.isArray(context) ? context : [context]);
 	if (options.relativeSelector !== false) absolutize(token, options, finalContext);
 	else if (token.some((t) => t.length > 0 && isTraversal(t[0]))) throw new Error("Relative selectors are not allowed when the `relativeSelector` option is disabled");
 	let shouldTestNextSiblings = false;
-	const query = token.map((rules) => {
+	let query = falseFunc$1;
+	combineLoop: for (const rules of token) {
 		if (rules.length >= 2) {
 			const [first, second] = rules;
-			if (first.type !== import_commonjs.SelectorType.Pseudo || first.name !== "scope") {} else if (isArrayContext && second.type === import_commonjs.SelectorType.Descendant) rules[1] = FLEXIBLE_DESCENDANT_TOKEN;
-			else if (second.type === import_commonjs.SelectorType.Adjacent || second.type === import_commonjs.SelectorType.Sibling) shouldTestNextSiblings = true;
+			if (first.type !== SelectorType.Pseudo || first.name !== "scope") {} else if (isArrayContext && second.type === SelectorType.Descendant) rules[1] = FLEXIBLE_DESCENDANT_TOKEN;
+			else if (second.type === SelectorType.Adjacent || second.type === SelectorType.Sibling) shouldTestNextSiblings = true;
 		}
-		return compileRules(rules, options, finalContext);
-	}).reduce(reduceRules, import_boolbase.default.falseFunc);
+		let next = rootFunction;
+		let hasExpensiveSubselector = false;
+		for (const rule of rules) {
+			next = compileGeneralSelector(next, rule, options, finalContext, compileToken, hasExpensiveSubselector);
+			if (getQuality(rule) === 0) hasExpensiveSubselector = true;
+			if (next === falseFunc$1) continue combineLoop;
+		}
+		if (next === rootFunction) return rootFunction;
+		query = query === falseFunc$1 ? next : or(query, next);
+	}
 	query.shouldTestNextSiblings = shouldTestNextSiblings;
 	return query;
 }
-function compileRules(rules, options, context) {
-	var _a;
-	return rules.reduce((previous, rule) => previous === import_boolbase.default.falseFunc ? import_boolbase.default.falseFunc : compileGeneralSelector(previous, rule, options, context, compileToken), (_a = options.rootFunc) !== null && _a !== void 0 ? _a : import_boolbase.default.trueFunc);
-}
-function reduceRules(a, b) {
-	if (b === import_boolbase.default.falseFunc || a === import_boolbase.default.trueFunc) return a;
-	if (a === import_boolbase.default.falseFunc || b === import_boolbase.default.trueFunc) return b;
-	return function combine(elem) {
-		return a(elem) || b(elem);
-	};
+function or(a, b) {
+	return (element) => a(element) || b(element);
 }
 //#endregion
-//#region node_modules/css-select/lib/esm/index.js
+//#region node_modules/css-select/dist/index.js
 const defaultEquals = (a, b) => a === b;
 const defaultOptions = {
-	adapter: esm_exports,
+	adapter: _objectSpread2(_objectSpread2({}, dist_exports), {}, { isTag: isTag$1 }),
 	equals: defaultEquals
 };
 function convertOptionFormats(options) {
-	var _a, _b, _c, _d;
-	const opts = options !== null && options !== void 0 ? options : defaultOptions;
-	(_a = opts.adapter) !== null && _a !== void 0 || (opts.adapter = esm_exports);
-	(_b = opts.equals) !== null && _b !== void 0 || (opts.equals = (_d = (_c = opts.adapter) === null || _c === void 0 ? void 0 : _c.equals) !== null && _d !== void 0 ? _d : defaultEquals);
-	return opts;
+	var _finalOptions$adapter, _finalOptions$equals, _finalOptions$adapter2, _finalOptions$adapter3;
+	const finalOptions = options !== null && options !== void 0 ? options : defaultOptions;
+	(_finalOptions$adapter = finalOptions.adapter) !== null && _finalOptions$adapter !== void 0 || (finalOptions.adapter = defaultOptions.adapter);
+	(_finalOptions$equals = finalOptions.equals) !== null && _finalOptions$equals !== void 0 || (finalOptions.equals = (_finalOptions$adapter2 = (_finalOptions$adapter3 = finalOptions.adapter) === null || _finalOptions$adapter3 === void 0 ? void 0 : _finalOptions$adapter3.equals) !== null && _finalOptions$adapter2 !== void 0 ? _finalOptions$adapter2 : defaultEquals);
+	return finalOptions;
 }
-function getSelectorFunc(searchFunc) {
+/**
+* Compiles a selector to an executable function.
+*
+* The returned function checks if each passed node is an element. Use
+* `_compileUnsafe` to skip this check.
+* @param selector Selector to compile.
+* @param options Compilation options.
+* @param context Optional context for the selector.
+*/
+function compile(selector, options, context) {
+	const convertedOptions = convertOptionFormats(options);
+	const next = _compileUnsafe(selector, convertedOptions, context);
+	return next === falseFunc$1 ? falseFunc$1 : (element) => convertedOptions.adapter.isTag(element) && next(element);
+}
+/**
+* Like `compile`, but does not add a check if elements are tags.
+* @param selector Selector used to match elements.
+* @param options Options that control this operation.
+* @param context Context nodes used to scope selector matching.
+*/
+function _compileUnsafe(selector, options, context) {
+	return compileToken(typeof selector === "string" ? parse$3(selector) : selector, convertOptionFormats(options), context);
+}
+function getSelectorFunction(searchFunction) {
 	return function select(query, elements, options) {
-		const opts = convertOptionFormats(options);
-		if (typeof query !== "function") query = compileUnsafe(query, opts, elements);
-		const filteredElements = prepareContext(elements, opts.adapter, query.shouldTestNextSiblings);
-		return searchFunc(query, filteredElements, opts);
+		const convertedOptions = convertOptionFormats(options);
+		if (typeof query !== "function") query = _compileUnsafe(query, convertedOptions, elements);
+		const filteredElements = prepareContext(elements, convertedOptions.adapter, query.shouldTestNextSiblings);
+		return searchFunction(query, filteredElements, convertedOptions);
 	};
 }
-function prepareContext(elems, adapter, shouldTestNextSiblings = false) {
-	if (shouldTestNextSiblings) elems = appendNextSiblings(elems, adapter);
-	return Array.isArray(elems) ? adapter.removeSubsets(elems) : adapter.getChildren(elems);
+/**
+* Normalize a query context and optionally include next siblings.
+* @param elements Elements to test against sibling-dependent selectors.
+* @param adapter Adapter implementation used for DOM operations.
+* @param shouldTestNextSiblings Whether sibling combinators should include following siblings.
+*/
+function prepareContext(elements, adapter, shouldTestNextSiblings = false) {
+	if (shouldTestNextSiblings) elements = appendNextSiblings(elements, adapter);
+	return Array.isArray(elements) ? adapter.removeSubsets(elements) : adapter.getChildren(elements);
 }
-function appendNextSiblings(elem, adapter) {
-	const elems = Array.isArray(elem) ? elem.slice(0) : [elem];
-	const elemsLength = elems.length;
-	for (let i = 0; i < elemsLength; i++) {
-		const nextSiblings = getNextSiblings(elems[i], adapter);
-		elems.push(...nextSiblings);
+function appendNextSiblings(element, adapter) {
+	const elements = Array.isArray(element) ? [...element] : [element];
+	const elementsLength = elements.length;
+	for (let index = 0; index < elementsLength; index++) {
+		const nextSiblings = getNextSiblings(elements[index], adapter);
+		elements.push(...nextSiblings);
 	}
-	return elems;
+	return elements;
 }
 /**
 * @template Node The generic Node type for the DOM adapter being used.
 * @template ElementNode The Node type for elements for the DOM adapter being used.
-* @param elems Elements to query. If it is an element, its children will be queried..
+* @param elems Elements to query. If it is an element, its children will be queried.
 * @param query can be either a CSS selector string or a compiled query function.
 * @param [options] options for querying the document.
 * @see compile for supported selector queries.
 * @returns All matching elements.
-*
 */
-const selectAll = getSelectorFunc((query, elems, options) => query === import_boolbase.default.falseFunc || !elems || elems.length === 0 ? [] : options.adapter.findAll(query, elems));
+const selectAll = getSelectorFunction((query, elements, options) => query === falseFunc$1 || !elements || elements.length === 0 ? [] : findAll$1(query, elements, options));
 /**
 * @template Node The generic Node type for the DOM adapter being used.
 * @template ElementNode The Node type for elements for the DOM adapter being used.
-* @param elems Elements to query. If it is an element, its children will be queried..
+* @param elems Elements to query. If it is an element, its children will be queried.
 * @param query can be either a CSS selector string or a compiled query function.
 * @param [options] options for querying the document.
 * @see compile for supported selector queries.
 * @returns the first match, or null if there was no match.
 */
-const selectOne = getSelectorFunc((query, elems, options) => query === import_boolbase.default.falseFunc || !elems || elems.length === 0 ? null : options.adapter.findOne(query, elems));
+const selectOne = getSelectorFunction((query, elements, options) => query === falseFunc$1 || !elements || elements.length === 0 ? null : findOne$1(query, elements, options));
 /**
 * Tests whether or not an element is matched by query.
-*
 * @template Node The generic Node type for the DOM adapter being used.
 * @template ElementNode The Node type for elements for the DOM adapter being used.
-* @param elem The element to test if it matches the query.
+* @param element The element to test if it matches the query.
 * @param query can be either a CSS selector string or a compiled query function.
 * @param [options] options for querying the document.
 * @see compile for supported selector queries.
-* @returns
+* @returns Whether the element matches the query.
 */
-function dist_is(elem, query, options) {
-	const opts = convertOptionFormats(options);
-	return (typeof query === "function" ? query : compile$1(query, opts))(elem);
+function dist_is(element, query, options) {
+	return (typeof query === "function" ? query : compile(query, options))(element);
 }
 //#endregion
 //#region src/back.ts
@@ -384235,8 +385747,18 @@ function textOf(el) {
 	return text + decode(raw);
 }
 const hasOwn = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+const selectOptions = {
+	xmlMode: true,
+	adapter: matcher,
+	pseudos: {
+		empty(elem) {
+			return !matcher.getChildren(elem).some((child) => matcher.isTag(child) || matcher.getText(child) !== "");
+		},
+		enabled: ":not(:disabled)"
+	}
+};
 function decodeAttribute(val) {
-	return decodeHTMLAttribute(val);
+	return decodeHTMLAttribute$1(val);
 }
 const Htags = [
 	"h1",
@@ -384297,31 +385819,49 @@ function addToKBlockElement(...args) {
 addToKBlockElement(Htags, Dtags, Ftags, tableTags, htmlTags);
 var DOMTokenList = class {
 	_validate(c) {
-		if (/\s/.test(c)) throw new Error(`DOMException in DOMTokenList.add: The token '${c}' contains HTML space characters, which are not valid in tokens.`);
+		if (c === "") throw new Error("DOMException in DOMTokenList.add: The token provided must not be empty.");
+		if (/[\t\n\f\r ]/.test(c)) throw new Error(`DOMException in DOMTokenList.add: The token '${c}' contains HTML space characters, which are not valid in tokens.`);
 	}
 	constructor(valuesInit = [], afterUpdate = () => null) {
 		this._set = new Set(valuesInit);
 		this._afterUpdate = afterUpdate;
 	}
-	add(c) {
-		this._validate(c);
-		this._set.add(c);
+	add(...tokens) {
+		tokens.forEach((c) => this._validate(c));
+		tokens.forEach((c) => this._set.add(c));
 		this._afterUpdate(this);
 	}
+	/**
+	* Replace c1 with c2, keeping its position. Adds c2 if c1 is not in the list.
+	*/
 	replace(c1, c2) {
 		this._validate(c2);
-		this._set.delete(c1);
-		this._set.add(c2);
+		if (this._set.has(c1) && c1 !== c2) {
+			const values = Array.from(this._set);
+			this._set.clear();
+			for (const c of values) this._set.add(c === c1 ? c2 : c);
+		} else this._set.add(c2);
 		this._afterUpdate(this);
 	}
-	remove(c) {
-		this._set.delete(c) && this._afterUpdate(this);
+	remove(...tokens) {
+		let removed = false;
+		for (const c of tokens) if (this._set.delete(c)) removed = true;
+		if (removed) this._afterUpdate(this);
 	}
-	toggle(c) {
+	/**
+	* Toggle c, or only add it (force true) or only remove it (force false).
+	* Returns true if c is present afterwards.
+	*/
+	toggle(c, force) {
 		this._validate(c);
-		if (this._set.has(c)) this._set.delete(c);
-		else this._set.add(c);
-		this._afterUpdate(this);
+		const has = this._set.has(c);
+		const add = force === void 0 ? !has : force;
+		if (add !== has) {
+			if (add) this._set.add(c);
+			else this._set.delete(c);
+			this._afterUpdate(this);
+		}
+		return add;
 	}
 	contains(c) {
 		return this._set.has(c);
@@ -384347,7 +385887,7 @@ var DOMTokenList = class {
 	}
 };
 function splitClassNames(value) {
-	return value.split(/\s+/).filter(Boolean);
+	return value.split(/[\t\n\f\r ]+/).filter(Boolean);
 }
 /**
 * HTMLElement, which contains a set of children.
@@ -384403,9 +385943,9 @@ var HTMLElement = class HTMLElement extends Node {
 	* @param {HTMLElement} node     node to remove
 	*/
 	removeChild(node) {
-		this.childNodes = this.childNodes.filter((child) => {
-			return child !== node;
-		});
+		const children = this.childNodes;
+		this.childNodes = children.filter((child) => child !== node);
+		if (this.childNodes.length !== children.length && node.parentNode === this) node.parentNode = null;
 		return this;
 	}
 	/**
@@ -384642,10 +386182,7 @@ var HTMLElement = class HTMLElement extends Node {
 	* @return {HTMLElement[]}  matching elements
 	*/
 	querySelectorAll(selector) {
-		return selectAll(selector, this, {
-			xmlMode: true,
-			adapter: matcher
-		});
+		return selectAll(selector, this, selectOptions);
 	}
 	/**
 	* Query CSS Selector to find matching node.
@@ -384653,10 +386190,9 @@ var HTMLElement = class HTMLElement extends Node {
 	* @return {(HTMLElement|null)}    matching node
 	*/
 	querySelector(selector) {
-		return selectOne(selector, this, {
-			xmlMode: true,
-			adapter: matcher
-		});
+		const query = _compileUnsafe(selector, selectOptions, this);
+		const elems = prepareContext(this, matcher, query.shouldTestNextSiblings);
+		return matcher.findOne(query, elems);
 	}
 	/**
 	* Tests whether the node matches a given CSS selector.
@@ -384664,10 +386200,7 @@ var HTMLElement = class HTMLElement extends Node {
 	* @return {boolean}
 	*/
 	matches(selector) {
-		return dist_is(this, selector, {
-			xmlMode: true,
-			adapter: matcher
-		});
+		return dist_is(this, selector, selectOptions);
 	}
 	/**
 	* find elements by their tagName
@@ -384739,18 +386272,6 @@ var HTMLElement = class HTMLElement extends Node {
 		const mapChild = /* @__PURE__ */ new Map();
 		let el = this;
 		let old = null;
-		function findOne(test, elems) {
-			let elem = null;
-			for (let i = 0, l = elems.length; i < l && !elem; i++) {
-				const el = elems[i];
-				if (test(el)) elem = el;
-				else {
-					const child = mapChild.get(el);
-					if (child) elem = findOne(test, [child]);
-				}
-			}
-			return elem;
-		}
 		while (el) {
 			mapChild.set(el, old);
 			old = el;
@@ -384758,22 +386279,15 @@ var HTMLElement = class HTMLElement extends Node {
 		}
 		el = this;
 		while (el) {
-			const e = selectOne(selector, el, {
-				xmlMode: true,
-				adapter: _objectSpread2(_objectSpread2({}, matcher), {}, {
-					getChildren(node) {
-						const child = mapChild.get(node);
-						return child && [child];
-					},
-					getSiblings(node) {
-						return [node];
-					},
-					findOne,
-					findAll() {
-						return [];
-					}
-				})
-			});
+			const e = selectOne(selector, el, _objectSpread2(_objectSpread2({}, selectOptions), {}, { adapter: _objectSpread2(_objectSpread2({}, matcher), {}, {
+				getChildren(node) {
+					const child = mapChild.get(node);
+					return child ? [child] : [];
+				},
+				getSiblings(node) {
+					return [node];
+				}
+			}) }));
 			if (e) return e;
 			el = el.parentNode;
 		}
@@ -384817,14 +386331,18 @@ var HTMLElement = class HTMLElement extends Node {
 		if (this._rawAttrs) return this._rawAttrs;
 		const attrs = {};
 		if (this.rawAttrs) {
-			const re = /([_a-zA-Z()[\]#@$.?:][a-zA-Z0-9-._:()[\]#]*)(?:\s*=\s*((?:'[^']*')|(?:"[^"]*")|\S+))?/g;
+			const re = /(=[^\t\n\f\r />=]*|[^\t\n\f\r />=]+)(?:[\t\n\f\r ]*=[\t\n\f\r ]*((?:'[^']*')|(?:"[^"]*")|[^\t\n\f\r ]*))?/g;
+			const names = /* @__PURE__ */ new Set();
 			let match;
 			while (match = re.exec(this.rawAttrs)) {
 				const key = match[1];
 				if (key === "__proto__") continue;
+				const name = /[A-Z]/.test(key) ? key.replace(/[A-Z]+/g, (c) => c.toLowerCase()) : key;
+				if (names.has(name)) continue;
+				names.add(name);
 				let val = match[2] || null;
 				if (val && (val[0] === `'` || val[0] === `"`)) val = val.slice(1, val.length - 1);
-				attrs[key] = hasOwn(attrs, key) && attrs[key] || val;
+				attrs[key] = val;
 			}
 		}
 		this._rawAttrs = attrs;
@@ -385040,8 +386558,90 @@ var HTMLElement = class HTMLElement extends Node {
 };
 const kMarkupPattern = /<!--[\s\S]*?-->|<(\/?)([a-zA-Z][-.:0-9_a-zA-Z@\xB7\xC0-\xD6\xD8-\xF6\u00F8-\u03A1\u03A3-\u03D9\u03DB-\u03EF\u03F7-\u03FF\u0400-\u04FF\u0500-\u052F\u1D00-\u1D2B\u1D6B-\u1D77\u1D79-\u1D9A\u1E00-\u1E9B\u1F00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u2126\u212A-\u212B\u2132\u214E\u2160-\u2188\u2C60-\u2C7F\uA722-\uA787\uA78B-\uA78E\uA790-\uA7AD\uA7B0-\uA7B7\uA7F7-\uA7FF\uAB30-\uAB5A\uAB5C-\uAB5F\uAB64-\uAB65\uFB00-\uFB06\uFB13-\uFB17\uFF21-\uFF3A\uFF41-\uFF5A\x37F-\u1FFF\u200C-\u200D\u203F-\u2040\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD]*)((?:\s+[^>]*?(?:(?:'[^']*')|(?:"[^"]*"))?)*)\s*(\/?)>/gu;
 const kMarkupPatternWithCDATA = /<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<(\/?)([a-zA-Z][-.:0-9_a-zA-Z@\xB7\xC0-\xD6\xD8-\xF6\u00F8-\u03A1\u03A3-\u03D9\u03DB-\u03EF\u03F7-\u03FF\u0400-\u04FF\u0500-\u052F\u1D00-\u1D2B\u1D6B-\u1D77\u1D79-\u1D9A\u1E00-\u1E9B\u1F00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u2126\u212A-\u212B\u2132\u214E\u2160-\u2188\u2C60-\u2C7F\uA722-\uA787\uA78B-\uA78E\uA790-\uA7AD\uA7B0-\uA7B7\uA7F7-\uA7FF\uAB30-\uAB5A\uAB5C-\uAB5F\uAB64-\uAB65\uFB00-\uFB06\uFB13-\uFB17\uFF21-\uFF3A\uFF41-\uFF5A\x37F-\u1FFF\u200C-\u200D\u203F-\u2040\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD]*)((?:\s+[^>]*?(?:(?:'[^']*')|(?:"[^"]*"))?)*)\s*(\/?)>/gu;
-const kUnquotedAttributeValueAtEnd = /(?:^|\s)[^\s"'<>=\/]+\s*=\s*[^\s"'<>`]+$/;
-const kAttributePattern = /(?:^|\s)(id|class)\s*=\s*((?:'[^']*')|(?:"[^"]*")|\S+)/gi;
+const kIdOrClassPattern = /(?:^|[\s"'/>])(?:id|class)\s*=/i;
+const kAttributePattern = /(=[^\t\n\f\r />=]*|[^\t\n\f\r />=]+)(?:[\t\n\f\r ]*=[\t\n\f\r ]*((?:'[^']*')|(?:"[^"]*")|[^\t\n\f\r ]*))?/g;
+/**
+* True when the last attribute has an unquoted value, possibly empty, that runs to the end,
+* so a `/` right after it belongs to the value (WHATWG HTML 13.2.5.35 and 13.2.5.38).
+* Walks the attributes like rawAttributes, so names, values and whitespace follow the same rules.
+*/
+function endsWithUnquotedValue(attributes) {
+	let last = null;
+	for (let attMatch; attMatch = kAttributePattern.exec(attributes);) last = attMatch;
+	if (!last || last.index + last[0].length !== attributes.length) return false;
+	const val = last[2];
+	return val !== void 0 && val[0] !== `'` && val[0] !== `"`;
+}
+const kClosesParagraph = {
+	address: true,
+	article: true,
+	aside: true,
+	blockquote: true,
+	details: true,
+	dialog: true,
+	div: true,
+	dl: true,
+	fieldset: true,
+	figcaption: true,
+	figure: true,
+	footer: true,
+	form: true,
+	h1: true,
+	h2: true,
+	h3: true,
+	h4: true,
+	h5: true,
+	h6: true,
+	header: true,
+	hgroup: true,
+	hr: true,
+	main: true,
+	menu: true,
+	nav: true,
+	ol: true,
+	p: true,
+	pre: true,
+	search: true,
+	section: true,
+	ul: true,
+	ADDRESS: true,
+	ARTICLE: true,
+	ASIDE: true,
+	BLOCKQUOTE: true,
+	DETAILS: true,
+	DIALOG: true,
+	DIV: true,
+	DL: true,
+	FIELDSET: true,
+	FIGCAPTION: true,
+	FIGURE: true,
+	FOOTER: true,
+	FORM: true,
+	H1: true,
+	H2: true,
+	H3: true,
+	H4: true,
+	H5: true,
+	H6: true,
+	HEADER: true,
+	HGROUP: true,
+	HR: true,
+	MAIN: true,
+	MENU: true,
+	NAV: true,
+	OL: true,
+	P: true,
+	PRE: true,
+	SEARCH: true,
+	SECTION: true,
+	UL: true,
+	li: true,
+	dt: true,
+	dd: true,
+	LI: true,
+	DT: true,
+	DD: true
+};
 const kElementsClosedByOpening = {
 	li: {
 		li: true,
@@ -385051,18 +386651,8 @@ const kElementsClosedByOpening = {
 		li: true,
 		LI: true
 	},
-	p: {
-		p: true,
-		div: true,
-		P: true,
-		DIV: true
-	},
-	P: {
-		p: true,
-		div: true,
-		P: true,
-		DIV: true
-	},
+	p: kClosesParagraph,
+	P: kClosesParagraph,
 	b: {
 		div: true,
 		DIV: true
@@ -385250,6 +386840,30 @@ const kElementsClosedByOpening = {
 	OPTGROUP: {
 		optgroup: true,
 		OPTGROUP: true
+	},
+	rt: {
+		rt: true,
+		rp: true,
+		RT: true,
+		RP: true
+	},
+	RT: {
+		rt: true,
+		rp: true,
+		RT: true,
+		RP: true
+	},
+	rp: {
+		rt: true,
+		rp: true,
+		RT: true,
+		RP: true
+	},
+	RP: {
+		rt: true,
+		rp: true,
+		RT: true,
+		RP: true
 	}
 };
 const kElementsClosedByClosing = {
@@ -385436,6 +387050,22 @@ const kElementsClosedByClosing = {
 	OPTGROUP: {
 		select: true,
 		SELECT: true
+	},
+	rt: {
+		ruby: true,
+		RUBY: true
+	},
+	RT: {
+		ruby: true,
+		RUBY: true
+	},
+	rp: {
+		ruby: true,
+		RUBY: true
+	},
+	RP: {
+		ruby: true,
+		RUBY: true
 	}
 };
 const kElementsClosedByClosingExcept = { p: {
@@ -385448,6 +387078,44 @@ const kElementsClosedByClosingExcept = { p: {
 	video: true
 } };
 const frameflag = "documentfragmentcontainer";
+const kDefaultBlockTextElements = /^(?:script|noscript|style|pre|textarea|title|iframe|xmp|noembed|noframes)$/i;
+const kPlaintextElement = /^plaintext$/i;
+const kWhitespace = /^\s$/;
+const kElementsKeptAtEOF = /* @__PURE__ */ new Set([
+	"plaintext",
+	"textarea",
+	"title",
+	"iframe",
+	"xmp",
+	"noembed",
+	"noframes",
+	"script",
+	"style",
+	"noscript",
+	"template",
+	"math",
+	"svg",
+	"frameset"
+]);
+function findBlockTextClose(data, tagName, start) {
+	let closeIndex = data.indexOf("</", start);
+	while (closeIndex !== -1) {
+		let offset = 0;
+		while (offset < tagName.length) {
+			let charCode = data.charCodeAt(closeIndex + 2 + offset);
+			if (charCode >= 65 && charCode <= 90) charCode += 32;
+			if (charCode !== tagName.charCodeAt(offset)) break;
+			offset++;
+		}
+		const delimiter = data.charAt(closeIndex + 2 + tagName.length);
+		if (offset === tagName.length && (delimiter === "/" || delimiter === ">" || kWhitespace.test(delimiter))) return closeIndex;
+		closeIndex = data.indexOf("</", closeIndex + 2);
+	}
+	return -1;
+}
+function escapeRegExp(value) {
+	return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
 /**
 * Parses HTML and returns a root element
 * Parse a chuck of HTML source.
@@ -385459,20 +387127,14 @@ function base_parse(data, options = {}) {
 	const voidTag = new VoidTag(options === null || options === void 0 || (_options$voidTag = options.voidTag) === null || _options$voidTag === void 0 ? void 0 : _options$voidTag.closingSlash, options === null || options === void 0 || (_options$voidTag2 = options.voidTag) === null || _options$voidTag2 === void 0 ? void 0 : _options$voidTag2.tags);
 	const hasCDATA = data.includes("<![CDATA[");
 	const markupPattern = hasCDATA ? kMarkupPatternWithCDATA : kMarkupPattern;
-	const elements = options.blockTextElements || {
-		script: true,
-		noscript: true,
-		style: true,
-		pre: true
-	};
-	const element_names = Object.keys(elements);
-	const kBlockTextElements = element_names.map((it) => new RegExp(`^${it}$`, "i"));
-	const kIgnoreElements = element_names.filter((it) => Boolean(elements[it])).map((it) => new RegExp(`^${it}$`, "i"));
+	const configuredBlockTextElements = options.blockTextElements;
+	const kBlockTextElements = configuredBlockTextElements ? new RegExp(`^(?:${Object.keys(configuredBlockTextElements).map(escapeRegExp).join("|")})$`, "i") : kDefaultBlockTextElements;
+	const kIgnoreElements = configuredBlockTextElements ? new Set(Object.keys(configuredBlockTextElements).filter((tag) => configuredBlockTextElements[tag]).map((tag) => tag.toLowerCase())) : void 0;
 	function element_should_be_ignore(tag) {
-		return kIgnoreElements.some((it) => it.test(tag));
+		return !kIgnoreElements || kIgnoreElements.has(tag);
 	}
 	function is_block_text_element(tag) {
-		return kBlockTextElements.some((it) => it.test(tag));
+		return kBlockTextElements.test(tag);
 	}
 	const createRange = (startPos, endPos) => [startPos - frameFlagOffset, endPos - frameFlagOffset];
 	const root = new HTMLElement(null, {}, "", null, [0, data.length], voidTag, options);
@@ -385483,7 +387145,6 @@ function base_parse(data, options = {}) {
 	let match;
 	data = `<${frameflag}>${data}</${frameflag}>`;
 	const { lowerCaseTagName, fixNestedATags } = options;
-	let lowerCasedData;
 	const dataEndPos = data.length - 28;
 	const frameFlagOffset = 27;
 	markupPattern.lastIndex = 0;
@@ -385492,7 +387153,7 @@ function base_parse(data, options = {}) {
 		const matchLength = matchText.length;
 		const tagStartPos = markupPattern.lastIndex - matchLength;
 		const tagEndPos = markupPattern.lastIndex;
-		if (closingSlash && !leadingSlash && kUnquotedAttributeValueAtEnd.test(attributes) && !voidTag.isVoidElement(tagName)) {
+		if (closingSlash && !leadingSlash && !voidTag.isVoidElement(tagName) && endsWithUnquotedValue(attributes)) {
 			attributes += closingSlash;
 			closingSlash = "";
 		}
@@ -385518,10 +387179,14 @@ function base_parse(data, options = {}) {
 		if (lowerCaseTagName) tagName = tagName.toLowerCase();
 		if (!leadingSlash) {
 			const attrs = {};
-			for (let attMatch; attMatch = kAttributePattern.exec(attributes);) {
+			if (kIdOrClassPattern.test(attributes)) for (let attMatch; attMatch = kAttributePattern.exec(attributes);) {
 				const { 1: key, 2: val } = attMatch;
-				const isQuoted = val[0] === `'` || val[0] === `"`;
-				attrs[key.toLowerCase()] = isQuoted ? val.slice(1, val.length - 1) : val;
+				if (key.length !== 2 && key.length !== 5) continue;
+				const name = key.toLowerCase();
+				if ((name === "id" || name === "class") && !hasOwn(attrs, name)) {
+					const value = val !== void 0 && (val[0] === `'` || val[0] === `"`) ? val.slice(1, val.length - 1) : val || "";
+					attrs[name] = value.includes("&") ? decodeAttribute(value) : value;
+				}
 			}
 			if (!closingSlash && !options.preserveTagNesting) {
 				var _kElementsClosedByOpe;
@@ -385543,21 +387208,22 @@ function base_parse(data, options = {}) {
 			if (attributes && attributes[0] !== " ") element._rawAttrsSeparator = attributes[0];
 			currentParent = currentParent.appendChild(element);
 			stack.push(currentParent);
-			if (is_block_text_element(tagName)) {
-				const closeMarkup = `</${tagName}>`;
-				let closeIndex;
-				if (lowerCaseTagName) {
-					if (lowerCasedData === void 0) lowerCasedData = data.toLocaleLowerCase();
-					closeIndex = lowerCasedData.indexOf(closeMarkup, markupPattern.lastIndex);
-				} else closeIndex = data.indexOf(closeMarkup, markupPattern.lastIndex);
-				const textEndPos = closeIndex === -1 ? dataEndPos : closeIndex;
-				if (element_should_be_ignore(tagName)) {
+			if (kPlaintextElement.test(tagName)) {
+				const text = data.substring(tagEndPos, dataEndPos);
+				if (text.length > 0) currentParent.appendChild(new TextNode(text, null, createRange(tagEndPos, dataEndPos)));
+				lastTextPos = markupPattern.lastIndex = data.length + 1;
+			} else if (is_block_text_element(tagName)) {
+				const normalizedTagName = lowerCaseTagName ? tagName : tagName.toLowerCase();
+				const closeIndex = findBlockTextClose(data, normalizedTagName, markupPattern.lastIndex);
+				const closeTagEnd = closeIndex === -1 ? -1 : data.indexOf(">", closeIndex) + 1;
+				const textEndPos = closeIndex === -1 || closeTagEnd === 0 ? dataEndPos : closeIndex;
+				if (element_should_be_ignore(normalizedTagName)) {
 					const text = data.substring(tagEndPos, textEndPos);
-					if (text.length > 0 && /\S/.test(text)) currentParent.appendChild(new TextNode(text, null, createRange(tagEndPos, textEndPos)));
+					if (text.length > 0) currentParent.appendChild(new TextNode(text, null, createRange(tagEndPos, textEndPos)));
 				}
-				if (closeIndex === -1) lastTextPos = markupPattern.lastIndex = data.length + 1;
+				if (closeIndex === -1 || closeTagEnd === 0) lastTextPos = markupPattern.lastIndex = data.length + 1;
 				else {
-					lastTextPos = markupPattern.lastIndex = closeIndex + closeMarkup.length;
+					lastTextPos = markupPattern.lastIndex = closeTagEnd;
 					leadingSlash = "/";
 				}
 			}
@@ -385619,6 +387285,7 @@ function parse$1(data, options = {}) {
 	while (stack.length > 1) {
 		const last = stack.pop();
 		const oneBefore = arr_back(stack);
+		if (last && kElementsKeptAtEOF.has(options.lowerCaseTagName ? last.rawTagName : last.rawTagName.toLowerCase())) continue;
 		if (last.parentNode && last.parentNode.parentNode) {
 			if (last.parentNode === oneBefore && last.tagName === oneBefore.tagName) {
 				if (options.parseNoneClosedTags !== true) {
@@ -386533,8 +388200,8 @@ var BazelDatasource = class BazelDatasource extends datasource/* Datasource */.y
 
 
 //# sourceMappingURL=index.js.map
-// EXTERNAL MODULE: ./node_modules/renovate/dist/util/http/http.js + 11 modules
-var http_http = __nccwpck_require__(17613);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/http/http.js + 9 modules
+var http_http = __nccwpck_require__(50467);
 ;// ./node_modules/renovate/dist/util/http/bitbucket-server.js
 
 
@@ -389395,12 +391062,12 @@ function dist_o(n) {
 
 ;// ./node_modules/@simple-git/argv-parser/dist/index.mjs
 
-function* dist_F(e, t) {
+function* dist_M(e, t) {
   const n = t === "global";
-  for (const o of e)
-    o.isGlobal === n && (yield o);
+  for (const a of e)
+    a.isGlobal === n && (yield a);
 }
-const dist_W = /* @__PURE__ */ new Set([
+const dist_Y = /* @__PURE__ */ new Set([
   "--add",
   "--edit",
   "--remove-section",
@@ -389409,7 +391076,7 @@ const dist_W = /* @__PURE__ */ new Set([
   "--unset",
   "--unset-all",
   "-e"
-]), dist_K = /* @__PURE__ */ new Set([
+]), dist_J = /* @__PURE__ */ new Set([
   "--get",
   "--get-all",
   "--get-color",
@@ -389418,34 +391085,34 @@ const dist_W = /* @__PURE__ */ new Set([
   "--get-urlmatch",
   "--list",
   "-l"
-]), dist_j = /* @__PURE__ */ new Set([
+]), dist_X = /* @__PURE__ */ new Set([
   "edit",
   "remove-section",
   "rename-section",
   "set",
   "unset"
-]), dist_D = /* @__PURE__ */ new Set(["get", "get-color", "get-colorbool", "list"]);
-function dist_I(e, t) {
-  for (const { name: o } of dist_F(e, "task")) {
-    if (dist_W.has(o))
-      return v(!0, t, o === "--rename-section");
-    if (dist_K.has(o))
-      return v(!1, t);
+]), dist_Q = /* @__PURE__ */ new Set(["get", "get-color", "get-colorbool", "list"]);
+function dist_Z(e, t) {
+  for (const { name: a } of dist_M(e, "task")) {
+    if (dist_Y.has(a))
+      return dist_S(!0, t, a === "--rename-section");
+    if (dist_J.has(a))
+      return dist_S(!1, t);
   }
   const n = t.at(0)?.toLowerCase();
-  return n === void 0 ? null : dist_j.has(n) ? v(!0, t.slice(1), n === "rename-section") : dist_D.has(n) ? v(!1, t.slice(1)) : t.length === 1 ? v(!1, t) : v(!0, t);
+  return n === void 0 ? null : dist_X.has(n) ? dist_S(!0, t.slice(1), n === "rename-section") : dist_Q.has(n) ? dist_S(!1, t.slice(1)) : t.length === 1 ? dist_S(!1, t) : dist_S(!0, t);
 }
-function v(e = !1, t = [], n = !1) {
-  const o = t.at(0)?.toLowerCase();
-  return o === void 0 ? null : {
+function dist_S(e = !1, t = [], n = !1) {
+  const a = t.at(0)?.toLowerCase();
+  return a === void 0 ? null : {
     isWrite: e,
     isRead: !e,
-    key: o,
+    key: a,
     value: t.at(1),
     rename: n
   };
 }
-function dist_B(e, t) {
+function dist_ee(e, t) {
   return t.isWrite && t.value !== void 0 ? {
     scope: e,
     key: t.key,
@@ -389453,15 +391120,15 @@ function dist_B(e, t) {
     rename: t.rename
   } : { key: t.key, scope: e };
 }
-function dist_V(e) {
+function dist_te(e) {
   const t = e?.indexOf("=") || -1;
   return !e || t < 0 ? null : {
     key: e.slice(0, t).trim().toLowerCase(),
     value: e.slice(t + 1)
   };
 }
-function dist_q(e) {
-  for (const { name: t } of dist_F(e, "task"))
+function dist_ne(e) {
+  for (const { name: t } of dist_M(e, "task"))
     switch (t) {
       case "--global":
         return "global";
@@ -389477,39 +391144,39 @@ function dist_q(e) {
     }
   return "local";
 }
-function dist_z({ name: e }) {
+function dist_ae({ name: e }) {
   if (e === "-c" || e === "--config")
     return "inline";
   if (e === "--config-env")
     return "env";
 }
-function* dist_H(e) {
+function* dist_oe(e) {
   for (const t of e) {
-    const n = dist_z(t), o = n && dist_V(t.value);
-    o && (yield {
-      ...o,
+    const n = dist_ae(t), a = n && dist_te(t.value);
+    a && (yield {
+      ...a,
       scope: n
     });
   }
 }
-function dist_Y(e, t, n) {
-  const o = {
+function dist_se(e, t, n) {
+  const a = {
     read: [],
-    write: [...dist_H(t)]
+    write: [...dist_oe(t)]
   };
-  return e === "config" && dist_J(
-    o,
-    dist_q(t),
-    dist_I(t, n)
-  ), o;
+  return e === "config" && dist_re(
+    a,
+    dist_ne(t),
+    dist_Z(t, n)
+  ), a;
 }
-function dist_J(e, t, n) {
+function dist_re(e, t, n) {
   if (n === null)
     return;
-  const o = dist_B(t, n);
-  n.isWrite ? e.write.push(o) : e.read.push(o);
+  const a = dist_ee(t, n);
+  n.isWrite ? e.write.push(a) : e.read.push(a);
 }
-const dist_S = {
+const dist_O = {
   short: /* @__PURE__ */ new Map([
     ["C", !0],
     //  -C <path>   change working directory
@@ -389534,7 +391201,7 @@ const dist_S = {
     "super-prefix",
     "work-tree"
   ])
-}, dist_X = {
+}, le = {
   archive: {
     short: /* @__PURE__ */ new Map([
       ["c", !1]
@@ -389684,103 +391351,133 @@ const dist_S = {
     ]),
     long: /* @__PURE__ */ new Set(["create", "force-create", "orphan"])
   }
-}, dist_Q = { short: /* @__PURE__ */ new Map(), long: /* @__PURE__ */ new Set() };
-function dist_Z(e) {
-  const t = dist_X[e ?? ""] ?? dist_Q;
+}, ie = { short: /* @__PURE__ */ new Map(), long: /* @__PURE__ */ new Set() };
+function dist_j(e) {
+  const t = le[e ?? ""] ?? ie;
   return {
     short: new Map([["c", !1], ...t.short.entries()]),
     long: t.long
   };
 }
-function dist_L(e, t = dist_S) {
+function dist_$(e, t = dist_O) {
   if (e.startsWith("--")) {
     const n = e.indexOf("=");
     if (n > 2)
       return [{ name: e.slice(0, n), value: e.slice(n + 1), needsNext: !1 }];
-    const o = e.slice(2);
-    return [{ name: e, needsNext: t.long.has(o) }];
+    const a = e.slice(2);
+    return [{ name: e, needsNext: t.long.has(a) }];
   }
   if (e.length === 2) {
-    const n = e.charAt(1), o = t.short.get(n);
-    return [{ name: e, needsNext: o === !0 }];
+    const n = e.charAt(1), a = t.short.get(n);
+    return [{ name: e, needsNext: a === !0 }];
   }
-  return dist_ee(e, t.short);
+  return dist_ce(e, t.short);
 }
-function dist_ee(e, t) {
-  const n = e.slice(1).split(""), o = [];
-  for (let a = 0; a < n.length; a++) {
-    const s = n[a], r = t.get(s);
+function dist_ce(e, t) {
+  const n = e.slice(1).split(""), a = [];
+  for (let o = 0; o < n.length; o++) {
+    const s = n[o], r = t.get(s);
     if (r === void 0)
       return [{ name: e, needsNext: !1 }];
     if (r) {
-      const u = n.slice(a + 1).join("");
-      if (u && ![...u].every((w) => t.has(w)))
-        return o.push({ name: `-${s}`, value: u, needsNext: !1 }), o;
+      const i = n.slice(o + 1).join("");
+      if (i && ![...i].every((v) => t.has(v)))
+        return a.push({ name: `-${s}`, value: i, needsNext: !1 }), a;
     }
-    o.push({ name: `-${s}`, needsNext: r });
+    a.push({ name: `-${s}`, needsNext: r });
   }
-  return o;
+  return a;
 }
-function te(e, t = []) {
+function dist_D(e, t = []) {
   let n = 0;
   for (; n < e.length; ) {
-    const o = String(e[n]);
-    if (!o.startsWith("-") || o.length < 2) break;
-    const a = dist_L(o);
+    const a = String(e[n]);
+    if (!a.startsWith("-") || a.length < 2) break;
+    const o = dist_$(a);
     let s = n + 1;
-    for (const r of a) {
-      const u = {
+    for (const r of o) {
+      const i = {
         name: r.name,
         value: r.value,
         absorbedNext: !1,
         isGlobal: !0
       };
-      r.needsNext && u.value === void 0 && s < e.length && (u.value = String(e[s]), u.absorbedNext = !0, s++), t.push(u);
+      r.needsNext && i.value === void 0 && s < e.length && (i.value = String(e[s]), i.absorbedNext = !0, s++), t.push(i);
     }
     n = s;
   }
   return { flags: t, taskIndex: n };
 }
-function dist_ne(e, t, n = []) {
-  const o = dist_Z(t), a = [], s = [];
+const dist_fe = {
+  pull: /* @__PURE__ */ new Set(),
+  remote: /* @__PURE__ */ new Set(["update"]),
+  subtree: /* @__PURE__ */ new Set(["add", "pull"])
+};
+function dist_A(e, t) {
+  const n = e ? dist_fe[e] : void 0;
+  return !!n && (n.size === 0 || n.has(t[0]));
+}
+function dist_Ke(...e) {
+  const { taskIndex: t } = dist_D(e);
+  if (t >= e.length)
+    return !1;
+  const n = String(e[t]).toLowerCase(), a = e.slice(t + 1).find((o) => !dist_r(o) && !String(o).startsWith("-"));
+  return dist_A(
+    n,
+    a === void 0 ? [] : [String(a)]
+  );
+}
+function dist_ue(e, t, n = []) {
+  const a = dist_j(t), o = [], s = [];
   let r = 0;
   for (; r < e.length; ) {
-    const u = e[r];
-    if (dist_r(u)) {
-      s.push(...dist_o(u)), r++;
+    const i = e[r];
+    if (dist_r(i)) {
+      s.push(...dist_o(i)), r++;
       continue;
     }
-    const p = String(u);
-    if (p === "--") {
-      for (let c = r + 1; c < e.length; c++) {
-        const d = e[c];
+    const g = String(i);
+    if (g === "--") {
+      for (let w = r + 1; w < e.length; w++) {
+        const d = e[w];
         dist_r(d) ? s.push(...dist_o(d)) : s.push(String(d));
       }
       break;
     }
-    if (!p.startsWith("-") || p.length < 2) {
-      a.push(p), r++;
+    if (!g.startsWith("-") || g.length < 2) {
+      o.push(g), r++;
       continue;
     }
-    const w = dist_L(p, o);
-    let h = r + 1;
-    for (const c of w) {
+    const v = dist_$(g, a);
+    let p = r + 1;
+    for (const w of v) {
       const d = {
-        name: c.name,
-        value: c.value,
+        name: w.name,
+        value: w.value,
         absorbedNext: !1,
         isGlobal: !1
       };
-      c.needsNext && d.value === void 0 && h < e.length && !dist_r(e[h]) ? (d.value = String(e[h]), d.absorbedNext = !0, h++) : dist_oe(c, d, e[h]) && (d.value = String(e[h])), n.push(d);
+      w.needsNext && d.value === void 0 && p < e.length && !dist_r(e[p]) ? (d.value = String(e[p]), d.absorbedNext = !0, p++) : dist_de(w, d, e[p]) && (d.value = String(e[p])), n.push(d);
     }
-    r = h;
+    r = p;
   }
-  return { flags: n, positionals: a, pathspecs: s };
+  if (dist_A(t, o)) {
+    for (const i of s)
+      if (i.startsWith("-") && i.length > 1)
+        for (const g of dist_$(i, a))
+          n.push({
+            name: g.name,
+            value: g.value,
+            absorbedNext: !1,
+            isGlobal: !1
+          });
+  }
+  return { flags: n, positionals: o, pathspecs: s };
 }
-function dist_oe(e, t, n) {
+function dist_de(e, t, n) {
   return e.name === "-c" && !e.needsNext && t.value === void 0 && typeof n == "string" && !n.startsWith("-") && n.includes("=");
 }
-function* dist_ae({
+function* dist_me({
   write: e
 }) {
   for (const t of e) {
@@ -389792,22 +391489,22 @@ function* dist_ae({
       };
       continue;
     }
-    for (const n of dist_fe) {
-      const o = n(t.key);
-      if (o) {
-        yield o;
+    for (const n of dist_be) {
+      const a = n(t.key);
+      if (a) {
+        yield a;
         break;
       }
     }
   }
 }
-function i(e, t, n = String(e), o = "default") {
-  const a = typeof e == "string" ? new RegExp(`\\s*${e.toLowerCase()}`) : e;
+function c(e, t, n = String(e), a = "default") {
+  const o = typeof e == "string" ? new RegExp(`\\s*${e.toLowerCase()}`) : e;
   return function(r) {
-    if (a.test(r))
+    if (o.test(r))
       return {
         category: t,
-        level: o,
+        level: a,
         message: `Configuring ${n} is not permitted without enabling ${t}`,
         configKey: r
       };
@@ -389815,25 +391512,25 @@ function i(e, t, n = String(e), o = "default") {
 }
 function f(e, t) {
   const n = new RegExp(`\\s*${e.toLowerCase().replace(/\./g, "(..+)?.")}`);
-  return i(n, t, e);
+  return c(n, t, e);
 }
-const dist_se = /^sendemail\.(.+\.)?(sendmailcmd|tocmd|cccmd|headercmd|smtpserver|smtpserveroption|smtpsslcertpath|smtpsslclientcert|smtpsslclientkey|aliasesfile|mailmap\.file)$/, dist_re = /^imap\.(tunnel|host|sslverify)$/, le = /^instaweb\.(httpd|modulepath|gitwebdir)$/, dist_ie = /^(browser|man)\..+\.(path|cmd)$/, dist_ce = /^gpg\.(ssh\.(allowedsignersfile|revocationfile)|mintrustlevel)$/, dist_fe = [
-  i(dist_se, "allowUnsafeSendEmailConfig", "sendemail.*"),
-  i(dist_re, "allowUnsafeSendEmailConfig", "imap.*"),
-  i(le, "allowUnsafeWebServerConfig", "instaweb.*"),
-  i(dist_ie, "allowUnsafeBrowser", "browser.* / man.*"),
-  i(dist_ce, "allowUnsafeSignatureTrust", "gpg.* signature trust"),
-  i("alias", "allowUnsafeAlias"),
-  i("core.askPass", "allowUnsafeAskPass"),
-  i("core.editor", "allowUnsafeEditor"),
-  i("core.fsmonitor", "allowUnsafeFsMonitor"),
-  i("core.gitProxy", "allowUnsafeGitProxy"),
-  i("core.hooksPath", "allowUnsafeHooksPath"),
-  i("core.pager", "allowUnsafePager"),
-  i("core.sshCommand", "allowUnsafeSshCommand"),
+const dist_pe = /^sendemail\.(.+\.)?(sendmailcmd|tocmd|cccmd|headercmd|smtpserver|smtpserveroption|smtpsslcertpath|smtpsslclientcert|smtpsslclientkey|aliasesfile|mailmap\.file)$/, dist_ge = /^imap\.(tunnel|host|sslverify)$/, dist_he = /^instaweb\.(httpd|modulepath|gitwebdir)$/, dist_we = /^(browser|man)\..+\.(path|cmd)$/, dist_ve = /^gpg\.(ssh\.(allowedsignersfile|revocationfile)|mintrustlevel)$/, dist_be = [
+  c(dist_pe, "allowUnsafeSendEmailConfig", "sendemail.*"),
+  c(dist_ge, "allowUnsafeSendEmailConfig", "imap.*"),
+  c(dist_he, "allowUnsafeWebServerConfig", "instaweb.*"),
+  c(dist_we, "allowUnsafeBrowser", "browser.* / man.*"),
+  c(dist_ve, "allowUnsafeSignatureTrust", "gpg.* signature trust"),
+  c("alias", "allowUnsafeAlias"),
+  c("core.askPass", "allowUnsafeAskPass"),
+  c("core.editor", "allowUnsafeEditor"),
+  c("core.fsmonitor", "allowUnsafeFsMonitor"),
+  c("core.gitProxy", "allowUnsafeGitProxy"),
+  c("core.hooksPath", "allowUnsafeHooksPath"),
+  c("core.pager", "allowUnsafePager"),
+  c("core.sshCommand", "allowUnsafeSshCommand"),
   f("credential.helper", "allowUnsafeCredentialHelper"),
   f("diff.command", "allowUnsafeDiffExternal"),
-  i("diff.external", "allowUnsafeDiffExternal"),
+  c("diff.external", "allowUnsafeDiffExternal"),
   f("difftool.cmd", "allowUnsafeDiffExternal"),
   f("difftool.path", "allowUnsafeDiffExternal"),
   f("diff.textconv", "allowUnsafeDiffTextConv"),
@@ -389842,11 +391539,11 @@ const dist_se = /^sendemail\.(.+\.)?(sendmailcmd|tocmd|cccmd|headercmd|smtpserve
   f("filter.smudge", "allowUnsafeFilter"),
   f("gpg.program", "allowUnsafeGpgProgram"),
   f("gpg.defaultKeyCommand", "allowUnsafeGpgProgram"),
-  i("gc.recentObjectsHook", "allowUnsafeExec"),
-  i("include.path", "allowUnsafeInclude"),
+  c("gc.recentObjectsHook", "allowUnsafeExec"),
+  c("include.path", "allowUnsafeInclude"),
   f("includeIf", "allowUnsafeInclude"),
-  i("init.templateDir", "allowUnsafeTemplateDir"),
-  i("interactive.diffFilter", "allowUnsafePager"),
+  c("init.templateDir", "allowUnsafeTemplateDir"),
+  c("interactive.diffFilter", "allowUnsafePager"),
   f("pager.", "allowUnsafePager"),
   f("merge.driver", "allowUnsafeMergeDriver"),
   f("mergetool.path", "allowUnsafeMergeDriver"),
@@ -389854,8 +391551,8 @@ const dist_se = /^sendemail\.(.+\.)?(sendmailcmd|tocmd|cccmd|headercmd|smtpserve
   f("protocol.allow", "allowUnsafeProtocolOverride"),
   f("remote.receivepack", "allowUnsafePack"),
   f("remote.uploadpack", "allowUnsafePack"),
-  i("uploadpack.packObjectsHook", "allowUnsafePack"),
-  i("sequence.editor", "allowUnsafeEditor"),
+  c("uploadpack.packObjectsHook", "allowUnsafePack"),
+  c("sequence.editor", "allowUnsafeEditor"),
   f("submodule.update", "allowUnsafeSubmodule"),
   f("tar.command", "allowUnsafeCommandBinaries"),
   f("trailer.cmd", "allowUnsafeCommandBinaries"),
@@ -389863,50 +391560,50 @@ const dist_se = /^sendemail\.(.+\.)?(sendmailcmd|tocmd|cccmd|headercmd|smtpserve
   f("url.insteadOf", "allowUnsafeUrlRewrite"),
   // catch-all configuration using the "foo.command", "bar.cmd" or "baz.someHook" naming conventions,
   // only blocked when the `recommended` checks are enabled
-  i(/command$/, "allowUnsafeCommandBinaries", "/command$/", "recommended"),
-  i(/\.cmd$/, "allowUnsafeCommandBinaries", "/\\.cmd$/", "recommended"),
-  i(/hook$/, "allowUnsafeCommandBinaries", "/hook$/", "recommended")
+  c(/command$/, "allowUnsafeCommandBinaries", "/command$/", "recommended"),
+  c(/\.cmd$/, "allowUnsafeCommandBinaries", "/\\.cmd$/", "recommended"),
+  c(/hook$/, "allowUnsafeCommandBinaries", "/hook$/", "recommended")
 ];
-function* dist_ue(e, t) {
+function* dist_ye(e, t) {
   for (const n of t)
-    for (const o of dist_de) {
-      const a = o(e, n);
-      a && (yield a);
+    for (const a of dist_xe) {
+      const o = a(e, n);
+      o && (yield o);
     }
 }
-function m(e, t, n, {
-  name: o = String(t),
-  exceptTask: a,
+function u(e, t, n, {
+  name: a = String(t),
+  exceptTask: o,
   globalOnly: s = !1,
   withValue: r = !1,
-  level: u = "default"
+  level: i = "default"
 } = {}) {
-  const p = typeof t == "string" ? new RegExp(`\\s*${t.toLowerCase()}`) : t, w = `Use of ${e ? `${e} with option ` : ""}${o} is not permitted without enabling ${n}`;
-  return function(c, d) {
-    if (!(e && c !== e) && !(a && c === a) && !(s && !d.isGlobal) && !(r && d.value === void 0) && p.test(d.name))
+  const g = typeof t == "string" ? new RegExp(`\\s*${t.toLowerCase()}`) : t, v = `Use of ${e ? `${e} with option ` : ""}${a} is not permitted without enabling ${n}`;
+  return function(w, d) {
+    if (!(e && w !== e) && !(o && w === o) && !(s && !d.isGlobal) && !(r && d.value === void 0) && g.test(d.name))
       return {
         category: n,
-        level: u,
-        message: w
+        level: i,
+        message: v
       };
   };
 }
-const dist_y = { globalOnly: !0, withValue: !0 }, dist_de = [
-  m(null, /--(upload|receive)-pack/, "allowUnsafePack", {
+const dist_E = { globalOnly: !0, withValue: !0 }, dist_xe = [
+  u(null, /--(upload|receive)-pack/, "allowUnsafePack", {
     name: "--upload-pack or --receive-pack"
   }),
-  m("clone", /^-\w*u/, "allowUnsafePack"),
-  m("clone", "--u", "allowUnsafePack"),
+  u("clone", /^-\w*u/, "allowUnsafePack"),
+  u("clone", "--u", "allowUnsafePack"),
   // `--exec` names the program run on the remote end of `push`, `send-pack`, `fetch-pack`, `archive` and
   // (undocumented) `ls-remote`, `rebase` uses it for a command run after each commit
-  m(null, /^--exec$/, "allowUnsafePack", {
+  u(null, /^--exec$/, "allowUnsafePack", {
     name: "--exec",
     exceptTask: "rebase"
   }),
   // `git` accepts unambiguous abbreviations of long options, so `--ex` and `--exe` are `--exec`
-  m("rebase", /^(-x|--ex(ec?)?)$/, "allowUnsafeExec", { name: "-x or --exec" }),
+  u("rebase", /^(-x|--ex(ec?)?)$/, "allowUnsafeExec", { name: "-x or --exec" }),
   // `git filter-branch` runs the value of each of these through `eval`
-  m(
+  u(
     "filter-branch",
     /^--(setup|(env|tree|index|parent|msg|commit|tag-name)-filter)$/,
     "allowUnsafeExec",
@@ -389914,66 +391611,66 @@ const dist_y = { globalOnly: !0, withValue: !0 }, dist_de = [
   ),
   // `git send-email` runs the value of each of these as a shell command. It reads its options with Perl's
   // Getopt::Long, which accepts unambiguous abbreviations (`--to-cm`, `--sendm`) and a single leading dash.
-  m("send-email", /^--?(to-cm|cc-cm|hea|sendm)[a-z-]*(=|$)/, "allowUnsafeExec", {
+  u("send-email", /^--?(to-cm|cc-cm|hea|sendm)[a-z-]*(=|$)/, "allowUnsafeExec", {
     name: "--to-cmd, --cc-cmd, --header-cmd or --sendmail-cmd"
   }),
   // `git difftool` runs the value of `-x` / `--extcmd` as the diff command. It passes options it doesn't
   // know on to `git diff`, so an abbreviation such as `--extc` is never read as `--extcmd`, and in a short
   // cluster `x` is only `-x` when it follows difftool's own switches (`-d`, `-g`, `-h`, `-y`): in `-tlinux`
   // it is part of the tool name, and a cluster such as `-px` is handed to `git diff` as a whole.
-  m("difftool", /^(-[dghy]*x|--extcmd$)/, "allowUnsafeExec", {
+  u("difftool", /^(-[dghy]*x|--extcmd$)/, "allowUnsafeExec", {
     name: "-x or --extcmd"
   }),
   // `git grep` configures a pager with `-O<cmd>` (potentially clustered as `-iO<cmd>`), or through the long-form
   // `--open-files-in-pager`. Without a value both use the configured pager, so are permitted.
-  m("grep", /^-\w*O./, "allowUnsafePager", { name: "-O" }),
-  m("grep", "--open-files-in-pager", "allowUnsafePager", { withValue: !0 }),
+  u("grep", /^-\w*O./, "allowUnsafePager", { name: "-O" }),
+  u("grep", "--open-files-in-pager", "allowUnsafePager", { withValue: !0 }),
   // options that write their output to a path named in the command, enforced with the recommended checks:
   // `--output=<file>` is a diff option (`diff`, `log`, `show`, `format-patch`, ...) and an `archive` option,
   // `format-patch -o <dir>` / `--output-directory` and `archive -o <file>` are their short / directory forms.
   // `--output-indicator-*` are unrelated diff options and remain permitted.
-  m(null, /^--output$/, "allowUnsafeOutputPath", {
+  u(null, /^--output$/, "allowUnsafeOutputPath", {
     name: "--output",
     level: "recommended"
   }),
-  m("format-patch", /^(-\w*o|--output-directory$)/, "allowUnsafeOutputPath", {
+  u("format-patch", /^(-\w*o|--output-directory$)/, "allowUnsafeOutputPath", {
     name: "-o or --output-directory",
     level: "recommended"
   }),
-  m("archive", /^-\w*o/, "allowUnsafeOutputPath", {
+  u("archive", /^-\w*o/, "allowUnsafeOutputPath", {
     name: "-o",
     level: "recommended"
   }),
-  m(null, "--template", "allowUnsafeTemplateDir"),
-  m(null, "--exec-path", "allowUnsafeExec", dist_y),
+  u(null, "--template", "allowUnsafeTemplateDir"),
+  u(null, "--exec-path", "allowUnsafeExec", dist_E),
   // `git` reads the configuration of whichever repository these name, so the
   // directory alone is enough to deliver config the argv guards never see
-  m(null, "--git-dir", "allowUnsafeConfigPaths", dist_y),
-  m(null, "--work-tree", "allowUnsafeConfigPaths", dist_y),
-  m(null, /^-C$/, "allowUnsafeConfigPaths", { ...dist_y, name: "-C" })
+  u(null, "--git-dir", "allowUnsafeConfigPaths", dist_E),
+  u(null, "--work-tree", "allowUnsafeConfigPaths", dist_E),
+  u(null, /^-C$/, "allowUnsafeConfigPaths", { ...dist_E, name: "-C" })
 ];
-function dist_R(e, t, n) {
-  return [...dist_ue(e, t), ...dist_ae(n)];
+function dist_K(e, t, n) {
+  return [...dist_ye(e, t), ...dist_me(n)];
 }
-function dist_Ae(...e) {
-  const { flags: t, taskIndex: n } = te(e), o = n < e.length ? String(e[n]).toLowerCase() : null, a = o !== null ? e.slice(n + 1) : [], { positionals: s, pathspecs: r } = dist_ne(a, o, t), u = dist_Y(o, t, s);
+function dist_Ie(...e) {
+  const { flags: t, taskIndex: n } = dist_D(e), a = n < e.length ? String(e[n]).toLowerCase() : null, o = a !== null ? e.slice(n + 1) : [], { positionals: s, pathspecs: r } = dist_ue(o, a, t), i = dist_se(a, t, s);
   return {
-    task: o,
-    flags: t.map(dist_ge),
+    task: a,
+    flags: t.map(dist_Se),
     paths: r,
-    config: u,
-    vulnerabilities: dist_me(dist_R(o, t, u))
+    config: i,
+    vulnerabilities: dist_Ue(dist_K(a, t, i))
   };
 }
-function dist_me(e) {
+function dist_Ue(e) {
   return Object.defineProperty(e, "vulnerabilities", {
     value: e
   });
 }
-function dist_ge({ value: e, name: t }) {
+function dist_Se({ value: e, name: t }) {
   return e !== void 0 ? { name: t, value: e } : { name: t };
 }
-const dist_pe = Object.freeze([
+const dist_Ce = Object.freeze([
   // identity
   "user.name",
   "user.email",
@@ -390068,22 +391765,22 @@ const dist_pe = Object.freeze([
   "receive.fsckobjects",
   "transfer.fsckobjects"
 ]);
-function dist_he(e) {
+function dist_Ee(e) {
   const t = /* @__PURE__ */ new Set(), n = [];
-  for (const o of e) {
-    const a = String(o).trim().toLowerCase();
-    a && (a.includes("*") ? n.push(
+  for (const a of e) {
+    const o = String(a).trim().toLowerCase();
+    o && (o.includes("*") ? n.push(
       new RegExp(
-        `^${a.split("*").map((s) => s.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*")}$`
+        `^${o.split("*").map((s) => s.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*")}$`
       )
-    ) : t.add(a));
+    ) : t.add(o));
   }
-  return (o) => {
-    const a = o.trim().toLowerCase();
-    return t.has(a) || n.some((s) => s.test(a));
+  return (a) => {
+    const o = a.trim().toLowerCase();
+    return t.has(o) || n.some((s) => s.test(o));
   };
 }
-const dist_Fe = dist_he(dist_pe), dist_M = {
+const dist_Be = dist_Ee(dist_Ce), dist_I = {
   editor: "allowUnsafeEditor",
   git_askpass: "allowUnsafeAskPass",
   git_config_global: "allowUnsafeConfigPaths",
@@ -390104,36 +391801,36 @@ const dist_Fe = dist_he(dist_pe), dist_M = {
   prefix: "allowUnsafeConfigPaths",
   ssh_askpass: "allowUnsafeAskPass",
   visual: "allowUnsafeEditor"
-}, dist_G = {
+}, dist_B = {
   home: "allowUnsafeConfigPaths",
   xdg_config_home: "allowUnsafeConfigPaths"
 };
-function dist_N(e) {
-  return Object.hasOwn(dist_G, e);
+function dist_V(e) {
+  return Object.hasOwn(dist_B, e);
 }
-function* dist_we(e) {
+function* dist_ke(e) {
   const t = parseInt(e.git_config_count ?? "0", 10);
   for (let n = 0; n < t; n++) {
-    const o = e[`git_config_key_${n}`], a = e[`git_config_value_${n}`];
-    o !== void 0 && (yield { key: o.toLowerCase().trim(), value: a, scope: "env" });
+    const a = e[`git_config_key_${n}`], o = e[`git_config_value_${n}`];
+    a !== void 0 && (yield { key: a.toLowerCase().trim(), value: o, scope: "env" });
   }
 }
-function* dist_ve(e, t) {
+function* dist_e(e, t) {
   for (const n of Object.keys(e))
-    if (dist_N(n) && e[n] !== t[n]) {
-      const o = dist_G[n];
+    if (dist_V(n) && e[n] !== t[n]) {
+      const a = dist_B[n];
       yield {
-        category: o,
+        category: a,
         level: "recommended",
-        message: `Use of "${n.toUpperCase()}" with a value other than the inherited one is not permitted without enabling ${o}`,
+        message: `Use of "${n.toUpperCase()}" with a value other than the inherited one is not permitted without enabling ${a}`,
         envKey: n
       };
     }
 }
-function* dist_be(e) {
+function* dist_$e(e) {
   for (const t of Object.keys(e))
-    if (dist_T(t)) {
-      const n = dist_M[t];
+    if (dist_z(t)) {
+      const n = dist_I[t];
       yield {
         category: n,
         level: "default",
@@ -390142,47 +391839,47 @@ function* dist_be(e) {
       };
     }
 }
-function dist_T(e) {
-  return Object.hasOwn(dist_M, e);
+function dist_z(e) {
+  return Object.hasOwn(dist_I, e);
 }
-function dist_Ue(e) {
+function dist_Pe(e) {
   const t = String(e).toLowerCase().trim();
-  return t.startsWith("git_") || dist_T(t);
+  return t.startsWith("git_") || dist_z(t);
 }
-function dist_$(e) {
+function dist_W(e) {
   const t = {};
-  for (const [n, o] of Object.entries(e)) {
-    const a = n.toLowerCase().trim();
-    (dist_Ue(a) || dist_N(a)) && (t[a] = String(o));
+  for (const [n, a] of Object.entries(e)) {
+    const o = n.toLowerCase().trim();
+    (dist_Pe(o) || dist_V(o)) && (t[o] = String(a));
   }
   return t;
 }
-function dist_Le(e, t = {}) {
-  const n = dist_$(e), o = {
+function dist_Ve(e, t = {}) {
+  const n = dist_W(e), a = {
     read: [],
-    write: [...dist_we(n)]
-  }, a = [
-    ...dist_be(n),
-    ...dist_ve(n, dist_$(t)),
-    ...dist_R(null, [], o)
+    write: [...dist_ke(n)]
+  }, o = [
+    ...dist_$e(n),
+    ...dist_e(n, dist_W(t)),
+    ...dist_K(null, [], a)
   ];
   return {
-    config: o,
-    vulnerabilities: a
+    config: a,
+    vulnerabilities: o
   };
 }
-class dist_E {
+class dist_F {
   constructor(t, n) {
     this.value = t, this.validate = n;
   }
 }
-function dist_Re(e) {
-  return new dist_E(String(e), (t) => {
+function dist_ze(e) {
+  return new dist_F(String(e), (t) => {
     if (!t || t === "@" || t.includes("..") || t.includes("@{") || t.includes("//") || /[\s~^:?*[\\]/.test(t) || t.endsWith("/") || t.endsWith(".") || t.split("/").some((n) => n.startsWith(".") || n.endsWith(".lock")))
       return "not a valid ref name";
   });
 }
-const dist_ye = [
+const dist_Oe = [
   "https",
   "http",
   "ssh",
@@ -390192,118 +391889,214 @@ const dist_ye = [
   "file",
   "scp",
   "local"
-], dist_xe = new Set(dist_ye), dist_Ce = /^([a-z][a-z0-9+.-]*):\/\//i, dist_Se = /^(?:([^@/]+)@)?([^/:]+):(?!\/\/)/;
-function dist_Me(e, { protocols: t } = {}) {
-  const n = t ? new Set(t) : dist_xe;
-  return new dist_E(String(e), (o) => {
-    const a = dist_Ce.exec(o)?.[1]?.toLowerCase();
-    if (a !== void 0) {
-      if (!n.has(a))
-        return `protocol "${a}" is not permitted`;
+], dist_Ae = new Set(dist_Oe), dist_Fe = /^([a-z][a-z0-9+.-]*):\/\//i, dist_Le = /^(?:([^@/]+)@)?([^/:]+):(?!\/\/)/;
+function dist_qe(e, { protocols: t } = {}) {
+  const n = t ? new Set(t) : dist_Ae;
+  return new dist_F(String(e), (a) => {
+    const o = dist_Fe.exec(a)?.[1]?.toLowerCase();
+    if (o !== void 0) {
+      if (!n.has(o))
+        return `protocol "${o}" is not permitted`;
       let r;
       try {
-        r = new URL(o);
+        r = new URL(a);
       } catch {
         return "not a valid url";
       }
       return r.hostname.startsWith("-") || decodeURIComponent(r.username).startsWith("-") ? 'host and user names must not start with "-"' : void 0;
     }
-    const s = dist_Se.exec(o);
-    return s && !/^[a-z]:[\\/]/i.test(o) ? n.has("scp") ? s[1]?.startsWith("-") || s[2].startsWith("-") ? 'host and user names must not start with "-"' : void 0 : "scp-like urls are not permitted" : n.has("local") ? void 0 : "local paths are not permitted";
+    const s = dist_Le.exec(a);
+    return s && !/^[a-z]:[\\/]/i.test(a) ? n.has("scp") ? s[1]?.startsWith("-") || s[2].startsWith("-") ? 'host and user names must not start with "-"' : void 0 : "scp-like urls are not permitted" : n.has("local") ? void 0 : "local paths are not permitted";
   });
 }
-class dist_Ee extends Error {
+class dist_Re extends Error {
 }
-const dist_ke = /[\u0000-\u001f\u007f]/, dist_e = /^[a-z][a-z0-9+.-]*::/i, dist_P = /* @__PURE__ */ new Set(["-c", "--config", "--config-env"]), dist_O = /* @__PURE__ */ new Set([
-  ...[...dist_S.short].filter(([, e]) => e).map(([e]) => `-${e}`),
-  ...[...dist_S.long].map((e) => `--${e}`)
+const dist_We = /[\u0000-\u001f\u007f]/, dist_q = /^[a-z][a-z0-9+.-]*::/i, dist_Te = /* @__PURE__ */ new Set([
+  "add",
+  "am",
+  "annotate",
+  "apply",
+  "bisect",
+  "blame",
+  "branch",
+  "cat-file",
+  "check-attr",
+  "check-ignore",
+  "checkout",
+  "cherry",
+  "cherry-pick",
+  "clean",
+  "commit",
+  "commit-tree",
+  "count-objects",
+  "describe",
+  "diff",
+  "diff-files",
+  "diff-index",
+  "diff-tree",
+  "difftool",
+  "for-each-ref",
+  "format-patch",
+  "fsck",
+  "gc",
+  "grep",
+  "hash-object",
+  "init",
+  "interpret-trailers",
+  "log",
+  "ls-files",
+  "ls-tree",
+  "merge",
+  "merge-base",
+  "mktree",
+  "mv",
+  "name-rev",
+  "notes",
+  "range-diff",
+  "rebase",
+  "reflog",
+  "replace",
+  "reset",
+  "restore",
+  "rev-list",
+  "rev-parse",
+  "revert",
+  "rm",
+  "shortlog",
+  "show",
+  "show-ref",
+  "sparse-checkout",
+  "stash",
+  "status",
+  "switch",
+  "symbolic-ref",
+  "tag",
+  "update-index",
+  "update-ref",
+  "verify-commit",
+  "verify-tag",
+  "whatchanged",
+  "worktree",
+  "write-tree"
 ]);
-function dist_g(e) {
-  throw new dist_Ee(e);
+function dist_k(e) {
+  return e === void 0 || !dist_Te.has(e);
 }
-function dist_$e(e) {
+function dist_P(e) {
+  dist_q.test(e) && m(`interpolated value ${dist_b(e)} would select a git remote helper transport`);
+}
+const dist_T = /* @__PURE__ */ new Set(["-c", "--config", "--config-env"]), dist_N = /* @__PURE__ */ new Set([
+  ...[...dist_O.short].filter(([, e]) => e).map(([e]) => `-${e}`),
+  ...[...dist_O.long].map((e) => `--${e}`)
+]);
+function dist_Ne(e, t) {
+  if (!e.startsWith("-") || e === "--" || e.length < 2 || e.includes("="))
+    return !1;
+  if (e.startsWith("--"))
+    return !0;
+  const n = dist_j(t), a = dist_$(e, n), o = a[a.length - 1];
+  return a.length === 1 && o.name === e && e.length > 2 ? !0 : [...e.slice(1)].some((s) => !n.short.has(s)) || o.needsNext;
+}
+function m(e) {
+  throw new dist_Re(e);
+}
+function dist_Ge(e) {
   return Array.isArray(e) && Array.isArray(e.raw) && Object.isFrozen(e);
 }
-function dist_U(e) {
+function dist_b(e) {
   return JSON.stringify(String(e));
 }
-function dist_A(e) {
+function dist_G(e) {
   let t;
-  if (e instanceof dist_E) {
+  if (e instanceof dist_F) {
     t = e.value;
     const n = e.validate(t);
-    n && dist_g(`interpolated value ${dist_U(t)} is rejected: ${n}`);
-  } else typeof e == "string" ? t = e : typeof e == "number" && Number.isFinite(e) ? t = String(e) : dist_g(
+    n && m(`interpolated value ${dist_b(t)} is rejected: ${n}`);
+  } else typeof e == "string" ? t = e : typeof e == "number" && Number.isFinite(e) ? t = String(e) : m(
     `interpolated values must be strings, finite numbers or arrays of them, received ${typeof e}`
   );
-  return dist_ke.test(t) && dist_g(`interpolated value ${dist_U(t)} contains control characters`), dist_e.test(t) && dist_g(`interpolated value ${dist_U(t)} would select a git remote helper transport`), t;
+  return dist_We.test(t) && m(`interpolated value ${dist_b(t)} contains control characters`), t;
 }
-function dist_Pe(e, t) {
+function dist_Me(e, t) {
   const n = [];
-  let o = [];
-  const a = () => {
-    o.length && (n.push(o), o = []);
+  let a = [];
+  const o = () => {
+    a.length && (n.push(a), a = []);
   };
   return e.forEach((s, r) => {
-    for (const u of s.split(/(\s+)/))
-      /^\s+$/.test(u) ? a() : u && o.push({ text: u });
-    r < t.length && o.push({ text: "", value: t[r] });
-  }), a(), n;
+    for (const i of s.split(/(\s+)/))
+      /^\s+$/.test(i) ? o() : i && a.push({ text: i });
+    r < t.length && a.push({ text: "", value: t[r] });
+  }), o(), n;
 }
-function dist_Ge(e, t) {
-  dist_$e(e) || dist_g("must be used as a tagged template literal");
+function dist_He(e, t) {
+  dist_Ge(e) || m("must be used as a tagged template literal");
   const n = [];
-  let o, a = !1, s;
-  for (const r of dist_Pe(e, t)) {
-    if (r.every((l) => !("value" in l))) {
-      const l = r.map((x) => x.text).join("");
-      n.push(l), s = l, a || (a = o !== void 0 && l === "--"), o === void 0 && !l.startsWith("-") && !dist_O.has(n.at(-2) ?? "") && (o = l);
+  let a, o = !1, s, r = !1, i = !1;
+  const g = [], v = () => dist_A(a, g);
+  for (const p of dist_Me(e, t)) {
+    if (p.every((l) => !("value" in l))) {
+      const l = p.map((x) => x.text).join("");
+      n.push(l), s = l, a !== void 0 && !o && (l === "--" ? (r ? i = !0 : o = !0, r = !1) : r ? r = !1 : (r = dist_Ne(l, a), l.startsWith("-") || g.push(l))), a === void 0 && !l.startsWith("-") && !dist_N.has(n.at(-2) ?? "") && (a = l);
       continue;
     }
-    const p = !("value" in r[0]);
-    s !== void 0 && dist_P.has(s) && !p && dist_g(
+    const d = !("value" in p[0]);
+    s !== void 0 && dist_T.has(s) && !d && m(
       'configuration keys must be written literally, use "-c some.key=${value}" rather than "-c ${value}"'
     );
-    const h = p && (r[0].text.startsWith("-") || s !== void 0 && dist_O.has(s));
-    if (o === void 0 && !h && dist_g(
+    const H = d && (p[0].text.startsWith("-") || s !== void 0 && dist_N.has(s));
+    if (a === void 0 && !H && m(
       'the git sub-command must be written literally, interpolated values before it can only be used as option values, for example "-c user.name=${name}"'
-    ), r.length === 1) {
-      const { value: l } = r[0];
+    ), r = !1, p.length === 1) {
+      const { value: l } = p[0];
       if (dist_r(l))
-        n.push(l);
+        (v() || i) && dist_o(l).some((x) => x.startsWith("-")) && m(
+          v() ? `pathspec value ${dist_b(l)} would be read as an option, "git ${a}" passes the arguments after "--" to "git fetch"` : `pathspec value ${dist_b(l)} would be read as an option, an earlier "--" is the value of an option rather than the end of the options`
+        ), dist_k(a) && dist_o(l).forEach(dist_P), n.push(l);
       else
         for (const x of Array.isArray(l) ? l : [l]) {
-          const C = dist_A(x);
-          C.startsWith("-") && !a && dist_g(
-            `interpolated value ${dist_U(C)} would be read as an option, values that may start with "-" must follow "--" or be wrapped with pathspec()`
-          ), n.push(C);
+          const U = dist_G(x);
+          dist_k(a) && dist_P(U), U.startsWith("-") && !o && m(
+            i ? `interpolated value ${dist_b(U)} would be read as an option, the earlier "--" is the value of an option rather than the end of the options, write "--" after a non-option argument or use "--option=\${value}"` : `interpolated value ${dist_b(U)} would be read as an option, values that may start with "-" must follow "--" or be wrapped with pathspec()`
+          ), U.startsWith("-") && v() && m(
+            `interpolated value ${dist_b(U)} would be read as an option, "git ${a}" passes the arguments after "--" to "git fetch"`
+          ), n.push(U);
         }
       s = void 0;
       continue;
     }
-    let c = "", d = -1;
-    for (const l of r)
-      "value" in l ? ((Array.isArray(l.value) || dist_r(l.value)) && dist_g("arrays and pathspecs must be interpolated as a standalone argument"), d < 0 && (d = c.length), c += dist_A(l.value)) : c += l.text;
-    if (d === 0 && c.startsWith("-") && !a && dist_g(`interpolated value ${dist_U(c)} would be read as an option`), d > 0 && c.startsWith("-") && !a) {
-      const l = c.indexOf("=");
-      (l < 0 || l >= d) && dist_g(
+    let h = "", y = -1;
+    for (const l of p)
+      if ("value" in l) {
+        (Array.isArray(l.value) || dist_r(l.value)) && m("arrays and pathspecs must be interpolated as a standalone argument"), y < 0 && (y = h.length);
+        const x = dist_G(l.value);
+        dist_k(a) && dist_P(x), h += x;
+      } else
+        h += l.text;
+    if (y === 0 && h.startsWith("-") && (!o || v()) && m(`interpolated value ${dist_b(h)} would be read as an option`), y > 0 && h.startsWith("-") && !o) {
+      const l = h.indexOf("=");
+      (l < 0 || l >= y) && m(
         'interpolated values in options must follow "=", for example "--message=${value}"'
       );
     }
-    if (s !== void 0 && dist_P.has(s)) {
-      const l = c.indexOf("=");
-      (l < 0 || l >= d) && dist_g(
+    if (s !== void 0 && dist_T.has(s)) {
+      const l = h.indexOf("=");
+      (l < 0 || l >= y) && m(
         'configuration keys must be written literally, use "-c some.key=${value}" rather than "-c ${value}"'
       );
     }
-    const k = /^(?:--config(?:-env)?=|-c(?=.))/.exec(c)?.[0];
-    if (k && !a) {
-      const l = c.indexOf("=", k.length);
-      (l < 0 || l >= d) && dist_g('configuration keys must be written literally, use "--config=some.key=${value}"');
+    const L = dist_k(a) ? dist_q.exec(h)?.[0] : void 0;
+    L && y < L.length && m(
+      `interpolated value in ${dist_b(h)} would select a git remote helper transport`
+    );
+    const R = /^(?:--config(?:-env)?=|-c(?=.))/.exec(h)?.[0];
+    if (R && !o) {
+      const l = h.indexOf("=", R.length);
+      (l < 0 || l >= y) && m('configuration keys must be written literally, use "--config=some.key=${value}"');
     }
-    n.push(c), s = void 0;
+    n.push(h), s = void 0;
   }
-  return o === void 0 && dist_g("no git sub-command supplied"), n;
+  return a === void 0 && m("no git sub-command supplied"), n;
 }
 
 //# sourceMappingURL=index.mjs.map
@@ -390334,7 +392127,7 @@ class simple_git_dist_A extends Error {
     super(n), this.task = e, Object.setPrototypeOf(this, new.target.prototype);
   }
 }
-class dist_Be extends simple_git_dist_A {
+class simple_git_dist_ze extends simple_git_dist_A {
   constructor(e, n) {
     super(void 0, n), this.config = e;
   }
@@ -390344,58 +392137,58 @@ class dist_x extends simple_git_dist_A {
     super(e, r), this.task = e, this.plugin = n, Object.setPrototypeOf(this, new.target.prototype);
   }
 }
-class dist_ut extends simple_git_dist_A {
+class simple_git_dist_F extends simple_git_dist_A {
   constructor(e, n) {
     super(void 0, n || String(e)), this.git = e;
   }
 }
-class dist_Ie extends simple_git_dist_A {
+class simple_git_dist_qe extends simple_git_dist_A {
   constructor(e) {
     super(void 0, e);
   }
 }
-const simple_git_dist_U = "\0", simple_git_dist_W = () => {
+const simple_git_dist_G = "\0", simple_git_dist_V = () => {
 };
-function simple_git_dist_Ue(t) {
-  return typeof t != "function" ? simple_git_dist_W : t;
+function simple_git_dist_We(t) {
+  return typeof t != "function" ? simple_git_dist_V : t;
 }
-function simple_git_dist_Fe(t) {
-  return typeof t == "function" && t !== simple_git_dist_W;
+function simple_git_dist_Ke(t) {
+  return typeof t == "function" && t !== simple_git_dist_V;
 }
-function simple_git_dist_Ge(t, e) {
+function simple_git_dist_He(t, e) {
   const n = t.indexOf(e);
   return n <= 0 ? [t, ""] : [t.substr(0, n), t.substr(n + 1)];
 }
-function dist_ze(t, e = 0) {
-  return dist_Bt(t) && t.length > e ? t[e] : void 0;
+function simple_git_dist_Ve(t, e = 0) {
+  return dist_Ut(t) && t.length > e ? t[e] : void 0;
 }
-function simple_git_dist_P(t, e = 0) {
-  if (dist_Bt(t) && t.length > e)
+function simple_git_dist_M(t, e = 0) {
+  if (dist_Ut(t) && t.length > e)
     return t[t.length - 1 - e];
 }
-function dist_Bt(t) {
-  return dist_Ft(t);
+function dist_Ut(t) {
+  return dist_zt(t);
 }
-function simple_git_dist_H(t = "", e = !0, n = `
+function simple_git_dist_Y(t = "", e = !0, n = `
 `) {
   return t.split(n).reduce((r, s) => {
     const o = e ? s.trim() : s;
     return o && r.push(o), r;
   }, []);
 }
-function dist_ct(t, e) {
-  return simple_git_dist_H(t, !0).map((n) => e(n));
+function dist_lt(t, e) {
+  return simple_git_dist_Y(t, !0).map((n) => e(n));
 }
-function dist_It(t) {
+function dist_Ft(t) {
   return (0,file_exists_dist.exists)(t, file_exists_dist.FOLDER);
 }
-function dist_C(t, e) {
+function simple_git_dist_O(t, e) {
   return Array.isArray(t) ? t.includes(e) || t.push(e) : t.add(e), e;
 }
-function dist_qe(t, e) {
+function dist_Ye(t, e) {
   return Array.isArray(t) && !t.includes(e) && t.push(e), t;
 }
-function dist_ft(t, e) {
+function dist_ht(t, e) {
   if (Array.isArray(t)) {
     const n = t.indexOf(e);
     n >= 0 && t.splice(n, 1);
@@ -390403,78 +392196,78 @@ function dist_ft(t, e) {
     t.delete(e);
   return e;
 }
-const dist_lt = Object.prototype.toString.call.bind(Object.prototype.toString);
+const dist_mt = Object.prototype.toString.call.bind(Object.prototype.toString);
 function dist_(t) {
   return Array.isArray(t) ? t : [t];
 }
-function dist_Ut(t) {
+function dist_Gt(t) {
   return t.replace(/[\s-]+(.)/g, (e, n) => n.toUpperCase());
 }
 function simple_git_dist_j(t) {
   return dist_(t).map((e) => e instanceof String ? e : String(e));
 }
-function simple_git_dist_g(t, e = 0) {
+function dist_y(t, e = 0) {
   if (t == null)
     return e;
   const n = parseInt(t, 10);
   return Number.isNaN(n) ? e : n;
 }
-function simple_git_dist_F(t, e) {
+function simple_git_dist_z(t, e) {
   const n = [];
   for (let r = 0, s = t.length; r < s; r++)
     n.push(e, t[r]);
   return n;
 }
-function simple_git_dist_G(t) {
+function simple_git_dist_q(t) {
   return (Array.isArray(t) ? Buffer.concat(t) : t).toString("utf-8");
 }
-function dist_Ke(t) {
+function dist_Qe(t) {
   return t ? Buffer.isBuffer(t) ? t.length : Buffer.byteLength(t) : 0;
 }
-function dist_We(t, e) {
+function dist_Xe(t, e) {
   const n = {};
   return e.forEach((r) => {
     t[r] !== void 0 && (n[r] = t[r]);
   }), n;
 }
-function dist_bt(t = 0) {
+function dist_Tt(t = 0) {
   return new Promise((e) => setTimeout(e, t));
 }
-function dist_Tt(t) {
+function dist_kt(t) {
   if (t !== !1)
     return t;
 }
-function simple_git_dist_y(t, e, n) {
+function w(t, e, n) {
   return e(t) ? t : arguments.length > 2 ? n : void 0;
 }
-const simple_git_dist_V = (t) => Array.isArray(t);
-function dist_ot(t, e) {
+const simple_git_dist_Q = (t) => Array.isArray(t);
+function dist_ut(t, e) {
   const n = dist_r(t) ? "string" : typeof t;
   return /number|string|boolean/.test(n) && (!e || !e.includes(n));
 }
-const p = (t) => typeof t == "string" || dist_r(t), dist_He = (t) => p(t) || Buffer.isBuffer(t), simple_git_dist_z = (t) => p(t) || Array.isArray(t) && t.every(p);
-function dist_ht(t) {
-  return !!t && dist_lt(t) === "[object Object]";
+const p = (t) => typeof t == "string" || dist_r(t), dist_Je = (t) => p(t) || Buffer.isBuffer(t), simple_git_dist_W = (t) => p(t) || Array.isArray(t) && t.every(p);
+function dist_pt(t) {
+  return !!t && dist_mt(t) === "[object Object]";
 }
-function dist_Ve(t) {
+function dist_Ze(t) {
   return typeof t == "function";
 }
-const dist_Ft = (t) => t == null || "number|boolean|function".includes(typeof t) ? !1 : typeof t.length == "number";
-var simple_git_dist_Y = /* @__PURE__ */ ((t) => (t[t.SUCCESS = 0] = "SUCCESS", t[t.ERROR = 1] = "ERROR", t[t.NOT_FOUND = -2] = "NOT_FOUND", t[t.UNCLEAN = 128] = "UNCLEAN", t))(simple_git_dist_Y || {});
-class simple_git_dist_q {
+const dist_zt = (t) => t == null || "number|boolean|function".includes(typeof t) ? !1 : typeof t.length == "number";
+var simple_git_dist_X = /* @__PURE__ */ ((t) => (t[t.SUCCESS = 0] = "SUCCESS", t[t.ERROR = 1] = "ERROR", t[t.NOT_FOUND = -2] = "NOT_FOUND", t[t.UNCLEAN = 128] = "UNCLEAN", t))(simple_git_dist_X || {});
+class simple_git_dist_K {
   constructor(e, n) {
     this.stdOut = e, this.stdErr = n;
   }
   asStrings() {
-    return new simple_git_dist_q(this.stdOut.toString("utf8"), this.stdErr.toString("utf8"));
+    return new simple_git_dist_K(this.stdOut.toString("utf8"), this.stdErr.toString("utf8"));
   }
 }
-function dist_Ye() {
+function tn() {
   throw new Error("LineParser:useMatches not implemented");
 }
 class l {
   constructor(e, n) {
-    this.matches = [], this.useMatches = dist_Ye, this.parse = (r, s) => (this.resetMatches(), this._regExp.every((o, i) => this.addMatch(o, i, r(i))) ? this.useMatches(s, this.prepareMatches()) !== !1 : !1), this._regExp = Array.isArray(e) ? e : [e], n && (this.useMatches = n);
+    this.matches = [], this.useMatches = tn, this.parse = (r, s) => (this.resetMatches(), this._regExp.every((o, i) => this.addMatch(o, i, r(i))) ? this.useMatches(s, this.prepareMatches()) !== !1 : !1), this._regExp = Array.isArray(e) ? e : [e], n && (this.useMatches = n);
   }
   resetMatches() {
     this.matches.length = 0;
@@ -390498,29 +392291,29 @@ class simple_git_dist_N extends l {
     (e > 0 || n.length > 1) && super.pushMatch(e, n);
   }
 }
-const dist_Qe = {
+const en = {
   binary: "git",
   maxConcurrentProcesses: 5,
   config: [],
   trimmed: !1
 };
-function dist_Xe(...t) {
+function nn(...t) {
   const e = process.cwd(), n = Object.assign(
-    { baseDir: e, ...dist_Qe },
+    { baseDir: e, ...en },
     ...t.filter((r) => typeof r == "object" && r)
   );
   return n.baseDir = n.baseDir || e, n.trimmed = n.trimmed === !0, n;
 }
-function dist_Gt(t, e = []) {
-  return dist_ht(t) ? Object.keys(t).reduce((n, r) => {
+function dist_qt(t, e = []) {
+  return dist_pt(t) ? Object.keys(t).reduce((n, r) => {
     const s = t[r];
     if (dist_r(s))
       n.push(s);
-    else if (dist_ot(s, ["boolean"]))
+    else if (dist_ut(s, ["boolean"]))
       n.push(r + "=" + s);
     else if (Array.isArray(s))
       for (const o of s)
-        dist_ot(o, ["string", "number"]) || n.push(r + "=" + o);
+        dist_ut(o, ["string", "number"]) || n.push(r + "=" + o);
     else
       n.push(r);
     return n;
@@ -390530,26 +392323,26 @@ function dist_m(t, e = 0, n = !1) {
   const r = [];
   for (let s = 0, o = e < 0 ? t.length : e; s < o; s++)
     "string|number".includes(typeof t[s]) && r.push(String(t[s]));
-  return dist_Gt(dist_mt(t), r), n || r.push(...dist_Je(t)), r;
+  return dist_qt(dist_dt(t), r), n || r.push(...rn(t)), r;
 }
-function dist_Je(t) {
-  const e = typeof simple_git_dist_P(t) == "function";
-  return simple_git_dist_j(simple_git_dist_y(simple_git_dist_P(t, e ? 1 : 0), simple_git_dist_V, []));
+function rn(t) {
+  const e = typeof simple_git_dist_M(t) == "function";
+  return simple_git_dist_j(w(simple_git_dist_M(t, e ? 1 : 0), simple_git_dist_Q, []));
 }
-function dist_mt(t) {
-  const e = dist_Ve(simple_git_dist_P(t));
-  return simple_git_dist_y(simple_git_dist_P(t, e ? 1 : 0), dist_ht);
+function dist_dt(t) {
+  const e = dist_Ze(simple_git_dist_M(t));
+  return w(simple_git_dist_M(t, e ? 1 : 0), dist_pt);
 }
-function u(t, e = !0) {
-  const n = simple_git_dist_Ue(simple_git_dist_P(t));
-  return e || simple_git_dist_Fe(n) ? n : void 0;
+function dist_u(t, e = !0) {
+  const n = simple_git_dist_We(simple_git_dist_M(t));
+  return e || simple_git_dist_Ke(n) ? n : void 0;
 }
-function dist_kt(t, e) {
+function dist_t(t, e) {
   return t(e.stdOut, e.stdErr);
 }
 function simple_git_dist_S(t, e, n, r = !0) {
   return dist_(n).forEach((s) => {
-    for (let o = simple_git_dist_H(s, r), i = 0, a = o.length; i < a; i++) {
+    for (let o = simple_git_dist_Y(s, r), i = 0, a = o.length; i < a; i++) {
       const c = (h = 0) => {
         if (!(i + h >= a))
           return o[i + h];
@@ -390558,78 +392351,78 @@ function simple_git_dist_S(t, e, n, r = !0) {
     }
   }), t;
 }
-var dist_Ze = /* @__PURE__ */ (/* unused pure expression or super */ null && (((t) => (t.BARE = "bare", t.IN_TREE = "tree", t.IS_REPO_ROOT = "root", t))(dist_Ze || {})));
-const dist_pt = ({ exitCode: t }, e, n, r) => {
-  if (t === simple_git_dist_Y.UNCLEAN && rn(e))
+var sn = /* @__PURE__ */ (/* unused pure expression or super */ null && (((t) => (t.BARE = "bare", t.IN_TREE = "tree", t.IS_REPO_ROOT = "root", t))(sn || {})));
+const dist_gt = ({ exitCode: t }, e, n, r) => {
+  if (t === simple_git_dist_X.UNCLEAN && cn(e))
     return n(Buffer.from("false"));
   r(e);
-}, dist_zt = (t) => t.trim() === "true";
-function tn(t) {
+}, dist_Wt = (t) => t.trim() === "true";
+function on(t) {
   switch (t) {
     case "bare":
-      return nn();
+      return un();
     case "root":
-      return en();
+      return an();
   }
   return {
     commands: ["rev-parse", "--is-inside-work-tree"],
     format: "utf-8",
-    onError: dist_pt,
-    parser: dist_zt
+    onError: dist_gt,
+    parser: dist_Wt
   };
 }
-function en() {
+function an() {
   return {
     commands: ["rev-parse", "--git-dir"],
     format: "utf-8",
-    onError: dist_pt,
+    onError: dist_gt,
     parser(e) {
       return /^\.(git)?$/.test(e.trim());
     }
   };
 }
-function nn() {
+function un() {
   return {
     commands: ["rev-parse", "--is-bare-repository"],
     format: "utf-8",
-    onError: dist_pt,
-    parser: dist_zt
+    onError: dist_gt,
+    parser: dist_Wt
   };
 }
-function rn(t) {
+function cn(t) {
   return /(Not a git repository|Kein Git-Repository)/i.test(String(t));
 }
-class sn {
+class fn {
   constructor(e) {
     this.paths = [], this.files = [], this.folders = [], this.dryRun = e;
   }
 }
-const on = /^[a-z]+\s*/i, an = /^[a-z]+\s+[a-z]+\s*/i, un = /\/$/;
-function cn(t, e) {
-  const n = new sn(t), r = t ? an : on;
-  return simple_git_dist_H(e).forEach((s) => {
+const ln = /^[a-z]+\s*/i, hn = /^[a-z]+\s+[a-z]+\s*/i, mn = /\/$/;
+function pn(t, e) {
+  const n = new fn(t), r = t ? hn : ln;
+  return simple_git_dist_Y(e).forEach((s) => {
     const o = s.replace(r, "");
-    n.paths.push(o), (un.test(o) ? n.folders : n.files).push(o);
+    n.paths.push(o), (mn.test(o) ? n.folders : n.files).push(o);
   }), n;
 }
-const qt = [];
-function fn(t) {
+const dist_Kt = [];
+function dn(t) {
   return {
-    commands: qt,
+    commands: dist_Kt,
     format: "empty",
     parser: t
   };
 }
-function dist_b(t) {
+function simple_git_dist_b(t) {
   return {
-    commands: qt,
+    commands: dist_Kt,
     format: "empty",
     parser() {
-      throw typeof t == "string" ? new dist_Ie(t) : t;
+      throw typeof t == "string" ? new simple_git_dist_qe(t) : t;
     }
   };
 }
-function d(t, e = !1) {
+function dist_g(t, e = !1) {
   return {
     commands: t,
     format: "utf-8",
@@ -390638,7 +392431,7 @@ function d(t, e = !1) {
     }
   };
 }
-function dist_Kt(t) {
+function dist_Ht(t) {
   return {
     commands: t,
     format: "buffer",
@@ -390647,54 +392440,54 @@ function dist_Kt(t) {
     }
   };
 }
-function ln(t) {
+function gn(t) {
   return t.format === "buffer";
 }
-function dist_t(t) {
+function dist_vt(t) {
   return t.format === "empty" || !t.commands.length;
 }
-const hn = "Git clean interactive mode is not supported", mn = 'Git clean mode parameter ("n" or "f") is required', pn = "Git clean unknown option found in: ";
-var dist_Wt = /* @__PURE__ */ ((t) => (t.DRY_RUN = "n", t.FORCE = "f", t.IGNORED_INCLUDED = "x", t.IGNORED_ONLY = "X", t.EXCLUDING = "e", t.QUIET = "q", t.RECURSIVE = "d", t))(dist_Wt || {});
-const dist_Ht = /* @__PURE__ */ new Set([
+const yn = "Git clean interactive mode is not supported", wn = 'Git clean mode parameter ("n" or "f") is required', bn = "Git clean unknown option found in: ";
+var Vt = /* @__PURE__ */ ((t) => (t.DRY_RUN = "n", t.FORCE = "f", t.IGNORED_INCLUDED = "x", t.IGNORED_ONLY = "X", t.EXCLUDING = "e", t.QUIET = "q", t.RECURSIVE = "d", t))(Vt || {});
+const dist_Yt = /* @__PURE__ */ new Set([
   "i",
-  ...simple_git_dist_j(Object.values(dist_Wt))
+  ...simple_git_dist_j(Object.values(Vt))
 ]);
-function dn(t, e) {
-  const { cleanMode: n, options: r, valid: s } = wn(t);
-  return n ? s.options ? (r.push(...e), r.some(kn) ? dist_b(hn) : gn(n, r)) : dist_b(pn + JSON.stringify(t)) : dist_b(mn);
+function Tn(t, e) {
+  const { cleanMode: n, options: r, valid: s } = vn(t);
+  return n ? s.options ? (r.push(...e), r.some(Rn) ? simple_git_dist_b(yn) : kn(n, r)) : simple_git_dist_b(bn + JSON.stringify(t)) : simple_git_dist_b(wn);
 }
-function gn(t, e) {
+function kn(t, e) {
   return {
     commands: ["clean", `-${t}`, ...e],
     format: "utf-8",
     parser(r) {
-      return cn(t === "n", r);
+      return pn(t === "n", r);
     }
   };
 }
-function yn(t) {
-  return Array.isArray(t) && t.every((e) => dist_Ht.has(e));
+function _n(t) {
+  return Array.isArray(t) && t.every((e) => dist_Yt.has(e));
 }
-function wn(t) {
+function vn(t) {
   let e, n = [], r = { cleanMode: !1, options: !0 };
   return t.replace(/[^a-z]i/g, "").split("").forEach((s) => {
-    bn(s) ? (e = s, r.cleanMode = !0) : r.options = r.options && Tn(n[n.length] = `-${s}`);
+    En(s) ? (e = s, r.cleanMode = !0) : r.options = r.options && Sn(n[n.length] = `-${s}`);
   }), {
     cleanMode: e,
     options: n,
     valid: r
   };
 }
-function bn(t) {
+function En(t) {
   return t === "f" || t === "n";
 }
-function Tn(t) {
-  return /^-[a-z]$/i.test(t) && dist_Ht.has(t.charAt(1));
+function Sn(t) {
+  return /^-[a-z]$/i.test(t) && dist_Yt.has(t.charAt(1));
 }
-function kn(t) {
+function Rn(t) {
   return /^-[^\-]/.test(t) ? t.indexOf("i") > 0 : t === "--interactive";
 }
-class _n {
+class On {
   constructor() {
     this.files = [], this.values = /* @__PURE__ */ Object.create(null);
   }
@@ -390703,7 +392496,7 @@ class _n {
   }
   addFile(e) {
     if (!(e in this.values)) {
-      const n = simple_git_dist_P(this.files);
+      const n = simple_git_dist_M(this.files);
       this.values[e] = n ? Object.create(this.values[n]) : {}, this.files.push(e);
     }
     return this.values[e];
@@ -390713,16 +392506,16 @@ class _n {
     Object.hasOwn(s, n) ? Array.isArray(s[n]) ? s[n].push(r) : s[n] = [s[n], r] : s[n] = r, this._all = void 0;
   }
 }
-function vn(t) {
-  const e = new _n();
-  for (const n of dist_Vt(t))
+function Cn(t) {
+  const e = new On();
+  for (const n of dist_Qt(t))
     e.addValue(n.file, String(n.key), n.value);
   return e;
 }
-function En(t, e) {
+function An(t, e) {
   let n = null;
   const r = [], s = /* @__PURE__ */ new Map();
-  for (const o of dist_Vt(t, e))
+  for (const o of dist_Qt(t, e))
     o.key === e && (r.push(n = o.value), s.has(o.file) || s.set(o.file, []), s.get(o.file).push(n));
   return {
     key: e,
@@ -390732,28 +392525,28 @@ function En(t, e) {
     values: r
   };
 }
-function Sn(t) {
+function xn(t) {
   return t.replace(/^(file):/, "");
 }
-function* dist_Vt(t, e = null) {
+function* dist_Qt(t, e = null) {
   const n = t.split("\0");
   for (let r = 0, s = n.length - 1; r < s; ) {
-    const o = Sn(n[r++]);
+    const o = xn(n[r++]);
     let i = n[r++], a = e;
     if (i.includes(`
 `)) {
-      const c = simple_git_dist_Ge(i, `
+      const c = simple_git_dist_He(i, `
 `);
       a = c[0], i = c[1];
     }
     yield { file: o, key: a, value: i };
   }
 }
-var dist_Yt = /* @__PURE__ */ ((t) => (t.system = "system", t.global = "global", t.local = "local", t.worktree = "worktree", t))(dist_Yt || {});
-function simple_git_dist_X(t, e) {
-  return typeof t == "string" && Object.hasOwn(dist_Yt, t) ? t : e;
+var dist_Xt = /* @__PURE__ */ ((t) => (t.system = "system", t.global = "global", t.local = "local", t.worktree = "worktree", t))(dist_Xt || {});
+function simple_git_dist_Z(t, e) {
+  return typeof t == "string" && Object.hasOwn(dist_Xt, t) ? t : e;
 }
-function Rn(t, e, n, r) {
+function $n(t, e, n, r) {
   const s = ["config", `--${r}`];
   return n && s.push("--add"), s.push(t, e), {
     commands: s,
@@ -390763,114 +392556,130 @@ function Rn(t, e, n, r) {
     }
   };
 }
-function Cn(t, e) {
+function Nn(t, e) {
   const n = ["config", "--null", "--show-origin", "--get-all", t];
   return e && n.splice(1, 0, `--${e}`), {
     commands: n,
     format: "utf-8",
     parser(r) {
-      return En(r, t);
+      return An(r, t);
     }
   };
 }
-function On(t) {
+function Pn(t) {
   const e = ["config", "--list", "--show-origin", "--null"];
   return t && e.push(`--${t}`), {
     commands: e,
     format: "utf-8",
     parser(n) {
-      return vn(n);
+      return Cn(n);
     }
   };
 }
-function An() {
+function Mn() {
   return {
     addConfig(t, e, ...n) {
       return this._runTask(
-        Rn(
+        $n(
           t,
           e,
           n[0] === !0,
-          simple_git_dist_X(
+          simple_git_dist_Z(
             n[1],
             "local"
             /* local */
           )
         ),
-        u(arguments)
+        dist_u(arguments)
       );
     },
     getConfig(t, e) {
       return this._runTask(
-        Cn(t, simple_git_dist_X(e, void 0)),
-        u(arguments)
+        Nn(t, simple_git_dist_Z(e, void 0)),
+        dist_u(arguments)
       );
     },
     listConfig(...t) {
       return this._runTask(
-        On(simple_git_dist_X(t[0], void 0)),
-        u(arguments)
+        Pn(simple_git_dist_Z(t[0], void 0)),
+        dist_u(arguments)
       );
     }
   };
 }
-var dist_Qt = /* @__PURE__ */ ((t) => (t.ADDED = "A", t.COPIED = "C", t.DELETED = "D", t.MODIFIED = "M", t.RENAMED = "R", t.CHANGED = "T", t.UNMERGED = "U", t.UNKNOWN = "X", t.BROKEN = "B", t))(dist_Qt || {});
-const xn = new Set(Object.values(dist_Qt));
-function $n(t) {
-  return xn.has(t);
+var dist_Jt = /* @__PURE__ */ ((t) => (t.ADDED = "A", t.COPIED = "C", t.DELETED = "D", t.MODIFIED = "M", t.RENAMED = "R", t.CHANGED = "T", t.UNMERGED = "U", t.UNKNOWN = "X", t.BROKEN = "B", t))(dist_Jt || {});
+const Dn = new Set(Object.values(dist_Jt));
+function Ln(t) {
+  return Dn.has(t);
 }
-var dist_vt;
-const Nn = ["-h"], simple_git_dist_B = /* @__PURE__ */ Symbol("grepQuery");
-class Pn {
+var dist_Et, dist_St;
+const jn = ["-h"], simple_git_dist_B = /* @__PURE__ */ Symbol("grepQuery"), dist_U = /* @__PURE__ */ Symbol("grepTrees");
+class dist_Zt {
   constructor() {
-    this[dist_vt] = [];
+    this[dist_St] = [], this[dist_Et] = [];
   }
-  *[(dist_vt = simple_git_dist_B, Symbol.iterator)]() {
-    for (const e of this[simple_git_dist_B])
-      yield e;
+  *[(dist_St = simple_git_dist_B, dist_Et = dist_U, Symbol.iterator)]() {
+    yield* this[simple_git_dist_B], yield* this[dist_U];
   }
   and(...e) {
-    return e.length && this[simple_git_dist_B].push("--and", "(", ...simple_git_dist_F(e, "-e"), ")"), this;
+    return e.length && this[simple_git_dist_B].push("--and", "(", ...simple_git_dist_z(e, "-e"), ")"), this;
   }
   param(...e) {
-    return this[simple_git_dist_B].push(...simple_git_dist_F(e, "-e")), this;
+    return this[simple_git_dist_B].push(...simple_git_dist_z(e, "-e")), this;
+  }
+  tree(...e) {
+    return this[dist_U].push(...e), this;
   }
 }
-function Mn(...t) {
-  return new Pn().param(...t);
+function Bn(...t) {
+  return new dist_Zt().param(...t);
 }
-function Dn(t) {
-  const e = /* @__PURE__ */ new Set(), n = {};
-  return dist_ct(t, (r) => {
-    const [s, o, i] = r.split(simple_git_dist_U);
-    e.add(s), (n[s] = n[s] || []).push({
-      line: simple_git_dist_g(o),
-      path: s,
-      preview: i
+function In(t) {
+  return t instanceof dist_Zt ? t[dist_U] : [];
+}
+function Un(t, e) {
+  const n = [...e].sort((r, s) => s.length - r.length).find((r) => t.startsWith(`${r}:`));
+  return n === void 0 ? { path: t } : { path: t.slice(n.length + 1), tree: n };
+}
+function Fn(t, e) {
+  const n = /* @__PURE__ */ new Set(), r = {};
+  return dist_lt(t, (s) => {
+    const [o, i, a] = s.split(simple_git_dist_G), { path: c, tree: h } = Un(o, e);
+    n.add(c), (r[c] = r[c] || []).push({
+      line: dist_y(i),
+      path: c,
+      preview: a,
+      ...h !== void 0 && { tree: h }
     });
   }), {
-    paths: e,
-    results: n
+    paths: n,
+    results: r
   };
 }
-function Ln() {
+function Gn() {
   return {
     grep(t) {
-      const e = u(arguments), n = dist_m(arguments);
-      for (const s of Nn)
-        if (n.includes(s))
+      const e = dist_u(arguments), n = dist_m(arguments);
+      for (const i of jn)
+        if (n.includes(i))
           return this._runTask(
-            dist_b(`git.grep: use of "${s}" is not supported.`),
+            simple_git_dist_b(`git.grep: use of "${i}" is not supported.`),
             e
           );
-      typeof t == "string" && (t = Mn().param(t));
-      const r = ["grep", "--null", "-n", "--full-name", ...n, ...t];
+      typeof t == "string" && (t = Bn().param(t));
+      const r = In(t), s = r.find((i) => !i || i.startsWith("-"));
+      if (s !== void 0)
+        return this._runTask(
+          simple_git_dist_b(`git.grep: invalid tree "${s}"`),
+          e
+        );
+      const o = ["grep", "--null", "-n", "--full-name", ...n, ...t];
       return this._runTask(
         {
-          commands: r,
+          commands: o,
           format: "utf-8",
-          parser(s) {
-            return Dn(s);
+          parser(i) {
+            return Fn(i, r);
           }
         },
         e
@@ -390878,14 +392687,14 @@ function Ln() {
     }
   };
 }
-var dist_Xt = /* @__PURE__ */ ((t) => (t.MIXED = "mixed", t.SOFT = "soft", t.HARD = "hard", t.MERGE = "merge", t.KEEP = "keep", t))(dist_Xt || {});
-const jn = simple_git_dist_j(Object.values(dist_Xt));
-function Bn(t, e) {
+var simple_git_dist_te = /* @__PURE__ */ ((t) => (t.MIXED = "mixed", t.SOFT = "soft", t.HARD = "hard", t.MERGE = "merge", t.KEEP = "keep", t))(simple_git_dist_te || {});
+const zn = simple_git_dist_j(Object.values(simple_git_dist_te));
+function qn(t, e) {
   const n = ["reset"];
-  return dist_Jt(t) && n.push(`--${t}`), n.push(...e), d(n);
+  return simple_git_dist_ee(t) && n.push(`--${t}`), n.push(...e), dist_g(n);
 }
-function In(t) {
-  if (dist_Jt(t))
+function Wn(t) {
+  if (simple_git_dist_ee(t))
     return t;
   switch (typeof t) {
     case "string":
@@ -390893,38 +392702,38 @@ function In(t) {
       return "soft";
   }
 }
-function dist_Jt(t) {
-  return typeof t == "string" && jn.includes(t);
+function simple_git_dist_ee(t) {
+  return typeof t == "string" && zn.includes(t);
 }
-src.formatters.L = (t) => String(dist_Ft(t) ? t.length : "-");
-src.formatters.B = (t) => Buffer.isBuffer(t) ? t.toString("utf8") : dist_lt(t);
-function Un() {
+src.formatters.L = (t) => String(dist_zt(t) ? t.length : "-");
+src.formatters.B = (t) => Buffer.isBuffer(t) ? t.toString("utf8") : dist_mt(t);
+function Kn() {
   return src("simple-git");
 }
-function dist_Et(t, e, n) {
+function dist_Rt(t, e, n) {
   return !e || !String(e).replace(/\s*/, "") ? n ? (r, ...s) => {
     t(r, ...s), n(r, ...s);
   } : t : (r, ...s) => {
     t(`%s ${r}`, e, ...s), n && n(r, ...s);
   };
 }
-function Fn(t, e, { namespace: n }) {
+function Hn(t, e, { namespace: n }) {
   if (typeof t == "string")
     return t;
   const r = e && e.namespace || "";
   return r.startsWith(n) ? r.substr(n.length + 1) : r || n;
 }
-function simple_git_dist_$(t, e, n, r = Un()) {
-  const s = t && `[${t}]` || "", o = [], i = typeof e == "string" ? r.extend(e) : e, a = Fn(simple_git_dist_y(e, p), i, r);
+function simple_git_dist_$(t, e, n, r = Kn()) {
+  const s = t && `[${t}]` || "", o = [], i = typeof e == "string" ? r.extend(e) : e, a = Hn(w(e, p), i, r);
   return h(n);
-  function c(w, T) {
-    return dist_C(
+  function c(d, T) {
+    return simple_git_dist_O(
       o,
-      simple_git_dist_$(t, a.replace(/^[^:]+/, w), T, r)
+      simple_git_dist_$(t, a.replace(/^[^:]+/, d), T, r)
     );
   }
-  function h(w) {
-    const T = w && `[${w}]` || "", k = i && dist_Et(i, T) || simple_git_dist_W, R = dist_Et(r, `${s} ${T}`, k);
+  function h(d) {
+    const T = d && `[${d}]` || "", k = i && dist_Rt(i, T) || simple_git_dist_V, R = dist_Rt(r, `${s} ${T}`, k);
     return Object.assign(i ? k : R, {
       label: t,
       sibling: c,
@@ -390933,7 +392742,7 @@ function simple_git_dist_$(t, e, n, r = Un()) {
     });
   }
 }
-const simple_git_dist_D = class D {
+const dist_L = class L {
   constructor(e = "GitExecutor") {
     this.logLabel = e, this._queue = /* @__PURE__ */ new Map();
   }
@@ -390941,7 +392750,7 @@ const simple_git_dist_D = class D {
     return this._queue.get(e);
   }
   createProgress(e) {
-    const n = D.getName(e.commands[0]), r = simple_git_dist_$(this.logLabel, n);
+    const n = L.getName(e.commands[0]), r = simple_git_dist_$(this.logLabel, n);
     return {
       task: e,
       logger: r,
@@ -390973,14 +392782,14 @@ const simple_git_dist_D = class D {
     return n.logger("Starting task"), n;
   }
   static getName(e = "empty") {
-    return `task:${e}:${++D.counter}`;
+    return `task:${e}:${++L.counter}`;
   }
 };
-simple_git_dist_D.counter = 0;
-let dist_it = simple_git_dist_D;
-class Gn {
+dist_L.counter = 0;
+let dist_ct = dist_L;
+class Vn {
   constructor(e, n, r) {
-    this._executor = e, this._scheduler = n, this._plugins = r, this._chain = Promise.resolve(), this._queue = new dist_it();
+    this._executor = e, this._scheduler = n, this._plugins = r, this._chain = Promise.resolve(), this._queue = new dist_ct();
   }
   get cwd() {
     return this._cwd || this._executor.cwd;
@@ -391004,7 +392813,7 @@ class Gn {
     const n = await this._scheduler.next(), r = () => this._queue.complete(e);
     try {
       const { logger: s } = this._queue.attempt(e);
-      return await (dist_t(e) ? this.attemptEmptyTask(e, s) : this.attemptRemoteTask(e, s));
+      return await (dist_vt(e) ? this.attemptEmptyTask(e, s) : this.attemptRemoteTask(e, s));
     } catch (s) {
       throw this.onFatalException(e, s);
     } finally {
@@ -391027,14 +392836,14 @@ class Gn {
       this.outputHandler,
       n.step("SPAWN")
     ), i = await this.handleTaskData(e, s, o, n.step("HANDLE"));
-    return n("passing response to task's parser as a %s", e.format), ln(e) ? dist_kt(e.parser, i) : dist_kt(e.parser, i.asStrings());
+    return n("passing response to task's parser as a %s", e.format), gn(e) ? dist_t(e.parser, i) : dist_t(e.parser, i.asStrings());
   }
   async attemptEmptyTask(e, n) {
     return n("empty task bypassing child process to call to task's parser"), e.parser(this);
   }
   handleTaskData(e, n, r, s) {
     const { exitCode: o, rejection: i, stdOut: a, stdErr: c } = r;
-    return new Promise((h, w) => {
+    return new Promise((h, d) => {
       s("Preparing to handle process response exitCode=%d stdOut=", o);
       const { error: T } = this._plugins.exec(
         "task.error",
@@ -391049,14 +392858,14 @@ class Gn {
           r,
           T,
           (k) => {
-            s.info("custom error handler treated as success"), s("custom error returned a %s", dist_lt(k)), h(
-              new simple_git_dist_q(
+            s.info("custom error handler treated as success"), s("custom error returned a %s", dist_mt(k)), h(
+              new simple_git_dist_K(
                 Array.isArray(k) ? Buffer.concat(k) : k,
                 Buffer.concat(c)
               )
             );
           },
-          w
+          d
         );
       if (T)
         return s.info(
@@ -391064,8 +392873,8 @@ class Gn {
           o,
           c.length,
           i
-        ), w(T);
-      s.info("retrieving task output complete"), h(new simple_git_dist_q(Buffer.concat(a), Buffer.concat(c)));
+        ), d(T);
+      s.info("retrieving task output complete"), h(new simple_git_dist_K(Buffer.concat(a), Buffer.concat(c)));
     });
   }
   async gitResponse(e, n, r, s, o) {
@@ -391079,13 +392888,13 @@ class Gn {
       this.taskContext(e, e.commands)
     );
     return new Promise((c) => {
-      const h = [], w = [];
+      const h = [], d = [];
       o.info("%s %o", n, r), o("%O", a);
       let T = this._beforeSpawn(e, r);
       if (T)
         return c({
           stdOut: h,
-          stdErr: w,
+          stdErr: d,
           exitCode: 9901,
           rejection: T
         });
@@ -391098,17 +392907,17 @@ class Gn {
       const k = (0,external_node_child_process_.spawn)(n, r, a);
       k.stdout.on(
         "data",
-        dist_St(h, "stdOut", o, i.step("stdOut"))
+        dist_Ot(h, "stdOut", o, i.step("stdOut"))
       ), k.stderr.on(
         "data",
-        dist_St(w, "stdErr", o, i.step("stdErr"))
-      ), k.on("error", zn(w, o)), s && (o("Passing child process stdOut/stdErr to custom outputHandler"), s(n, k.stdout, k.stderr, [...r])), this._plugins.exec("spawn.after", void 0, {
+        dist_Ot(d, "stdErr", o, i.step("stdErr"))
+      ), k.on("error", Yn(d, o)), s && (o("Passing child process stdOut/stdErr to custom outputHandler"), s(n, k.stdout, k.stderr, [...r])), this._plugins.exec("spawn.after", void 0, {
         ...this.taskContext(e, r),
         spawned: k,
         close(R, v) {
           c({
             stdOut: h,
-            stdErr: w,
+            stdErr: d,
             exitCode: R,
             rejection: T || v
           });
@@ -391130,35 +392939,35 @@ class Gn {
   }
   taskContext(e, n) {
     return {
-      method: String(dist_ze(e.commands) || ""),
+      method: String(simple_git_dist_Ve(e.commands) || ""),
       commands: n,
       env: { ...this.env },
-      input: dist_t(e) ? void 0 : e.input
+      input: dist_vt(e) ? void 0 : e.input
     };
   }
 }
-function zn(t, e) {
+function Yn(t, e) {
   return (n) => {
     e("[ERROR] child process exception %o", n), t.push(Buffer.from(String(n.stack), "ascii"));
   };
 }
-function dist_St(t, e, n, r) {
+function dist_Ot(t, e, n, r) {
   return (s) => {
     n("%s received %L bytes", e, s), r("%B", s), t.push(s);
   };
 }
-class qn {
+class Qn {
   constructor(e, n, r) {
     this.cwd = e, this._scheduler = n, this._plugins = r, this._chain = this.chain();
   }
   chain() {
-    return new Gn(this, this._scheduler, this._plugins);
+    return new Vn(this, this._scheduler, this._plugins);
   }
   push(e) {
     return this._chain.push(e);
   }
 }
-function Kn(t, e, n = simple_git_dist_W) {
+function Xn(t, e, n = simple_git_dist_V) {
   const r = (o) => {
     n(null, o);
   }, s = (o) => {
@@ -391166,76 +392975,76 @@ function Kn(t, e, n = simple_git_dist_W) {
   };
   e.then(r, s);
 }
-function dist_Rt(t, e) {
-  return fn((n) => {
-    if (!dist_It(t))
+function dist_Ct(t, e) {
+  return dn((n) => {
+    if (!dist_Ft(t))
       throw new Error(`Git.cwd: cannot change to non-directory "${t}"`);
     return (e || n).cwd = t;
   });
 }
-function simple_git_dist_J(t) {
+function dist_tt(t) {
   const e = ["checkout", ...t];
-  return e[1] === "-b" && e.includes("-B") && (e[1] = dist_ft(e, "-B")), d(e);
+  return e[1] === "-b" && e.includes("-B") && (e[1] = dist_ht(e, "-B")), dist_g(e);
 }
-function Wn() {
+function Jn() {
   return {
     checkout() {
       return this._runTask(
-        simple_git_dist_J(dist_m(arguments, 1)),
-        u(arguments)
+        dist_tt(dist_m(arguments, 1)),
+        dist_u(arguments)
       );
     },
     checkoutBranch(t, e) {
       return this._runTask(
-        simple_git_dist_J(["-b", t, e, ...dist_m(arguments)]),
-        u(arguments)
+        dist_tt(["-b", t, e, ...dist_m(arguments)]),
+        dist_u(arguments)
       );
     },
     checkoutLocalBranch(t) {
       return this._runTask(
-        simple_git_dist_J(["-b", t, ...dist_m(arguments)]),
-        u(arguments)
+        dist_tt(["-b", t, ...dist_m(arguments)]),
+        dist_u(arguments)
       );
     }
   };
 }
-const dist_Zt = (t, e, n) => {
+const simple_git_dist_ne = (t, e, n) => {
   const r = ["clone", ...n];
-  return p(t) && r.push(dist_c(t)), p(e) && r.push(dist_c(e)), d(r);
-}, Hn = (t, e, n) => (dist_C(n, "--mirror"), dist_Zt(t, e, n));
-function dist_Ct(t, e, n, ...r) {
-  return p(n) ? e(n, simple_git_dist_y(r[0], p), dist_m(arguments)) : dist_b(`git.${t}() requires a string 'repoPath'`);
+  return p(t) && r.push(dist_c(t)), p(e) && r.push(dist_c(e)), dist_g(r);
+}, Zn = (t, e, n) => (simple_git_dist_O(n, "--mirror"), simple_git_dist_ne(t, e, n));
+function dist_At(t, e, n, ...r) {
+  return p(n) ? e(n, w(r[0], p), dist_m(arguments)) : simple_git_dist_b(`git.${t}() requires a string 'repoPath'`);
 }
-function Vn() {
+function tr() {
   return {
     clone(t, ...e) {
       return this._runTask(
-        dist_Ct("clone", dist_Zt, simple_git_dist_y(t, p), ...e),
-        u(arguments)
+        dist_At("clone", simple_git_dist_ne, w(t, p), ...e),
+        dist_u(arguments)
       );
     },
     mirror(t, ...e) {
       return this._runTask(
-        dist_Ct("mirror", Hn, simple_git_dist_y(t, p), ...e),
-        u(arguments)
+        dist_At("mirror", Zn, w(t, p), ...e),
+        dist_u(arguments)
       );
     }
   };
 }
-function Yn(t, e, n = !1) {
-  if (!dist_$e(t))
-    return dist_b(
+function er(t, e, n = !1) {
+  if (!dist_Ge(t))
+    return simple_git_dist_b(
       "git.cmd must be used as a tagged template literal, for example git.cmd`status`, use git.raw to supply an array of arguments"
     );
   try {
-    return d(dist_Ge(t, e), n);
+    return dist_g(dist_He(t, e), n);
   } catch (r) {
-    if (r instanceof dist_Ee)
-      return dist_b(`git.cmd: ${r.message}`);
+    if (r instanceof dist_Re)
+      return simple_git_dist_b(`git.cmd: ${r.message}`);
     throw r;
   }
 }
-const Qn = [
+const nr = [
   new l(/^\[([^\s]+)( \([^)]+\))? ([^\]]+)/, (t, [e, n, r]) => {
     t.branch = e, t.commit = r, t.root = !!n;
   }),
@@ -391261,7 +393070,7 @@ const Qn = [
     }
   )
 ];
-function Xn(t) {
+function rr(t) {
   return simple_git_dist_S({
     author: null,
     branch: "",
@@ -391272,30 +393081,30 @@ function Xn(t) {
       insertions: 0,
       deletions: 0
     }
-  }, Qn, t);
+  }, nr, t);
 }
-function Jn(t, e, n) {
+function sr(t, e, n) {
   return {
     commands: [
       "-c",
       "core.abbrev=40",
       "commit",
-      ...simple_git_dist_F(t, "-m"),
+      ...simple_git_dist_z(t, "-m"),
       ...e,
       ...n
     ],
     format: "utf-8",
-    parser: Xn
+    parser: rr
   };
 }
-function Zn() {
+function dist_or() {
   return {
     commit(e, ...n) {
-      const r = u(arguments), s = t(e) || Jn(
+      const r = dist_u(arguments), s = t(e) || sr(
         dist_(e),
-        dist_(simple_git_dist_y(n[0], simple_git_dist_z, [])),
+        dist_(w(n[0], simple_git_dist_W, [])),
         [
-          ...simple_git_dist_j(simple_git_dist_y(n[1], simple_git_dist_V, [])),
+          ...simple_git_dist_j(w(n[1], simple_git_dist_Q, [])),
           ...dist_m(arguments, 0, !0)
         ]
       );
@@ -391303,12 +393112,12 @@ function Zn() {
     }
   };
   function t(e) {
-    return !simple_git_dist_z(e) && dist_b(
+    return !simple_git_dist_W(e) && simple_git_dist_b(
       "git.commit: requires the commit message to be supplied as a string/string[]"
     );
   }
 }
-function tr() {
+function ir() {
   return {
     count: 0,
     garbage: 0,
@@ -391320,63 +393129,63 @@ function tr() {
     sizePack: 0
   };
 }
-const er = new l(
+const ar = new l(
   /([a-z-]+): (\d+)$/,
   (t, [e, n]) => {
-    const r = dist_Ut(e);
-    Object.hasOwn(t, r) && (t[r] = simple_git_dist_g(n));
+    const r = dist_Gt(e);
+    Object.hasOwn(t, r) && (t[r] = dist_y(n));
   }
 );
-function nr() {
+function ur() {
   return {
     countObjects() {
       return this._runTask({
         commands: ["count-objects", "--verbose"],
         format: "utf-8",
         parser(t) {
-          return simple_git_dist_S(tr(), [er], t);
+          return simple_git_dist_S(ir(), [ar], t);
         }
       });
     }
   };
 }
-function rr() {
+function cr() {
   return {
     emptyTreeCommit() {
       return this._runTask(
-        d(["hash-object", "-t", "tree", "/dev/null"], !0),
-        u(arguments)
+        dist_g(["hash-object", "-t", "tree", "/dev/null"], !0),
+        dist_u(arguments)
       );
     }
   };
 }
-function sr() {
+function fr() {
   return {
     firstCommit() {
       return this._runTask(
-        d(["rev-list", "--max-parents=0", "HEAD"], !0),
-        u(arguments)
+        dist_g(["rev-list", "--max-parents=0", "HEAD"], !0),
+        dist_u(arguments)
       );
     }
   };
 }
-function or(t, e) {
+function lr(t, e) {
   const n = ["hash-object", t];
-  return e && n.push("-w"), d(n, !0);
+  return e && n.push("-w"), dist_g(n, !0);
 }
-class simple_git_dist_Z {
+class dist_et {
   constructor(e, n, r, s) {
     this.bare = e, this.path = n, this.existing = r, this.gitDir = s;
   }
 }
-const ir = /^Init.+ repository in (.+)$/, ar = /^Rein.+ in (.+)$/;
-function ur(t, e, n) {
+const hr = /^Init.+ repository in (.+)$/, mr = /^Rein.+ in (.+)$/;
+function pr(t, e, n) {
   const r = String(n).trim();
   let s;
-  if (s = ir.exec(r))
-    return new simple_git_dist_Z(t, e, !1, s[1]);
-  if (s = ar.exec(r))
-    return new simple_git_dist_Z(t, e, !0, s[1]);
+  if (s = hr.exec(r))
+    return new dist_et(t, e, !1, s[1]);
+  if (s = mr.exec(r))
+    return new dist_et(t, e, !0, s[1]);
   let o = "";
   const i = r.split(" ");
   for (; i.length; )
@@ -391384,31 +393193,31 @@ function ur(t, e, n) {
       o = i.join(" ");
       break;
     }
-  return new simple_git_dist_Z(t, e, /^re/i.test(r), o);
+  return new dist_et(t, e, /^re/i.test(r), o);
 }
-const dist_te = "--bare";
-function cr(t) {
-  return t.includes(dist_te);
+const simple_git_dist_re = "--bare";
+function dr(t) {
+  return t.includes(simple_git_dist_re);
 }
-function fr(t = !1, e, n) {
+function gr(t = !1, e, n) {
   const r = ["init", ...n];
-  return t && !cr(r) && r.splice(1, 0, dist_te), {
+  return t && !dr(r) && r.splice(1, 0, simple_git_dist_re), {
     commands: r,
     format: "utf-8",
     parser(s) {
-      return ur(r.includes("--bare"), e, s);
+      return pr(r.includes("--bare"), e, s);
     }
   };
 }
-function lr(t) {
-  return t === void 0 ? dist_b("interpretTrailers called without input content") : {
+function yr(t) {
+  return t === void 0 ? simple_git_dist_b("interpretTrailers called without input content") : {
     format: "utf-8",
     parser(e) {
       return Object.fromEntries(
-        dist_ct(e, (n) => {
+        dist_lt(e, (n) => {
           const r = n.indexOf(":");
           return [
-            dist_Ut(n.substring(0, r).toLowerCase()),
+            dist_Gt(n.substring(0, r).toLowerCase()),
             n.substring(r + 2).trim()
           ];
         })
@@ -391418,41 +393227,41 @@ function lr(t) {
     input: t
   };
 }
-function hr() {
+function wr() {
   return {
     interpretTrailers(t) {
       return this._runTask(
-        lr(simple_git_dist_y(t, dist_He)),
-        u(arguments)
+        yr(w(t, dist_Je)),
+        dist_u(arguments)
       );
     }
   };
 }
-var simple_git_dist_O = /* @__PURE__ */ ((t) => (t.NONE = "", t.STAT = "--stat", t.NUM_STAT = "--numstat", t.NAME_ONLY = "--name-only", t.NAME_STATUS = "--name-status", t))(simple_git_dist_O || {});
-const simple_git_dist_ee = /^--(stat|numstat|name-only|name-status)(=|$)/;
-function dist_dt(t) {
+var dist_C = /* @__PURE__ */ ((t) => (t.NONE = "", t.STAT = "--stat", t.NUM_STAT = "--numstat", t.NAME_ONLY = "--name-only", t.NAME_STATUS = "--name-status", t))(dist_C || {});
+const simple_git_dist_se = /^--(stat|numstat|name-only|name-status)(=|$)/;
+function dist_yt(t) {
   for (let e = 0; e < t.length; e++) {
-    const n = simple_git_dist_ee.exec(t[e]);
+    const n = simple_git_dist_se.exec(t[e]);
     if (n)
       return `--${n[1]}`;
   }
   return "";
 }
-function mr(t) {
-  return simple_git_dist_ee.test(t);
+function br(t) {
+  return simple_git_dist_se.test(t);
 }
-class pr {
+class Tr {
   constructor() {
     this.changed = 0, this.deletions = 0, this.insertions = 0, this.files = [];
   }
 }
-const dist_Ot = [
+const dist_xt = [
   new l(
     /^(.+)\s+\|\s+(\d+)(\s+[+\-]+)?$/,
     (t, [e, n, r = ""]) => {
       t.files.push({
         file: e.trim(),
-        changes: simple_git_dist_g(n),
+        changes: dist_y(n),
         insertions: r.replace(/[^+]/g, "").length,
         deletions: r.replace(/[^-]/g, "").length,
         binary: !1
@@ -391464,8 +393273,8 @@ const dist_Ot = [
     (t, [e, n, r]) => {
       t.files.push({
         file: e.trim(),
-        before: simple_git_dist_g(n),
-        after: simple_git_dist_g(r),
+        before: dist_y(n),
+        after: dist_y(r),
         binary: !0
       });
     }
@@ -391482,14 +393291,14 @@ const dist_Ot = [
     /(\d+) files? changed\s*((?:, \d+ [^,]+){0,2})/,
     (t, [e, n]) => {
       const r = /(\d+) i/.exec(n), s = /(\d+) d/.exec(n);
-      t.changed = simple_git_dist_g(e), t.insertions = simple_git_dist_g(r?.[1]), t.deletions = simple_git_dist_g(s?.[1]);
+      t.changed = dist_y(e), t.insertions = dist_y(r?.[1]), t.deletions = dist_y(s?.[1]);
     }
   )
-], dr = [
+], kr = [
   new l(
     /(\d+)\t(\d+)\t(.+)$/,
     (t, [e, n, r]) => {
-      const s = simple_git_dist_g(e), o = simple_git_dist_g(n);
+      const s = dist_y(e), o = dist_y(n);
       t.changed++, t.insertions += s, t.deletions += o, t.files.push({
         file: r,
         changes: s + o,
@@ -391507,7 +393316,7 @@ const dist_Ot = [
       binary: !0
     });
   })
-], gr = [
+], _r = [
   new l(/(.+)$/, (t, [e]) => {
     t.changed++, t.files.push({
       file: e,
@@ -391517,7 +393326,7 @@ const dist_Ot = [
       binary: !1
     });
   })
-], yr = [
+], vr = [
   new l(
     /([ACDMRTUXB])([0-9]{0,3})\t(.[^\t]*)(\t(.[^\t]*))?$/,
     (t, [e, n, r, s, o]) => {
@@ -391527,39 +393336,39 @@ const dist_Ot = [
         insertions: 0,
         deletions: 0,
         binary: !1,
-        status: dist_Tt($n(e) && e),
-        from: dist_Tt(!!o && r !== o && r),
-        similarity: simple_git_dist_g(n)
+        status: dist_kt(Ln(e) && e),
+        from: dist_kt(!!o && r !== o && r),
+        similarity: dist_y(n)
       });
     }
   )
-], wr = {
-  [simple_git_dist_O.NONE]: dist_Ot,
-  [simple_git_dist_O.STAT]: dist_Ot,
-  [simple_git_dist_O.NUM_STAT]: dr,
-  [simple_git_dist_O.NAME_STATUS]: yr,
-  [simple_git_dist_O.NAME_ONLY]: gr
+], Er = {
+  [dist_C.NONE]: dist_xt,
+  [dist_C.STAT]: dist_xt,
+  [dist_C.NUM_STAT]: kr,
+  [dist_C.NAME_STATUS]: vr,
+  [dist_C.NAME_ONLY]: _r
 };
-function simple_git_dist_ne(t = simple_git_dist_O.NONE) {
-  const e = wr[t];
-  return (n) => simple_git_dist_S(new pr(), e, n, !1);
+function simple_git_dist_oe(t = dist_C.NONE) {
+  const e = Er[t];
+  return (n) => simple_git_dist_S(new Tr(), e, n, !1);
 }
-const simple_git_dist_re = "òòòòòò ", simple_git_dist_se = " òò", simple_git_dist_oe = " ò ", br = ["hash", "date", "message", "refs", "author_name", "author_email"];
-function Tr(t, e) {
+const dist_ie = "òòòòòò ", simple_git_dist_ae = " òò", simple_git_dist_ue = " ò ", Sr = ["hash", "date", "message", "refs", "author_name", "author_email"];
+function Rr(t, e) {
   return e.reduce(
     (n, r, s) => (n[r] = t[s] || "", n),
     /* @__PURE__ */ Object.create({ diff: null })
   );
 }
-function simple_git_dist_ie(t = simple_git_dist_oe, e = br, n = simple_git_dist_O.NONE) {
-  const r = simple_git_dist_ne(n);
+function simple_git_dist_ce(t = simple_git_dist_ue, e = Sr, n = dist_C.NONE) {
+  const r = simple_git_dist_oe(n);
   return function(s) {
-    const o = simple_git_dist_H(
+    const o = simple_git_dist_Y(
       s.trim(),
       !1,
-      simple_git_dist_re
+      dist_ie
     ).map(function(i) {
-      const a = i.split(simple_git_dist_se), c = Tr(a[0].split(t), e);
+      const a = i.split(simple_git_dist_ae), c = Rr(a[0].split(t), e);
       return a.length > 1 && a[1].trim() && (c.diff = r(a[1])), c;
     });
     return {
@@ -391569,38 +393378,38 @@ function simple_git_dist_ie(t = simple_git_dist_oe, e = br, n = simple_git_dist_
     };
   };
 }
-function kr(t) {
-  let e = dist_dt(t);
+function Or(t) {
+  let e = dist_yt(t);
   const n = ["diff"];
-  return e === simple_git_dist_O.NONE && (e = simple_git_dist_O.STAT, n.push("--stat=4096")), n.push(...t), dist_gt(n) || {
+  return e === dist_C.NONE && (e = dist_C.STAT, n.push("--stat=4096")), n.push(...t), dist_wt(n) || {
     commands: n,
     format: "utf-8",
-    parser: simple_git_dist_ne(e)
+    parser: simple_git_dist_oe(e)
   };
 }
-function dist_gt(t) {
-  const e = t.filter(mr);
+function dist_wt(t) {
+  const e = t.filter(br);
   if (e.length > 1)
-    return dist_b(
+    return simple_git_dist_b(
       `Summary flags are mutually exclusive - pick one of ${e.join(",")}`
     );
   if (e.length && t.includes("-z"))
-    return dist_b(
+    return simple_git_dist_b(
       `Summary flag ${e} parsing is not compatible with null termination option '-z'`
     );
 }
-var simple_git_dist_ae = /* @__PURE__ */ ((t) => (t[t["--pretty"] = 0] = "--pretty", t[t["max-count"] = 1] = "max-count", t[t.maxCount = 2] = "maxCount", t[t.n = 3] = "n", t[t.file = 4] = "file", t[t.format = 5] = "format", t[t.from = 6] = "from", t[t.to = 7] = "to", t[t.splitter = 8] = "splitter", t[t.symmetric = 9] = "symmetric", t[t.mailMap = 10] = "mailMap", t[t.multiLine = 11] = "multiLine", t[t.strictDate = 12] = "strictDate", t))(simple_git_dist_ae || {});
-function _r(t, e) {
+var simple_git_dist_fe = /* @__PURE__ */ ((t) => (t[t["--pretty"] = 0] = "--pretty", t[t["max-count"] = 1] = "max-count", t[t.maxCount = 2] = "maxCount", t[t.n = 3] = "n", t[t.file = 4] = "file", t[t.format = 5] = "format", t[t.from = 6] = "from", t[t.to = 7] = "to", t[t.splitter = 8] = "splitter", t[t.symmetric = 9] = "symmetric", t[t.mailMap = 10] = "mailMap", t[t.multiLine = 11] = "multiLine", t[t.strictDate = 12] = "strictDate", t))(simple_git_dist_fe || {});
+function Cr(t, e) {
   const n = [], r = [];
   return Object.keys(t).forEach((s) => {
     n.push(s), r.push(String(t[s]));
   }), [n, r.join(e)];
 }
-function vr(t) {
-  return Object.keys(t).reduce((e, n) => (n in simple_git_dist_ae || (e[n] = t[n]), e), {});
+function Ar(t) {
+  return Object.keys(t).reduce((e, n) => (n in simple_git_dist_fe || (e[n] = t[n]), e), {});
 }
-function simple_git_dist_ue(t = {}, e = []) {
-  const n = simple_git_dist_y(t.splitter, p, simple_git_dist_oe), r = dist_ht(t.format) ? t.format : {
+function dist_le(t = {}, e = []) {
+  const n = w(t.splitter, p, simple_git_dist_ue), r = dist_pt(t.format) ? t.format : {
     hash: "%H",
     date: t.strictDate === !1 ? "%ai" : "%aI",
     message: "%s",
@@ -391608,48 +393417,48 @@ function simple_git_dist_ue(t = {}, e = []) {
     body: t.multiLine ? "%B" : "%b",
     author_name: t.mailMap !== !1 ? "%aN" : "%an",
     author_email: t.mailMap !== !1 ? "%aE" : "%ae"
-  }, [s, o] = _r(r, n), i = [], a = [
-    `--pretty=format:${simple_git_dist_re}${o}${simple_git_dist_se}`,
+  }, [s, o] = Cr(r, n), i = [], a = [
+    `--pretty=format:${dist_ie}${o}${simple_git_dist_ae}`,
     ...e
   ], c = t.n || t["max-count"] || t.maxCount;
   if (c && a.push(`--max-count=${c}`), t.from || t.to) {
     const h = t.symmetric !== !1 ? "..." : "..";
     i.push(`${t.from || ""}${h}${t.to || ""}`);
   }
-  return p(t.file) && a.push("--follow", dist_c(t.file)), dist_Gt(vr(t), a), {
+  return p(t.file) && a.push("--follow", dist_c(t.file)), dist_qt(Ar(t), a), {
     fields: s,
     splitter: n,
     commands: [...a, ...i]
   };
 }
-function Er(t, e, n) {
-  const r = simple_git_dist_ie(t, e, dist_dt(n));
+function xr(t, e, n) {
+  const r = simple_git_dist_ce(t, e, dist_yt(n));
   return {
     commands: ["log", ...n],
     format: "utf-8",
     parser: r
   };
 }
-function Sr() {
+function $r() {
   return {
     log(...n) {
-      const r = u(arguments), s = simple_git_dist_ue(
-        dist_mt(arguments),
-        simple_git_dist_j(simple_git_dist_y(arguments[0], simple_git_dist_V, []))
-      ), o = e(...n) || dist_gt(s.commands) || t(s);
+      const r = dist_u(arguments), s = dist_le(
+        dist_dt(arguments),
+        simple_git_dist_j(w(arguments[0], simple_git_dist_Q, []))
+      ), o = e(...n) || dist_wt(s.commands) || t(s);
       return this._runTask(o, r);
     }
   };
   function t(n) {
-    return Er(n.splitter, n.fields, n.commands);
+    return xr(n.splitter, n.fields, n.commands);
   }
   function e(n, r) {
-    return p(n) && p(r) && dist_b(
+    return p(n) && p(r) && simple_git_dist_b(
       "git.log(string, string) should be replaced with git.log({ from: string, to: string })"
     );
   }
 }
-class dist_tt {
+class dist_nt {
   constructor(e, n = null, r) {
     this.reason = e, this.file = n, this.meta = r;
   }
@@ -391657,7 +393466,7 @@ class dist_tt {
     return `${this.file}:${this.reason}`;
   }
 }
-class Rr {
+class Nr {
   constructor() {
     this.conflicts = [], this.merges = [], this.result = "success";
   }
@@ -391671,7 +393480,7 @@ class Rr {
     return this.conflicts.length ? `CONFLICTS: ${this.conflicts.join(", ")}` : "OK";
   }
 }
-class simple_git_dist_ce {
+class simple_git_dist_he {
   constructor() {
     this.remoteMessages = {
       all: []
@@ -391682,7 +393491,7 @@ class simple_git_dist_ce {
     };
   }
 }
-class Cr {
+class Pr {
   constructor() {
     this.remote = "", this.hash = {
       local: "",
@@ -391696,7 +393505,7 @@ class Cr {
     return this.message;
   }
 }
-function dist_et(t) {
+function dist_rt(t) {
   return t.objects = t.objects || {
     compressing: 0,
     counting: 0,
@@ -391706,38 +393515,38 @@ function dist_et(t) {
     total: { count: 0, delta: 0 }
   };
 }
-function dist_At(t) {
+function dist_$t(t) {
   const e = /^\s*(\d+)/.exec(t), n = /delta (\d+)/i.exec(t);
   return {
-    count: simple_git_dist_g(e && e[1] || "0"),
-    delta: simple_git_dist_g(n && n[1] || "0")
+    count: dist_y(e && e[1] || "0"),
+    delta: dist_y(n && n[1] || "0")
   };
 }
-const Or = [
+const Mr = [
   new simple_git_dist_N(
     /^remote:\s*(enumerating|counting|compressing) objects: (\d+),/i,
     (t, [e, n]) => {
-      const r = e.toLowerCase(), s = dist_et(t.remoteMessages);
-      Object.assign(s, { [r]: simple_git_dist_g(n) });
+      const r = e.toLowerCase(), s = dist_rt(t.remoteMessages);
+      Object.assign(s, { [r]: dist_y(n) });
     }
   ),
   new simple_git_dist_N(
     /^remote:\s*(enumerating|counting|compressing) objects: \d+% \(\d+\/(\d+)\),/i,
     (t, [e, n]) => {
-      const r = e.toLowerCase(), s = dist_et(t.remoteMessages);
-      Object.assign(s, { [r]: simple_git_dist_g(n) });
+      const r = e.toLowerCase(), s = dist_rt(t.remoteMessages);
+      Object.assign(s, { [r]: dist_y(n) });
     }
   ),
   new simple_git_dist_N(
     /total ([^,]+), reused ([^,]+), pack-reused (\d+)/i,
     (t, [e, n, r]) => {
-      const s = dist_et(t.remoteMessages);
-      s.total = dist_At(e), s.reused = dist_At(n), s.packReused = simple_git_dist_g(r);
+      const s = dist_rt(t.remoteMessages);
+      s.total = dist_$t(e), s.reused = dist_$t(n), s.packReused = dist_y(r);
     }
   )
-], Ar = [
+], Dr = [
   new simple_git_dist_N(/^remote:\s*(.+)$/, (t, [e]) => (t.remoteMessages.all.push(e.trim()), !1)),
-  ...Or,
+  ...Mr,
   new simple_git_dist_N(
     [/create a (?:pull|merge) request/i, /\s(https?:\/\/\S+)$/],
     (t, [e]) => {
@@ -391748,30 +393557,30 @@ const Or = [
     [/found (\d+) vulnerabilities.+\(([^)]+)\)/i, /\s(https?:\/\/\S+)$/],
     (t, [e, n, r]) => {
       t.remoteMessages.vulnerabilities = {
-        count: simple_git_dist_g(e),
+        count: dist_y(e),
         summary: n,
         url: r
       };
     }
   )
 ];
-function simple_git_dist_fe(t, e) {
-  return simple_git_dist_S({ remoteMessages: new xr() }, Ar, e);
+function simple_git_dist_me(t, e) {
+  return simple_git_dist_S({ remoteMessages: new Lr() }, Dr, e);
 }
-class xr {
+class Lr {
   constructor() {
     this.all = [];
   }
 }
-const $r = /^\s*(.+?)\s+\|\s+\d+\s*(\+*)(-*)/, Nr = /(\d+)\D+((\d+)\D+\(\+\))?(\D+(\d+)\D+\(-\))?/, Pr = /^(create|delete) mode \d+ (.+)/, Mr = [
-  new l($r, (t, [e, n, r]) => {
+const jr = /^\s*(.+?)\s+\|\s+\d+\s*(\+*)(-*)/, Br = /(\d+)\D+((\d+)\D+\(\+\))?(\D+(\d+)\D+\(-\))?/, Ir = /^(create|delete) mode \d+ (.+)/, Ur = [
+  new l(jr, (t, [e, n, r]) => {
     t.files.push(e), n && (t.insertions[e] = n.length), r && (t.deletions[e] = r.length);
   }),
-  new l(Nr, (t, [e, , n, , r]) => n !== void 0 || r !== void 0 ? (t.summary.changes = +e || 0, t.summary.insertions = +n || 0, t.summary.deletions = +r || 0, !0) : !1),
-  new l(Pr, (t, [e, n]) => {
-    dist_C(t.files, n), dist_C(e === "create" ? t.created : t.deleted, n);
+  new l(Br, (t, [e, , n, , r]) => n !== void 0 || r !== void 0 ? (t.summary.changes = +e || 0, t.summary.insertions = +n || 0, t.summary.deletions = +r || 0, !0) : !1),
+  new l(Ir, (t, [e, n]) => {
+    simple_git_dist_O(t.files, n), simple_git_dist_O(e === "create" ? t.created : t.deleted, n);
   })
-], Dr = [
+], Fr = [
   new l(/^from\s(.+)$/i, (t, [e]) => {
     t.remote = e;
   }),
@@ -391784,48 +393593,48 @@ const $r = /^\s*(.+?)\s+\|\s+\d+\s*(\+*)(-*)/, Nr = /(\d+)\D+((\d+)\D+\(\+\))?(\
       t.branch.local = r, t.hash.local = e, t.branch.remote = s, t.hash.remote = n;
     }
   )
-], Lr = (t, e) => simple_git_dist_S(new simple_git_dist_ce(), Mr, [t, e]), dist_le = (t, e) => Object.assign(
-  new simple_git_dist_ce(),
-  Lr(t, e),
-  simple_git_dist_fe(t, e)
+], Gr = (t, e) => simple_git_dist_S(new simple_git_dist_he(), Ur, [t, e]), simple_git_dist_pe = (t, e) => Object.assign(
+  new simple_git_dist_he(),
+  Gr(t, e),
+  simple_git_dist_me(t, e)
 );
-function jr(t, e) {
-  const n = simple_git_dist_S(new Cr(), Dr, [t, e]);
+function zr(t, e) {
+  const n = simple_git_dist_S(new Pr(), Fr, [t, e]);
   return n.message && n;
 }
-const Br = [
+const qr = [
   new l(/^Auto-merging\s+(.+)$/, (t, [e]) => {
     t.merges.push(e);
   }),
   new l(/^CONFLICT\s+\((.+)\): Merge conflict in (.+)$/, (t, [e, n]) => {
-    t.conflicts.push(new dist_tt(e, n));
+    t.conflicts.push(new dist_nt(e, n));
   }),
   new l(
     /^CONFLICT\s+\((.+\/delete)\): (.+) deleted in (.+) and/,
     (t, [e, n, r]) => {
-      t.conflicts.push(new dist_tt(e, n, { deleteRef: r }));
+      t.conflicts.push(new dist_nt(e, n, { deleteRef: r }));
     }
   ),
   new l(/^CONFLICT\s+\((.+)\):/, (t, [e]) => {
-    t.conflicts.push(new dist_tt(e, null));
+    t.conflicts.push(new dist_nt(e, null));
   }),
   new l(/^Automatic merge failed;\s+(.+)$/, (t, [e]) => {
     t.result = e;
   })
-], Ir = (t, e) => Object.assign(Ur(t), dist_le(t, e)), Ur = (t) => simple_git_dist_S(new Rr(), Br, t);
-function dist_xt(t) {
+], simple_git_dist_de = (t, e) => Object.assign(Wr(t), simple_git_dist_pe(t, e)), Wr = (t) => simple_git_dist_S(new Nr(), qr, t);
+function dist_Nt(t) {
   return t.length ? {
     commands: ["merge", ...t],
     format: "utf-8",
     parser(e, n) {
-      const r = Ir(e, n);
+      const r = simple_git_dist_de(e, n);
       if (r.failed)
-        throw new dist_ut(r);
+        throw new simple_git_dist_F(r);
       return r;
     }
-  } : dist_b("Git.merge requires at least one option");
+  } : simple_git_dist_b("Git.merge requires at least one option");
 }
-function Fr(t, e, n) {
+function Kr(t, e, n) {
   const r = n.includes("deleted"), s = n.includes("tag") || /^refs\/tags/.test(t), o = !n.includes("new");
   return {
     deleted: r,
@@ -391837,7 +393646,7 @@ function Fr(t, e, n) {
     remote: e
   };
 }
-const Gr = [
+const Hr = [
   new l(/^Pushing to (.+)$/, (t, [e]) => {
     t.repo = e;
   }),
@@ -391848,7 +393657,7 @@ const Gr = [
     };
   }),
   new l(/^[=*-]\s+([^:]+):(\S+)\s+\[(.+)]$/, (t, [e, n, r]) => {
-    t.pushed.push(Fr(e, n, r));
+    t.pushed.push(Kr(e, n, r));
   }),
   new l(
     /^Branch '([^']+)' set up to track remote branch '([^']+)' from '([^']+)'/,
@@ -391876,58 +393685,58 @@ const Gr = [
       };
     }
   )
-], zr = (t, e) => {
-  const n = qr(t, e), r = simple_git_dist_fe(t, e);
+], Vr = (t, e) => {
+  const n = Yr(t, e), r = simple_git_dist_me(t, e);
   return {
     ...n,
     ...r
   };
-}, qr = (t, e) => simple_git_dist_S({ pushed: [] }, Gr, [t, e]);
-function Kr(t = {}, e) {
-  return dist_C(e, "--tags"), simple_git_dist_he(t, e);
+}, Yr = (t, e) => simple_git_dist_S({ pushed: [] }, Hr, [t, e]);
+function Qr(t = {}, e) {
+  return simple_git_dist_O(e, "--tags"), simple_git_dist_ge(t, e);
 }
-function simple_git_dist_he(t = {}, e) {
+function simple_git_dist_ge(t = {}, e) {
   const n = ["push", ...e];
-  return t.branch && n.splice(1, 0, t.branch), t.remote && n.splice(1, 0, t.remote), dist_ft(n, "-v"), dist_C(n, "--verbose"), dist_C(n, "--porcelain"), {
+  return t.branch && n.splice(1, 0, t.branch), t.remote && n.splice(1, 0, t.remote), dist_ht(n, "-v"), simple_git_dist_O(n, "--verbose"), simple_git_dist_O(n, "--porcelain"), {
     commands: n,
     format: "utf-8",
-    parser: zr
+    parser: Vr
   };
 }
-function Wr() {
+function Xr() {
   return {
     showBuffer() {
       const t = ["show", ...dist_m(arguments, 1)];
       return t.includes("--binary") || t.splice(1, 0, "--binary"), this._runTask(
-        dist_Kt(t),
-        u(arguments)
+        dist_Ht(t),
+        dist_u(arguments)
       );
     },
     show() {
       const t = ["show", ...dist_m(arguments, 1)];
       return this._runTask(
-        d(t),
-        u(arguments)
+        dist_g(t),
+        dist_u(arguments)
       );
     }
   };
 }
-const Hr = /^(.+)\0(.+)$/;
-class Vr {
+const Jr = /^(.+)\0(.+)$/;
+class Zr {
   constructor(e, n, r) {
     if (this.path = e, this.index = n, this.working_dir = r, n === "R" || r === "R") {
-      const s = Hr.exec(e) || [null, e, e];
+      const s = Jr.exec(e) || [null, e, e];
       this.from = s[2] || "", this.path = s[1] || "";
     }
   }
 }
-class Yr {
+class dist_ts {
   constructor() {
     this.not_added = [], this.conflicted = [], this.created = [], this.deleted = [], this.ignored = void 0, this.modified = [], this.renamed = [], this.files = [], this.staged = [], this.ahead = 0, this.behind = 0, this.current = null, this.tracking = null, this.detached = !1, this.isClean = () => !this.files.length;
   }
 }
-function dist_$t(t) {
-  const [e, n] = t.split(simple_git_dist_U);
+function dist_Pt(t) {
+  const [e, n] = t.split(simple_git_dist_G);
   return {
     from: n || e,
     to: e
@@ -391936,10 +393745,10 @@ function dist_$t(t) {
 function simple_git_dist_E(t, e, n) {
   return [`${t}${e}`, n];
 }
-function dist_nt(t, ...e) {
+function dist_st(t, ...e) {
   return e.map((n) => simple_git_dist_E(t, n, (r, s) => r.conflicted.push(s)));
 }
-const Qr = new Map([
+const dist_es = new Map([
   simple_git_dist_E(
     " ",
     "A",
@@ -391971,10 +393780,10 @@ const Qr = new Map([
     t.modified.push(e), t.staged.push(e);
   }),
   simple_git_dist_E("R", " ", (t, e) => {
-    t.renamed.push(dist_$t(e));
+    t.renamed.push(dist_Pt(e));
   }),
   simple_git_dist_E("R", "M", (t, e) => {
-    const n = dist_$t(e);
+    const n = dist_Pt(e);
     t.renamed.push(n), t.modified.push(n.to);
   }),
   simple_git_dist_E("!", "!", (t, e) => {
@@ -391985,19 +393794,19 @@ const Qr = new Map([
     "?",
     (t, e) => t.not_added.push(e)
   ),
-  ...dist_nt(
+  ...dist_st(
     "A",
     "A",
     "U"
     /* UNMERGED */
   ),
-  ...dist_nt(
+  ...dist_st(
     "D",
     "D",
     "U"
     /* UNMERGED */
   ),
-  ...dist_nt(
+  ...dist_st(
     "U",
     "A",
     "D",
@@ -392009,18 +393818,18 @@ const Qr = new Map([
     (t, e) => {
       const n = /ahead (\d+)/, r = /behind (\d+)/, s = /^(.+?(?=(?:\.{3}|\s|$)))/, o = /\.{3}(\S*)/, i = /\son\s(\S+?)(?=\.{3}|$)/;
       let a = n.exec(e);
-      t.ahead = a && +a[1] || 0, a = r.exec(e), t.behind = a && +a[1] || 0, a = s.exec(e), t.current = simple_git_dist_y(a?.[1], p, null), a = o.exec(e), t.tracking = simple_git_dist_y(a?.[1], p, null), a = i.exec(e), a && (t.current = simple_git_dist_y(a?.[1], p, t.current)), t.detached = /\(no branch\)/.test(e);
+      t.ahead = a && +a[1] || 0, a = r.exec(e), t.behind = a && +a[1] || 0, a = s.exec(e), t.current = w(a?.[1], p, null), a = o.exec(e), t.tracking = w(a?.[1], p, null), a = i.exec(e), a && (t.current = w(a?.[1], p, t.current)), t.detached = /\(no branch\)/.test(e);
     }
   ]
-]), Xr = function(t) {
-  const e = t.split(simple_git_dist_U), n = new Yr();
+]), dist_ns = function(t) {
+  const e = t.split(simple_git_dist_G), n = new dist_ts();
   for (let r = 0, s = e.length; r < s; ) {
     let o = e[r++].trim();
-    o && (o.charAt(0) === "R" && (o += simple_git_dist_U + (e[r++] || "")), Jr(n, o));
+    o && (o.charAt(0) === "R" && (o += simple_git_dist_G + (e[r++] || "")), dist_rs(n, o));
   }
   return n;
 };
-function Jr(t, e) {
+function dist_rs(t, e) {
   const n = e.trim();
   switch (" ") {
     case n.charAt(2):
@@ -392031,12 +393840,12 @@ function Jr(t, e) {
       return;
   }
   function r(s, o, i) {
-    const a = `${s}${o}`, c = Qr.get(a);
-    c && c(t, i), a !== "##" && a !== "!!" && t.files.push(new Vr(i, s, o));
+    const a = `${s}${o}`, c = dist_es.get(a);
+    c && c(t, i), a !== "##" && a !== "!!" && t.files.push(new Zr(i, s, o));
   }
 }
-const Zr = ["--null", "-z"];
-function dist_ts(t) {
+const dist_ss = ["--null", "-z"];
+function dist_os(t) {
   return {
     format: "utf-8",
     commands: [
@@ -392045,15 +393854,15 @@ function dist_ts(t) {
       "-b",
       "-u",
       "--null",
-      ...t.filter((n) => !Zr.includes(n))
+      ...t.filter((n) => !dist_ss.includes(n))
     ],
     parser(n) {
-      return Xr(n);
+      return dist_ns(n);
     }
   };
 }
-const simple_git_dist_me = "installed=false";
-function simple_git_dist_K(t = 0, e = 0, n = 0, r = "", s = !0) {
+const simple_git_dist_ye = "installed=false";
+function dist_H(t = 0, e = 0, n = 0, r = "", s = !0) {
   return Object.defineProperty(
     {
       major: t,
@@ -392072,52 +393881,52 @@ function simple_git_dist_K(t = 0, e = 0, n = 0, r = "", s = !0) {
     }
   );
 }
-function dist_es() {
-  return simple_git_dist_K(0, 0, 0, "", !1);
+function simple_git_dist_is() {
+  return dist_H(0, 0, 0, "", !1);
 }
-function dist_ns() {
+function dist_as() {
   return {
     version() {
       return this._runTask({
         commands: ["--version"],
         format: "utf-8",
-        parser: dist_ss,
+        parser: dist_cs,
         onError(t, e, n, r) {
-          if (t.exitCode === simple_git_dist_Y.NOT_FOUND)
-            return n(Buffer.from(simple_git_dist_me));
+          if (t.exitCode === simple_git_dist_X.NOT_FOUND)
+            return n(Buffer.from(simple_git_dist_ye));
           r(e);
         }
       });
     }
   };
 }
-const dist_rs = [
+const dist_us = [
   new l(
     /version (\d+)\.(\d+)\.(\d+)(?:\s*\((.+)\))?/,
     (t, [e, n, r, s = ""]) => {
       Object.assign(
         t,
-        simple_git_dist_K(simple_git_dist_g(e), simple_git_dist_g(n), simple_git_dist_g(r), s)
+        dist_H(dist_y(e), dist_y(n), dist_y(r), s)
       );
     }
   ),
   new l(
     /version (\d+)\.(\d+)\.(\D+)(.+)?$/,
     (t, [e, n, r, s = ""]) => {
-      Object.assign(t, simple_git_dist_K(simple_git_dist_g(e), simple_git_dist_g(n), r, s));
+      Object.assign(t, dist_H(dist_y(e), dist_y(n), r, s));
     }
   )
 ];
-function dist_ss(t) {
-  return t === simple_git_dist_me ? dist_es() : simple_git_dist_S(simple_git_dist_K(0, 0, 0, t), dist_rs, t);
+function dist_cs(t) {
+  return t === simple_git_dist_ye ? simple_git_dist_is() : simple_git_dist_S(dist_H(0, 0, 0, t), dist_us, t);
 }
-class simple_git_dist_pe {
+class simple_git_dist_we {
   constructor(e) {
     this._executor = e, this._trimmed = !1;
   }
   _runTask(e, n) {
     const r = this._executor.chain(), s = r.push(e);
-    return n && Kn(e, s, n), Object.create(this, {
+    return n && Xn(e, s, n), Object.create(this, {
       then: { value: s.then.bind(s) },
       catch: { value: s.catch.bind(s) },
       _executor: { value: r }
@@ -392125,50 +393934,50 @@ class simple_git_dist_pe {
   }
   add(e) {
     return this._runTask(
-      d(["add", ...dist_(e)]),
-      u(arguments)
+      dist_g(["add", ...dist_(e)]),
+      dist_u(arguments)
     );
   }
   cmd(e, ...n) {
-    return this._runTask(Yn(e, n, this._trimmed));
+    return this._runTask(er(e, n, this._trimmed));
   }
   cwd(e) {
-    const n = u(arguments);
-    return typeof e == "string" ? this._runTask(dist_Rt(e, this._executor), n) : typeof e?.path == "string" ? this._runTask(
-      dist_Rt(
+    const n = dist_u(arguments);
+    return typeof e == "string" ? this._runTask(dist_Ct(e, this._executor), n) : typeof e?.path == "string" ? this._runTask(
+      dist_Ct(
         e.path,
         e.root && this._executor || void 0
       ),
       n
     ) : this._runTask(
-      dist_b("Git.cwd: workingDirectory must be supplied as a string"),
+      simple_git_dist_b("Git.cwd: workingDirectory must be supplied as a string"),
       n
     );
   }
   hashObject(e, n) {
     return this._runTask(
-      or(e, n === !0),
-      u(arguments)
+      lr(e, n === !0),
+      dist_u(arguments)
     );
   }
   init(e) {
     return this._runTask(
-      fr(e === !0, this._executor.cwd, dist_m(arguments)),
-      u(arguments)
+      gr(e === !0, this._executor.cwd, dist_m(arguments)),
+      dist_u(arguments)
     );
   }
   merge() {
     return this._runTask(
-      dist_xt(dist_m(arguments)),
-      u(arguments)
+      dist_Nt(dist_m(arguments)),
+      dist_u(arguments)
     );
   }
   mergeFromTo(e, n) {
     return p(e) && p(n) ? this._runTask(
-      dist_xt([e, n, ...dist_m(arguments)]),
-      u(arguments, !1)
+      dist_Nt([e, n, ...dist_m(arguments)]),
+      dist_u(arguments, !1)
     ) : this._runTask(
-      dist_b(
+      simple_git_dist_b(
         "Git.mergeFromTo requires that the 'remote' and 'branch' arguments are supplied as strings"
       )
     );
@@ -392177,44 +393986,44 @@ class simple_git_dist_pe {
     return this._executor.outputHandler = e, this;
   }
   push() {
-    const e = simple_git_dist_he(
+    const e = simple_git_dist_ge(
       {
-        remote: simple_git_dist_y(arguments[0], p),
-        branch: simple_git_dist_y(arguments[1], p)
+        remote: w(arguments[0], p),
+        branch: w(arguments[1], p)
       },
       dist_m(arguments)
     );
-    return this._runTask(e, u(arguments));
+    return this._runTask(e, dist_u(arguments));
   }
   stash() {
     return this._runTask(
-      d(["stash", ...dist_m(arguments)]),
-      u(arguments)
+      dist_g(["stash", ...dist_m(arguments)]),
+      dist_u(arguments)
     );
   }
   status() {
     return this._runTask(
-      dist_ts(dist_m(arguments)),
-      u(arguments)
+      dist_os(dist_m(arguments)),
+      dist_u(arguments)
     );
   }
 }
 Object.assign(
-  simple_git_dist_pe.prototype,
-  Wn(),
-  Vn(),
-  Zn(),
-  An(),
-  nr(),
-  rr(),
-  sr(),
-  Ln(),
-  hr(),
-  Sr(),
-  Wr(),
-  dist_ns()
+  simple_git_dist_we.prototype,
+  Jn(),
+  tr(),
+  dist_or(),
+  Mn(),
+  ur(),
+  cr(),
+  fr(),
+  Gn(),
+  wr(),
+  $r(),
+  Xr(),
+  dist_as()
 );
-const dist_os = /* @__PURE__ */ (() => {
+const dist_fs = /* @__PURE__ */ (() => {
   let t = 0;
   return () => {
     t++;
@@ -392226,7 +394035,7 @@ const dist_os = /* @__PURE__ */ (() => {
     };
   };
 })();
-class simple_git_dist_is {
+class dist_ls {
   constructor(e = 2) {
     this.concurrency = e, this.logger = simple_git_dist_$("", "scheduler"), this.pending = [], this.running = [], this.logger("Constructed, concurrency=%s", e);
   }
@@ -392240,21 +394049,21 @@ class simple_git_dist_is {
       );
       return;
     }
-    const e = dist_C(this.running, this.pending.shift());
+    const e = simple_git_dist_O(this.running, this.pending.shift());
     this.logger("Attempting id=%s", e.id), e.done(() => {
-      this.logger("Completing id=", e.id), dist_ft(this.running, e), this.schedule();
+      this.logger("Completing id=", e.id), dist_ht(this.running, e), this.schedule();
     });
   }
   next() {
-    const { promise: e, id: n } = dist_C(this.pending, dist_os());
+    const { promise: e, id: n } = simple_git_dist_O(this.pending, dist_fs());
     return this.logger("Scheduling id=%s", n), this.schedule(), e;
   }
 }
-function dist_as(t, e) {
-  return d(["apply", ...e, ...t]);
+function dist_hs(t, e) {
+  return dist_g(["apply", ...e, ...t]);
 }
-var simple_git_dist_de = /* @__PURE__ */ ((t) => (t.CURRENT = "*", t.LINKED = "+", t))(simple_git_dist_de || {});
-class dist_us {
+var simple_git_dist_be = /* @__PURE__ */ ((t) => (t.CURRENT = "*", t.LINKED = "+", t))(simple_git_dist_be || {});
+class dist_ms {
   constructor() {
     this.all = [], this.branches = {}, this.current = "", this.detached = !1;
   }
@@ -392268,33 +394077,33 @@ class dist_us {
     };
   }
 }
-const dist_cs = [
+const dist_ps = [
   new l(
     /^([*+]\s)?\((?:HEAD )?detached (?:from|at) (\S+)\)\s+([a-z0-9]+)\s(.*)$/,
     (t, [e, n, r, s]) => {
-      t.push(dist_Nt(e), !0, n, r, s);
+      t.push(dist_Mt(e), !0, n, r, s);
     }
   ),
   new l(
     /^([*+]\s)?(\S+)\s+([a-z0-9]+)\s?(.*)$/s,
     (t, [e, n, r, s]) => {
-      t.push(dist_Nt(e), !1, n, r, s);
+      t.push(dist_Mt(e), !1, n, r, s);
     }
   )
-], dist_fs = new l(/^(\S+)$/s, (t, [e]) => {
-  t.push(simple_git_dist_de.CURRENT, !1, e, "", "");
+], dist_ds = new l(/^(\S+)$/s, (t, [e]) => {
+  t.push(simple_git_dist_be.CURRENT, !1, e, "", "");
 });
-function dist_Nt(t) {
+function dist_Mt(t) {
   return t ? t.charAt(0) : "";
 }
-function simple_git_dist_ge(t, e = !1) {
+function simple_git_dist_Te(t, e = !1) {
   return simple_git_dist_S(
-    new dist_us(),
-    e ? [dist_fs] : dist_cs,
+    new dist_ms(),
+    e ? [dist_ds] : dist_ps,
     t
   );
 }
-class dist_ls {
+class dist_gs {
   constructor() {
     this.all = [], this.branches = {}, this.errors = [];
   }
@@ -392302,103 +394111,103 @@ class dist_ls {
     return !this.errors.length;
   }
 }
-function dist_hs(t, e) {
+function dist_ys(t, e) {
   return {
     branch: t,
     hash: e,
     success: !0
   };
 }
-function dist_ms(t) {
+function dist_ws(t) {
   return {
     branch: t,
     hash: null,
     success: !1
   };
 }
-const dist_ps = /(\S+)\s+\(\S+\s([^)]+)\)/, simple_git_dist_ye = /^error[^']+'([^']+)'/m, dist_ds = [
-  new l(dist_ps, (t, [e, n]) => {
-    const r = dist_hs(e, n);
+const dist_bs = /(\S+)\s+\(\S+\s([^)]+)\)/, simple_git_dist_ke = /^error[^']+'([^']+)'/m, dist_Ts = [
+  new l(dist_bs, (t, [e, n]) => {
+    const r = dist_ys(e, n);
     t.all.push(r), t.branches[e] = r;
   }),
-  new l(simple_git_dist_ye, (t, [e]) => {
-    const n = dist_ms(e);
+  new l(simple_git_dist_ke, (t, [e]) => {
+    const n = dist_ws(e);
     t.errors.push(n), t.all.push(n), t.branches[e] = n;
   })
-], dist_yt = (t, e) => simple_git_dist_S(new dist_ls(), dist_ds, [t, e]);
-function simple_git_dist_we(t, e) {
-  return e === simple_git_dist_Y.ERROR && simple_git_dist_ye.test(t);
+], dist_bt = (t, e) => simple_git_dist_S(new dist_gs(), dist_Ts, [t, e]);
+function simple_git_dist_e(t, e) {
+  return e === simple_git_dist_X.ERROR && simple_git_dist_ke.test(t);
 }
-function dist_gs(t) {
+function dist_ks(t) {
   const e = ["-d", "-D", "--delete"];
   return t.some((n) => e.includes(n));
 }
-function dist_ys(t) {
-  const e = dist_gs(t), n = t.includes("--show-current"), r = ["branch", ...t];
+function _s(t) {
+  const e = dist_ks(t), n = t.includes("--show-current"), r = ["branch", ...t];
   return r.length === 1 && r.push("-a"), r.includes("-v") || r.splice(1, 0, "-v"), {
     format: "utf-8",
     commands: r,
     parser(s, o) {
-      return e ? dist_yt(s, o).all[0] : simple_git_dist_ge(s, n);
+      return e ? dist_bt(s, o).all[0] : simple_git_dist_Te(s, n);
     }
   };
 }
-function dist_ws() {
+function dist_vs() {
   return {
     format: "utf-8",
     commands: ["branch", "-v"],
     parser(t) {
-      return simple_git_dist_ge(t);
+      return simple_git_dist_Te(t);
     }
   };
 }
-function dist_bs(t, e = !1) {
+function dist_Es(t, e = !1) {
   return {
     format: "utf-8",
     commands: ["branch", "-v", e ? "-D" : "-d", ...t],
     parser(n, r) {
-      return dist_yt(n, r);
+      return dist_bt(n, r);
     },
     onError({ exitCode: n, stdOut: r }, s, o, i) {
-      if (!simple_git_dist_we(String(s), n))
+      if (!simple_git_dist_e(String(s), n))
         return i(s);
       o(r);
     }
   };
 }
-function dist_Ts(t, e = !1) {
+function dist_Ss(t, e = !1) {
   const n = {
     format: "utf-8",
     commands: ["branch", "-v", e ? "-D" : "-d", t],
     parser(r, s) {
-      return dist_yt(r, s).branches[t];
+      return dist_bt(r, s).branches[t];
     },
     onError({ exitCode: r, stdErr: s, stdOut: o }, i, a, c) {
-      if (!simple_git_dist_we(String(i), r))
+      if (!simple_git_dist_e(String(i), r))
         return c(i);
-      throw new dist_ut(
-        n.parser(simple_git_dist_G(o), simple_git_dist_G(s)),
+      throw new simple_git_dist_F(
+        n.parser(simple_git_dist_q(o), simple_git_dist_q(s)),
         String(i)
       );
     }
   };
   return n;
 }
-function dist_ks(t) {
+function dist_Rs(t) {
   return {
     commands: ["check-ignore", ...t],
     format: "utf-8",
-    parser: _s
+    parser: dist_Os
   };
 }
-function _s(t) {
-  return t.split(/\n/g).map(dist_vs).filter(Boolean);
+function dist_Os(t) {
+  return t.split(/\n/g).map(dist_Cs).filter(Boolean);
 }
-function dist_vs(t) {
+function dist_Cs(t) {
   const e = t.trim().replace(/^["']|["']$/g, "");
   return e && (0,external_node_path_.normalize)(e);
 }
-const dist_Es = [
+const dist_As = [
   new l(/From (.+)$/, (t, [e]) => {
     t.remote = e;
   }),
@@ -392431,7 +394240,7 @@ const dist_Es = [
     }
   )
 ];
-function dist_Ss(t, e) {
+function dist_xs(t, e) {
   return simple_git_dist_S({
     raw: t,
     remote: null,
@@ -392439,162 +394248,162 @@ function dist_Ss(t, e) {
     tags: [],
     updated: [],
     deleted: []
-  }, dist_Es, [t, e]);
+  }, dist_As, [t, e]);
 }
-function dist_Rs(t) {
+function dist_$s(t) {
   return /^--upload-pack(=|$)/.test(t);
 }
-function dist_Cs(t, e, n) {
+function dist_Ns(t, e, n) {
   const r = ["fetch", ...n];
-  return t && e && r.push(t, e), r.find(dist_Rs) ? dist_b("git.fetch: potential exploit argument blocked.") : {
+  return t && e && r.push(t, e), r.find(dist_$s) ? simple_git_dist_b("git.fetch: potential exploit argument blocked.") : {
     commands: r,
     format: "utf-8",
-    parser: dist_Ss
+    parser: dist_xs
   };
 }
-const dist_Os = [
+const dist_Ps = [
   new l(/^Renaming (.+) to (.+)$/, (t, [e, n]) => {
     t.moves.push({ from: e, to: n });
   })
 ];
-function dist_As(t) {
-  return simple_git_dist_S({ moves: [] }, dist_Os, t);
+function dist_Ms(t) {
+  return simple_git_dist_S({ moves: [] }, dist_Ps, t);
 }
-function dist_xs(t, e) {
+function dist_Ds(t, e) {
   return {
     commands: ["mv", "-v", ...dist_(t), e],
     format: "utf-8",
-    parser: dist_As
+    parser: dist_Ms
   };
 }
-function $s(t, e, n) {
+function dist_Ls(t, e, n) {
   const r = ["pull", ...n];
   return t && e && r.splice(1, 0, t, e), {
     commands: r,
     format: "utf-8",
     parser(s, o) {
-      return dist_le(s, o);
+      return simple_git_dist_pe(s, o);
     },
     onError(s, o, i, a) {
-      const c = jr(
-        simple_git_dist_G(s.stdOut),
-        simple_git_dist_G(s.stdErr)
-      );
-      if (c)
-        return a(new dist_ut(c));
+      const c = simple_git_dist_q(s.stdOut), h = simple_git_dist_q(s.stdErr), d = zr(c, h);
+      if (d)
+        return a(new simple_git_dist_F(d));
+      const T = simple_git_dist_de(c, h);
+      if (T.failed)
+        return a(new simple_git_dist_F(T));
       a(o);
     }
   };
 }
-function dist_Ns(t) {
+function dist_js(t) {
   const e = {};
-  return simple_git_dist_be(t, ([n]) => e[n] = { name: n }), Object.values(e);
+  return simple_git_dist_ve(t, ([n]) => e[n] = { name: n }), Object.values(e);
 }
-function dist_Ps(t) {
+function Bs(t) {
   const e = {};
-  return simple_git_dist_be(t, ([n, r, s]) => {
+  return simple_git_dist_ve(t, ([n, r, s]) => {
     Object.hasOwn(e, n) || (e[n] = {
       name: n,
       refs: { fetch: "", push: "" }
     }), s && r && (e[n].refs[s.replace(/[^a-z]/g, "")] = r);
   }), Object.values(e);
 }
-function simple_git_dist_be(t, e) {
-  dist_ct(t, (n) => e(n.split(/\s+/)));
+function simple_git_dist_ve(t, e) {
+  dist_lt(t, (n) => e(n.split(/\s+/)));
 }
-function Ms(t, e, n) {
-  return d(["remote", "add", ...n, t, e]);
+function Is(t, e, n) {
+  return dist_g(["remote", "add", ...n, t, e]);
 }
-function Ds(t) {
+function dist_Us(t) {
   const e = ["remote"];
   return t && e.push("-v"), {
     commands: e,
     format: "utf-8",
-    parser: t ? dist_Ps : dist_Ns
+    parser: t ? Bs : dist_js
   };
 }
-function dist_Ls(t) {
+function dist_Fs(t) {
   const e = [...t];
-  return e[0] !== "ls-remote" && e.unshift("ls-remote"), d(e);
+  return e[0] !== "ls-remote" && e.unshift("ls-remote"), dist_g(e);
 }
-function js(t) {
+function Gs(t) {
   const e = [...t];
-  return e[0] !== "remote" && e.unshift("remote"), d(e);
+  return e[0] !== "remote" && e.unshift("remote"), dist_g(e);
 }
-function dist_Bs(t) {
-  return d(["remote", "remove", t]);
+function dist_zs(t) {
+  return dist_g(["remote", "remove", t]);
 }
-function dist_Is(t = {}, e) {
-  const n = simple_git_dist_ue(t), r = ["stash", "list", ...n.commands, ...e], s = simple_git_dist_ie(
+function qs(t = {}, e) {
+  const n = dist_le(t), r = ["stash", "list", ...n.commands, ...e], s = simple_git_dist_ce(
     n.splitter,
     n.fields,
-    dist_dt(r)
+    dist_yt(r)
   );
-  return dist_gt(r) || {
+  return dist_wt(r) || {
     commands: r,
     format: "utf-8",
     parser: s
   };
 }
-function dist_Us(t, e) {
-  return simple_git_dist_Q(["add", t, e]);
+function Ws(t, e) {
+  return simple_git_dist_J(["add", t, e]);
 }
-function dist_Fs(t) {
-  return simple_git_dist_Q(["init", ...t]);
+function Ks(t) {
+  return simple_git_dist_J(["init", ...t]);
 }
-function simple_git_dist_Q(t) {
+function simple_git_dist_J(t) {
   const e = [...t];
-  return e[0] !== "submodule" && e.unshift("submodule"), d(e);
+  return e[0] !== "submodule" && e.unshift("submodule"), dist_g(e);
 }
-function dist_Gs(t) {
-  return simple_git_dist_Q(["update", ...t]);
+function dist_Hs(t) {
+  return simple_git_dist_J(["update", ...t]);
 }
-class dist_zs {
+class Vs {
   constructor(e, n) {
     this.all = e, this.latest = n;
   }
 }
-const qs = function(t, e = !1) {
+const dist_Ys = function(t, e = !1) {
   const n = t.split(`
-`).map(dist_Ws).filter(Boolean);
+`).map(Xs).filter(Boolean);
   e || n.sort(function(s, o) {
     const i = s.split("."), a = o.split(".");
     if (i.length === 1 || a.length === 1)
-      return Ks(simple_git_dist_I(i[0]), simple_git_dist_I(a[0]));
+      return Qs(simple_git_dist_I(i[0]), simple_git_dist_I(a[0]));
     for (let c = 0, h = Math.max(i.length, a.length); c < h; c++) {
-      const w = dist_Te(simple_git_dist_I(i[c]), simple_git_dist_I(a[c]));
-      if (w)
-        return w;
+      const d = simple_git_dist_Ee(simple_git_dist_I(i[c]), simple_git_dist_I(a[c]));
+      if (d)
+        return d;
     }
     return 0;
   });
   const r = e ? n[0] : [...n].reverse().find((s) => s.indexOf(".") >= 0);
-  return new dist_zs(n, r);
+  return new Vs(n, r);
 };
-function Ks(t, e) {
+function Qs(t, e) {
   const n = Number.isNaN(t), r = Number.isNaN(e);
-  return n !== r ? n ? 1 : -1 : n ? dist_Te(t, e) : 0;
+  return n !== r ? n ? 1 : -1 : n ? simple_git_dist_Ee(t, e) : 0;
 }
-function dist_Te(t, e) {
+function simple_git_dist_Ee(t, e) {
   return t === e ? 0 : t > e ? 1 : -1;
 }
-function dist_Ws(t) {
+function Xs(t) {
   return t.trim();
 }
 function simple_git_dist_I(t) {
   return typeof t == "string" && parseInt(t.replace(/^\D+/g, ""), 10) || 0;
 }
-function Hs(t = []) {
+function Js(t = []) {
   const e = t.some((n) => /^--sort=/.test(n));
   return {
     format: "utf-8",
     commands: ["tag", "-l", ...t],
     parser(n) {
-      return qs(n, e);
+      return dist_Ys(n, e);
     }
   };
 }
-function Vs(t) {
+function Zs(t) {
   return {
     format: "utf-8",
     commands: ["tag", t],
@@ -392603,7 +394412,7 @@ function Vs(t) {
     }
   };
 }
-function Ys(t, e) {
+function to(t, e) {
   return {
     format: "utf-8",
     commands: ["tag", "-a", "-m", e, t],
@@ -392613,13 +394422,13 @@ function Ys(t, e) {
   };
 }
 function dist_f(t, e) {
-  this._plugins = e, this._executor = new qn(
+  this._plugins = e, this._executor = new Qn(
     t.baseDir,
-    new simple_git_dist_is(t.maxConcurrentProcesses),
+    new dist_ls(t.maxConcurrentProcesses),
     e
   ), this._trimmed = t.trimmed;
 }
-(dist_f.prototype = Object.create(simple_git_dist_pe.prototype)).constructor = dist_f;
+(dist_f.prototype = Object.create(simple_git_dist_we.prototype)).constructor = dist_f;
 dist_f.prototype.customBinary = function(t) {
   return this._plugins.reconfigure("binary", t), this;
 };
@@ -392628,15 +394437,15 @@ dist_f.prototype.env = function(t, e) {
 };
 dist_f.prototype.stashList = function(t) {
   return this._runTask(
-    dist_Is(
-      dist_mt(arguments) || {},
-      simple_git_dist_V(t) && t || []
+    qs(
+      dist_dt(arguments) || {},
+      simple_git_dist_Q(t) && t || []
     ),
-    u(arguments)
+    dist_u(arguments)
   );
 };
 dist_f.prototype.mv = function(t, e) {
-  return this._runTask(dist_xs(t, e), u(arguments));
+  return this._runTask(dist_Ds(t, e), dist_u(arguments));
 };
 dist_f.prototype.checkoutLatestTag = function(t) {
   var e = this;
@@ -392648,166 +394457,166 @@ dist_f.prototype.checkoutLatestTag = function(t) {
 };
 dist_f.prototype.pull = function(t, e, n, r) {
   return this._runTask(
-    $s(
-      simple_git_dist_y(t, p),
-      simple_git_dist_y(e, p),
+    dist_Ls(
+      w(t, p),
+      w(e, p),
       dist_m(arguments)
     ),
-    u(arguments)
+    dist_u(arguments)
   );
 };
 dist_f.prototype.fetch = function(t, e) {
   return this._runTask(
-    dist_Cs(
-      simple_git_dist_y(t, p),
-      simple_git_dist_y(e, p),
+    dist_Ns(
+      w(t, p),
+      w(e, p),
       dist_m(arguments)
     ),
-    u(arguments)
+    dist_u(arguments)
   );
 };
 dist_f.prototype.tags = function(t, e) {
   return this._runTask(
-    Hs(dist_m(arguments)),
-    u(arguments)
+    Js(dist_m(arguments)),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.rebase = function() {
   return this._runTask(
-    d(["rebase", ...dist_m(arguments)]),
-    u(arguments)
+    dist_g(["rebase", ...dist_m(arguments)]),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.reset = function(t) {
   return this._runTask(
-    Bn(In(t), dist_m(arguments)),
-    u(arguments)
+    qn(Wn(t), dist_m(arguments)),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.revert = function(t) {
-  const e = u(arguments);
-  return typeof t != "string" ? this._runTask(dist_b("Commit must be a string"), e) : this._runTask(
-    d(["revert", ...dist_m(arguments, 0, !0), t]),
+  const e = dist_u(arguments);
+  return typeof t != "string" ? this._runTask(simple_git_dist_b("Commit must be a string"), e) : this._runTask(
+    dist_g(["revert", ...dist_m(arguments, 0, !0), t]),
     e
   );
 };
 dist_f.prototype.addTag = function(t) {
-  const e = typeof t == "string" ? Vs(t) : dist_b("Git.addTag requires a tag name");
-  return this._runTask(e, u(arguments));
+  const e = typeof t == "string" ? Zs(t) : simple_git_dist_b("Git.addTag requires a tag name");
+  return this._runTask(e, dist_u(arguments));
 };
 dist_f.prototype.addAnnotatedTag = function(t, e) {
   return this._runTask(
-    Ys(t, e),
-    u(arguments)
+    to(t, e),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.deleteLocalBranch = function(t, e, n) {
   return this._runTask(
-    dist_Ts(t, typeof e == "boolean" ? e : !1),
-    u(arguments)
+    dist_Ss(t, typeof e == "boolean" ? e : !1),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.deleteLocalBranches = function(t, e, n) {
   return this._runTask(
-    dist_bs(t, typeof e == "boolean" ? e : !1),
-    u(arguments)
+    dist_Es(t, typeof e == "boolean" ? e : !1),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.branch = function(t, e) {
   return this._runTask(
-    dist_ys(dist_m(arguments)),
-    u(arguments)
+    _s(dist_m(arguments)),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.branchLocal = function(t) {
-  return this._runTask(dist_ws(), u(arguments));
+  return this._runTask(dist_vs(), dist_u(arguments));
 };
 dist_f.prototype.raw = function(t) {
   const e = !Array.isArray(t), n = [].slice.call(e ? arguments : t, 0);
   for (let s = 0; s < n.length && e; s++)
-    if (!dist_ot(n[s])) {
+    if (!dist_ut(n[s])) {
       n.splice(s, n.length - s);
       break;
     }
   n.push(...dist_m(arguments, 0, !0));
-  var r = u(arguments);
-  return n.length ? this._runTask(d(n, this._trimmed), r) : this._runTask(
-    dist_b("Raw: must supply one or more command to execute"),
+  var r = dist_u(arguments);
+  return n.length ? this._runTask(dist_g(n, this._trimmed), r) : this._runTask(
+    simple_git_dist_b("Raw: must supply one or more command to execute"),
     r
   );
 };
 dist_f.prototype.submoduleAdd = function(t, e, n) {
-  return this._runTask(dist_Us(t, e), u(arguments));
+  return this._runTask(Ws(t, e), dist_u(arguments));
 };
 dist_f.prototype.submoduleUpdate = function(t, e) {
   return this._runTask(
-    dist_Gs(dist_m(arguments, !0)),
-    u(arguments)
+    dist_Hs(dist_m(arguments, !0)),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.submoduleInit = function(t, e) {
   return this._runTask(
-    dist_Fs(dist_m(arguments, !0)),
-    u(arguments)
+    Ks(dist_m(arguments, !0)),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.subModule = function(t, e) {
   return this._runTask(
-    simple_git_dist_Q(dist_m(arguments)),
-    u(arguments)
+    simple_git_dist_J(dist_m(arguments)),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.listRemote = function() {
   return this._runTask(
-    dist_Ls(dist_m(arguments)),
-    u(arguments)
+    dist_Fs(dist_m(arguments)),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.addRemote = function(t, e, n) {
   return this._runTask(
-    Ms(t, e, dist_m(arguments)),
-    u(arguments)
+    Is(t, e, dist_m(arguments)),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.removeRemote = function(t, e) {
-  return this._runTask(dist_Bs(t), u(arguments));
+  return this._runTask(dist_zs(t), dist_u(arguments));
 };
 dist_f.prototype.getRemotes = function(t, e) {
-  return this._runTask(Ds(t === !0), u(arguments));
+  return this._runTask(dist_Us(t === !0), dist_u(arguments));
 };
 dist_f.prototype.remote = function(t, e) {
   return this._runTask(
-    js(dist_m(arguments)),
-    u(arguments)
+    Gs(dist_m(arguments)),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.tag = function(t, e) {
   const n = dist_m(arguments);
-  return n[0] !== "tag" && n.unshift("tag"), this._runTask(d(n), u(arguments));
+  return n[0] !== "tag" && n.unshift("tag"), this._runTask(dist_g(n), dist_u(arguments));
 };
 dist_f.prototype.updateServerInfo = function(t) {
   return this._runTask(
-    d(["update-server-info"]),
-    u(arguments)
+    dist_g(["update-server-info"]),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.pushTags = function(t, e) {
-  const n = Kr(
-    { remote: simple_git_dist_y(t, p) },
+  const n = Qr(
+    { remote: w(t, p) },
     dist_m(arguments)
   );
-  return this._runTask(n, u(arguments));
+  return this._runTask(n, dist_u(arguments));
 };
 dist_f.prototype.rm = function(t) {
   return this._runTask(
-    d(["rm", "-f", ...dist_(t)]),
-    u(arguments)
+    dist_g(["rm", "-f", ...dist_(t)]),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.rmKeepLocal = function(t) {
   return this._runTask(
-    d(["rm", "--cached", ...dist_(t)]),
-    u(arguments)
+    dist_g(["rm", "--cached", ...dist_(t)]),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.catFile = function(t, e) {
@@ -392817,46 +394626,46 @@ dist_f.prototype.binaryCatFile = function() {
   return this._catFile("buffer", arguments);
 };
 dist_f.prototype._catFile = function(t, e) {
-  var n = u(e), r = ["cat-file"], s = e[0];
+  var n = dist_u(e), r = ["cat-file"], s = e[0];
   if (typeof s == "string")
     return this._runTask(
-      dist_b("Git.catFile: options must be supplied as an array of strings"),
+      simple_git_dist_b("Git.catFile: options must be supplied as an array of strings"),
       n
     );
   Array.isArray(s) && r.push.apply(r, s);
-  const o = t === "buffer" ? dist_Kt(r) : d(r);
+  const o = t === "buffer" ? dist_Ht(r) : dist_g(r);
   return this._runTask(o, n);
 };
 dist_f.prototype.diff = function(t, e) {
-  const n = p(t) ? dist_b(
+  const n = p(t) ? simple_git_dist_b(
     "git.diff: supplying options as a single string is no longer supported, switch to an array of strings"
-  ) : d(["diff", ...dist_m(arguments)]);
-  return this._runTask(n, u(arguments));
+  ) : dist_g(["diff", ...dist_m(arguments)]);
+  return this._runTask(n, dist_u(arguments));
 };
 dist_f.prototype.diffSummary = function() {
   return this._runTask(
-    kr(dist_m(arguments, 1)),
-    u(arguments)
+    Or(dist_m(arguments, 1)),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.applyPatch = function(t) {
-  const e = simple_git_dist_z(t) ? dist_as(dist_(t), dist_m([].slice.call(arguments, 1))) : dist_b(
+  const e = simple_git_dist_W(t) ? dist_hs(dist_(t), dist_m([].slice.call(arguments, 1))) : simple_git_dist_b(
     "git.applyPatch requires one or more string patches as the first argument"
   );
-  return this._runTask(e, u(arguments));
+  return this._runTask(e, dist_u(arguments));
 };
 dist_f.prototype.revparse = function() {
   const t = ["rev-parse", ...dist_m(arguments, !0)];
   return this._runTask(
-    d(t, !0),
-    u(arguments)
+    dist_g(t, !0),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.clean = function(t, e, n) {
-  const r = yn(t), s = r && t.join("") || simple_git_dist_y(t, p) || "", o = dist_m([].slice.call(arguments, r ? 1 : 0));
+  const r = _n(t), s = r && t.join("") || w(t, p) || "", o = dist_m([].slice.call(arguments, r ? 1 : 0));
   return this._runTask(
-    dn(s, o),
-    u(arguments)
+    Tn(s, o),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.exec = function(t) {
@@ -392871,17 +394680,17 @@ dist_f.prototype.exec = function(t) {
 };
 dist_f.prototype.checkIgnore = function(t, e) {
   return this._runTask(
-    dist_ks(dist_(simple_git_dist_y(t, simple_git_dist_z, []))),
-    u(arguments)
+    dist_Rs(dist_(w(t, simple_git_dist_W, []))),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.checkIsRepo = function(t, e) {
   return this._runTask(
-    tn(simple_git_dist_y(t, p)),
-    u(arguments)
+    on(w(t, p)),
+    dist_u(arguments)
   );
 };
-function Qs(t) {
+function eo(t) {
   return t ? [{
     type: "spawn.before",
     action(r, s) {
@@ -392897,8 +394706,8 @@ function Qs(t) {
     }
   }] : void 0;
 }
-const Xs = simple_git_dist_$("", "plugin:allowEnvironment");
-function Js(t, e = !1) {
+const no = simple_git_dist_$("", "plugin:allowEnvironment");
+function ro(t, e = !1) {
   const n = new Set(t.map((r) => r.toLowerCase().trim()));
   return {
     type: "spawn.options",
@@ -392908,14 +394717,14 @@ function Js(t, e = !1) {
       );
       for (const a of Object.keys(o)) {
         const c = a.toLowerCase().trim();
-        if (!(!dist_Ue(c) || n.has(c))) {
+        if (!(!dist_Pe(c) || n.has(c))) {
           if (i.has(c))
             throw new dist_x(
               void 0,
               "allowEnvironment",
               `Use of "${a}" is blocked by the environment guard - add it to the allowEnvironment option to permit it`
             );
-          Xs("removing ambient guarded environment variable %s", a), delete o[a];
+          no("removing ambient guarded environment variable %s", a), delete o[a];
         }
       }
       return {
@@ -392928,60 +394737,60 @@ function Js(t, e = !1) {
     }
   };
 }
-const Zs = simple_git_dist_$("", "plugin:unsafe"), simple_git_dist_ke = /* @__PURE__ */ new Set(["git_config_parameters"]), dist_Pt = /* @__PURE__ */ new Set();
-function to({
+const so = simple_git_dist_$("", "plugin:unsafe"), simple_git_dist_Se = /* @__PURE__ */ new Set(["git_config_parameters"]), dist_Dt = /* @__PURE__ */ new Set();
+function oo({
   unsafe: t = {},
   allowConfig: e = [],
   allowEnvironment: n = [],
   strict: r
 }) {
-  const s = dist_he(dist_Mt(e)), o = new Set(dist_Mt(n, (h) => h.toLowerCase())), i = t.recommended === !0 || r;
+  const s = dist_Ee(dist_Lt(e)), o = new Set(dist_Lt(n, (h) => h.toLowerCase())), i = t.recommended === !0 || r;
   function a(h) {
     return h.level !== "recommended" || i;
   }
   function c(h) {
-    return t[h.category] === !0 ? !0 : h.configKey !== void 0 ? s(h.configKey) : h.envKey !== void 0 ? !simple_git_dist_ke.has(h.envKey) && o.has(h.envKey) : !1;
+    return t[h.category] === !0 ? !0 : h.configKey !== void 0 ? s(h.configKey) : h.envKey !== void 0 ? !simple_git_dist_Se.has(h.envKey) && o.has(h.envKey) : !1;
   }
   return {
     type: "spawn.args",
-    action(h, { env: w }) {
-      const T = dist_Ae(...h), k = dist_Le(w ?? {}, process.env), R = /* @__PURE__ */ new Set();
+    action(h, { env: d }) {
+      const T = dist_Ie(...h), k = dist_Ve(d ?? {}, process.env), R = /* @__PURE__ */ new Set();
       for (const v of [...T.vulnerabilities, ...k.vulnerabilities]) {
         if (!c(v)) {
           if (!a(v))
             continue;
-          throw new dist_x(void 0, "unsafe", eo(v));
+          throw new dist_x(void 0, "unsafe", io(v));
         }
         v.configKey !== void 0 && R.add(v.configKey);
       }
       for (const { key: v } of [...T.config.write, ...k.config.write])
-        if (!(R.has(v) || dist_Fe(v) || s(v))) {
+        if (!(R.has(v) || dist_Be(v) || s(v))) {
           if (r)
             throw new dist_x(
               void 0,
               "allowConfig",
               `Configuring "${v}" is not permitted without adding it to the allowConfig option`
             );
-          no(v);
+          ao(v);
         }
       return h;
     }
   };
 }
-function dist_Mt(t, e = (n) => n) {
+function dist_Lt(t, e = (n) => n) {
   return dist_(t ?? []).flatMap((n) => e(String(n ?? "").trim()) || []);
 }
-function eo({ message: t, configKey: e, envKey: n }) {
-  return e !== void 0 ? `${t} or adding "${e}" to the allowConfig option` : n !== void 0 && !simple_git_dist_ke.has(n) ? `${t} or adding "${n.toUpperCase()}" to the allowEnvironment option` : t;
+function io({ message: t, configKey: e, envKey: n }) {
+  return e !== void 0 ? `${t} or adding "${e}" to the allowConfig option` : n !== void 0 && !simple_git_dist_Se.has(n) ? `${t} or adding "${n.toUpperCase()}" to the allowEnvironment option` : t;
 }
-function no(t) {
-  Zs("config key %s is not in the allowConfig list", t), !dist_Pt.has(t) && (dist_Pt.add(t), process.emitWarning(
+function ao(t) {
+  so("config key %s is not in the allowConfig list", t), !dist_Dt.has(t) && (dist_Dt.add(t), process.emitWarning(
     `simple-git: configuration key "${t}" is not in the list of known-safe keys. Add it to the allowConfig option to keep using it, it will be blocked by default in the next major version.`,
     { code: "SIMPLE_GIT_UNLISTED_CONFIG" }
   ));
 }
-function ro(t) {
-  const e = simple_git_dist_F(t, "-c");
+function uo(t) {
+  const e = simple_git_dist_z(t, "-c");
   return {
     type: "spawn.args",
     action(n) {
@@ -392989,8 +394798,8 @@ function ro(t) {
     }
   };
 }
-const dist_Dt = (0,promise_deferred_dist/* deferred */.yX)().promise;
-function so({
+const dist_jt = (0,promise_deferred_dist/* deferred */.yX)().promise;
+function co({
   onClose: t = !0,
   onExit: e = 50
 } = {}) {
@@ -393002,8 +394811,8 @@ function so({
       exit: (0,promise_deferred_dist/* deferred */.yX)(),
       exitTimeout: (0,promise_deferred_dist/* deferred */.yX)()
     }, i = Promise.race([
-      t === !1 ? dist_Dt : o.closeTimeout.promise,
-      e === !1 ? dist_Dt : o.exitTimeout.promise
+      t === !1 ? dist_jt : o.closeTimeout.promise,
+      e === !1 ? dist_jt : o.exitTimeout.promise
     ]);
     return r(t, o.close, o.closeTimeout), r(e, o.exit, o.exitTimeout), {
       close(a) {
@@ -393019,7 +394828,7 @@ function so({
     };
   }
   function r(s, o, i) {
-    s !== !1 && (s === !0 ? o.promise : o.promise.then(() => dist_bt(s))).then(i.done);
+    s !== !1 && (s === !0 ? o.promise : o.promise.then(() => dist_Tt(s))).then(i.done);
   }
   return {
     type: "spawn.after",
@@ -393028,40 +394837,40 @@ function so({
       let c = !0, h = () => {
         c = !1;
       };
-      o.stdout?.on("data", h), o.stderr?.on("data", h), o.on("error", h), o.on("close", (w) => a.close(w)), o.on("exit", (w) => a.exit(w));
+      o.stdout?.on("data", h), o.stderr?.on("data", h), o.on("error", h), o.on("close", (d) => a.close(d)), o.on("exit", (d) => a.exit(d));
       try {
-        await a.result, c && await dist_bt(50), i(a.exitCode);
-      } catch (w) {
-        i(a.exitCode, w);
+        await a.result, c && await dist_Tt(50), i(a.exitCode);
+      } catch (d) {
+        i(a.exitCode, d);
       }
     }
   };
 }
-const simple_git_dist_e = simple_git_dist_$("", "plugin:binary"), oo = "Invalid value supplied for custom binary, requires a single string or an array containing either one or two strings", io = "Invalid value supplied for custom binary, restricted characters must be removed or supply the unsafe.allowUnsafeCustomBinary option", ao = /^([a-z]:)?([a-z0-9/.\\_~-]+)$/i, uo = /^([a-z]:)?([a-z0-9._~-]+( [a-z0-9._~-]+)*)?([/\\][a-z0-9._~-]+( [a-z0-9._~-]+)*)+$/i;
-function co(t, e) {
-  return !t || !(ao.test(t) || e === 0 && uo.test(t));
+const simple_git_dist_Re = simple_git_dist_$("", "plugin:binary"), fo = "Invalid value supplied for custom binary, requires a single string or an array containing either one or two strings", lo = "Invalid value supplied for custom binary, restricted characters must be removed or supply the unsafe.allowUnsafeCustomBinary option", ho = /^([a-z]:)?([a-z0-9/.\\_~-]+)$/i, mo = /^([a-z]:)?([a-z0-9._~-]+( [a-z0-9._~-]+)*)?([/\\][a-z0-9._~-]+( [a-z0-9._~-]+)*)+$/i;
+function po(t, e) {
+  return !t || !(ho.test(t) || e === 0 && mo.test(t));
 }
-function dist_Lt(t, e) {
+function dist_Bt(t, e) {
   if (t.length < 1 || t.length > 2)
-    throw new dist_x(void 0, "binary", oo);
-  if (t.some(co))
+    throw new dist_x(void 0, "binary", fo);
+  if (t.some(po))
     if (e)
-      simple_git_dist_e("permitted unsafe binary %o", t);
+      simple_git_dist_Re("permitted unsafe binary %o", t);
     else
-      throw new dist_x(void 0, "binary", io);
+      throw new dist_x(void 0, "binary", lo);
   const [r, s] = t;
   return {
     binary: r,
     prefix: s
   };
 }
-function fo(t, e = ["git"], n = !1) {
-  let r = dist_Lt(dist_(e), n);
+function go(t, e = ["git"], n = !1) {
+  let r = dist_Bt(dist_(e), n);
   t.on("binary", (s) => {
-    r = dist_Lt(dist_(s), n), simple_git_dist_e.info("reconfiguring %o", r);
+    r = dist_Bt(dist_(s), n), simple_git_dist_Re.info("reconfiguring %o", r);
   }), t.append("spawn.binary", () => r.binary), t.append("spawn.args", (s) => r.prefix ? [r.prefix, ...s] : s);
 }
-const simple_git_dist_ve = {
+const simple_git_dist_Oe = {
   DISALLOWED_ABBREVIATED: {
     text: "disallowed abbreviated or ambiguous option",
     solution: "Unambiguous abbreviated options blocked with unsafe.allowAbbreviatedOptions setting: {message}"
@@ -393071,33 +394880,33 @@ const simple_git_dist_ve = {
     solution: void 0
   }
 };
-function lo(t) {
+function yo(t) {
   if (!t)
     return "UNKNOWN";
-  for (const [e, { text: n }] of Object.entries(simple_git_dist_ve))
+  for (const [e, { text: n }] of Object.entries(simple_git_dist_Oe))
     if (t.startsWith(`fatal: ${n}`))
       return e;
   return "UNKNOWN";
 }
-class ho extends simple_git_dist_A {
+class wo extends simple_git_dist_A {
   constructor(e = "") {
-    const n = lo(e);
-    super(void 0, simple_git_dist_ve[n].solution?.replace("{message}", e) ?? e), this.reason = n;
+    const n = yo(e);
+    super(void 0, simple_git_dist_Oe[n].solution?.replace("{message}", e) ?? e), this.reason = n;
   }
 }
-function mo(t) {
+function bo(t) {
   return !!(t.exitCode && t.stdErr.length);
 }
-function po(t) {
+function To(t) {
   return Buffer.concat([...t.stdOut, ...t.stdErr]);
 }
-function go(t = !1, e = mo, n = po) {
+function ko(t = !1, e = bo, n = To) {
   return (r, s) => !t && r || !e(s) ? r : n(s);
 }
-function yo(t, e) {
-  return t === 128 && e.startsWith("fatal:") ? new ho(e) : new simple_git_dist_A(void 0, e);
+function simple_git_dist_o(t, e) {
+  return t === 128 && e.startsWith("fatal:") ? new wo(e) : new simple_git_dist_A(void 0, e);
 }
-function dist_jt(t) {
+function dist_It(t) {
   return {
     type: "task.error",
     action(e, n) {
@@ -393107,15 +394916,15 @@ function dist_jt(t) {
         exitCode: n.exitCode
       });
       return Buffer.isBuffer(r) ? {
-        error: yo(n.exitCode, r.toString("utf-8"))
+        error: simple_git_dist_o(n.exitCode, r.toString("utf-8"))
       } : {
         error: r
       };
     }
   };
 }
-const dist_rt = simple_git_dist_$("", "plugin:input");
-function wo(t) {
+const dist_ot = simple_git_dist_$("", "plugin:input");
+function vo(t) {
   return {
     type: "spawn.after",
     action(e, { commands: n, input: r, spawned: { stdin: s } }) {
@@ -393123,14 +394932,14 @@ function wo(t) {
         return;
       const o = t?.([...n]) ?? r;
       if (!o)
-        return dist_rt("generated zero length content, not writing to stdin");
-      dist_rt("writing %s bytes to stdin", dist_Ke(o)), s.on("error", (i) => {
-        i.code !== "EPIPE" && dist_rt("[ERROR] stdin error %o", i);
+        return dist_ot("generated zero length content, not writing to stdin");
+      dist_ot("writing %s bytes to stdin", dist_Qe(o)), s.on("error", (i) => {
+        i.code !== "EPIPE" && dist_ot("[ERROR] stdin error %o", i);
       }), s.end(o);
     }
   };
 }
-class bo {
+class Eo {
   constructor() {
     this.plugins = /* @__PURE__ */ new Set(), this.events = new external_node_events_.EventEmitter();
   }
@@ -393141,14 +394950,14 @@ class bo {
     this.events.emit(e, n);
   }
   append(e, n) {
-    const r = dist_C(this.plugins, { type: e, action: n });
+    const r = simple_git_dist_O(this.plugins, { type: e, action: n });
     return () => this.plugins.delete(r);
   }
   add(e) {
     const n = [];
     return dist_(e).forEach(
       (r) => {
-        r && this.plugins.add(dist_C(n, r));
+        r && this.plugins.add(simple_git_dist_O(n, r));
       }
     ), () => {
       n.forEach((r) => {
@@ -393164,12 +394973,12 @@ class bo {
     return s;
   }
 }
-function To(t) {
+function So(t) {
   const e = "--progress", n = ["checkout", "clone", "fetch", "pull", "push"];
   return [{
     type: "spawn.args",
     action(o, i) {
-      return n.includes(i.method) ? dist_qe(o, e) : o;
+      return n.includes(i.method) ? dist_Ye(o, e) : o;
     }
   }, {
     type: "spawn.after",
@@ -393178,20 +394987,20 @@ function To(t) {
         const c = /^([\s\S]+?):\s*(\d+)% \((\d+)\/(\d+)\)/.exec(a.toString("utf8"));
         c && t({
           method: i.method,
-          stage: ko(c[1]),
-          progress: simple_git_dist_g(c[2]),
-          processed: simple_git_dist_g(c[3]),
-          total: simple_git_dist_g(c[4])
+          stage: Ro(c[1]),
+          progress: dist_y(c[2]),
+          processed: dist_y(c[3]),
+          total: dist_y(c[4])
         });
       });
     }
   }];
 }
-function ko(t) {
+function Ro(t) {
   return String(t.toLowerCase().split(" ", 1)) || "unknown";
 }
-function simple_git_dist_o(t) {
-  const e = dist_We(t, ["uid", "gid"]);
+function Oo(t) {
+  const e = dist_Xe(t, ["uid", "gid"]);
   return {
     type: "spawn.options",
     action(n) {
@@ -393199,7 +395008,7 @@ function simple_git_dist_o(t) {
     }
   };
 }
-function vo() {
+function Co() {
   return {
     type: "spawn.args",
     action(t) {
@@ -393222,11 +395031,22 @@ function vo() {
         }
         e.push(o);
       }
+      if (n && Ao(t) && dist_Ke(...t))
+        throw new dist_x(
+          void 0,
+          "unsafe",
+          `pathspec values starting with "-" can't be used with "git ${e.find((s) => !s.startsWith("-"))}", it passes the arguments after "--" to "git fetch" where they would be read as options`
+        );
       return n ? [...e, "--", ...n.map(String)] : e;
     }
   };
 }
-function Eo({
+function Ao(t) {
+  return t.some(
+    (e) => dist_r(e) && dist_o(e).some((n) => n.startsWith("-"))
+  );
+}
+function xo({
   block: t,
   stdErr: e = !0,
   stdOut: n = !0
@@ -393249,25 +395069,25 @@ function Eo({
       }
     };
 }
-const Po = (t, e) => {
-  const n = new bo(), r = dist_Xe(
+const dist_Io = (t, e) => {
+  const n = new Eo(), r = nn(
     t && (typeof t == "string" ? { baseDir: t } : t) || {},
     e
   );
-  if (!dist_It(r.baseDir))
-    throw new dist_Be(
+  if (!dist_Ft(r.baseDir))
+    throw new simple_git_dist_ze(
       r,
       "Cannot use simple-git on a directory that does not exist"
     );
-  return Array.isArray(r.config) && n.add(ro(r.config)), n.add(
-    to({
+  return Array.isArray(r.config) && n.add(uo(r.config)), n.add(
+    oo({
       unsafe: r.unsafe,
       allowConfig: r.allowConfig,
       allowEnvironment: r.allowEnvironment,
       strict: r.strict === !0
     })
-  ), n.add(so(r.completion)), r.abort && n.add(Qs(r.abort)), r.progress && n.add(To(r.progress)), r.timeout && n.add(Eo(r.timeout)), r.spawnOptions && n.add(simple_git_dist_o(r.spawnOptions)), n.add(vo()), n.add(wo(r.input)), n.add(dist_jt(go(!0))), r.errors && n.add(dist_jt(r.errors)), fo(n, r.binary, r.unsafe?.allowUnsafeCustomBinary), n.add(
-    Js(r.allowEnvironment ?? [], r.unsafe?.allowAbbreviatedOptions)
+  ), n.add(co(r.completion)), r.abort && n.add(eo(r.abort)), r.progress && n.add(So(r.progress)), r.timeout && n.add(xo(r.timeout)), r.spawnOptions && n.add(Oo(r.spawnOptions)), n.add(Co()), n.add(vo(r.input)), n.add(dist_It(ko(!0))), r.errors && n.add(dist_It(r.errors)), go(n, r.binary, r.unsafe?.allowUnsafeCustomBinary), n.add(
+    ro(r.allowEnvironment ?? [], r.unsafe?.allowAbbreviatedOptions)
   ), new dist_f(r, n);
 };
 
@@ -404732,457 +406552,8 @@ function rawExec(cmd, opts) {
 
 
 //# sourceMappingURL=common.js.map
-;// ./node_modules/@containerbase/base/dist/data.js
-/**
- * All tools `install-tool` supports, sorted by name.
- */
-const tools = {
-    'android-sdk-cmdline-tools': { parent: 'java', minVersion: '1' },
-    apko: { minVersion: '0.1.1' },
-    apm: { minVersion: '0.4.0' },
-    aube: { minVersion: '1.0.0' },
-    bazelisk: { minVersion: '0.0.1' },
-    buf: { minVersion: '0.1.0' },
-    buildx: { parent: 'docker', minVersion: '0.2.0' },
-    bun: { minVersion: '0.5.3' },
-    bundler: { type: 'gem', parent: 'ruby' },
-    cabal: { minVersion: '3.4.1.0' },
-    checkov: { type: 'pip', parent: 'python' },
-    cocoapods: { type: 'gem', parent: 'ruby' },
-    composer: { parent: 'php', minVersion: '1.0.0' },
-    conan: { type: 'pip', parent: 'python' },
-    copier: { type: 'pip', parent: 'python' },
-    corepack: { type: 'npm', parent: 'node' },
-    dart: { minVersion: '2.0.0' },
-    deno: { minVersion: '2.0.1' },
-    devbox: { minVersion: '0.0.6' },
-    docker: { minVersion: '20.10.0' },
-    'docker-compose': { parent: 'docker', minVersion: '2.0.1' },
-    dotnet: { minVersion: '6.0.100' },
-    elixir: { parent: 'erlang', minVersion: '1.4.3' },
-    erlang: { minVersion: '24.2.0.0' },
-    flutter: { minVersion: '1.22.6' },
-    flux: { minVersion: '0.6.0' },
-    gh: { minVersion: '2.0.0' },
-    ghc: { minVersion: '8.10.1' },
-    git: { root: true, minVersion: '2.48.0' },
-    'git-lfs': { parent: 'git', minVersion: '2.6.0' },
-    gleam: { minVersion: '0.23.0' },
-    golang: { minVersion: '1.9.0' },
-    gradle: { parent: 'java', minVersion: '1.0' },
-    hashin: { type: 'pip', parent: 'python' },
-    helm: { minVersion: '3.1.0' },
-    helmfile: { minVersion: '0.145.0' },
-    java: { minVersion: '8.0.302+8' },
-    'java-jdk': { minVersion: '8.0.302+8' },
-    'java-jre': { minVersion: '8.0.302+8' },
-    jb: { minVersion: '0.2.0' },
-    jq: { minVersion: '1.7.1' },
-    julia: { minVersion: '1.6.0' },
-    kas: { type: 'pip', parent: 'python' },
-    kubectl: { minVersion: '1.13.11' },
-    kustomize: { minVersion: '3.3.0' },
-    maven: { parent: 'java', minVersion: '3.0.4' },
-    mercurial: { type: 'pip', parent: 'python' },
-    mise: { minVersion: '2024.1.0' },
-    mono: { minVersion: '6.14.1' },
-    nix: { minVersion: '2.10.3' },
-    node: { minVersion: '8.7.0' },
-    npm: { type: 'npm', parent: 'node' },
-    nub: { minVersion: '0.0.34' },
-    nuget: { parent: 'mono', minVersion: '3.4.4' },
-    paket: { type: 'dotnet', parent: 'dotnet' },
-    pdm: { type: 'pip', parent: 'python' },
-    php: { minVersion: '7.4.0', distroMinVersion: { resolute: '8.1.31' } },
-    'pip-tools': { type: 'pip', parent: 'python' },
-    pipenv: { type: 'pip', parent: 'python' },
-    pixi: { minVersion: '0.39.2' },
-    pnpm: { type: 'npm', parent: 'node' },
-    poetry: { type: 'pip', parent: 'python' },
-    powershell: { minVersion: '7.2.0' },
-    protoc: { minVersion: '3.0.0' },
-    python: { minVersion: '2.7.18' },
-    renovate: { type: 'npm', parent: 'node' },
-    ruby: { minVersion: '2.7.7' },
-    rust: { minVersion: '1.7.0' },
-    sbt: { parent: 'java', minVersion: '0.13.17' },
-    scala: { parent: 'java', minVersion: '2.11.2' },
-    skopeo: { minVersion: '1.14.0' },
-    sops: { minVersion: '3.8.0' },
-    swift: { minVersion: '5.7', distroMinVersion: { resolute: '6.4.0' } },
-    terraform: { minVersion: '0.1.0' },
-    tofu: { minVersion: '1.6.3' },
-    uv: { type: 'pip', parent: 'python' },
-    vendir: { minVersion: '0.4.0' },
-    vp: { parent: 'node', minVersion: '0.3.1' },
-    wally: { minVersion: '0.3.0' },
-    yarn: { type: 'npm', parent: 'node' },
-    'yarn-slim': { type: 'npm', parent: 'node' },
-};
-
-// EXTERNAL MODULE: external "node:module"
-var external_node_module_ = __nccwpck_require__(10168);
-// EXTERNAL MODULE: ./node_modules/semver/functions/gte.js
-var gte = __nccwpck_require__(41236);
-// EXTERNAL MODULE: ./node_modules/semver/functions/parse.js
-var functions_parse = __nccwpck_require__(16353);
-;// ./node_modules/@containerbase/base/dist/release-version.js
-/* unused harmony import specifier */ var semverParse;
-
-/**
- * Checks if an image version comes from a release. Development builds write
- * `0.0.0-PLACEHOLDER`, CI builds add the git sha as build metadata.
- */
-function isReleaseVersion(imageVersion) {
-    const image = semverParse(imageVersion);
-    return (!!image && !(image.major === 0 && image.minor === 0 && image.patch === 0));
-}
-
-;// ./node_modules/@containerbase/base/dist/containerbase.js
-/* unused harmony import specifier */ var readFile;
-/* unused harmony import specifier */ var semverGte;
-/* unused harmony import specifier */ var containerbase_semverParse;
-/* unused harmony import specifier */ var containerbase_isReleaseVersion;
-
-
-
-
-
-/**
- * Where the containerbase image embeds the tool-versions data: the extracted
- * release archive, with the root `index.json` and one folder per format, eg.
- * `v1/<tool>.json`.
- */
-const toolVersionsPath = '/usr/local/containerbase/tool-versions';
-/**
- * The file in which the containerbase image records its version.
- */
-const containerbaseVersionFile = '/usr/local/containerbase/version';
-/**
- * The version of this package, which is released with the same version as
- * containerbase itself.
- */
-const packageVersion = (0,external_node_module_.createRequire)(import.meta.url)('../package.json').version;
-/**
- * Checks if the process runs in a containerbase image, whose environment sets
- * `CONTAINERBASE`.
- *
- * @param env the environment to check, `process.env` by default
- */
-function isContainerbase(env = process.env) {
-    return !!env.CONTAINERBASE;
-}
-/**
- * Checks if a containerbase image supports everything this package describes:
- * the image has the same major version and the same or a newer minor or patch
- * version.
- *
- * @param imageVersion the version of the image, eg. from
- * `containerbaseVersionFile`
- * @param version the version to compare with, this package's by default
- * @returns `false` for another major, an older image or a version which can't
- * be parsed
- */
-function isCompatibleVersion(imageVersion, version = packageVersion) {
-    const image = containerbase_semverParse(imageVersion.trim());
-    const pkg = containerbase_semverParse(version);
-    return !!image && !!pkg && image.major === pkg.major && semverGte(image, pkg);
-}
-/**
- * Reads the version of the containerbase image and throws when it isn't
- * compatible with this package, see `isCompatibleVersion`. Call it only when
- * `isContainerbase()` is true.
- *
- * Development images, whose version is a git sha or `0.0.0-…`, aren't checked.
- * A missing or empty version file still throws.
- *
- * @param file the version file to read, `containerbaseVersionFile` by default
- * @returns the version of the image
- */
-async function validateContainerbaseVersion(file = containerbaseVersionFile) {
-    let content;
-    try {
-        content = await readFile(file, 'utf8');
-    }
-    catch (err) {
-        const { code, message } = err;
-        throw new Error(code === 'ENOENT'
-            ? `The containerbase image version file ${file} is missing`
-            : `The containerbase image version file ${file} can't be read: ${message}`, { cause: err });
-    }
-    const imageVersion = content.trim();
-    if (!imageVersion) {
-        throw new Error(`The containerbase image version file ${file} is empty`);
-    }
-    if (containerbase_isReleaseVersion(imageVersion) && !isCompatibleVersion(imageVersion)) {
-        throw new Error(`The containerbase image version ${imageVersion} is not compatible with @containerbase/base ${packageVersion}, it needs the same major version and the same or a newer minor or patch version`);
-    }
-    return imageVersion;
-}
-
-;// ./node_modules/@containerbase/base/dist/logger.js
-const logger_noop = () => {
-    // logging is off
-};
-const silentLogger = (/* unused pure expression or super */ null && ({
-    trace: logger_noop,
-    debug: logger_noop,
-    info: logger_noop,
-    warn: logger_noop,
-    error: logger_noop,
-}));
-/** The global key of the shared {@link LoggerState}. */
-const registryKey = Symbol.for('containerbase.logger');
-/**
- * The shared logger state, created as a silent and unconfigured one by the
- * first copy which needs it.
- */
-function state() {
-    const registry = globalThis;
-    return (registry[registryKey] ??= {
-        logger: silentLogger,
-        configured: false,
-    });
-}
-/**
- * Configures the package, eg. sets the logger its functions log to. Options
- * which are left out are reset to their defaults. Every installed copy of the
- * package shares the logger, so a package building on another version of this
- * one logs to it too.
- *
- * @param options the options to set
- */
-function configure(options = {}) {
-    const current = state();
-    current.logger = options.logger ?? silentLogger;
-    current.configured = options.logger !== undefined;
-}
-/** The logger set by `configure`, a silent one by default. */
-function getLogger() {
-    return state().logger;
-}
-/**
- * Whether `configure` has set a logger, so a package building on this one can
- * configure a fallback logger itself when nobody else did.
- */
-function isConfigured() {
-    return state().configured;
-}
-
-// EXTERNAL MODULE: ./node_modules/semver/functions/gt.js
-var functions_gt = __nccwpck_require__(16599);
-// EXTERNAL MODULE: ./node_modules/semver/functions/valid.js
-var functions_valid = __nccwpck_require__(58780);
-;// ./node_modules/@containerbase/base/dist/min-cb.js
-/* unused harmony import specifier */ var semverGt;
-/* unused harmony import specifier */ var min_cb_semverGte;
-/* unused harmony import specifier */ var semverValid;
-/* unused harmony import specifier */ var min_cb_isReleaseVersion;
-
-
-
-
-/**
- * Filters the versions of a tool by the `minCb` ranges of its data, to the
- * releases the given containerbase version can install.
- *
- * The data lists the newest release first. A range covers its `version` and
- * every version above it in the data, prereleases count for the position. A
- * range whose `version` is not listed is ignored. A range is met when its `cb`
- * is valid semver and the containerbase version is the same or newer, a `cb`
- * which is not valid semver is never met. A containerbase version which is not
- * a release, like the development build `0.0.0-PLACEHOLDER`, skips the filter.
- * @param data - the tool-versions data of a tool
- * @param cbVersion - the containerbase version
- * @returns the installable `versions` in the order of the data, and the `cb`
- * values of the unmet ranges as `needed`
- */
-function filterByMinCb(data, cbVersion) {
-    // the versions up to this index need a newer containerbase: a range which
-    // isn't met covers all versions from its start up to the newest one
-    let unmet = -1;
-    const needed = [];
-    if (min_cb_isReleaseVersion(cbVersion)) {
-        for (const range of data.minCb ?? []) {
-            const start = data.versions.findIndex((v) => v.version === range.version);
-            if (start >= 0 &&
-                !(semverValid(range.cb) !== null && min_cb_semverGte(cbVersion, range.cb))) {
-                unmet = Math.max(unmet, start);
-                needed.push(range.cb);
-            }
-        }
-    }
-    return { versions: data.versions.slice(unmet + 1), needed };
-}
-/**
- * Lists the containerbase version each tool version needs, by the `minCb`
- * ranges of its data.
- *
- * The data lists the newest release first. A range covers its `version` and
- * every version above it in the data, prereleases count for the position. A
- * range whose `version` is not listed is ignored. A version covered by several
- * ranges needs the newest `cb`, a `cb` which is not valid semver is never met
- * and so wins over the valid ones, the first of several invalid ones is kept.
- * @param data - the tool-versions data of a tool
- * @returns the needed `cb` by version, versions without a covering range are
- * not listed
- */
-function minCbByVersion(data) {
-    const result = new Map();
-    for (const range of data.minCb ?? []) {
-        const start = data.versions.findIndex((v) => v.version === range.version);
-        for (let i = 0; i <= start; i++) {
-            const version = data.versions[i].version;
-            const current = result.get(version);
-            if (current === undefined ||
-                (semverValid(current) !== null &&
-                    (semverValid(range.cb) === null || semverGt(range.cb, current)))) {
-                result.set(version, range.cb);
-            }
-        }
-    }
-    return result;
-}
-
-;// ./node_modules/@containerbase/base/dist/tool-versions-format.js
-/**
- * The major version of the tool-versions format the schemas of this package
- * describe.
- */
-const toolVersionsFormat = 1;
-/**
- * The folder of the format relative to the root of the published
- * tool-versions site, eg. `v1`, for building urls.
- * To pick the format from the root index, match its `version` against
- * `toolVersionsFormat`; its `path` is `v1/`.
- */
-const toolVersionsFormatPath = `v${toolVersionsFormat}`;
-const schemaUrlPattern = new RegExp(`/${toolVersionsFormatPath}/[^/]+\\.schema\\.json$`);
-/**
- * Checks if the `$schema` url of a tool-versions file names a schema of the
- * format this package describes, eg.
- * `https://containerbase.github.io/tool-versions/v1/tool.schema.json`.
- * Only the path of the url is checked, its query and fragment are ignored.
- * The protocol and host are not checked, so mirrors work too.
- *
- * @param schemaUrl the `$schema` value of the file
- * @returns `false` for the schema of another format, an invalid url or a
- * missing value
- */
-function isToolVersionsFormat(schemaUrl) {
-    if (schemaUrl === undefined) {
-        return false;
-    }
-    try {
-        return schemaUrlPattern.test(new URL(schemaUrl).pathname);
-    }
-    catch {
-        return false;
-    }
-}
-
-;// ./node_modules/@containerbase/base/dist/url.js
-const fromRe = /^URL_REPLACE_\d+_FROM$/;
-const schemeRe = /^https?:\/\//;
-const collator = new Intl.Collator('en', {
-    sensitivity: 'base',
-    numeric: true,
-});
-/**
- * Reads the url replacements from the `URL_REPLACE_<n>_FROM` and
- * `URL_REPLACE_<n>_TO` variables, in numerical order of `<n>`.
- *
- * @param env the environment to read, `process.env` by default
- */
-function getUrlReplacements(env = process.env) {
-    const result = {
-        replacements: [],
-        invalid: [],
-        withoutScheme: [],
-    };
-    for (const from of Object.keys(env)
-        .filter((key) => fromRe.test(key))
-        .sort((a, b) => collator.compare(a, b))) {
-        const to = from.replace(/_FROM$/, '_TO');
-        const fromValue = env[from];
-        const toValue = env[to];
-        if (fromValue && toValue) {
-            result.replacements.push([fromValue, toValue]);
-            if (!schemeRe.test(fromValue)) {
-                result.withoutScheme.push(from);
-            }
-        }
-        else {
-            result.invalid.push(from);
-        }
-    }
-    return result;
-}
-/**
- * Replaces a url the way containerbase does for its downloads: with a `cdn`,
- * `https://` is replaced by it first, eg. `https://example.com/file` becomes
- * `<cdn>/example.com/file`. Then the replacements are applied in order like
- * `replaceUrlPrefix`, each to the result of the previous ones and only when
- * the url starts with its `from`.
- *
- * @param url the url to replace
- * @param replacements the replacements, see `getUrlReplacements`
- * @param cdn the cdn url, eg. from `CONTAINERBASE_CDN`, skipped when empty
- * @returns the replaced url
- */
-function replaceUrl(url, replacements, cdn) {
-    let result = url;
-    if (cdn) {
-        result = result.replace(/^https:\//, cdn.replace(/\/$/, ''));
-    }
-    return replaceUrlPrefix(result, replacements.map(([from, to]) => ({ from, to }))).url;
-}
-/**
- * Replaces url prefixes: the rules are applied in order, each one to the
- * result of the previous ones, and a rule only applies when the url starts
- * with its `from`, which is then replaced by its `to`. A `from` elsewhere in
- * the url never matches, and unlike `replaceUrl` there is no cdn. End `from`
- * and `to` with a `/`, like `https://example.com/`, so a rule only matches that
- * host: `https://example.com` also matches `https://example.com.test/`.
- *
- * @param url the url to replace
- * @param rules the rules, in order
- * @returns the replaced url and the rules which matched
- */
-function replaceUrlPrefix(url, rules) {
-    let result = url;
-    const applied = [];
-    for (const rule of rules) {
-        if (result.startsWith(rule.from)) {
-            result = rule.to + result.slice(rule.from.length);
-            applied.push(rule);
-        }
-    }
-    return { url: result, applied };
-}
-
-;// ./node_modules/@containerbase/base/dist/index.js
-
-
-
-
-
-
-
-
-/**
- * The Ubuntu release the default containerbase image is built from, the
- * distro `minVersion` refers to.
- */
-const defaultDistro = 'noble';
-/**
- * All supported tool names, sorted alphabetically.
- */
-const toolNames = Object.keys(tools);
-
-;// ./node_modules/@renovatebot/base-image/index.js
-
-
+// EXTERNAL MODULE: ./node_modules/@renovatebot/base-image/index.js + 8 modules
+var base_image = __nccwpck_require__(47438);
 ;// ./node_modules/renovate/dist/util/exec/types.js
 
 
@@ -405195,7 +406566,7 @@ const toolDefinitionDocumentation = (/* unused pure expression or super */ null 
 	description: "Also used in the `rubygems` Datasource"
 }]));
 function isToolName(value) {
-	return (0,distribution/* isString */.KgX)(value) && toolNames.includes(value);
+	return (0,distribution/* isString */.KgX)(value) && base_image/* toolNames */.$p.includes(value);
 }
 function constrainAdditionalConstraintDefinitions(defs) {
 	return defs;
@@ -405554,7 +406925,7 @@ function getSupportedToolNames() {
 }
 let _getPkgReleases = null;
 async function getPkgReleases(toolConfig, resolvedTools = {}) {
-	_getPkgReleases ??= Promise.resolve(/* import() */).then(__nccwpck_require__.bind(__nccwpck_require__, 38363));
+	_getPkgReleases ??= Promise.resolve(/* import() */).then(__nccwpck_require__.bind(__nccwpck_require__, 75891));
 	const { getPkgReleases } = await _getPkgReleases;
 	if (Object.keys(resolvedTools).length) {
 		const compatible = await getPkgReleases({
@@ -405578,7 +406949,7 @@ function supportsDynamicInstall(toolName) {
 }
 function isDynamicInstall(toolConstraints) {
 	if (global/* GlobalConfig */.e.get("binarySource") !== "install") return false;
-	if (!isContainerbase()) {
+	if (!(0,base_image/* isContainerbase */.rb)()) {
 		logger/* logger */.vF.debug("Falling back to binarySource=global");
 		return false;
 	}
@@ -405654,7 +407025,7 @@ async function generateInstallCommands(toolConstraints, memoize = false) {
 		const resolvedConstraints = [];
 		for (const toolConstraint of toolConstraints) {
 			const { toolName } = toolConstraint;
-			const { parent } = tools[toolName];
+			const { parent } = base_image/* tools */.Yl[toolName];
 			const parentConstraint = {};
 			if (isToolName(parent) && resolvedTools[parent]) parentConstraint[parent] = resolvedTools[parent];
 			const toolVersion = await resolveConstraint(toolConstraint, parentConstraint);
@@ -405666,7 +407037,7 @@ async function generateInstallCommands(toolConstraints, memoize = false) {
 		}
 		for (const { toolName, toolVersion } of resolvedConstraints) {
 			if (memoize) {
-				const { parent } = tools[toolName];
+				const { parent } = base_image/* tools */.Yl[toolName];
 				const cacheKey = (0,package_key/* buildCacheKey */.S)("containerbase-active", toolName);
 				const parentActive = isToolName(parent) ? (0,memory/* get */.Jt)((0,package_key/* buildCacheKey */.S)("containerbase-active", parent)) : void 0;
 				const active = parentActive ? `${toolVersion}@${parent}:${parentActive}` : toolVersion;
@@ -406074,7 +407445,7 @@ function getToolSettingsOptions(repoConfig) {
 		jvmMaxMemory,
 		jvmMemory: globalConfig.jvmMemory ?? jvmMaxMemory,
 		nodeMaxMemory: globalConfig.nodeMaxMemory,
-		pnpmMinimumReleaseAgeExcludeSecurityUpdates: globalConfig.pnpmMinimumReleaseAgeExcludeSecurityUpdates ?? defaults.pnpmMinimumReleaseAgeExcludeSecurityUpdates,
+		minimumReleaseAgeExcludeSecurityUpdates: globalConfig.minimumReleaseAgeExcludeSecurityUpdates ?? defaults.minimumReleaseAgeExcludeSecurityUpdates,
 		pnpmMinimumReleaseAgeExcludePrune: globalConfig.pnpmMinimumReleaseAgeExcludePrune ?? defaults.pnpmMinimumReleaseAgeExcludePrune
 	};
 	if (repoConfig !== void 0) {
@@ -406087,9 +407458,9 @@ function getToolSettingsOptions(repoConfig) {
 			if (options.nodeMaxMemory && repoConfig.nodeMaxMemory > options.nodeMaxMemory) exec_logger.once.debug(`A higher nodeMaxMemory (${repoConfig.nodeMaxMemory}) than the global configuration (${options.nodeMaxMemory}) is not permitted for Node invocations. Using global configuration instead`);
 			else options.nodeMaxMemory = repoConfig.nodeMaxMemory;
 		}
-		if (isBoolean(repoConfig.pnpmMinimumReleaseAgeExcludeSecurityUpdates)) {
-			if (globalConfig.pnpmMinimumReleaseAgeExcludeSecurityUpdates === false && repoConfig.pnpmMinimumReleaseAgeExcludeSecurityUpdates) exec_logger.once.debug("Enabling pnpmMinimumReleaseAgeExcludeSecurityUpdates is not permitted when the global configuration disables it. Using global configuration instead");
-			else options.pnpmMinimumReleaseAgeExcludeSecurityUpdates = repoConfig.pnpmMinimumReleaseAgeExcludeSecurityUpdates;
+		if (isBoolean(repoConfig.minimumReleaseAgeExcludeSecurityUpdates)) {
+			if (globalConfig.minimumReleaseAgeExcludeSecurityUpdates === false && repoConfig.minimumReleaseAgeExcludeSecurityUpdates) exec_logger.once.debug("Enabling minimumReleaseAgeExcludeSecurityUpdates is not permitted when the global configuration disables it. Using global configuration instead");
+			else options.minimumReleaseAgeExcludeSecurityUpdates = repoConfig.minimumReleaseAgeExcludeSecurityUpdates;
 		}
 		if (isBoolean(repoConfig.pnpmMinimumReleaseAgeExcludePrune)) options.pnpmMinimumReleaseAgeExcludePrune = repoConfig.pnpmMinimumReleaseAgeExcludePrune;
 	}
@@ -406359,7 +407730,7 @@ function createSimpleGit({ config, env, authentication } = {}) {
 		}
 	});
 	const gitEnv = authentication ? getGitEnvironmentVariables(childEnv, authentication.hostTypes, authentication.url) : childEnv;
-	return Po({
+	return dist_Io({
 		...simpleGitConfig(),
 		allowEnvironment: Object.keys(gitEnv),
 		...config
@@ -406846,7 +408217,7 @@ async function checkoutBranch(branchName) {
 			latestCommitDate,
 			sha: config.currentBranchSha
 		}, "latest commit");
-		await git.reset(dist_Xt.HARD);
+		await git.reset(simple_git_dist_te.HARD);
 		return config.currentBranchSha;
 	} catch (err) /* v8 ignore next -- TODO: add test #40625 */ {
 		const errChecked = checkForPlatformFailure(err);
@@ -411552,7 +412923,7 @@ var GitRefsDatasource = class GitRefsDatasource extends GitDatasource {
 * with that id looks up tags and digests through a platform API.
 */
 async function getPlatformTagsDatasource(id) {
-	const { getDatasources } = await Promise.resolve(/* import() */).then(__nccwpck_require__.bind(__nccwpck_require__, 38363));
+	const { getDatasources } = await Promise.resolve(/* import() */).then(__nccwpck_require__.bind(__nccwpck_require__, 75891));
 	const datasource = getDatasources().get(id);
 	if (!(datasource instanceof GitHostTagsDigestDatasource)) return null;
 	return datasource;
@@ -412073,7 +413444,20 @@ const GithubGraphqlBranch = schemas/* object */.Ikc({
 		releaseTimestamp: util_timestamp/* Timestamp */.Dc
 	})
 });
-const branches_query_adapter_query = prepareQuery(`
+function transform(item) {
+	if (!GithubGraphqlBranch.safeParse(item).success) return null;
+	const { version, target } = item;
+	const releaseTimestamp = target.releaseTimestamp;
+	return {
+		version,
+		gitRef: version,
+		hash: target.oid,
+		releaseTimestamp
+	};
+}
+const adapter = {
+	key,
+	query: prepareQuery(`
   refs(
     first: $count
     after: $cursor
@@ -412093,21 +413477,7 @@ const branches_query_adapter_query = prepareQuery(`
         }
       }
     }
-  }`);
-function transform(item) {
-	if (!GithubGraphqlBranch.safeParse(item).success) return null;
-	const { version, target } = item;
-	const releaseTimestamp = target.releaseTimestamp;
-	return {
-		version,
-		gitRef: version,
-		hash: target.oid,
-		releaseTimestamp
-	};
-}
-const adapter = {
-	key,
-	query: branches_query_adapter_query,
+  }`),
 	transform,
 	maxItems: 300
 };
@@ -412203,7 +413573,35 @@ const GithubGraphqlTag = schemas/* object */.Ikc({
 		tagger: schemas/* object */.Ikc({ releaseTimestamp: util_timestamp/* Timestamp */.Dc })
 	})])
 });
-const tags_query_adapter_query = prepareQuery(`
+function tags_query_adapter_transform(item) {
+	if (!GithubGraphqlTag.safeParse(item).success) return null;
+	const { version, target } = item;
+	if (target.type === "Commit") {
+		const releaseTimestamp = target.releaseTimestamp;
+		return {
+			version,
+			gitRef: version,
+			hash: target.oid,
+			releaseTimestamp
+		};
+	}
+	const releaseTimestamp = target.tagger.releaseTimestamp;
+	if (target.target.type === "Commit") return {
+		version,
+		gitRef: version,
+		hash: target.target.oid,
+		releaseTimestamp
+	};
+	return {
+		version,
+		gitRef: version,
+		hash: target.target.target.oid,
+		releaseTimestamp
+	};
+}
+const tags_query_adapter_adapter = {
+	key: tags_query_adapter_key,
+	query: prepareQuery(`
   refs(
     first: $count
     after: $cursor
@@ -412240,36 +413638,7 @@ const tags_query_adapter_query = prepareQuery(`
         }
       }
     }
-  }`);
-function tags_query_adapter_transform(item) {
-	if (!GithubGraphqlTag.safeParse(item).success) return null;
-	const { version, target } = item;
-	if (target.type === "Commit") {
-		const releaseTimestamp = target.releaseTimestamp;
-		return {
-			version,
-			gitRef: version,
-			hash: target.oid,
-			releaseTimestamp
-		};
-	}
-	const releaseTimestamp = target.tagger.releaseTimestamp;
-	if (target.target.type === "Commit") return {
-		version,
-		gitRef: version,
-		hash: target.target.oid,
-		releaseTimestamp
-	};
-	return {
-		version,
-		gitRef: version,
-		hash: target.target.target.oid,
-		releaseTimestamp
-	};
-}
-const tags_query_adapter_adapter = {
-	key: tags_query_adapter_key,
-	query: tags_query_adapter_query,
+  }`),
 	transform: tags_query_adapter_transform
 };
 
@@ -412996,9 +414365,9 @@ var GitlabHttp = class extends http_http/* HttpBase */.E {
 */
 function isRetryablePostError(error) {
 	const { response } = error;
-	if ((0,http_status/* isConflict */.dh)(response)) return Buffer.from(response.rawBody).toString().includes("Resource lock");
+	if ((0,http_status/* isConflict */.dh)(response)) return Buffer.from(response?.rawBody ?? "").toString().includes("Resource lock");
 	if ((0,http_status/* isBadRequest */.z7)(response)) {
-		const rawBody = Buffer.from(response.rawBody).toString();
+		const rawBody = Buffer.from(response?.rawBody ?? "").toString();
 		return rawBody.includes("source_branch") && rawBody.includes("does not exist");
 	}
 	return false;
@@ -420371,8 +421740,8 @@ var TerraformProviderDatasource = class TerraformProviderDatasource extends Terr
 
 
 //# sourceMappingURL=index.js.map
-// EXTERNAL MODULE: ./node_modules/renovate/dist/modules/versioning/semver-coerced/index.js + 1 modules
-var semver_coerced = __nccwpck_require__(8315);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/modules/versioning/semver-coerced/index.js
+var semver_coerced = __nccwpck_require__(47522);
 ;// ./node_modules/renovate/dist/modules/datasource/typst/schema.js
 
 
@@ -421170,6 +422539,7 @@ function applyConstraintsFiltering(releaseResult, config) {
 
 
 
+
 // lib/modules/datasource/index.ts
 function getDatasources() {
 	return api;
@@ -421219,9 +422589,17 @@ function datasource_logError(datasource, packageName, err) {
 		err
 	}, "Datasource unknown error");
 }
+/**
+* Returns the releases cache key of a registry, which starts with the mirror URLs when `urlReplacements` rewrite requests to the registry.
+*/
+function getRegistryReleasesCacheKey(datasource, registryUrl, packageName) {
+	const mirrorUrls = (0,url_replacements/* getRegistryUrlReplacements */.Cg)(registryUrl, getDatasourceHostType(datasource.id));
+	if (mirrorUrls.length) return (0,package_key/* buildCacheKey */.S)("mirror", ...mirrorUrls, registryUrl, packageName);
+	return (0,package_key/* buildCacheKey */.S)(registryUrl, packageName);
+}
 async function getRegistryReleases(datasource, config, registryUrl) {
 	const cacheNamespace = `datasource-releases-${datasource.id}`;
-	const cacheKey = (0,package_key/* buildCacheKey */.S)(registryUrl, config.packageName);
+	const cacheKey = getRegistryReleasesCacheKey(datasource, registryUrl, config.packageName);
 	const cacheEnabled = !!datasource.caching;
 	const cacheForced = global/* GlobalConfig */.e.get("cachePrivatePackages");
 	if (cacheEnabled || cacheForced) {
@@ -421512,7 +422890,7 @@ function getDefaultConfig(datasource) {
 /* harmony import */ var _logger_index_js__WEBPACK_IMPORTED_MODULE_0__ = __nccwpck_require__(90065);
 /* harmony import */ var _types_errors_external_host_error_js__WEBPACK_IMPORTED_MODULE_1__ = __nccwpck_require__(92419);
 /* harmony import */ var _util_http_index_js__WEBPACK_IMPORTED_MODULE_2__ = __nccwpck_require__(10870);
-/* harmony import */ var _util_http_got_js__WEBPACK_IMPORTED_MODULE_3__ = __nccwpck_require__(48408);
+/* harmony import */ var _util_http_got_js__WEBPACK_IMPORTED_MODULE_3__ = __nccwpck_require__(8937);
 /* harmony import */ var _util_http_status_js__WEBPACK_IMPORTED_MODULE_4__ = __nccwpck_require__(10714);
 /* harmony import */ var _common_js__WEBPACK_IMPORTED_MODULE_5__ = __nccwpck_require__(21129);
 /* harmony import */ var _schema_js__WEBPACK_IMPORTED_MODULE_6__ = __nccwpck_require__(99599);
@@ -421714,8 +423092,8 @@ var external_host_error = __nccwpck_require__(92419);
 var http = __nccwpck_require__(10870);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/util/http/status.js
 var http_status = __nccwpck_require__(10714);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/util/http/got.js + 40 modules
-var got = __nccwpck_require__(48408);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/http/got.js + 41 modules
+var got = __nccwpck_require__(8937);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/util/url.js
 var util_url = __nccwpck_require__(91000);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/modules/datasource/java-version/schema.js
@@ -421885,13 +423263,15 @@ function isMavenCentral(url) {
 /* harmony import */ var _logger_index_js__WEBPACK_IMPORTED_MODULE_0__ = __nccwpck_require__(90065);
 /* harmony import */ var _util_cache_package_index_js__WEBPACK_IMPORTED_MODULE_1__ = __nccwpck_require__(27837);
 /* harmony import */ var _util_cache_package_key_js__WEBPACK_IMPORTED_MODULE_2__ = __nccwpck_require__(75312);
-/* harmony import */ var _util_timestamp_js__WEBPACK_IMPORTED_MODULE_3__ = __nccwpck_require__(3761);
-/* harmony import */ var _util_url_js__WEBPACK_IMPORTED_MODULE_4__ = __nccwpck_require__(91000);
-/* harmony import */ var _versioning_maven_compare_js__WEBPACK_IMPORTED_MODULE_5__ = __nccwpck_require__(80116);
-/* harmony import */ var _versioning_maven_index_js__WEBPACK_IMPORTED_MODULE_6__ = __nccwpck_require__(16651);
-/* harmony import */ var _datasource_js__WEBPACK_IMPORTED_MODULE_7__ = __nccwpck_require__(44605);
-/* harmony import */ var _common_js__WEBPACK_IMPORTED_MODULE_8__ = __nccwpck_require__(41285);
-/* harmony import */ var _util_js__WEBPACK_IMPORTED_MODULE_9__ = __nccwpck_require__(87369);
+/* harmony import */ var _util_http_url_replacements_js__WEBPACK_IMPORTED_MODULE_3__ = __nccwpck_require__(9092);
+/* harmony import */ var _util_timestamp_js__WEBPACK_IMPORTED_MODULE_4__ = __nccwpck_require__(3761);
+/* harmony import */ var _util_url_js__WEBPACK_IMPORTED_MODULE_5__ = __nccwpck_require__(91000);
+/* harmony import */ var _versioning_maven_compare_js__WEBPACK_IMPORTED_MODULE_6__ = __nccwpck_require__(80116);
+/* harmony import */ var _versioning_maven_index_js__WEBPACK_IMPORTED_MODULE_7__ = __nccwpck_require__(16651);
+/* harmony import */ var _datasource_js__WEBPACK_IMPORTED_MODULE_8__ = __nccwpck_require__(44605);
+/* harmony import */ var _common_js__WEBPACK_IMPORTED_MODULE_9__ = __nccwpck_require__(41285);
+/* harmony import */ var _util_js__WEBPACK_IMPORTED_MODULE_10__ = __nccwpck_require__(87369);
+
 
 
 
@@ -421907,8 +423287,8 @@ function getLatestSuitableVersion(releases) {
 	/* v8 ignore next -- TODO: add test */
 	if (!releases?.length) return null;
 	const allVersions = releases.map(({ version }) => version);
-	const stableVersions = allVersions.filter((x) => _versioning_maven_index_js__WEBPACK_IMPORTED_MODULE_6__/* .api */ .FH.isStable(x));
-	return (stableVersions.length ? stableVersions : allVersions).reduce((latestVersion, version) => (0,_versioning_maven_compare_js__WEBPACK_IMPORTED_MODULE_5__/* .compare */ .UD)(version, latestVersion) === 1 ? version : /* istanbul ignore next: hard to test */ latestVersion);
+	const stableVersions = allVersions.filter((x) => _versioning_maven_index_js__WEBPACK_IMPORTED_MODULE_7__/* .api */ .FH.isStable(x));
+	return (stableVersions.length ? stableVersions : allVersions).reduce((latestVersion, version) => (0,_versioning_maven_compare_js__WEBPACK_IMPORTED_MODULE_6__/* .compare */ .UD)(version, latestVersion) === 1 ? version : /* istanbul ignore next: hard to test */ latestVersion);
 }
 function extractVersions(metadata) {
 	const res = {};
@@ -421927,14 +423307,14 @@ function extractVersions(metadata) {
 	}
 	return res;
 }
-const defaultRegistryUrls = [_common_js__WEBPACK_IMPORTED_MODULE_8__/* .MAVEN_REPO */ .fJ];
-var MavenDatasource = class MavenDatasource extends _datasource_js__WEBPACK_IMPORTED_MODULE_7__/* .Datasource */ .y {
+const defaultRegistryUrls = [_common_js__WEBPACK_IMPORTED_MODULE_9__/* .MAVEN_REPO */ .fJ];
+var MavenDatasource = class MavenDatasource extends _datasource_js__WEBPACK_IMPORTED_MODULE_8__/* .Datasource */ .y {
 	static id = "maven";
 	caching = true;
 	getDefaultRegistryUrls(_packageName) {
 		return defaultRegistryUrls;
 	}
-	defaultVersioning = _versioning_maven_index_js__WEBPACK_IMPORTED_MODULE_6__.id;
+	defaultVersioning = _versioning_maven_index_js__WEBPACK_IMPORTED_MODULE_7__.id;
 	registryStrategy = "merge";
 	releaseTimestampSupport = true;
 	releaseTimestampNote = "The release timestamp is determined from the `Last-Modified` header or the `lastModified` field in the results.";
@@ -421944,8 +423324,8 @@ var MavenDatasource = class MavenDatasource extends _datasource_js__WEBPACK_IMPO
 		super(id, http);
 	}
 	async fetchVersionsFromMetadata(dependency, repoUrl) {
-		const metadataUrl = (0,_util_js__WEBPACK_IMPORTED_MODULE_9__/* .getMavenUrl */ .PI)(dependency, repoUrl, "maven-metadata.xml");
-		return (await (0,_util_js__WEBPACK_IMPORTED_MODULE_9__/* .downloadMavenXml */ .jj)(this.http, metadataUrl)).transform(({ data: metadata, isCacheable }) => {
+		const metadataUrl = (0,_util_js__WEBPACK_IMPORTED_MODULE_10__/* .getMavenUrl */ .PI)(dependency, repoUrl, "maven-metadata.xml");
+		return (await (0,_util_js__WEBPACK_IMPORTED_MODULE_10__/* .downloadMavenXml */ .jj)(this.http, metadataUrl)).transform(({ data: metadata, isCacheable }) => {
 			const res = extractVersions(metadata);
 			if (isCacheable === false) res.isPrivate = true;
 			return res;
@@ -421956,9 +423336,9 @@ var MavenDatasource = class MavenDatasource extends _datasource_js__WEBPACK_IMPO
 	async getReleases({ packageName, registryUrl }) {
 		/* v8 ignore next -- should never happen */
 		if (!registryUrl) return null;
-		const dependency = (0,_util_js__WEBPACK_IMPORTED_MODULE_9__/* .getDependencyParts */ .c9)(packageName);
-		const repoUrl = (0,_util_url_js__WEBPACK_IMPORTED_MODULE_4__/* .ensureTrailingSlash */ .Il)(registryUrl);
-		if ((packageName.includes(".gradle.plugin:") || packageName.endsWith(".gradle.plugin")) && _common_js__WEBPACK_IMPORTED_MODULE_8__/* .MAVEN_CENTRAL_URLS */ .rl.some((url) => repoUrl === (0,_util_url_js__WEBPACK_IMPORTED_MODULE_4__/* .ensureTrailingSlash */ .Il)(url))) {
+		const dependency = (0,_util_js__WEBPACK_IMPORTED_MODULE_10__/* .getDependencyParts */ .c9)(packageName);
+		const repoUrl = (0,_util_url_js__WEBPACK_IMPORTED_MODULE_5__/* .ensureTrailingSlash */ .Il)(registryUrl);
+		if ((packageName.includes(".gradle.plugin:") || packageName.endsWith(".gradle.plugin")) && _common_js__WEBPACK_IMPORTED_MODULE_9__/* .MAVEN_CENTRAL_URLS */ .rl.some((url) => repoUrl === (0,_util_url_js__WEBPACK_IMPORTED_MODULE_5__/* .ensureTrailingSlash */ .Il)(url))) {
 			_logger_index_js__WEBPACK_IMPORTED_MODULE_0__/* .logger */ .vF.debug(`Maven: skipping Maven Central for suspected Gradle plugin "${packageName}"`);
 			return null;
 		}
@@ -421969,7 +423349,7 @@ var MavenDatasource = class MavenDatasource extends _datasource_js__WEBPACK_IMPO
 		_logger_index_js__WEBPACK_IMPORTED_MODULE_0__/* .logger */ .vF.debug(`Found ${releases.length} new releases for ${dependency.display} in repository ${repoUrl}`);
 		const latestSuitableVersion = getLatestSuitableVersion(releases);
 		let dependencyInfo;
-		if (latestSuitableVersion) dependencyInfo = await (0,_util_js__WEBPACK_IMPORTED_MODULE_9__/* .getDependencyInfo */ .k_)(this.http, dependency, repoUrl, latestSuitableVersion);
+		if (latestSuitableVersion) dependencyInfo = await (0,_util_js__WEBPACK_IMPORTED_MODULE_10__/* .getDependencyInfo */ .k_)(this.http, dependency, repoUrl, latestSuitableVersion);
 		const result = {
 			...dependency,
 			...dependencyInfo,
@@ -421987,21 +423367,30 @@ var MavenDatasource = class MavenDatasource extends _datasource_js__WEBPACK_IMPO
 	}
 	async postprocessRelease({ packageName, registryUrl }, release) {
 		const { version, versionOrig } = release;
-		const cacheKey = (0,_util_cache_package_key_js__WEBPACK_IMPORTED_MODULE_2__/* .buildCacheKey */ .S)("postprocessRelease", registryUrl, packageName, versionOrig, version);
+		if (!packageName || !registryUrl) return release;
+		const dependency = (0,_util_js__WEBPACK_IMPORTED_MODULE_10__/* .getDependencyParts */ .c9)(packageName);
+		const pomUrl = await (0,_util_js__WEBPACK_IMPORTED_MODULE_10__/* .createUrlForDependencyPom */ .Mr)(this.http, release.versionOrig ?? release.version, dependency, registryUrl);
+		const artifactUrl = (0,_util_js__WEBPACK_IMPORTED_MODULE_10__/* .getMavenUrl */ .PI)(dependency, registryUrl, pomUrl);
+		const releaseKey = [
+			registryUrl,
+			packageName,
+			versionOrig,
+			version
+		];
+		const plainCacheKey = (0,_util_cache_package_key_js__WEBPACK_IMPORTED_MODULE_2__/* .buildCacheKey */ .S)("postprocessRelease", ...releaseKey);
+		const mirrorCacheKey = (0,_util_cache_package_key_js__WEBPACK_IMPORTED_MODULE_2__/* .buildCacheKey */ .S)("postprocessRelease", "mirror", ...(0,_util_http_url_replacements_js__WEBPACK_IMPORTED_MODULE_3__/* .getRegistryUrlReplacements */ .Cg)(registryUrl, this.http.hostType), ...releaseKey);
+		const cacheKey = (0,_util_http_url_replacements_js__WEBPACK_IMPORTED_MODULE_3__/* .getUrlReplacement */ .mu)(artifactUrl.toString(), this.http.hostType) ? mirrorCacheKey : plainCacheKey;
 		const cachedResult = await (0,_util_cache_package_index_js__WEBPACK_IMPORTED_MODULE_1__/* .get */ .Jt)("datasource-maven:postprocess-reject", cacheKey);
 		/* v8 ignore if: hard to test */
 		if (cachedResult) return cachedResult;
-		if (!packageName || !registryUrl) return release;
-		const dependency = (0,_util_js__WEBPACK_IMPORTED_MODULE_9__/* .getDependencyParts */ .c9)(packageName);
-		const pomUrl = await (0,_util_js__WEBPACK_IMPORTED_MODULE_9__/* .createUrlForDependencyPom */ .Mr)(this.http, release.versionOrig ?? release.version, dependency, registryUrl);
-		const artifactUrl = (0,_util_js__WEBPACK_IMPORTED_MODULE_9__/* .getMavenUrl */ .PI)(dependency, registryUrl, pomUrl);
-		const { val, err } = (await (0,_util_js__WEBPACK_IMPORTED_MODULE_9__/* .downloadMaven */ .Ef)(this.http, artifactUrl)).unwrap();
+		const { val, err } = (await (0,_util_js__WEBPACK_IMPORTED_MODULE_10__/* .downloadMaven */ .Ef)(this.http, artifactUrl)).unwrap();
 		if (err) {
-			const result = err.type === "not-found" ? "reject" : release;
-			if (result === "reject") await (0,_util_cache_package_index_js__WEBPACK_IMPORTED_MODULE_1__/* .set */ .hZ)("datasource-maven:postprocess-reject", cacheKey, result, 1440);
-			return result;
+			if (err.type !== "not-found") return release;
+			if (err.isMirror) await (0,_util_cache_package_index_js__WEBPACK_IMPORTED_MODULE_1__/* .set */ .hZ)("datasource-maven:postprocess-reject", mirrorCacheKey, "reject", 15);
+			else await (0,_util_cache_package_index_js__WEBPACK_IMPORTED_MODULE_1__/* .set */ .hZ)("datasource-maven:postprocess-reject", plainCacheKey, "reject", 1440);
+			return "reject";
 		}
-		if (val.lastModified) release.releaseTimestamp = (0,_util_timestamp_js__WEBPACK_IMPORTED_MODULE_3__/* .asTimestamp */ .ZL)(val.lastModified);
+		if (val.lastModified) release.releaseTimestamp = (0,_util_timestamp_js__WEBPACK_IMPORTED_MODULE_4__/* .asTimestamp */ .ZL)(val.lastModified);
 		return release;
 	}
 };
@@ -422041,14 +423430,18 @@ var logger = __nccwpck_require__(90065);
 var external_host_error = __nccwpck_require__(92419);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/util/cache/package/index.js + 8 modules
 var cache_package = __nccwpck_require__(27837);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/cache/package/key.js
+var key = __nccwpck_require__(75312);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/util/http/cache/package-http-cache-provider.js
 var package_http_cache_provider = __nccwpck_require__(74625);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/util/http/index.js
 var http = __nccwpck_require__(10870);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/util/http/status.js
 var http_status = __nccwpck_require__(10714);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/util/http/got.js + 40 modules
-var got = __nccwpck_require__(48408);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/http/got.js + 41 modules
+var got = __nccwpck_require__(8937);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/http/url-replacements.js + 1 modules
+var url_replacements = __nccwpck_require__(9092);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/util/http/util.js
 var util = __nccwpck_require__(61512);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/util/regex.js
@@ -422225,6 +423618,8 @@ const CachedMavenXml = schemas/* string */.YjP().transform(trimMavenXml);
 
 
 
+
+
 // lib/modules/datasource/maven/util.ts
 function isTemporaryError(err) {
 	if (err.code === "ECONNRESET") return true;
@@ -422266,12 +423661,33 @@ function selectCacheProvider(url) {
 const METADATA_NOT_FOUND_NAMESPACE = "datasource-maven:metadata-not-found";
 const METADATA_NOT_FOUND_TTL_MINUTES = 720;
 /** introduces jitter to make sure that a given repo's cache expiring doesn't lead to many requests leading to high traffic and/or rate limits */
-function getMetadataNotFoundTtl() {
+function getMetadataNotFoundTtl(isMirror) {
+	if (isMirror) return 15;
 	const jitter = Math.floor(Math.random() * 60 * 2);
 	return METADATA_NOT_FOUND_TTL_MINUTES + jitter;
 }
 function isMetadataUrl(url) {
 	return url.endsWith("/maven-metadata.xml");
+}
+/**
+* Returns the not-found cache key of a metadata URL, which is marked as a mirror URL when `urlReplacements` rewrite it, or `undefined` for other URLs.
+*/
+function getNotFoundCacheKey(url, hostType, opts) {
+	if (!isMetadataUrl(url)) return;
+	if (opts.noUrlReplacements) return url;
+	const mirrorUrl = (0,url_replacements/* getUrlReplacement */.mu)(url, hostType);
+	if (mirrorUrl) return (0,key/* buildCacheKey */.S)("mirror", mirrorUrl);
+	return url;
+}
+/**
+* Returns the log metadata of a failed request to `url`, with the requested mirror URL and `mirror: true` when `urlReplacements` rewrote the request.
+*/
+function getFailedUrlMeta(err, url) {
+	if (!(0,url_replacements/* isUrlReplacedError */.eG)(err)) return { failedUrl: url };
+	return {
+		failedUrl: err.options.url?.toString() ?? url,
+		mirror: true
+	};
 }
 const defaultRegistryUrls = [...maven_common/* MAVEN_CENTRAL_URLS */.rl, common/* CLOJARS_REPO */.i].map((registryUrl) => (0,util_url/* ensureTrailingSlash */.Il)((0,util_url/* parseUrl */.Dl)(registryUrl).href));
 /** Returns whether the normalized URL is located below one of the default registries. */
@@ -422282,8 +423698,9 @@ function isDefaultRegistryUrl(url) {
 }
 async function downloadHttpProtocol(http, pkgUrl, opts = {}) {
 	const url = pkgUrl.toString();
-	if (isMetadataUrl(url)) {
-		if (await (0,cache_package/* get */.Jt)(METADATA_NOT_FOUND_NAMESPACE, url)) {
+	const notFoundCacheKey = getNotFoundCacheKey(url, http.hostType, opts);
+	if (notFoundCacheKey) {
+		if (await (0,cache_package/* get */.Jt)(METADATA_NOT_FOUND_NAMESPACE, notFoundCacheKey)) {
 			logger/* logger */.vF.trace({ url }, "Returning cached 404 response for the metadata-metadata URL request");
 			return util_result/* Result */.Q.err({ type: "not-found" });
 		}
@@ -422294,7 +423711,7 @@ async function downloadHttpProtocol(http, pkgUrl, opts = {}) {
 	})).transform((res) => {
 		const result = {
 			data: res.body,
-			isCacheable: !res.authorization && isDefaultRegistryUrl(url)
+			isCacheable: !res.authorization && isDefaultRegistryUrl(url) && !(0,url_replacements/* isUrlReplacementInconsistent */.pw)(url, http.hostType)
 		};
 		const lastModified = (0,timestamp/* asTimestamp */.ZL)(res?.headers?.["last-modified"]);
 		if (lastModified) result.lastModified = lastModified;
@@ -422305,33 +423722,41 @@ async function downloadHttpProtocol(http, pkgUrl, opts = {}) {
 			type: "unknown",
 			err
 		});
-		const failedUrl = url;
+		const failedUrlMeta = getFailedUrlMeta(err, url);
+		const { failedUrl } = failedUrlMeta;
+		const mirrorMarker = failedUrlMeta.mirror ? " (urlReplacements mirror)" : "";
 		if (["host-blocked", "host-disabled"].includes(err.message)) {
-			logger/* logger */.vF.trace({ failedUrl }, (0,util/* refusedHostMessage */.e)(err));
+			logger/* logger */.vF.trace(failedUrlMeta, (0,util/* refusedHostMessage */.e)(err));
 			return util_result/* Result */.Q.err({ type: "host-disabled" });
 		}
 		if (isNotFoundError(err)) {
-			logger/* logger */.vF.trace({ failedUrl }, `Url not found`);
-			if (isMetadataUrl(failedUrl)) await (0,cache_package/* set */.hZ)(METADATA_NOT_FOUND_NAMESPACE, failedUrl, true, getMetadataNotFoundTtl());
+			logger/* logger */.vF.trace(failedUrlMeta, `Url not found`);
+			const isMirror = (0,url_replacements/* isUrlReplacedError */.eG)(err);
+			if (notFoundCacheKey) await (0,cache_package/* set */.hZ)(METADATA_NOT_FOUND_NAMESPACE, notFoundCacheKey, true, getMetadataNotFoundTtl(isMirror));
+			if (isMirror) return util_result/* Result */.Q.err({
+				type: "not-found",
+				isMirror
+			});
 			return util_result/* Result */.Q.err({ type: "not-found" });
 		}
 		if (isHostError(err)) {
-			logger/* logger */.vF.debug(`Cannot connect to host ${failedUrl}`);
+			logger/* logger */.vF.debug(`Cannot connect to host ${failedUrl}${mirrorMarker}`);
 			return util_result/* Result */.Q.err({ type: "host-error" });
 		}
 		if (isPermissionsIssue(err)) {
-			logger/* logger */.vF.debug(`Dependency lookup unauthorized. Please add authentication with a hostRule for ${failedUrl}`);
+			if (failedUrlMeta.mirror) logger/* logger */.vF.debug(`Dependency lookup unauthorized by the urlReplacements mirror ${failedUrl}`);
+			else logger/* logger */.vF.debug(`Dependency lookup unauthorized. Please add authentication with a hostRule for ${failedUrl}`);
 			return util_result/* Result */.Q.err({ type: "permission-issue" });
 		}
 		if (isTemporaryError(err)) {
 			logger/* logger */.vF.debug({
-				failedUrl,
+				...failedUrlMeta,
 				err
 			}, "Temporary error");
 			if ((0,maven_common/* isMavenCentral */.TX)(url)) {
 				if ((0,http_status/* isRateLimited */.Jz)(err)) {
-					if ((0,cache_package/* getCacheType */.Rv)() === "redis") logger/* logger */.vF.once.warn({ failedUrl }, "Maven Central rate limiting detected despite Redis caching.");
-					else logger/* logger */.vF.once.warn({ failedUrl }, "Maven Central rate limiting detected. Persistent caching required.");
+					if ((0,cache_package/* getCacheType */.Rv)() === "redis") logger/* logger */.vF.once.warn(failedUrlMeta, "Maven Central rate limiting detected despite Redis caching.");
+					else logger/* logger */.vF.once.warn(failedUrlMeta, "Maven Central rate limiting detected. Persistent caching required.");
 				}
 				return util_result/* Result */.Q.err({
 					type: "maven-central-temporary-error",
@@ -422341,15 +423766,15 @@ async function downloadHttpProtocol(http, pkgUrl, opts = {}) {
 			return util_result/* Result */.Q.err({ type: "temporary-error" });
 		}
 		if (isConnectionError(err)) {
-			logger/* logger */.vF.debug(`Connection refused to maven registry ${failedUrl}`);
+			logger/* logger */.vF.debug(`Connection refused to maven registry ${failedUrl}${mirrorMarker}`);
 			return util_result/* Result */.Q.err({ type: "connection-error" });
 		}
 		if (isUnsupportedHostError(err)) {
-			logger/* logger */.vF.debug(`Unsupported host ${failedUrl}`);
+			logger/* logger */.vF.debug(`Unsupported host ${failedUrl}${mirrorMarker}`);
 			return util_result/* Result */.Q.err({ type: "unsupported-host" });
 		}
 		logger/* logger */.vF.info({
-			failedUrl,
+			...failedUrlMeta,
 			err
 		}, "Unknown HTTP download error");
 		return util_result/* Result */.Q.err({
@@ -422416,7 +423841,7 @@ async function downloadS3Protocol(pkgUrl) {
 	});
 }
 async function downloadArtifactRegistryProtocol(http, pkgUrl) {
-	const opts = {};
+	const opts = { noUrlReplacements: true };
 	const host = pkgUrl.host;
 	const path = pkgUrl.pathname;
 	logger/* logger */.vF.trace({
@@ -429919,8 +431344,8 @@ const rpm_api = new RpmVersioningApi();
 var ruby = __nccwpck_require__(53001);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/modules/versioning/rust-release-channel/index.js + 2 modules
 var rust_release_channel = __nccwpck_require__(90915);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/modules/versioning/semver-coerced/index.js + 1 modules
-var semver_coerced = __nccwpck_require__(8315);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/modules/versioning/semver-coerced/index.js
+var semver_coerced = __nccwpck_require__(47522);
 ;// ./node_modules/renovate/dist/modules/versioning/same-major/index.js
 
 
@@ -429933,32 +431358,32 @@ const same_major_id = "same-major";
 */
 function massageVersion(input) {
 	// istanbul ignore if: same-major versioning should not be used with ranges as it defeats the purpose
-	if (!semver_coerced/* api */.FH.isSingleVersion(input)) {
+	if (!semver_coerced.api.isSingleVersion(input)) {
 		logger/* logger */.vF.warn({ version: input }, "Same major versioning expects a single version but got a range. Please switch to a different versioning as this may lead to unexpected behavior.");
 		return input;
 	}
-	return `>=${input} <${semver_coerced/* api */.FH.getMajor(input) + 1}`;
+	return `>=${input} <${semver_coerced.api.getMajor(input) + 1}`;
 }
 function same_major_isGreaterThan(version, other) {
-	const versionMajor = semver_coerced/* api */.FH.getMajor(version);
-	const otherMajor = semver_coerced/* api */.FH.getMajor(other);
+	const versionMajor = semver_coerced.api.getMajor(version);
+	const otherMajor = semver_coerced.api.getMajor(other);
 	if (!versionMajor || !otherMajor) return false;
 	return versionMajor > otherMajor;
 }
 function same_major_matches(version, range) {
-	return semver_coerced/* api */.FH.matches(version, massageVersion(range));
+	return semver_coerced.api.matches(version, massageVersion(range));
 }
 function same_major_getSatisfyingVersion(versions, range) {
-	return semver_coerced/* api */.FH.getSatisfyingVersion(versions, massageVersion(range));
+	return semver_coerced.api.getSatisfyingVersion(versions, massageVersion(range));
 }
 function same_major_minSatisfyingVersion(versions, range) {
-	return semver_coerced/* api */.FH.minSatisfyingVersion(versions, massageVersion(range));
+	return semver_coerced.api.minSatisfyingVersion(versions, massageVersion(range));
 }
 function same_major_isLessThanRange(version, range) {
-	return semver_coerced/* api */.FH.isLessThanRange(version, massageVersion(range));
+	return semver_coerced.api.isLessThanRange(version, massageVersion(range));
 }
 const same_major_api = {
-	...semver_coerced/* api */.FH,
+	...semver_coerced.api,
 	matches: same_major_matches,
 	getSatisfyingVersion: same_major_getSatisfyingVersion,
 	minSatisfyingVersion: same_major_minSatisfyingVersion,
@@ -431166,7 +432591,7 @@ api_api.set(ruby.id, ruby/* api */.FH);
 api_api.set(rust_release_channel.id, rust_release_channel/* api */.F);
 api_api.set(same_major_id, same_major_api);
 api_api.set(versioning_semver.id, versioning_semver/* api */.FH);
-api_api.set(semver_coerced.id, semver_coerced/* api */.FH);
+api_api.set(semver_coerced.id, semver_coerced.api);
 api_api.set(semver_extended_id, semver_extended_api);
 api_api.set(semver_partial_id, semver_partial_api);
 api_api.set(swift.id, swift/* api */.FH);
@@ -431193,7 +432618,7 @@ const Versioning = schemas/* string */.YjP().transform((versioningSpec, ctx) => 
 	let versioning = api_api.get(versioningName);
 	if (!versioning) {
 		logger/* logger */.vF.debug(`Versioning: '${versioningSpec}' not found, falling back to ${semver_coerced.id}`);
-		return semver_coerced/* api */.FH;
+		return semver_coerced.api;
 	}
 	if ((0,distribution/* isFunction */.Tnt)(versioning)) {
 		const versioningConfig = versioningRest.length ? versioningRest.join(":") : void 0;
@@ -431219,7 +432644,7 @@ const Versioning = schemas/* string */.YjP().transform((versioningSpec, ctx) => 
 
 
 // lib/modules/versioning/index.ts
-const defaultVersioning = semver_coerced/* semver_coerced_exports */.tU;
+const defaultVersioning = semver_coerced;
 function getVersioningList() {
 	return Array.from(versioning_api.keys());
 }
@@ -436860,53 +438285,27 @@ const api = new RustReleaseChannelVersioning();
 
 /***/ },
 
-/***/ 8315
+/***/ 47522
 (__unused_webpack___webpack_module__, __webpack_exports__, __nccwpck_require__) {
 
-
-// EXPORTS
-__nccwpck_require__.d(__webpack_exports__, {
-  FH: () => (/* binding */ api),
-  id: () => (/* binding */ id),
-  tU: () => (/* binding */ semver_coerced_exports)
-});
-
-// UNUSED EXPORTS: default, displayName, getSatisfyingVersion, isValid, isVersion, urls
-
-// EXTERNAL MODULE: external "node:module"
-var external_node_module_ = __nccwpck_require__(10168);
-;// ./node_modules/renovate/dist/_virtual/_rolldown/runtime.js
-/* unused harmony import specifier */ var createRequire;
-
-// \0rolldown/runtime.js
-var __defProp = Object.defineProperty;
-var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
-var __exportAll = (all, flags) => {
-	let target = Object.setPrototypeOf({}, null);
-	for (var name in all) __defProp(target, name, {
-		get: all[name],
-		enumerable: true
-	});
-	if (!(flags & 1)) __defProp(target, Symbol.toStringTag, { value: "Module" });
-	return flags & 2 ? target : Object.preventExtensions(target);
-};
-var __require = /* #__PURE__ */ (/* unused pure expression or super */ null && ((() => createRequire(import.meta.url))()));
-
-
-// EXTERNAL MODULE: ./node_modules/@sindresorhus/is/distribution/index.js + 1 modules
-var distribution = __nccwpck_require__(73365);
-// EXTERNAL MODULE: ./node_modules/semver/index.js
-var semver = __nccwpck_require__(62088);
-// EXTERNAL MODULE: ./node_modules/semver-stable/index.js
-var semver_stable = __nccwpck_require__(76960);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/util/regex.js
-var regex = __nccwpck_require__(8766);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/util/string.js
-var string = __nccwpck_require__(6072);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/modules/versioning/semver/index.js
-var versioning_semver = __nccwpck_require__(93100);
-;// ./node_modules/renovate/dist/modules/versioning/semver-coerced/index.js
-
+__nccwpck_require__.r(__webpack_exports__);
+/* harmony export */ __nccwpck_require__.d(__webpack_exports__, {
+/* harmony export */   api: () => (/* binding */ api),
+/* harmony export */   "default": () => (/* binding */ api),
+/* harmony export */   displayName: () => (/* binding */ displayName),
+/* harmony export */   getSatisfyingVersion: () => (/* binding */ getSatisfyingVersion),
+/* harmony export */   id: () => (/* binding */ id),
+/* harmony export */   isValid: () => (/* binding */ isVersion),
+/* harmony export */   isVersion: () => (/* binding */ isVersion),
+/* harmony export */   supportsRanges: () => (/* binding */ supportsRanges),
+/* harmony export */   urls: () => (/* binding */ urls)
+/* harmony export */ });
+/* harmony import */ var _sindresorhus_is__WEBPACK_IMPORTED_MODULE_0__ = __nccwpck_require__(73365);
+/* harmony import */ var semver__WEBPACK_IMPORTED_MODULE_1__ = __nccwpck_require__(62088);
+/* harmony import */ var semver_stable__WEBPACK_IMPORTED_MODULE_2__ = __nccwpck_require__(76960);
+/* harmony import */ var _util_regex_js__WEBPACK_IMPORTED_MODULE_3__ = __nccwpck_require__(8766);
+/* harmony import */ var _util_string_js__WEBPACK_IMPORTED_MODULE_4__ = __nccwpck_require__(6072);
+/* harmony import */ var _semver_index_js__WEBPACK_IMPORTED_MODULE_5__ = __nccwpck_require__(93100);
 
 
 
@@ -436914,95 +438313,85 @@ var versioning_semver = __nccwpck_require__(93100);
 
 
 // lib/modules/versioning/semver-coerced/index.ts
-var semver_coerced_exports = /* @__PURE__ */ __exportAll({
-	api: () => api,
-	default: () => api,
-	displayName: () => displayName,
-	getSatisfyingVersion: () => getSatisfyingVersion,
-	id: () => id,
-	isValid: () => isVersion,
-	isVersion: () => isVersion,
-	supportsRanges: () => false,
-	urls: () => urls
-});
 const id = "semver-coerced";
 const displayName = "Coerced Semantic Versioning";
 const urls = ["[Semantic Versioning](https://semver.org/)"];
+const supportsRanges = false;
 function coerce(version) {
-	return semver.coerce(version, { loose: true });
+	return semver__WEBPACK_IMPORTED_MODULE_1__.coerce(version, { loose: true });
 }
 function isStable(version) {
-	const m = (0,regex/* regEx */.U$)(/^v?(?<major>\d+)(?<minor>\.\d+)?(?<patch>\.\d+)?(?<others>.+)?/).exec(version);
+	const m = (0,_util_regex_js__WEBPACK_IMPORTED_MODULE_3__/* .regEx */ .U$)(/^v?(?<major>\d+)(?<minor>\.\d+)?(?<patch>\.\d+)?(?<others>.+)?/).exec(version);
 	if (!m?.groups) return false;
-	const minor = (0,string/* coerceString */.rR)(m.groups.minor, ".0");
-	const patch = (0,string/* coerceString */.rR)(m.groups.patch, ".0");
-	const others = (0,string/* coerceString */.rR)(m.groups.others);
-	const fixed = `${m.groups.major}${minor}${patch}${others}`.replace((0,regex/* regEx */.U$)(/(?<prefix>^|\.)0+(?<digit>\d)/g), "$<prefix>$<digit>");
-	return semver_stable.is(fixed);
+	const minor = (0,_util_string_js__WEBPACK_IMPORTED_MODULE_4__/* .coerceString */ .rR)(m.groups.minor, ".0");
+	const patch = (0,_util_string_js__WEBPACK_IMPORTED_MODULE_4__/* .coerceString */ .rR)(m.groups.patch, ".0");
+	const others = (0,_util_string_js__WEBPACK_IMPORTED_MODULE_4__/* .coerceString */ .rR)(m.groups.others);
+	const fixed = `${m.groups.major}${minor}${patch}${others}`.replace((0,_util_regex_js__WEBPACK_IMPORTED_MODULE_3__/* .regEx */ .U$)(/(?<prefix>^|\.)0+(?<digit>\d)/g), "$<prefix>$<digit>");
+	return semver_stable__WEBPACK_IMPORTED_MODULE_2__.is(fixed);
 }
 function sortVersions(a, b) {
 	const aCoerced = coerce(a);
 	const bCoerced = coerce(b);
-	return aCoerced && bCoerced ? semver.compare(aCoerced, bCoerced) : 0;
+	return aCoerced && bCoerced ? semver__WEBPACK_IMPORTED_MODULE_1__.compare(aCoerced, bCoerced) : 0;
 }
 function getMajor(a) {
 	const aCoerced = coerce(a);
-	return aCoerced ? semver.major(aCoerced) : null;
+	return aCoerced ? semver__WEBPACK_IMPORTED_MODULE_1__.major(aCoerced) : null;
 }
 function getMinor(a) {
 	const aCoerced = coerce(a);
-	return aCoerced ? semver.minor(aCoerced) : null;
+	return aCoerced ? semver__WEBPACK_IMPORTED_MODULE_1__.minor(aCoerced) : null;
 }
 function getPatch(a) {
 	const aCoerced = coerce(a);
-	return aCoerced ? semver.patch(aCoerced) : null;
+	return aCoerced ? semver__WEBPACK_IMPORTED_MODULE_1__.patch(aCoerced) : null;
 }
 function matches(version, range) {
 	const coercedVersion = coerce(version);
-	return coercedVersion ? semver.satisfies(coercedVersion, range) : false;
+	return coercedVersion ? semver__WEBPACK_IMPORTED_MODULE_1__.satisfies(coercedVersion, range) : false;
 }
 function equals(a, b) {
 	const aCoerced = coerce(a);
 	const bCoerced = coerce(b);
-	return aCoerced && bCoerced ? semver.eq(aCoerced, bCoerced) : false;
+	return aCoerced && bCoerced ? semver__WEBPACK_IMPORTED_MODULE_1__.eq(aCoerced, bCoerced) : false;
 }
 function isValid(version) {
-	return !!semver.valid(coerce(version));
+	return !!semver__WEBPACK_IMPORTED_MODULE_1__.valid(coerce(version));
 }
 function getSatisfyingVersion(versions, range) {
-	const coercedVersions = versions.map((version) => semver.valid(version) ? version : coerce(version)?.version).filter(distribution/* isString */.KgX);
-	return semver.maxSatisfying(coercedVersions, range);
+	const coercedVersions = versions.map((version) => semver__WEBPACK_IMPORTED_MODULE_1__.valid(version) ? version : coerce(version)?.version).filter(_sindresorhus_is__WEBPACK_IMPORTED_MODULE_0__/* .isString */ .KgX);
+	return semver__WEBPACK_IMPORTED_MODULE_1__.maxSatisfying(coercedVersions, range);
 }
 function minSatisfyingVersion(versions, range) {
-	const coercedVersions = versions.map((version) => coerce(version)?.version).filter(distribution/* isString */.KgX);
-	return semver.minSatisfying(coercedVersions, range);
+	const coercedVersions = versions.map((version) => coerce(version)?.version).filter(_sindresorhus_is__WEBPACK_IMPORTED_MODULE_0__/* .isString */ .KgX);
+	return semver__WEBPACK_IMPORTED_MODULE_1__.minSatisfying(coercedVersions, range);
 }
 function isLessThanRange(version, range) {
 	const coercedVersion = coerce(version);
-	return coercedVersion ? semver.ltr(coercedVersion, range) : false;
+	return coercedVersion ? semver__WEBPACK_IMPORTED_MODULE_1__.ltr(coercedVersion, range) : false;
 }
 function isGreaterThan(version, other) {
 	const coercedVersion = coerce(version);
 	const coercedOther = coerce(other);
 	if (!coercedVersion || !coercedOther) return false;
-	return semver.gt(coercedVersion, coercedOther);
+	return semver__WEBPACK_IMPORTED_MODULE_1__.gt(coercedVersion, coercedOther);
 }
-const startsWithNumberRegex = (0,regex/* regEx */.U$)(`^\\d`);
+const startsWithNumberRegex = (0,_util_regex_js__WEBPACK_IMPORTED_MODULE_3__/* .regEx */ .U$)(`^\\d`);
 function isSingleVersion(version) {
 	if (!version.startsWith("v") && !startsWithNumberRegex.exec(version)) return false;
-	return !!semver.valid(coerce(version));
+	return !!semver__WEBPACK_IMPORTED_MODULE_1__.valid(coerce(version));
 }
 function isVersion(input) {
 	return isValid(input);
 }
 function getNewValue({ currentValue, currentVersion, newVersion }) {
-	if (currentVersion === `v${currentValue}`) return (0,string/* stripVersionPrefix */.rQ)(newVersion);
+	if (currentVersion === `v${currentValue}`) return (0,_util_string_js__WEBPACK_IMPORTED_MODULE_4__/* .stripVersionPrefix */ .rQ)(newVersion);
 	return newVersion;
 }
 function isBreaking(version, current) {
 	const coercedVersion = coerce(version)?.toString();
 	const coercedCurrent = coerce(current)?.toString();
-	return !!(coercedVersion && coercedCurrent && (0,versioning_semver/* isBreaking */.ER)(coercedVersion, coercedCurrent));
+	return !!(coercedVersion && coercedCurrent && (0,_semver_index_js__WEBPACK_IMPORTED_MODULE_5__/* .isBreaking */ .ER)(coercedVersion, coercedCurrent));
 }
 function isCompatible(version) {
 	return isVersion(version);
@@ -448313,7 +449702,7 @@ var PackageHttpCacheProvider = class extends _abstract_http_cache_provider_js__W
 
 /***/ },
 
-/***/ 48408
+/***/ 8937
 (__unused_webpack___webpack_module__, __webpack_exports__, __nccwpck_require__) {
 
 
@@ -448376,6 +449765,8 @@ Object.defineProperty(errors/* RequestError */.GI.prototype, "host", {
 var distribution = __nccwpck_require__(73365);
 // EXTERNAL MODULE: external "node:timers/promises"
 var promises_ = __nccwpck_require__(47309);
+// EXTERNAL MODULE: external "node:stream/promises"
+var external_node_stream_promises_ = __nccwpck_require__(89715);
 // EXTERNAL MODULE: external "node:events"
 var external_node_events_ = __nccwpck_require__(2849);
 // EXTERNAL MODULE: external "node:process"
@@ -448388,6 +449779,8 @@ var external_node_stream_ = __nccwpck_require__(99068);
 var external_node_http_ = __nccwpck_require__(39316);
 ;// external "node:http2"
 
+// EXTERNAL MODULE: external "node:util"
+var external_node_util_ = __nccwpck_require__(94472);
 ;// ./node_modules/byte-counter/utilities.js
 const textEncoder = new TextEncoder();
 
@@ -450752,8 +452145,6 @@ const parseWithWhatwg = (raw) => {
 
 const onResponse = "onResponse";
 //# sourceMappingURL=index.js.map
-// EXTERNAL MODULE: external "node:util"
-var external_node_util_ = __nccwpck_require__(94472);
 ;// ./node_modules/renovate/node_modules/got/dist/source/core/utils/timer.js
 
 
@@ -450809,6 +452200,16 @@ const timer = (request) => {
             // This prevents NaN in phases.request calculation.
             return;
         }
+        const onSecureConnect = () => {
+            timings.secureConnect = Date.now();
+            timings.phases.tls = timings.secureConnect - timings.connect;
+            // Store the handshake even when the factory supplied an already connected TCP socket.
+            setInitialConnectionTimings(socket, {
+                dnsPhase: timings.phases.dns,
+                tcpPhase: timings.phases.tcp,
+                tlsPhase: timings.phases.tls,
+            });
+        };
         // Check if socket is already connected (reused from connection pool)
         const socketAlreadyConnected = socket.writable && !socket.connecting;
         if (socketAlreadyConnected) {
@@ -450835,6 +452236,10 @@ const timer = (request) => {
                 timings.phases.dns = 0;
                 timings.phases.tcp = 0;
             }
+            // A connected TCP socket can still have a pending TLS handshake.
+            if (Reflect.get(socket, 'secureConnecting')) {
+                socket.once('secureConnect', onSecureConnect);
+            }
             return;
         }
         const lookupListener = () => {
@@ -450845,15 +452250,6 @@ const timer = (request) => {
         if (!socket.connecting) {
             return;
         }
-        const onSecureConnect = () => {
-            timings.secureConnect = Date.now();
-            timings.phases.tls = timings.secureConnect - timings.connect;
-            // Update stored timings with TLS phase timing
-            const initialConnectionTimings = getInitialConnectionTimings(socket);
-            if (initialConnectionTimings) {
-                initialConnectionTimings.tlsPhase = timings.phases.tls;
-            }
-        };
         socket.once('connect', () => {
             timings.connect = Date.now();
             if (timings.lookup === undefined) {
@@ -451034,12 +452430,15 @@ function decompressResponse(response) {
 
 
 const supportedEncodings = new Set(['gzip', 'deflate', 'br', ...(typeof external_node_zlib_["default"].createZstdDecompress === 'function' ? ['zstd'] : [])]);
+// Node.js `fetch` (undici) and curl cap chained content codings at five to prevent resource exhaustion.
+// Got counts only codings that add a decoder, so `identity` and empty list elements do not count.
+const maxContentEncodings = 5;
 function decompressResponseBody(response) {
     const encodings = (response.headers['content-encoding'] ?? '')
         .toLowerCase()
         .split(',')
         .map(encoding => encoding.trim())
-        // Empty list members are ignored (RFC 9110, section 5.6.1.1).
+        // Empty list elements are ignored (RFC 9110, section 5.6.1.2).
         .filter(encoding => encoding.length > 0)
         // `identity` means the content was not transformed, so it adds no decoding step.
         .filter(encoding => encoding !== 'identity')
@@ -451047,7 +452446,10 @@ function decompressResponseBody(response) {
     if (encodings.some(encoding => !supportedEncodings.has(encoding))) {
         return decompressResponse(response);
     }
-    const nativeResponse = response;
+    // Each coding adds a wrapper stream, so an excessive list can exhaust resources.
+    if (encodings.length > maxContentEncodings) {
+        throw new Error(`Too many content codings in the response: ${encodings.length}. The maximum is ${maxContentEncodings}.`);
+    }
     // Content-Encoding lists codings in application order (RFC 9110, section 8.4).
     for (const encoding of encodings.toReversed()) {
         const source = response;
@@ -451060,10 +452462,10 @@ function decompressResponseBody(response) {
         finally {
             source.headers = originalHeaders;
         }
-        if (source === nativeResponse) {
-            continue;
-        }
         const decoded = response;
+        decoded.once('close', () => {
+            source.destroy();
+        });
         source.once('error', error => {
             decoded.destroy(error);
         });
@@ -451082,9 +452484,30 @@ function getBodySize(body, headers) {
         return 0;
     }
     if (distribution/* default */.Ay$.string(body)) {
-        return stringToUint8Array(body).byteLength;
+        return external_node_buffer_.Buffer.byteLength(body);
     }
     return ArrayBuffer.isView(body) ? body.byteLength : undefined;
+}
+
+;// ./node_modules/renovate/node_modules/got/dist/source/core/utils/get-connection-header-tokens.js
+/**
+Extract the lowercased field names nominated by a Connection or Proxy-Connection header.
+*/
+function getConnectionHeaderTokens(value) {
+    if (value === undefined) {
+        return [];
+    }
+    const values = Array.isArray(value) ? value : [value];
+    const tokens = [];
+    for (const item of values) {
+        for (const token of String(item).split(',')) {
+            const normalizedToken = token.trim().toLowerCase();
+            if (normalizedToken.length > 0) {
+                tokens.push(normalizedToken);
+            }
+        }
+    }
+    return tokens;
 }
 
 ;// ./node_modules/renovate/node_modules/got/dist/source/core/utils/is-non-replayable-body.js
@@ -451137,6 +452560,30 @@ const maximumTimerDelay = 2_147_483_647;
 Whether a delay can be armed as a Node.js timer without collapsing into an instant timeout.
 */
 const isArmableTimerDelay = (delay) => delay <= maximumTimerDelay && Number.isFinite(delay);
+/**
+Bounds reading an accepted response and releases its timer when the response or its owner finishes.
+*/
+function timedOutRead(response, delay, onTimeout) {
+    if (!isArmableTimerDelay(delay) || response.readableEnded || response.destroyed) {
+        return noop;
+    }
+    let timeout = setTimeout(() => {
+        // Let a queued response end or owner cancellation win when the event loop is busy.
+        timeout = setTimeout(() => {
+            cancel();
+            onTimeout(new TimeoutError(delay, 'read'));
+        }, 0);
+    }, delay);
+    timeout.unref();
+    const cancel = () => {
+        clearTimeout(timeout);
+        response.off('end', cancel);
+        response.off('close', cancel);
+    };
+    response.once('end', cancel);
+    response.once('close', cancel);
+    return cancel;
+}
 function timedOut(request, delays, options) {
     // `reentry` is a symbol, so it cannot collide with a header name, and the request object is
     // itself the marker. Rewriting either line as an `Object.hasOwn` call would check something else.
@@ -451241,11 +452688,17 @@ function timedOut(request, delays, options) {
                         });
                     }
                 }
-                if (hasSecureConnect && options.protocol === 'https:') {
-                    once(socket, 'connect', () => {
-                        const cancelTimeout = addTimeout(delays.secureConnect, 'secureConnect');
-                        once(socket, 'secureConnect', cancelTimeout);
-                    });
+            }
+            if (hasSecureConnect && options.protocol === 'https:') {
+                const timeSecureConnect = () => {
+                    const cancelTimeout = addTimeout(delays.secureConnect, 'secureConnect');
+                    once(socket, 'secureConnect', cancelTimeout);
+                };
+                if (socket.connecting) {
+                    once(socket, 'connect', timeSecureConnect);
+                }
+                else if (Reflect.get(socket, 'secureConnecting')) {
+                    timeSecureConnect();
                 }
             }
             if (hasSend) {
@@ -451282,8 +452735,9 @@ function timedOut(request, delays, options) {
     }
     if (delays.read !== undefined) {
         once(request, 'response', (response) => {
-            const cancelTimeout = addTimeout(delays.read, 'read');
-            once(response, 'end', cancelTimeout);
+            cancelers.push(timedOutRead(response, delays.read, error => {
+                request.destroy(error);
+            }));
         });
     }
     return cancelTimeouts;
@@ -451469,7 +452923,16 @@ const bomStrippingDecoders = new Map([
 ]);
 const normalizeEncoding = (encoding) => (encoding ?? 'utf8').toLowerCase().replace('-', '').replace('ucs2', 'utf16le');
 const isUtf8Encoding = (encoding) => normalizeEncoding(encoding) === 'utf8';
-const decodeUint8Array = (data, encoding) => bomStrippingDecoders.get(normalizeEncoding(encoding))?.decode(data) ?? external_node_buffer_.Buffer.from(data).toString(encoding);
+// Decoding is synchronous, so a Buffer view avoids copying the response bytes.
+const decodeUint8Array = (data, encoding) => bomStrippingDecoders.get(normalizeEncoding(encoding))?.decode(data) ?? external_node_buffer_.Buffer.from(data.buffer, data.byteOffset, data.byteLength).toString(encoding);
+/**
+Whether the response method and status prohibit a content body.
+*/
+const isResponseBodyless = (method, statusCode) => method === 'HEAD'
+    || (statusCode >= 100 && statusCode < 200)
+    || statusCode === 204
+    || statusCode === 205
+    || statusCode === 304;
 const isResponseOk = (response) => {
     const { statusCode } = response;
     if ((statusCode >= 200 && statusCode <= 299) || statusCode === 304) {
@@ -451693,7 +453156,7 @@ class DnsCache {
     #cache;
     #resolver;
     #dnsLookupAsync;
-    #cacheKeys = new Set();
+    #cacheExpirations = new Map();
     #pending = new Map();
     #pendingFallback = new Map();
     #lookupOptionsToFallback = new Map();
@@ -451737,10 +453200,10 @@ class DnsCache {
         if (hostname === undefined) {
             this.#minimumVersion = this.#clearVersion;
             this.#minimumVersionByHostname.clear();
-            for (const key of this.#cacheKeys) {
+            for (const key of this.#cacheExpirations.keys()) {
                 this.#cache.delete(key);
             }
-            this.#cacheKeys.clear();
+            this.#cacheExpirations.clear();
             this.#pending.clear();
             this.#pendingFallback.clear();
             this.#lookupOptionsToFallback.clear();
@@ -451903,7 +453366,7 @@ class DnsCache {
             return undefined;
         }
         if (cached.expires <= now()) {
-            this.#deleteCacheEntry(key);
+            await this.#deleteExpiredCacheEntry(key, now());
             return undefined;
         }
         return cached;
@@ -451923,16 +453386,16 @@ class DnsCache {
         return entries;
     }
     async #setCachedFamily(key, hostname, cached, clearVersion) {
+        await this.#deleteExpiredCacheEntries();
         if (!this.#isVersionCurrent(hostname, clearVersion)) {
             return;
         }
-        await this.#deleteExpiredCacheEntries();
         await this.#cache.set(key, {
             ...cached,
             clearVersion,
         });
-        this.#cacheKeys.add(key);
         if (this.#isVersionCurrent(hostname, clearVersion)) {
+            this.#cacheExpirations.set(key, cached.expires);
             return;
         }
         let current = this.#cache.get(key);
@@ -451945,15 +453408,20 @@ class DnsCache {
     }
     async #deleteExpiredCacheEntries() {
         const time = now();
-        await Promise.all([...this.#cacheKeys].map(async (key) => this.#deleteExpiredCacheEntry(key, time)));
+        // The expiry index avoids reading every live entry from an asynchronous backend on each write.
+        await Promise.all([...this.#cacheExpirations].filter(([, expires]) => expires <= time).map(async ([key]) => this.#deleteExpiredCacheEntry(key, time)));
     }
     async #deleteExpiredCacheEntry(key, time) {
+        const indexedExpiration = this.#cacheExpirations.get(key);
         let cached = this.#cache.get(key);
         if (isPromiseLike(cached)) {
             cached = await cached;
         }
         if (cached === undefined) {
-            this.#cacheKeys.delete(key);
+            // An older async read must not forget a refreshed entry that clear() still owns.
+            if (this.#cacheExpirations.get(key) === indexedExpiration) {
+                this.#cacheExpirations.delete(key);
+            }
             return;
         }
         if (cached.expires > time) {
@@ -451969,7 +453437,7 @@ class DnsCache {
     }
     #deleteCacheEntry(key) {
         this.#cache.delete(key);
-        this.#cacheKeys.delete(key);
+        this.#cacheExpirations.delete(key);
     }
     #isVersionCurrent(hostname, clearVersion) {
         const minimumVersion = this.#minimumVersionByHostname.get(hostname) ?? this.#minimumVersion;
@@ -452073,6 +453541,8 @@ class DnsCache {
 
 
 
+
+
 const { HTTP2_HEADER_AUTHORITY, HTTP2_HEADER_METHOD, HTTP2_HEADER_PATH, HTTP2_HEADER_SCHEME, HTTP2_HEADER_STATUS, HTTP2_METHOD_CONNECT, NGHTTP2_CANCEL, NGHTTP2_NO_ERROR, } = __WEBPACK_EXTERNAL_MODULE_node_http2_881e8188_default__.constants;
 const maxProtocolCacheSize = 100;
 const protocolCache = new Map();
@@ -452088,22 +453558,6 @@ const connectionSpecificHeaders = new Set([
 ]);
 const normalizeRequestHeaderName = (name) => name.toLowerCase() === 'host' ? HTTP2_HEADER_AUTHORITY : name.toLowerCase();
 const isPseudoHeader = (name) => name.startsWith(':');
-const getConnectionHeaderTokens = (value) => {
-    if (value === undefined) {
-        return [];
-    }
-    const values = Array.isArray(value) ? value : [value];
-    const tokens = [];
-    for (const item of values) {
-        for (const token of String(item).split(',')) {
-            const normalizedToken = token.trim().toLowerCase();
-            if (normalizedToken.length > 0) {
-                tokens.push(normalizedToken);
-            }
-        }
-    }
-    return tokens;
-};
 const isTrailersTeHeader = (value) => {
     if (value === undefined) {
         return true;
@@ -452172,6 +453626,7 @@ const getTlsSessionOptions = (options) => [
     options.rejectUnauthorized,
     options.servername,
     options.localAddress,
+    options.socketPath,
     options.lookup,
     options.family,
     options.minVersion,
@@ -452208,18 +453663,30 @@ const rejectQueueEntry = (entry, error) => {
     destroyReuseSocket(entry.options);
     entry.reject(error);
 };
-const normalizeInput = (input, options, callback) => {
-    let normalizedOptions;
-    if (typeof input === 'string') {
-        normalizedOptions = (0,external_node_url_.urlToHttpOptions)(new URL(input));
+const getServerNameFromHost = (options) => {
+    const host = Object.entries(options.headers ?? {}).findLast(([name]) => name.toLowerCase() === 'host')?.[1];
+    if (!host) {
+        return;
     }
-    else if (input instanceof URL) {
-        normalizedOptions = (0,external_node_url_.urlToHttpOptions)(input);
+    if (typeof host !== 'string') {
+        throw new TypeError('The `host` header must be a string');
+    }
+    let servername;
+    if (host.startsWith('[')) {
+        const end = host.indexOf(']');
+        servername = end === -1 ? host : host.slice(1, end);
     }
     else {
-        normalizedOptions = { ...input };
+        servername = host.split(':', 1)[0];
     }
-    if (typeof options === 'function' || options === undefined) {
+    return external_node_net_["default"].isIP(servername) === 0 ? servername : '';
+};
+const normalizeInput = (input, options, callback) => {
+    if (typeof input === 'string') {
+        input = new URL(input);
+    }
+    let normalizedOptions = input instanceof URL ? (0,external_node_url_.urlToHttpOptions)(input) : { ...input };
+    if (typeof options === 'function') {
         callback = options;
     }
     else {
@@ -452227,6 +453694,10 @@ const normalizeInput = (input, options, callback) => {
             ...normalizedOptions,
             ...options,
         };
+    }
+    if (normalizedOptions.protocol !== 'http:') {
+        // Match HTTPS Host-derived SNI before both protocol and pooled-session identities are built.
+        normalizedOptions.servername ??= getServerNameFromHost(normalizedOptions);
     }
     return { options: normalizedOptions, callback };
 };
@@ -452264,7 +453735,7 @@ const hasCustomHttpsAgent = (agent) => typeof agent === 'object'
     && agent.https !== false;
 const getProtocolCacheKey = (options) => {
     const authority = getAuthority(options);
-    const protocols = (options.ALPNProtocols ?? ['h2', 'http/1.1']).join(',');
+    const protocols = options.ALPNProtocols ?? ['h2', 'http/1.1'];
     return serializeSessionOptions([
         authority.host,
         protocols,
@@ -452287,6 +453758,8 @@ const resolveProtocol = async (options, sourceOptions) => {
     const servername = options.servername ?? (external_node_net_["default"].isIP(hostname) === 0 ? hostname : undefined);
     const tlsOptions = {
         ...connectionOptions,
+        // TLS uses `path` for the Unix socket, while the HTTP `path` is the request target.
+        path: options.socketPath,
         ALPNProtocols: options.ALPNProtocols ?? ['h2', 'http/1.1'],
         host: hostname,
         port,
@@ -452384,6 +453857,10 @@ const resolveProtocol = async (options, sourceOptions) => {
             timeoutId = setTimeout(onTimeout, timeout);
             timeoutId.unref();
         }
+        // A custom factory can return a TLS socket whose handshake has already completed.
+        if (!socket.connecting && !Reflect.get(socket, 'secureConnecting')) {
+            onSecureConnect();
+        }
     });
 };
 const toRawHeaders = (headers) => {
@@ -452414,16 +453891,8 @@ const filterRawHeaders = (rawHeaders) => {
     }
     return filteredHeaders;
 };
-const filterHeaders = (headers) => {
-    const filteredHeaders = {};
-    for (const [key, value] of Object.entries(headers)) {
-        if (key.startsWith(':') || value === undefined) {
-            continue;
-        }
-        filteredHeaders[key] = value;
-    }
-    return filteredHeaders;
-};
+// Header names are data, including `__proto__`, so define own properties instead of assigning them.
+const filterHeaders = (headers) => Object.fromEntries(Object.entries(headers).filter(([key, value]) => !key.startsWith(':') && value !== undefined));
 const toDistinctHeaders = (rawHeaders) => {
     const headers = Object.create(null);
     for (let index = 0; index < rawHeaders.length; index += 2) {
@@ -452478,11 +453947,7 @@ class Http2IncomingMessage extends external_node_stream_.Readable {
     get isCompleteAfterNoErrorReset() {
         // The reset pushes its own EOF only after the `aborted` event, so a response that already
         // completed received END_STREAM first.
-        if (this.complete) {
-            return true;
-        }
-        const statusCode = this.statusCode ?? 0;
-        if (this.req.method === 'HEAD' || (statusCode >= 100 && statusCode < 200) || statusCode === 204 || statusCode === 205 || statusCode === 304) {
+        if (this.complete || isResponseBodyless(this.req.method, this.statusCode ?? 0)) {
             return true;
         }
         const contentLength = this.headers['content-length'];
@@ -452514,7 +453979,10 @@ class Http2IncomingMessage extends external_node_stream_.Readable {
                 this.emit('aborted');
             }
         }
-        this.stream.destroy(error ?? undefined);
+        // Normal response EOF only completes the readable half; the request can still be uploading.
+        if (error !== null || !this.readableEnded) {
+            this.stream.destroy(error ?? undefined);
+        }
         callback(error);
     }
     _read() {
@@ -452531,10 +453999,10 @@ class Http2Agent extends external_node_events_.EventEmitter {
     maxEmptySessions;
     sessions = new Map();
     pendingSessions = new Set();
-    pendingSessionKeys = new Set();
+    pendingSessionEntries = new Map();
     queue = [];
-    emptySessionCount = 0;
-    sessionCount = 0;
+    ownedSessions = new Set();
+    emptySessions = new Set();
     settings = {
         enablePush: false,
         initialWindowSize: 1024 * 1024 * 32,
@@ -452547,6 +454015,12 @@ class Http2Agent extends external_node_events_.EventEmitter {
     }
     get protocol() {
         return 'https:';
+    }
+    get emptySessionCount() {
+        return this.emptySessions.size;
+    }
+    get sessionCount() {
+        return this.ownedSessions.size;
     }
     async request(origin, options, headers, streamOptions) {
         const { session, reusedSocket } = await this.getSessionWithMetadata(origin, options, true);
@@ -452610,16 +454084,11 @@ class Http2Agent extends external_node_events_.EventEmitter {
         return closedCount;
     }
     destroy(reason) {
-        for (const sessions of this.sessions.values()) {
-            for (const session of sessions) {
-                session.destroy(reason);
-            }
-        }
-        for (const session of this.pendingSessions) {
+        for (const session of this.ownedSessions) {
             session.destroy(reason);
         }
         this.sessions.clear();
-        this.pendingSessionKeys.clear();
+        this.pendingSessionEntries.clear();
         while (this.queue.length > 0) {
             rejectQueueEntry(this.queue.shift(), reason ?? new Error('Agent has been destroyed'));
         }
@@ -452642,7 +454111,6 @@ class Http2Agent extends external_node_events_.EventEmitter {
         }
         return sessions.find(session => !session.destroyed
             && !session.closed
-            && !session.gracefullyClosing
             && (session.currentStreamCount ?? 0) < (session.remoteSettings.maxConcurrentStreams ?? 100));
     }
     processQueue() {
@@ -452661,7 +454129,7 @@ class Http2Agent extends external_node_events_.EventEmitter {
                 continue;
             }
             const canUsePooledSession = canPoolSession(entry.options);
-            if (canUsePooledSession && this.pendingSessionKeys.has(key)) {
+            if (canUsePooledSession && this.pendingSessionEntries.has(key)) {
                 index++;
                 continue;
             }
@@ -452674,7 +454142,7 @@ class Http2Agent extends external_node_events_.EventEmitter {
             }
             this.queue.splice(index, 1);
             if (canUsePooledSession) {
-                this.pendingSessionKeys.add(key);
+                this.pendingSessionEntries.set(key, entry);
             }
             this.createSession(entry, key);
         }
@@ -452683,10 +454151,7 @@ class Http2Agent extends external_node_events_.EventEmitter {
     // the stream is only counted. Reserving again would strand the reservation.
     reserveStream(session, isCapacityReservation = true) {
         session.ref();
-        if (session.currentStreamCount === 0 && session.emptySessionCounted) {
-            this.emptySessionCount--;
-            session.emptySessionCounted = false;
-        }
+        this.emptySessions.delete(session);
         session.currentStreamCount = (session.currentStreamCount ?? 0) + 1;
         if (isCapacityReservation) {
             session.reservedStreamCount = (session.reservedStreamCount ?? 0) + 1;
@@ -452700,10 +454165,9 @@ class Http2Agent extends external_node_events_.EventEmitter {
                 this.processQueue();
                 return;
             }
-            this.emptySessionCount++;
-            session.emptySessionCounted = true;
+            this.emptySessions.add(session);
             session.unref();
-            if (this.emptySessionCount > this.maxEmptySessions || session.gracefullyClosing) {
+            if (this.emptySessionCount > this.maxEmptySessions || session.closed) {
                 session.close();
                 return;
             }
@@ -452711,13 +454175,13 @@ class Http2Agent extends external_node_events_.EventEmitter {
         this.processQueue();
     }
     createSession(entry, key) {
-        this.sessionCount++;
         const { path: _path, agent: _agent, h2session: _h2session, _reuseSocketShouldPool, _socketTimeout, _timeoutPhase: timeoutPhase, timeout: setupTimeout, 
         // The session is pooled, so a per-request signal must not tear it down for the
         // requests that follow. Got aborts its own request instead.
         signal: _signal, ...sessionOptions } = entry.options;
         const options = {
             ...sessionOptions,
+            path: entry.options.socketPath,
             settings: entry.options.settings ?? this.settings,
             ALPNProtocols: ['h2'],
         };
@@ -452732,18 +454196,20 @@ class Http2Agent extends external_node_events_.EventEmitter {
             session = __WEBPACK_EXTERNAL_MODULE_node_http2_881e8188_default__.connect(entry.origin, options);
         }
         catch (error) {
-            this.sessionCount--;
-            this.pendingSessionKeys.delete(key);
+            if (this.pendingSessionEntries.get(key) === entry) {
+                this.pendingSessionEntries.delete(key);
+            }
             rejectQueueEntry(entry, error);
             this.processQueue();
             return;
         }
+        this.ownedSessions.add(session);
+        // The session now owns the negotiated socket, including while stream creation is still pending.
+        delete entry.options._reuseSocket;
+        delete entry.options._reuseSocketShouldPool;
         this.pendingSessions.add(session);
         session.currentStreamCount = 0;
         session.reservedStreamCount = 0;
-        session.emptySessionCounted = false;
-        session.gracefullyClosing = false;
-        let settled = false;
         let sessionSetupTimeout;
         let socketTimeoutApplied = false;
         const sessionSocket = session.socket;
@@ -452760,18 +454226,21 @@ class Http2Agent extends external_node_events_.EventEmitter {
             }
         };
         const clearSessionSetup = () => {
+            if (!this.pendingSessions.delete(session)) {
+                return false;
+            }
             clearTimeout(sessionSetupTimeout);
             clearSocketTimeout();
-            this.pendingSessions.delete(session);
-            this.pendingSessionKeys.delete(key);
+            if (this.pendingSessionEntries.get(key) === entry) {
+                this.pendingSessionEntries.delete(key);
+            }
             delete entry.options._cancelSessionSetup;
+            return true;
         };
         const rejectSessionSetup = (error) => {
-            if (settled) {
+            if (!clearSessionSetup()) {
                 return;
             }
-            settled = true;
-            clearSessionSetup();
             entry.reject(error);
             queueMicrotask(() => {
                 session.destroy(error);
@@ -452803,10 +454272,7 @@ class Http2Agent extends external_node_events_.EventEmitter {
             sessionSetupTimeout.unref();
         }
         const removeSession = () => {
-            if (session.emptySessionCounted) {
-                this.emptySessionCount--;
-                session.emptySessionCounted = false;
-            }
+            this.emptySessions.delete(session);
             const sessions = this.sessions.get(key);
             if (sessions) {
                 const index = sessions.indexOf(session);
@@ -452819,11 +454285,9 @@ class Http2Agent extends external_node_events_.EventEmitter {
             }
         };
         session.once('remoteSettings', () => {
-            if (settled) {
+            if (!clearSessionSetup()) {
                 return;
             }
-            settled = true;
-            clearSessionSetup();
             if (shouldPoolSession) {
                 const sessions = this.sessions.get(key) ?? [];
                 sessions.push(session);
@@ -452843,35 +454307,26 @@ class Http2Agent extends external_node_events_.EventEmitter {
             this.processQueue();
         });
         session.once('error', error => {
-            clearSessionSetup();
-            if (!settled) {
-                settled = true;
+            if (clearSessionSetup()) {
                 entry.reject(error);
             }
             removeSession();
         });
         session.once('goaway', () => {
-            session.gracefullyClosing = true;
-            if (session.currentStreamCount === 0) {
-                session.close();
-            }
+            session.close();
         });
         session.once('close', () => {
-            clearSessionSetup();
-            this.sessionCount--;
-            if (!settled) {
-                settled = true;
+            this.ownedSessions.delete(session);
+            if (clearSessionSetup()) {
                 entry.reject(new Error('The HTTP/2 session closed before settings were received'));
             }
             removeSession();
             this.processQueue();
         });
         entry.options._cancelSessionSetup = () => {
-            if (settled) {
+            if (!clearSessionSetup()) {
                 return;
             }
-            settled = true;
-            clearSessionSetup();
             entry.reject(new Error('HTTP/2 session setup canceled'));
             session.destroy();
         };
@@ -452881,13 +454336,7 @@ class Http2Agent extends external_node_events_.EventEmitter {
             if (hasReservedStream) {
                 session.reservedStreamCount = session.reservedStreamCount - 1;
             }
-            if (session.gracefullyClosing) {
-                if (hasReservedStream) {
-                    this.releaseStream(session, shouldPoolSession);
-                }
-                throw new Error('The session is gracefully closing. No new streams are allowed.');
-            }
-            if (!hasReservedStream) {
+            else {
                 this.reserveStream(session, false);
             }
             let stream;
@@ -452913,7 +454362,6 @@ class Http2ClientRequest extends external_node_stream_.Writable {
         });
         const normalized = normalizeInput(input, options, callback);
         this.options = normalized.options;
-        this.callback = normalized.callback;
         this.method = (this.options.method ?? 'GET').toUpperCase();
         this.path = this.method === HTTP2_METHOD_CONNECT ? this.options.path ?? '' : this.options.path ?? '/';
         this.protocol = this.options.protocol ?? 'https:';
@@ -452930,11 +454378,12 @@ class Http2ClientRequest extends external_node_stream_.Writable {
         if (this.options.auth && !this.hasHeader('authorization')) {
             this.setHeader('authorization', `Basic ${external_node_buffer_.Buffer.from(this.options.auth).toString('base64')}`);
         }
-        if (this.callback) {
-            this.once('response', this.callback);
+        if (normalized.callback) {
+            this.once('response', normalized.callback);
         }
         const authority = getAuthority(this.options);
         this.origin = authority;
+        this.host = stripIpv6Brackets(authority.hostname);
         if (!this.hasHeader(HTTP2_HEADER_AUTHORITY)) {
             this.headers[HTTP2_HEADER_AUTHORITY] = this.method === HTTP2_METHOD_CONNECT ? this.path : authority.host;
         }
@@ -452949,7 +454398,6 @@ class Http2ClientRequest extends external_node_stream_.Writable {
     reusedSocket = false;
     res;
     socket;
-    connection;
     method;
     path;
     protocol;
@@ -452957,16 +454405,23 @@ class Http2ClientRequest extends external_node_stream_.Writable {
     headersSent = false;
     maxHeadersCount;
     options;
-    callback;
     headers;
     origin;
     stream;
     pendingJobs = [];
-    pendingAgentPromise;
-    connectionHeaderNames = new Set();
+    connectionHeaderTokens = new Map();
     trailers;
+    get connectionHeaderNames() {
+        return new Set([...this.connectionHeaderTokens.values()].flat());
+    }
     get isGotHttp2Request() {
         return true;
+    }
+    get connection() {
+        return this.socket;
+    }
+    set connection(value) {
+        this.socket = value;
     }
     _write(chunk, encoding, callback) {
         this.runWithStream({
@@ -452982,7 +454437,12 @@ class Http2ClientRequest extends external_node_stream_.Writable {
             run: () => {
                 if (this.trailers) {
                     this.stream.once('wantTrailers', () => {
-                        this.stream.sendTrailers(this.trailers);
+                        try {
+                            this.stream.sendTrailers(this.trailers);
+                        }
+                        catch (error) {
+                            this.destroy(error);
+                        }
                     });
                 }
                 this.stream.end(callback);
@@ -452995,12 +454455,12 @@ class Http2ClientRequest extends external_node_stream_.Writable {
         if (this.res && typeof this.res._dump === 'function') {
             this.res._dump();
         }
-        void this.pendingAgentPromise?.catch(() => { });
         if (this.stream) {
             this.stream.close(NGHTTP2_CANCEL);
         }
         else {
             this.options._cancelSessionSetup?.();
+            destroyReuseSocket(this.options);
             this.cancelPendingJobs(error ?? new Error('The HTTP/2 request was destroyed before a stream was created'));
         }
         callback(error);
@@ -453012,7 +454472,7 @@ class Http2ClientRequest extends external_node_stream_.Writable {
         }
     }
     abort() {
-        if (this.res?.complete) {
+        if (this.res?.complete && this.writableFinished) {
             return;
         }
         if (!this.aborted) {
@@ -453039,15 +454499,11 @@ class Http2ClientRequest extends external_node_stream_.Writable {
                 return;
             }
             this.agent = this.options.agent === false ? new Http2Agent({ maxEmptySessions: 0 }) : this.options.agent ?? globalAgent;
-            const streamPromise = this.agent.request(this.origin, this.options, this.headers, streamOptions);
-            this.pendingAgentPromise = streamPromise;
-            const { stream, reusedSocket } = await streamPromise;
+            const { stream, reusedSocket } = await this.agent.request(this.origin, this.options, this.headers, streamOptions);
             this.reusedSocket = reusedSocket;
             this.onStream(stream);
-            this.pendingAgentPromise = undefined;
         }
         catch (error) {
-            this.pendingAgentPromise = undefined;
             this.destroy(error);
         }
     }
@@ -453071,7 +454527,7 @@ class Http2ClientRequest extends external_node_stream_.Writable {
             if (isDroppedHeader(lowercasedName, value, connectionHeaderNames)) {
                 continue;
             }
-            trailers[lowercasedName] = value;
+            trailers[lowercasedName] = lowercasedName === 'te' ? 'trailers' : value;
         }
         this.trailers = trailers;
     }
@@ -453083,8 +454539,9 @@ class Http2ClientRequest extends external_node_stream_.Writable {
         (0,external_node_http_.validateHeaderValue)(name, value);
         const lowercasedName = name.toLowerCase();
         if (isConnectionHeader(lowercasedName)) {
-            for (const token of getConnectionHeaderTokens(value)) {
-                this.connectionHeaderNames.add(token);
+            const tokens = getConnectionHeaderTokens(value);
+            this.connectionHeaderTokens.set(lowercasedName, tokens);
+            for (const token of tokens) {
                 Reflect.deleteProperty(this.headers, normalizeRequestHeaderName(token));
             }
             return this;
@@ -453111,7 +454568,7 @@ class Http2ClientRequest extends external_node_stream_.Writable {
         return this;
     }
     appendHeader(name, value) {
-        const current = this.getHeader(name);
+        const current = isConnectionHeader(name.toLowerCase()) ? this.connectionHeaderTokens.get(name.toLowerCase()) : this.getHeader(name);
         if (current === undefined) {
             return this.setHeader(name, typeof value === 'string' ? value : [...value]);
         }
@@ -453128,6 +454585,10 @@ class Http2ClientRequest extends external_node_stream_.Writable {
     getHeaderNames() {
         return Object.keys(this.getHeaders());
     }
+    getRawHeaderNames() {
+        // HTTP/2 field names are lower-case on the wire, so their raw and normalized spellings match.
+        return this.getHeaderNames();
+    }
     hasHeader(name) {
         return this.getHeader(name) !== undefined;
     }
@@ -453135,13 +454596,8 @@ class Http2ClientRequest extends external_node_stream_.Writable {
         if (this.headersSent) {
             throw new Error('Cannot remove headers after they are sent to the client');
         }
-        // A removed `connection` header must stop nominating the headers it listed.
-        if (isConnectionHeader(name.toLowerCase())) {
-            for (const token of this.connectionHeaderNames) {
-                Reflect.deleteProperty(this.headers, normalizeRequestHeaderName(token));
-            }
-            this.connectionHeaderNames.clear();
-        }
+        // Each connection header owns its nominations, so removing one preserves the other.
+        this.connectionHeaderTokens.delete(name.toLowerCase());
         Reflect.deleteProperty(this.headers, normalizeRequestHeaderName(name));
     }
     setNoDelay() { }
@@ -453176,14 +454632,11 @@ class Http2ClientRequest extends external_node_stream_.Writable {
     onStream(stream) {
         this.stream = stream;
         this.socket = createSocketProxy(stream);
-        this.connection = this.socket;
         if (this.destroyed) {
             stream.destroy();
             return;
         }
-        let streamErrorSeen = false;
         stream.once('error', error => {
-            streamErrorSeen = true;
             if (this.destroyed) {
                 return;
             }
@@ -453216,7 +454669,6 @@ class Http2ClientRequest extends external_node_stream_.Writable {
             response.rawHeaders = rawHeaders ? filterRawHeaders(rawHeaders) : toRawHeaders(headers);
             response.headersDistinct = toDistinctHeaders(response.rawHeaders);
             response.url = `${this.origin.origin}${this.path}`;
-            incomingResponse.req = this;
             this.res = incomingResponse;
             stream.on('data', chunk => {
                 response.receivedSize += chunk.length;
@@ -453260,27 +454712,31 @@ class Http2ClientRequest extends external_node_stream_.Writable {
             this.res.trailersDistinct = toDistinctHeaders(this.res.rawTrailers);
         });
         stream.once('close', () => {
-            if (this.res) {
-                if (this.aborted || (!this.res.aborted && !streamErrorSeen && !this.res.complete && !this.res.readableEnded)) {
-                    // `abort()` and a self-initiated `destroy()` cancel the stream without an
-                    // `aborted` event, so complete the response the way a premature close would.
-                    // A peer reset already completed it through the stream's `aborted` event, and
-                    // a stream error propagates through the request error.
-                    this.res.aborted = true;
-                    this.res.emit('aborted');
-                    this.res.destroy();
-                }
-                const finish = () => {
-                    this.res.emit('close');
-                    this.destroy();
-                    this.emit('close');
-                };
-                if (this.res.readable) {
-                    this.res.once('end', finish);
-                }
-                else {
-                    finish();
-                }
+            const response = this.res;
+            if (response) {
+                // A stream error queues the request error, so abort and close its response after it.
+                external_node_process_["default"].nextTick(() => {
+                    if (this.aborted || (!response.aborted && !response.complete && !response.readableEnded)) {
+                        // `abort()` and a self-initiated `destroy()` cancel the stream without an
+                        // `aborted` event, so complete the response the way a premature close would.
+                        // A peer reset already completed it through the stream's `aborted` event, and
+                        // a stream error propagates through the request error but must still close its response.
+                        response.aborted = true;
+                        response.emit('aborted');
+                        response.destroy();
+                    }
+                    const finish = () => {
+                        response.emit('close');
+                        this.destroy();
+                        this.emit('close');
+                    };
+                    if (response.readable) {
+                        response.once('end', finish);
+                    }
+                    else {
+                        finish();
+                    }
+                });
                 return;
             }
             if (!this.destroyed) {
@@ -453341,7 +454797,13 @@ const requestHttp2 = (options, agent, socket, callback) => {
         options._reuseSocket = socket;
         options._reuseSocketShouldPool = options.createConnection === undefined;
     }
-    return request(options, callback);
+    try {
+        return request(options, callback);
+    }
+    catch (error) {
+        destroyReuseSocket(options);
+        throw error;
+    }
 };
 const auto = async (input, options, callback) => {
     const sourceOptions = getSourceOptions(input, options);
@@ -453381,6 +454843,7 @@ const http2Client = {
 
 
 // DO NOT use destructuring for `https.request` and `http.request` as it's not compatible with `nock`.
+
 
 
 
@@ -453447,6 +454910,12 @@ const bodyHeaderNames = ['content-length', 'content-encoding', 'content-language
 function usesUnixSocket(url) {
     return url.protocol === 'unix:' || getUnixSocketPath(url) !== undefined;
 }
+// Requests and prefix comparisons must use the same HTTP representation of Unix aliases.
+function normalizeUnixSocketUrl(url) {
+    if (url.protocol === 'unix:') {
+        url.href = `http://unix${url.pathname}${url.search}${url.hash}`;
+    }
+}
 function hasCredentialInUrl(url, credential) {
     if (url instanceof URL) {
         return url[credential] !== '';
@@ -453455,15 +454924,16 @@ function hasCredentialInUrl(url, credential) {
         return false;
     }
     try {
-        return new URL(url)[credential] !== '';
+        // A credential-free base supports network-path references without inheriting credentials.
+        return new URL(url, 'http://localhost')[credential] !== '';
     }
     catch {
         return false;
     }
 }
-const hasExplicitCredentialInUrlChange = (changedState, url, credential) => (changedState.has(credential)
-    || ((changedState.has('url') || changedState.has('prefixUrl')) && url?.[credential] !== ''));
-const hasBodyOptionChanged = (changedState) => changedState.has('body') || changedState.has('json') || changedState.has('form');
+const hasExplicitCredentialInUrlChange = (changedState, url, credential) => (changedState.options.has(credential)
+    || ((changedState.options.has('url') || changedState.options.has('prefixUrl')) && url?.[credential] !== ''));
+const hasBodyOptionChanged = (changedState) => changedState.options.has('body') || changedState.options.has('json') || changedState.options.has('form');
 // The URL parser leaves malformed percent-escapes untouched, so decoding must not throw.
 function safeDecode(value) {
     try {
@@ -453520,6 +454990,7 @@ const assertUrlHasSameOriginAsPrefixUrlIfNeeded = (options, url) => {
     catch {
         return;
     }
+    normalizeUnixSocketUrl(prefixUrl);
     if (isSameOrigin(prefixUrl, url)) {
         return;
     }
@@ -453527,11 +454998,11 @@ const assertUrlHasSameOriginAsPrefixUrlIfNeeded = (options, url) => {
 };
 const getUrlPrefixBoundary = (options) => ({
     url: options.url instanceof URL ? new URL(options.url) : undefined,
-    prefixUrl: options.prefixUrl.toString(),
+    prefixUrl: options.prefixUrl,
     allowAbsoluteUrls: options.allowAbsoluteUrls,
 });
 const hasUrlOrPrefixUrlBoundaryChanged = (options, currentUrl, previous) => (currentUrl.href !== previous.url?.href
-    || options.prefixUrl.toString() !== previous.prefixUrl
+    || options.prefixUrl !== previous.prefixUrl
     || options.allowAbsoluteUrls !== previous.allowAbsoluteUrls);
 function applyUrlOverride(options, url, { username, password, baseUrl } = {}) {
     assertRelativeUrlIfNeeded(options, url);
@@ -453631,9 +455102,9 @@ const getDnsCacheLookup = (cache) => {
     let lookup = dnsCacheLookups.get(cache);
     if (!lookup) {
         // Preserve the cache receiver and stable lookup identity for HTTP/2 session reuse.
-        lookup = (hostname, options, callback) => {
+        lookup = getAdaptedLookup((hostname, options, callback) => {
             cache.lookup(hostname, options, callback);
-        };
+        });
         dnsCacheLookups.set(cache, lookup);
     }
     return lookup;
@@ -453713,8 +455184,9 @@ const defaultInternals = {
     maxRedirects: 10,
     cache: undefined,
     throwHttpErrors: true,
-    username: '',
-    password: '',
+    // Missing pending credentials preserve URL userinfo; empty strings explicitly clear it.
+    username: undefined,
+    password: undefined,
     http2: false,
     allowGetBody: false,
     allowAbsoluteUrls: true,
@@ -453818,7 +455290,16 @@ const defaultInternals = {
             const parsed = parseLinkHeader(rawLinkHeader);
             // The `rel` parameter is a space-separated list of relation types compared case-insensitively. See https://www.rfc-editor.org/rfc/rfc8288#section-3.3
             // Ignore links with an anchor instead of changing their context (RFC 8288, section 3.2).
-            const next = parsed.find(entry => !Object.hasOwn(entry.parameters, 'anchor') && entry.parameters.rel?.replaceAll('"', '').toLowerCase().split(/\s+/v).includes('next'));
+            const next = parsed.find(entry => {
+                if (Object.hasOwn(entry.parameters, 'anchor')) {
+                    return false;
+                }
+                let relation = entry.parameters.rel;
+                if (relation?.startsWith('"') && relation.endsWith('"')) {
+                    relation = relation.slice(1, -1).replaceAll(/\\(?<character>.)/gv, '$<character>');
+                }
+                return relation?.toLowerCase().split(/\s+/v).includes('next');
+            });
             if (next) {
                 return {
                     url: next.reference,
@@ -453872,59 +455353,67 @@ const cloneInternals = (internals) => {
     };
     return result;
 };
-const cloneRaw = (raw) => {
+const cloneRawOptions = (raw) => {
+    // Capture getters once so nested cloning uses one coherent options snapshot.
     const result = { ...raw };
+    // Nested option groups and separately inspected follow-up controls also support non-enumerable own properties.
+    for (const key of ['https', 'context', 'cacheOptions', 'agent', 'timeout', 'pagination', 'headers', 'retry', 'hooks', 'searchParams', 'url', 'preserveHooks']) {
+        if (Object.hasOwn(result, key) || !Object.hasOwn(raw, key)) {
+            continue;
+        }
+        const value = raw[key];
+        if (key === 'url' || key === 'preserveHooks' || distribution/* default */.Ay$.object(value) || (key === 'searchParams' && value)) {
+            Reflect.set(result, key, value);
+        }
+    }
     // The result is a copy that is meant to be filled in, so assigning onto it is the point.
-    // eslint-disable-next-line unicorn/no-immediate-mutation
-    if (Object.hasOwn(raw, 'https') && distribution/* default */.Ay$.object(raw.https)) {
-        result.https = cloneHttps(raw.https);
+    if (Object.hasOwn(result, 'https') && distribution/* default */.Ay$.object(result.https)) {
+        result.https = cloneHttps(result.https);
     }
     for (const key of ['context', 'cacheOptions', 'agent', 'timeout', 'pagination']) {
-        if (Object.hasOwn(raw, key) && distribution/* default */.Ay$.object(raw[key])) {
-            result[key] = { ...raw[key] };
+        if (Object.hasOwn(result, key) && distribution/* default */.Ay$.object(result[key])) {
+            result[key] = { ...result[key] };
         }
     }
-    if (Object.hasOwn(raw, 'headers') && distribution/* default */.Ay$.object(raw.headers)) {
-        result.headers = cloneHeaders(raw.headers);
+    if (Object.hasOwn(result, 'headers') && distribution/* default */.Ay$.object(result.headers)) {
+        result.headers = cloneHeaders(result.headers);
     }
-    if (Object.hasOwn(raw, 'retry') && distribution/* default */.Ay$.object(raw.retry)) {
-        const { retry } = raw;
-        result.retry = { ...retry };
-        if (distribution/* default */.Ay$.array(retry.errorCodes)) {
-            result.retry.errorCodes = [...retry.errorCodes];
-        }
-        if (distribution/* default */.Ay$.array(retry.methods)) {
-            result.retry.methods = [...retry.methods];
-        }
-        if (distribution/* default */.Ay$.array(retry.statusCodes)) {
-            result.retry.statusCodes = [...retry.statusCodes];
-        }
-    }
-    if (Object.hasOwn(raw, 'hooks') && distribution/* default */.Ay$.object(raw.hooks)) {
-        const { hooks } = raw;
-        result.hooks = {
-            ...hooks,
-        };
-        for (const event of Object.keys(defaultInternals.hooks)) {
-            const handlers = hooks[event];
-            if (distribution/* default */.Ay$.array(handlers)) {
-                // @ts-expect-error Indexing by a widened `keyof Hooks` loses the correlation to `handlers`'s specific array type.
-                result.hooks[event] = [...handlers];
+    if (Object.hasOwn(result, 'retry') && distribution/* default */.Ay$.object(result.retry)) {
+        const sourceRetry = result.retry;
+        const retry = { ...sourceRetry };
+        result.retry = retry;
+        for (const key of ['errorCodes', 'methods', 'statusCodes']) {
+            const value = Object.hasOwn(retry, key) ? retry[key] : sourceRetry[key];
+            if (distribution/* default */.Ay$.array(value)) {
+                Reflect.set(retry, key, [...value]);
             }
         }
     }
-    if (Object.hasOwn(raw, 'searchParams') && raw.searchParams) {
-        if (distribution/* default */.Ay$.string(raw.searchParams)) {
-            result.searchParams = raw.searchParams;
+    if (Object.hasOwn(result, 'hooks') && distribution/* default */.Ay$.object(result.hooks)) {
+        const sourceHooks = result.hooks;
+        const hooks = { ...sourceHooks };
+        result.hooks = hooks;
+        for (const event of Object.keys(defaultInternals.hooks)) {
+            const handlers = Object.hasOwn(hooks, event) ? hooks[event] : sourceHooks[event];
+            if (distribution/* default */.Ay$.array(handlers)) {
+                // Reflect.set retains the hook-name correlation that a union index cannot express.
+                Reflect.set(hooks, event, [...handlers]);
+            }
         }
-        else if (raw.searchParams instanceof URLSearchParams) {
-            result.searchParams = new URLSearchParams(raw.searchParams);
+    }
+    const { searchParams } = result;
+    if (Object.hasOwn(result, 'searchParams') && searchParams) {
+        if (distribution/* default */.Ay$.string(searchParams)) {
+            result.searchParams = searchParams;
+        }
+        else if (searchParams instanceof URLSearchParams) {
+            result.searchParams = new URLSearchParams(searchParams);
         }
         else {
             // A `URL`, `Map` or `Set` is an object without enumerable own keys, so it has to be
             // rejected before the spread turns it into an empty object.
-            assertPlainObject('searchParams', raw.searchParams);
-            result.searchParams = { ...raw.searchParams };
+            assertPlainObject('searchParams', searchParams);
+            result.searchParams = { ...searchParams };
         }
     }
     return result;
@@ -453932,9 +455421,12 @@ const cloneRaw = (raw) => {
 // The HTTP/2 client uses one timer for these phases, so the smallest value decides both when
 // it fires and which phase the resulting error reports. Delays Node.js cannot arm mean no
 // constraint and are excluded instead of winning the minimum.
-const getHttp2Timeout = (internals) => {
+const getHttp2Timeout = (internals, url) => {
+    const hostname = url.hostname.startsWith('[') ? url.hostname.slice(1, -1) : url.hostname;
+    // IP literals and UNIX sockets have no DNS lookup phase.
+    const lookupTimeout = usesUnixSocket(url) || (0,external_node_net_.isIP)(hostname) !== 0 ? undefined : internals.timeout.lookup;
     const delays = [
-        ['lookup', internals.timeout.lookup],
+        ['lookup', lookupTimeout],
         ['connect', internals.timeout.connect],
         ['secureConnect', internals.timeout.secureConnect],
         ['request', internals.timeout.request],
@@ -453965,7 +455457,7 @@ const trackReplacedHeaderMutations = (trackedStateMutations, previousHeaders, ne
     }
     for (const header of new Set([...Object.keys(previousHeaders), ...Object.keys(nextHeaders)])) {
         if (previousHeaders[header] !== nextHeaders[header]) {
-            trackedStateMutations.add(header);
+            trackedStateMutations.headers.add(header);
         }
     }
 };
@@ -454064,6 +455556,10 @@ class Options {
         if (!options) {
             return;
         }
+        // Reject before init hooks or mutation tracking can change an immutable target.
+        if (Object.isFrozen(this.#internals)) {
+            throw new TypeError('Cannot merge options into a frozen instance');
+        }
         if (options instanceof Options) {
             // Create a copy of the #init array to avoid infinite loop
             // when merging an Options instance with itself
@@ -454073,7 +455569,7 @@ class Options {
             }
             return;
         }
-        options = cloneRaw(options);
+        options = cloneRawOptions(options);
         init(this, options, this);
         init(options, options, this);
         this.#merging = true;
@@ -454106,7 +455602,26 @@ class Options {
     /**
     Custom request function.
 
+    Returning `undefined` (or resolving to `undefined`) will fall back to Got's native request implementation.
+
+    An asynchronous function that returns a `ClientRequest` must resolve before its `response` event. If the function waits for a response, return the `IncomingMessage` instead and do not also invoke the supplied response callback. Responses returned directly bypass Got's cache storage.
+
     @default Got's built-in HTTP/1.1 or HTTP/2 request implementation
+
+    @example
+    ```
+    import https from 'node:https';
+    import {once} from 'node:events';
+    import got from 'got';
+
+    await got('https://example.com', {
+        async request(url, options) {
+            const request = https.get(url, options);
+            const [response] = await once(request, 'response');
+            return response;
+        }
+    });
+    ```
     */
     get request() {
         return this.#internals.request;
@@ -454171,6 +455686,8 @@ class Options {
 
     If this is disabled, a compressed response is returned as a `Uint8Array`.
     This may be useful if you want to handle decompression yourself or stream the raw compressed data.
+
+    When decoding, `identity` and empty list elements are ignored. Unsupported codings are not decoded; a list with more than five codings throws a `RequestError` to prevent resource exhaustion. The error's `response` has no `body` or `rawBody`.
 
     @default true
     */
@@ -454256,22 +455773,27 @@ class Options {
     ```
     */
     get prefixUrl() {
-        // We always return `string` here.
-        // It has to be `string | URL`, otherwise TypeScript will error because the getter and the setter have incompatible types.
+        // The stored prefix is always a string.
+        // The setter accepts URL inputs and normalizes them before storage.
         return this.#internals.prefixUrl;
     }
     set prefixUrl(value) {
         assertAny('prefixUrl', [distribution/* default */.Ay$.string, distribution/* default */.Ay$.urlInstance], value);
+        if (Object.isFrozen(this.#internals)) {
+            throw new TypeError('Cannot assign to read only option `prefixUrl`');
+        }
         if (value === '') {
             this.#internals.prefixUrl = '';
             return;
         }
         value = value.toString();
-        if (hasProtocolSlashes(value)) {
+        const normalizedValue = stripLeadingC0ControlOrSpace(removeAsciiTabOrNewline(value));
+        if (hasProtocolSlashes(normalizedValue) || hasUnixProtocolWithoutSlashes(normalizedValue)) {
             // The prefix is concatenated with the path, so a query or a fragment would swallow it.
             // A scheme-relative prefix has no base to parse against and fails at request time.
             const prefix = new URL(value);
-            if (prefix.search !== '' || prefix.hash !== '') {
+            // The search and hash getters omit bare delimiters, but those still swallow the path.
+            if (prefix.href.includes('?') || prefix.href.includes('#')) {
                 throw new TypeError('The `prefixUrl` option must not contain a query string or a fragment');
             }
         }
@@ -454279,20 +455801,22 @@ class Options {
             value += '/';
         }
         if (this.#internals.prefixUrl && this.#internals.url) {
-            const url = this.#internals.url;
+            const { url } = this.#internals;
             const previousUrl = new URL(url);
             const { username, password } = url;
             const urlWithoutCredentials = new URL(url);
             urlWithoutCredentials.username = '';
             urlWithoutCredentials.password = '';
-            let prefixUrlWithoutCredentials = this.#internals.prefixUrl.toString();
+            let prefixUrlWithoutCredentials = this.#internals.prefixUrl;
             let hasNewPrefixCredentials = false;
-            if (isAbsoluteUrl(value)) {
+            if (isAbsoluteUrl(normalizedValue) || hasUnixProtocolWithoutSlashes(normalizedValue)) {
                 const nextPrefixUrl = new URL(value);
                 hasNewPrefixCredentials = nextPrefixUrl.username !== '' || nextPrefixUrl.password !== '';
             }
-            if (isAbsoluteUrl(this.#internals.prefixUrl)) {
+            const normalizedPrefixUrl = stripLeadingC0ControlOrSpace(removeAsciiTabOrNewline(prefixUrlWithoutCredentials));
+            if (isAbsoluteUrl(normalizedPrefixUrl) || hasUnixProtocolWithoutSlashes(normalizedPrefixUrl)) {
                 const prefixUrl = new URL(this.#internals.prefixUrl);
+                normalizeUnixSocketUrl(prefixUrl);
                 prefixUrl.username = '';
                 prefixUrl.password = '';
                 prefixUrlWithoutCredentials = prefixUrl.href;
@@ -454301,6 +455825,7 @@ class Options {
                 throw new Error('The `url` option must include the `prefixUrl` option');
             }
             url.href = value + urlWithoutCredentials.href.slice(prefixUrlWithoutCredentials.length);
+            normalizeUnixSocketUrl(url);
             const isSameOriginUrl = isSameOrigin(previousUrl, url);
             if (username && !url.username && isSameOriginUrl && !hasNewPrefixCredentials) {
                 url.username = username;
@@ -454310,7 +455835,7 @@ class Options {
             }
         }
         this.#internals.prefixUrl = value;
-        this.#trackedStateMutations?.add('prefixUrl');
+        this.#trackedStateMutations?.options.add('prefixUrl');
     }
     /**
     __Note #1__: The `body` option cannot be used with the `json` or `form` option.
@@ -454355,7 +455880,7 @@ class Options {
             distribution/* assert */.vAR.undefined(this.#internals.json);
         }
         this.#internals.body = value;
-        this.#trackedStateMutations?.add('body');
+        this.#trackedStateMutations?.options.add('body');
     }
     /**
     The form body is converted to a query string using [`(new URLSearchParams(object)).toString()`](https://nodejs.org/api/url.html#url_constructor_new_urlsearchparams_obj).
@@ -454376,7 +455901,7 @@ class Options {
             distribution/* assert */.vAR.undefined(this.#internals.json);
         }
         this.#internals.form = value;
-        this.#trackedStateMutations?.add('form');
+        this.#trackedStateMutations?.options.add('form');
     }
     /**
     JSON request body. If the `content-type` header is not set, it will be set to `application/json`.
@@ -454396,7 +455921,7 @@ class Options {
             distribution/* assert */.vAR.undefined(this.#internals.form);
         }
         this.#internals.json = value;
-        this.#trackedStateMutations?.add('json');
+        this.#trackedStateMutations?.options.add('json');
     }
     /**
     The URL to request, as a string or a [WHATWG `URL`](https://nodejs.org/api/url.html#url_class_url).
@@ -454419,28 +455944,31 @@ class Options {
     ```
     */
     get url() {
-        return this.#internals.url;
+        const { url } = this.#internals;
+        // A frozen instance must not expose a writable URL internal slot.
+        return url !== undefined && Object.isFrozen(this.#internals) ? new URL(url) : url;
     }
     set url(value) {
         assertAny('url', [distribution/* default */.Ay$.string, distribution/* default */.Ay$.urlInstance, distribution/* default */.Ay$.undefined], value);
         if (value === undefined) {
             this.#internals.url = undefined;
-            this.#trackedStateMutations?.add('url');
+            this.#trackedStateMutations?.options.add('url');
             return;
         }
         if (distribution/* default */.Ay$.string(value) && value.startsWith('/')) {
             throw new Error('`url` must not start with a slash');
         }
         const valueString = value.toString();
-        if (distribution/* default */.Ay$.string(value)
+        const normalizedValue = distribution/* default */.Ay$.string(value) ? stripLeadingC0ControlOrSpace(removeAsciiTabOrNewline(value)) : value;
+        if (distribution/* default */.Ay$.string(normalizedValue)
             && !this.prefixUrl
             // The URL parser strips leading C0 control characters and spaces, so the guard has
             // to see the normalized string or whitespace would smuggle a protocol past it.
-            && hasHttpProtocolWithoutSlashes(stripLeadingC0ControlOrSpace(removeAsciiTabOrNewline(value)))) {
+            && hasHttpProtocolWithoutSlashes(normalizedValue)) {
             throw new Error('`url` protocol must be followed by `//`');
         }
         // Detect if URL is already absolute.
-        const isAbsolute = isAbsoluteUrl(value);
+        const isAbsolute = isAbsoluteUrl(normalizedValue);
         assertRelativeUrlIfNeeded(this, value);
         // Only concatenate prefixUrl if the URL is relative
         const urlString = isAbsolute ? valueString : `${this.prefixUrl}${valueString}`;
@@ -454449,23 +455977,21 @@ class Options {
         if (usesUnixSocket(url) && !this.#internals.enableUnixSockets) {
             throw new Error('Using UNIX domain sockets but option `enableUnixSockets` is not enabled');
         }
-        if (url.protocol === 'unix:') {
-            url.href = `http://unix${url.pathname}${url.search}`;
-        }
+        normalizeUnixSocketUrl(url);
         if (url.protocol !== 'http:' && url.protocol !== 'https:') {
             const error = new Error(`Unsupported protocol: ${url.protocol}`);
             error.code = 'ERR_UNSUPPORTED_PROTOCOL';
             throw error;
         }
         this.#internals.url = url;
-        this.#trackedStateMutations?.add('url');
-        if (this.#internals.username) {
+        this.#trackedStateMutations?.options.add('url');
+        if (this.#internals.username !== undefined) {
             url.username = this.#internals.username;
-            this.#internals.username = '';
+            this.#internals.username = undefined;
         }
-        if (this.#internals.password) {
+        if (this.#internals.password !== undefined) {
             url.password = this.#internals.password;
-            this.#internals.password = '';
+            this.#internals.password = undefined;
         }
         if (this.#internals.searchParams) {
             url.search = this.#internals.searchParams.toString();
@@ -454577,7 +456103,7 @@ class Options {
         if (Object.isFrozen(this.#internals)) {
             throw new TypeError('Cannot assign to read only option `searchParams`');
         }
-        const url = this.#internals.url;
+        const { url } = this.#internals;
         if (value === undefined) {
             this.#internals.searchParams = undefined;
             if (url) {
@@ -454959,12 +456485,19 @@ class Options {
         assertValidHeaderName(name);
         this.#internals.headers[name.toLowerCase()] = value;
     }
+    /**
+    Store a generated header without retaining the explicit intent of an undefined input placeholder.
+    */
+    setGeneratedHeader(name, value) {
+        this.setInternalHeader(name, value);
+        this.#explicitHeaders.delete(name.toLowerCase());
+    }
     deleteInternalHeader(name) {
         // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
         delete this.#internals.headers[name.toLowerCase()];
     }
     async trackStateMutations(operation) {
-        const changedState = new Set();
+        const changedState = { options: new Set(), headers: new Set() };
         this.#trackedStateMutations = changedState;
         try {
             return await operation(changedState);
@@ -454985,8 +456518,8 @@ class Options {
         if (previousState?.hadCookieJar
             && this.cookieJar === undefined
             && !this.isHeaderExplicitlySet('cookie')
-            && !changedState?.has('cookie')
-            && this.headers.cookie === previousState.headers.cookie) {
+            && !changedState?.headers.has('cookie')
+            && (0,external_node_util_.isDeepStrictEqual)(this.headers.cookie, previousState.headers.cookie)) {
             this.deleteInternalHeader('cookie');
         }
     }
@@ -455007,16 +456540,47 @@ class Options {
         this.restoreCookieHeader(previousState, headers);
         this.clearUnchangedCookieHeader(previousState);
     }
+    /**
+    Apply cookie and origin rules after mutating the current request's options. Returns whether the origin changed, so callers can apply their own prefix policy.
+    */
+    applyNextRequestMutations(previousBoundary, previousState, changedState) {
+        this.clearUnchangedCookieHeader(previousState, changedState);
+        const previousUrl = previousBoundary.url;
+        const nextUrl = this.url;
+        if (!previousUrl || !previousState || !(nextUrl instanceof URL)) {
+            return false;
+        }
+        if (hasUrlOrPrefixUrlBoundaryChanged(this, nextUrl, previousBoundary)) {
+            assertUrlHasSameOriginAsPrefixUrlIfNeeded(this, nextUrl);
+        }
+        if (isSameOrigin(previousUrl, nextUrl)) {
+            return false;
+        }
+        this.stripUnchangedCrossOriginState(previousState, changedState);
+        return true;
+    }
+    /**
+    Reset headers derived from an earlier payload before the next request serializes its replacement.
+    */
+    resetUnchangedBodyHeaders(changedState) {
+        if (!changedState.headers.has('content-length')) {
+            this.deleteInternalHeader('content-length');
+        }
+        if (!this.isHeaderExplicitlySet('content-type') && (this.json !== undefined || this.form !== undefined || this.body instanceof FormData)) {
+            this.deleteInternalHeader('content-type');
+        }
+    }
     stripUnchangedCrossOriginState(previousState, changedState, { clearBody = true } = {}) {
         const headers = this.getInternalHeaders();
-        const url = this.#internals.url;
+        const { url } = this.#internals;
         for (const header of crossOriginStripHeaders) {
-            if (!changedState.has(header) && headers[header] === previousState.headers[header]) {
+            if (!changedState.headers.has(header) && (0,external_node_util_.isDeepStrictEqual)(headers[header], previousState.headers[header])) {
                 this.deleteInternalHeader(header);
             }
         }
         for (const credential of ['username', 'password']) {
-            if (!hasExplicitCredentialInUrlChange(changedState, url, credential)) {
+            // Editing a live URL field bypasses the option setters, so compare its current value with the snapshot too.
+            if (!hasExplicitCredentialInUrlChange(changedState, url, credential) && this[credential] === previousState[credential]) {
                 this[credential] = '';
             }
         }
@@ -455054,6 +456618,11 @@ class Options {
     Returns the resolved `nextUrl` when `updatedOptions.url` was supplied, so callers can run their own checks on it, and whether the caller supplied an explicit body.
     */
     mergeNextRequestOptions(updatedOptions, { previousUrl, previousState, previousBoundary, baseUrl, }) {
+        if (updatedOptions instanceof Options) {
+            // A complete options snapshot owns its payload state, including an absent body.
+            updatedOptions = updatedOptions.toJSON();
+            this.clearBody();
+        }
         const hasExplicitBody = hasExplicitBodyOption(updatedOptions);
         const clearsCookieJar = Object.hasOwn(updatedOptions, 'cookieJar') && updatedOptions.cookieJar === undefined;
         if (hasExplicitBody) {
@@ -455073,15 +456642,6 @@ class Options {
             && hasUrlOrPrefixUrlBoundaryChanged(this, currentUrl, previousBoundary)) {
             assertUrlHasSameOriginAsPrefixUrlIfNeeded(this, currentUrl);
         }
-        if (url === undefined
-            && previousUrl
-            && currentUrl instanceof URL
-            && !isSameOrigin(previousUrl, currentUrl)) {
-            this.stripSensitiveHeaders(previousUrl, currentUrl, updatedOptions);
-            if (!hasExplicitBody) {
-                this.clearBody();
-            }
-        }
         let nextUrl;
         if (url !== undefined) {
             nextUrl = applyUrlOverride(this, url, { ...updatedOptions, baseUrl });
@@ -455089,11 +456649,14 @@ class Options {
             if (updatedOptions.searchParams !== undefined) {
                 this.searchParams = updatedOptions.searchParams;
             }
-            if (previousUrl) {
-                this.stripSensitiveHeaders(previousUrl, nextUrl, updatedOptions);
-                if (!isSameOrigin(previousUrl, nextUrl) && !hasExplicitBody) {
-                    this.clearBody();
-                }
+        }
+        const finalUrl = this.url;
+        if (previousUrl
+            && finalUrl instanceof URL
+            && !isSameOrigin(previousUrl, finalUrl)) {
+            this.stripSensitiveHeaders(previousUrl, finalUrl, updatedOptions);
+            if (!hasExplicitBody) {
+                this.clearBody();
             }
         }
         return { nextUrl, hasExplicitBody };
@@ -455127,7 +456690,7 @@ class Options {
         for (const header of Object.keys(normalizedHeaders)) {
             this.#explicitHeaders.add(header);
             if (this.#merging) {
-                this.#trackedStateMutations?.add(header);
+                this.#trackedStateMutations?.headers.add(header);
             }
         }
     }
@@ -455336,7 +456899,7 @@ class Options {
         assertAny('method', [distribution/* default */.Ay$.nonEmptyString], value);
         this.#internals.method = value.toUpperCase();
         // A hook that switches to a method without a body slot has to drop or replace the body.
-        this.#trackedStateMutations?.add('method');
+        this.#trackedStateMutations?.options.add('method');
     }
     /**
     The function used to retrieve a `net.Socket` instance when the `agent` option is not used.
@@ -455462,7 +457025,7 @@ class Options {
     const bufferPromise = responsePromise.buffer();
     const jsonPromise = responsePromise.json();
 
-    const [response, buffer, json] = Promise.all([responsePromise, bufferPromise, jsonPromise]);
+    const [response, buffer, json] = await Promise.all([responsePromise, bufferPromise, jsonPromise]);
     // `response` is an instance of Got Response
     // `buffer` is an instance of Uint8Array
     // `json` is an object
@@ -455542,7 +457105,12 @@ class Options {
     // eslint-disable-next-line @typescript-eslint/naming-convention
     toJSON() {
         // A copy of the nested state, so editing the result cannot change these options.
-        return cloneInternals(this.#internals);
+        // Preserve pending credential absence; attached credentials already belong to the URL.
+        return {
+            ...cloneInternals(this.#internals),
+            username: this.#internals.username === undefined ? undefined : safeDecode(this.#internals.username),
+            password: this.#internals.password === undefined ? undefined : safeDecode(this.#internals.password),
+        };
     }
     [Symbol.for('nodejs.util.inspect.custom')](_depth, options) {
         return (0,external_node_util_.inspect)(this.#internals, options);
@@ -455552,14 +457120,16 @@ class Options {
         const url = internals.url;
         const usesAlpn = usesHttp2Alpn(internals, url);
         const socketTimeout = usesAlpn ? internals.timeout.socket : undefined;
-        const http2Timeout = usesAlpn ? getHttp2Timeout(internals) : undefined;
+        const http2Timeout = usesAlpn ? getHttp2Timeout(internals, url) : undefined;
         let agent;
         if (url.protocol === 'https:') {
             if (internals.http2) {
                 // Ensure HTTP/2 pooling is configured for connection reuse.
                 // If agent.http2 is unset, use the global agent for connection pooling.
+                // Keep every protocol slot after hook or handler replacement; HTTP/1 fallback uses the HTTPS slot to recognize the map.
                 agent = {
-                    ...internals.agent,
+                    http: internals.agent.http,
+                    https: internals.agent.https,
                     http2: internals.agent.http2 ?? http2_client.globalAgent,
                 };
             }
@@ -455672,6 +457242,11 @@ class Options {
     }
     freeze() {
         const options = this.#internals;
+        // Detach mutable URL values handed out before freezing their owner.
+        if (!Object.isFrozen(options)) {
+            options.url = options.url ? new URL(options.url) : undefined;
+            options.searchParams = options.searchParams ? new URLSearchParams(options.searchParams) : undefined;
+        }
         Object.freeze(options);
         Object.freeze(options.hooks);
         for (const handlers of Object.values(options.hooks)) {
@@ -455703,12 +457278,15 @@ class Options {
         }
     }
     #getCredential(credential) {
-        const url = this.#internals.url;
-        const value = url ? url[credential] : this.#internals[credential];
+        const { url } = this.#internals;
+        const value = url ? url[credential] : (this.#internals[credential] ?? '');
         return safeDecode(value);
     }
     #setCredential(credential, value) {
-        const url = this.#internals.url;
+        if (Object.isFrozen(this.#internals)) {
+            throw new TypeError(`Cannot assign to read only option \`${credential}\``);
+        }
+        const { url } = this.#internals;
         const fixedValue = encodeURIComponent(value);
         if (url) {
             url[credential] = fixedValue;
@@ -455716,7 +457294,7 @@ class Options {
         else {
             this.#internals[credential] = fixedValue;
         }
-        this.#trackedStateMutations?.add(credential);
+        this.#trackedStateMutations?.options.add(credential);
     }
     // Merging assigns into the existing object, while a direct assignment replaces it with a copy.
     #mergeOrReplace(key, value) {
@@ -455728,6 +457306,7 @@ class Options {
         }
     }
     #createHeadersProxy() {
+        // Replaced proxies can still mutate their detached object, but only the current target owns header intent.
         return new Proxy(this.#internals.headers, {
             get(target, property, receiver) {
                 if (typeof property === 'string') {
@@ -455746,9 +457325,9 @@ class Options {
                     const normalizedProperty = property.toLowerCase();
                     assertValidHeaderName(normalizedProperty);
                     const isSuccess = Reflect.set(target, normalizedProperty, typeof value === 'number' ? String(value) : value);
-                    if (isSuccess) {
+                    if (isSuccess && target === this.#internals.headers) {
                         this.#explicitHeaders.add(normalizedProperty);
-                        this.#trackedStateMutations?.add(normalizedProperty);
+                        this.#trackedStateMutations?.headers.add(normalizedProperty);
                     }
                     return isSuccess;
                 }
@@ -455758,9 +457337,9 @@ class Options {
                 if (typeof property === 'string') {
                     const normalizedProperty = property.toLowerCase();
                     const isSuccess = Reflect.deleteProperty(target, normalizedProperty);
-                    if (isSuccess) {
+                    if (isSuccess && target === this.#internals.headers) {
                         this.#explicitHeaders.delete(normalizedProperty);
-                        this.#trackedStateMutations?.add(normalizedProperty);
+                        this.#trackedStateMutations?.headers.add(normalizedProperty);
                     }
                     return isSuccess;
                 }
@@ -455769,7 +457348,7 @@ class Options {
         });
     }
     #getFallbackRequestFunction() {
-        const url = this.#internals.url;
+        const { url } = this.#internals;
         if (!url) {
             return;
         }
@@ -455811,7 +457390,7 @@ method or an `Object.prototype` member, neither of which is an option.
 const optionDescriptors = Object.getOwnPropertyDescriptors(Options.prototype);
 const optionNames = new Set(Object.entries(optionDescriptors).filter(([, descriptor]) => descriptor.get !== undefined && descriptor.set !== undefined).map(([name]) => name));
 const snapshotCrossOriginState = (options) => ({
-    headers: { ...options.getInternalHeaders() },
+    headers: cloneHeaders(options.getInternalHeaders()),
     hadCookieJar: options.cookieJar !== undefined,
     cookieWasExplicitlySet: options.isHeaderExplicitlySet('cookie'),
     username: options.username,
@@ -455828,13 +457407,9 @@ const cloneCrossOriginBodyValue = (value) => {
         return value;
     }
     try {
-        const clone = structuredClone(value);
-        // `structuredClone` drops prototypes it does not know, so a `Buffer` would never
-        // compare equal to the value it was cloned from.
-        if (Object.getPrototypeOf(clone) !== Object.getPrototypeOf(value)) {
-            Object.setPrototypeOf(clone, Object.getPrototypeOf(value));
-        }
-        return clone;
+        // Snapshot the view's bytes, without retaining or copying its larger backing store.
+        // `structuredClone` normalizes nested Buffer and class prototypes, so comparisons use the same canonical representation.
+        return ArrayBuffer.isView(value) ? new Uint8Array(value.buffer, value.byteOffset, value.byteLength).slice() : structuredClone(value);
     }
     catch {
         return undefined;
@@ -455844,7 +457419,18 @@ const isUnchangedCrossOriginBodyValue = (currentValue, previousValue, previousSn
     if (currentValue !== previousValue) {
         return false;
     }
-    return currentValue === undefined || currentValue === null || typeof currentValue !== 'object' || (previousSnapshot === undefined) ? true : (0,external_node_util_.isDeepStrictEqual)(currentValue, previousSnapshot);
+    if (currentValue === undefined || currentValue === null || typeof currentValue !== 'object' || previousSnapshot === undefined) {
+        return true;
+    }
+    try {
+        // Comparison is synchronous, so the current view can share its bytes while the saved snapshot remains owned.
+        const comparableValue = ArrayBuffer.isView(currentValue) ? new Uint8Array(currentValue.buffer, currentValue.byteOffset, currentValue.byteLength) : cloneCrossOriginBodyValue(currentValue);
+        return (0,external_node_util_.isDeepStrictEqual)(comparableValue, previousSnapshot);
+    }
+    catch {
+        // A detached view cannot match the bytes saved before the hook ran.
+        return false;
+    }
 };
 const isCrossOriginCredentialChanged = (previousUrl, nextUrl, credential) => (nextUrl[credential] !== '' && nextUrl[credential] !== previousUrl[credential]);
 const isBodyUnchanged = (options, previousState) => isUnchangedCrossOriginBodyValue(options.body, previousState.body, previousState.bodySnapshot)
@@ -455853,7 +457439,8 @@ const isBodyUnchanged = (options, previousState) => isUnchangedCrossOriginBodyVa
 
 ;// ./node_modules/renovate/node_modules/got/dist/source/core/utils/is-client-request.js
 function isClientRequest(clientRequest) {
-    return clientRequest.writable && !clientRequest.writableEnded;
+    // The request remains a request after its upload has ended.
+    return typeof clientRequest.setHeader === 'function';
 }
 /* harmony default export */ const is_client_request = (isClientRequest);
 
@@ -455876,7 +457463,8 @@ function generateRequestId() {
 }
 const publishToChannel = (channel, message) => {
     if (channel.hasSubscribers) {
-        channel.publish(message);
+        // Synchronous factories avoid building payloads that nobody observes.
+        channel.publish(typeof message === 'function' ? message() : message);
     }
 };
 function publishRequestCreate(message) {
@@ -455902,6 +457490,8 @@ function publishRedirect(message) {
 }
 
 ;// ./node_modules/renovate/node_modules/got/dist/source/core/index.js
+
+
 
 
 
@@ -455962,8 +457552,6 @@ const omittedPipedHeaders = new Set([
     'set-cookie',
     'set-cookie2',
 ]);
-// Track errors that have been processed by beforeError hooks to preserve custom error types
-const errorsProcessedByHooks = new WeakSet();
 const proxiedRequestEvents = [
     'socket',
     'connect',
@@ -456004,6 +457592,10 @@ const isTransientWriteError = (error) => {
     const { code } = error;
     return typeof code === 'string' && transientWriteErrorCodes.has(code);
 };
+/**
+Copies headers and their array values without changing names or values.
+*/
+const core_cloneHeaders = (headers) => Object.fromEntries(Object.entries(headers).map(([name, value]) => [name, Array.isArray(value) ? [...value] : value]));
 const getConnectionListedHeaders = (headers) => {
     const connectionListedHeaders = new Set();
     for (const [header, connectionHeader] of Object.entries(headers)) {
@@ -456011,17 +457603,8 @@ const getConnectionListedHeaders = (headers) => {
         if (normalizedHeader !== 'connection' && normalizedHeader !== 'proxy-connection') {
             continue;
         }
-        const connectionHeaderValues = Array.isArray(connectionHeader) ? connectionHeader : [connectionHeader];
-        for (const value of connectionHeaderValues) {
-            if (typeof value !== 'string') {
-                continue;
-            }
-            for (const token of value.split(',')) {
-                const normalizedToken = token.trim().toLowerCase();
-                if (normalizedToken.length > 0) {
-                    connectionListedHeaders.add(normalizedToken);
-                }
-            }
+        for (const token of getConnectionHeaderTokens(connectionHeader)) {
+            connectionListedHeaders.add(token);
         }
     }
     return connectionListedHeaders;
@@ -456046,9 +457629,9 @@ const parseContentLength = (value) => {
 const hasBodyOption = (options) => !distribution/* default */.Ay$.undefined(options?.body) || !distribution/* default */.Ay$.undefined(options?.json) || !distribution/* default */.Ay$.undefined(options?.form);
 const isIterableBody = (body) => distribution/* default */.Ay$.asyncIterable(body) || (distribution/* default */.Ay$.iterable(body) && !distribution/* default */.Ay$.string(body) && !(0,distribution/* isBuffer */.Pec)(body));
 const hasResponse = (request) => Boolean(request.res);
-const toRequestError = (thrown, request) => {
+const toRequestError = (thrown, request, response) => {
     const normalizedError = (0,errors/* normalizeError */.cQ)(thrown);
-    return new errors/* RequestError */.GI(normalizedError.message, normalizedError, request);
+    return new errors/* RequestError */.GI(normalizedError.message, thrown, request, response);
 };
 const createServerAbortedError = (request) => new errors/* ReadError */.F_({
     name: 'Error',
@@ -456063,20 +457646,23 @@ class Request extends external_node_stream_.Duplex {
     options;
     response;
     requestUrl;
-    redirectUrls = [];
+    redirectUrls;
     retryCount = 0;
     _stopReading = false;
     _stopRetry;
     _downloadedSize = 0;
     _uploadedSize = 0;
     _pipedServerResponses = new Set();
+    _preparePipedServerResponse;
     _request;
     _responseSize;
     _bodySize;
+    _bodyErrorStream;
     _nativeFormDataBody;
-    _activeWebBodyReader;
+    _bodySource;
     _unproxyEvents;
     _triggerRead = false;
+    // We need this because `this._request` is undefined when using cache. An absent queue means initialization is no longer pending.
     _jobs = [];
     _cancelTimeouts;
     _abortListenerDisposer;
@@ -456086,17 +457672,17 @@ class Request extends external_node_stream_.Duplex {
     _dispatchedBody;
     _aborted = false;
     _retrying = false;
+    // Track the terminal error owned by this request so beforeError hooks can preserve custom error types.
+    _beforeErrorResult;
     _expectedContentLength;
     _compressedBytesCount;
     _skipRequestEndInFinal = false;
-    _dispatchingOwnBody = false;
     _hasWrittenBody = false;
     _hasWritableBody = false;
     _discardBodyWrites = false;
     _incrementalDecode;
     _requestId;
-    // We need this because `this._request` if `undefined` when using cache
-    _requestInitialized = false;
+    _previousRedirectCount;
     constructor(url, options, defaults, retrySource) {
         super({
             // Don't destroy immediately, as the error may be emitted on unsuccessful retry
@@ -456105,19 +457691,22 @@ class Request extends external_node_stream_.Duplex {
             highWaterMark: 0,
         });
         this._requestId = retrySource?._requestId ?? generateRequestId();
+        this.redirectUrls = retrySource ? [...retrySource.redirectUrls] : [];
+        // History spans retries, while redirect limits and dispatch state belong to this attempt.
+        this._previousRedirectCount = this.redirectUrls.length;
         // Observe the terminal error without consuming unhandled stream errors.
         const onError = (error) => {
             // The Promise API routes writable errors through retry and beforeError hooks first.
-            if (this._noPipe && !this._stopReading) {
+            if (this._noPipe && !this.destroyed) {
                 return;
             }
             this.off(external_node_events_.errorMonitor, onError);
-            publishError({
+            publishError(() => ({
                 requestId: this._requestId,
                 url: getSanitizedUrl(this.options),
                 error,
                 timings: this.timings,
-            });
+            }));
         };
         this.on(external_node_events_.errorMonitor, onError);
         this.on('pipe', (source) => {
@@ -456139,7 +457728,11 @@ class Request extends external_node_stream_.Duplex {
         });
         try {
             this.options = new Options(url, options, defaults);
-            this._nativeFormDataBody = retrySource?._nativeFormDataBody;
+            const previousFormDataBody = retrySource?._nativeFormDataBody;
+            // Multipart provenance belongs to the serialized body, not a replacement payload.
+            if (previousFormDataBody?.body === this.options.body) {
+                this._nativeFormDataBody = previousFormDataBody;
+            }
             if (!this.options.url) {
                 if (this.options.prefixUrl === '') {
                     throw new TypeError('Missing `url` property');
@@ -456148,11 +457741,11 @@ class Request extends external_node_stream_.Duplex {
             }
             this.requestUrl = new URL(retrySource?.requestUrl ?? this.options.url);
             // Publish request creation event
-            publishRequestCreate({
+            publishRequestCreate(() => ({
                 requestId: this._requestId,
                 url: getSanitizedUrl(this.options),
                 method: this.options.method,
-            });
+            }));
         }
         catch (error) {
             const { options } = error;
@@ -456170,7 +457763,7 @@ class Request extends external_node_stream_.Duplex {
                     else {
                         // Options is undefined, skip _beforeError and destroy directly
                         const normalizedError = (0,errors/* normalizeError */.cQ)(error);
-                        const requestError = normalizedError instanceof errors/* RequestError */.GI ? normalizedError : new errors/* RequestError */.GI(normalizedError.message, normalizedError, this);
+                        const requestError = normalizedError instanceof errors/* RequestError */.GI ? normalizedError : new errors/* RequestError */.GI(normalizedError.message, error, this);
                         this.destroy(requestError);
                     }
                 });
@@ -456178,11 +457771,8 @@ class Request extends external_node_stream_.Duplex {
             return;
         }
         // Important! If you replace `body` in a handler with another stream, make sure it's readable first.
-        // The below is run only once.
-        const { body } = this.options;
-        if (distribution/* default */.Ay$.nodeStream(body)) {
-            body.once('error', this._onBodyError);
-        }
+        // Observe early errors, then transfer the subscription when handlers or hooks replace the body.
+        this._attachBodyErrorListener(this.options.body);
     }
     async flush() {
         if (this._flushed) {
@@ -456194,6 +457784,7 @@ class Request extends external_node_stream_.Duplex {
             if (this.destroyed) {
                 return;
             }
+            this._attachBodyErrorListener(this.options.body);
             await this._finalizeBody();
             if (this.destroyed) {
                 return;
@@ -456205,12 +457796,11 @@ class Request extends external_node_stream_.Duplex {
                 return;
             }
             // Queued writes etc.
-            for (const job of this._jobs) {
-                job();
+            while (this._jobs?.length) {
+                this._jobs.shift().run();
             }
             // Prevent memory leak
-            this._jobs.length = 0;
-            this._requestInitialized = true;
+            this._jobs = undefined;
         }
         catch (error) {
             this._beforeError(error);
@@ -456228,7 +457818,7 @@ class Request extends external_node_stream_.Duplex {
             error = this._createTimeoutError(error);
         }
         else if (!(error instanceof errors/* RequestError */.GI)) {
-            error = new errors/* RequestError */.GI(error.message, error, this);
+            error = new errors/* RequestError */.GI(error.message, thrown, this);
         }
         const typedError = error;
         void (async () => {
@@ -456238,7 +457828,7 @@ class Request extends external_node_stream_.Duplex {
             if (response?.readable && !response.rawBody && !this._request?.socket?.destroyed) {
                 await this._setRawBody(response);
             }
-            if (response?.rawBody && response.body === undefined) {
+            if (!this.destroyed && response?.rawBody && response.body === undefined) {
                 try {
                     // `error.response` is typed with the request's `responseType`, so honour it here. The
                     // body is assigned right below, so the cast is only visible while parsing.
@@ -456251,6 +457841,9 @@ class Request extends external_node_stream_.Duplex {
                     }
                     catch { }
                 }
+            }
+            if (this.destroyed) {
+                return;
             }
             if (this.listenerCount('retry') !== 0) {
                 let backoff;
@@ -456300,7 +457893,13 @@ class Request extends external_node_stream_.Duplex {
                     }
                 }
                 catch (error_) {
-                    void this._error(toRequestError(error_, this));
+                    if (!this.destroyed) {
+                        void this._error(toRequestError(error_, this));
+                    }
+                    return;
+                }
+                // A retry calculation can finish after cancellation has destroyed this request.
+                if (this.destroyed) {
                     return;
                 }
                 // Node turns overflowing timer delays into 1 ms. Stop retrying instead of running before the requested delay.
@@ -456318,22 +457917,31 @@ class Request extends external_node_stream_.Duplex {
                     }
                     // Capture body BEFORE hooks run to detect reassignment
                     const bodyBeforeHooks = this.options.body;
+                    const boundaryBeforeRetryHooks = getUrlPrefixBoundary(this.options);
+                    const urlBeforeRetryHooks = this.options.hooks.beforeRetry.length > 0 ? boundaryBeforeRetryHooks.url : undefined;
+                    const stateBeforeRetryHooks = urlBeforeRetryHooks ? snapshotCrossOriginState(this.options) : undefined;
                     let changedState;
                     try {
                         changedState = await this.options.trackStateMutations(async (changedState) => {
                             for (const hook of this.options.hooks.beforeRetry) {
                                 // eslint-disable-next-line no-await-in-loop
                                 await hook(typedError, this.retryCount + 1);
+                                if (this.destroyed) {
+                                    break;
+                                }
                             }
                             return changedState;
                         });
+                        // Cancellation during an async hook leaves this attempt without a retry.
+                        if (this.destroyed) {
+                            return;
+                        }
+                        this.options.applyNextRequestMutations(boundaryBeforeRetryHooks, stateBeforeRetryHooks, changedState);
                     }
                     catch (error_) {
-                        void this._error(toRequestError(error_, this));
-                        return;
-                    }
-                    // Something forced us to abort the retry
-                    if (this.destroyed) {
+                        if (!this.destroyed) {
+                            void this._error(toRequestError(error_, this));
+                        }
                         return;
                     }
                     // Preserve stream body reassigned in beforeRetry hooks.
@@ -456349,17 +457957,15 @@ class Request extends external_node_stream_.Duplex {
                     // 2. If body was reassigned, we MUST destroy the OLD stream to prevent memory leaks
                     // 3. We must restore the body reference after destroy() for identity checks in promise wrapper
                     // 4. We cannot use the normal setter after destroy() because it validates stream readability
-                    this._retrying = true;
                     /*
-                    Everything from here on runs after `destroy()`, so any failure leaves the
-                    request without a next attempt. The piped destination is therefore this
-                    request's to close, and the error still has to reach the caller.
+                    The retry handoff destroys this request. A failure afterward leaves it without a next attempt, so this request still owns closing the piped destination and reporting the error.
                     */
                     try {
+                        if (hasBodyOptionChanged(changedState)) {
+                            this.options.resetUnchangedBodyHeaders(changedState);
+                        }
+                        this._retrying = true;
                         if (bodyWasReassigned) {
-                            if (!changedState.has('content-length')) {
-                                this._refreshBodySize(this.options);
-                            }
                             const oldBody = bodyBeforeHooks;
                             // Temporarily clear body to prevent destroy() from destroying the new stream
                             this.options.body = undefined;
@@ -456384,18 +457990,39 @@ class Request extends external_node_stream_.Duplex {
                         }
                         // Native FormData can be re-serialized, so replay it instead of failing with a consumed body.
                         if (this._nativeFormDataBody !== undefined && this.options.body === this._nativeFormDataBody.body) {
-                            this._reserializeFormDataBody(this.options, changedState.has('content-type'));
+                            this._reserializeFormDataBody(this.options, changedState.headers.has('content-type'));
                         }
                         // Publish retry event
-                        publishRetry({
+                        publishRetry(() => ({
                             requestId: this._requestId,
                             retryCount: this.retryCount + 1,
                             error: typedError,
                             delay: backoff,
-                        });
+                        }));
                         this.emit('retry', this.retryCount + 1, error, (updatedOptions) => {
-                            const request = new Request(undefined, updatedOptions, options, this);
+                            const request = new Request(undefined, undefined, options, this);
                             request.retryCount = this.retryCount + 1;
+                            try {
+                                if (updatedOptions !== undefined) {
+                                    const nextOptions = updatedOptions instanceof Options ? updatedOptions : cloneRawOptions(updatedOptions);
+                                    const previousBoundary = getUrlPrefixBoundary(request.options);
+                                    request.options.mergeNextRequestOptions(nextOptions, {
+                                        previousUrl: previousBoundary.url,
+                                        previousState: snapshotCrossOriginState(request.options),
+                                        previousBoundary,
+                                    });
+                                }
+                            }
+                            catch (error) {
+                                // The next attempt owns any accepted replacement body, also when its update fails validation.
+                                external_node_process_["default"].nextTick(() => {
+                                    request._beforeError(error);
+                                });
+                                return request;
+                            }
+                            finally {
+                                request._attachBodyErrorListener(request.options.body);
+                            }
                             external_node_process_["default"].nextTick(() => {
                                 void request.flush();
                             });
@@ -456403,6 +458030,10 @@ class Request extends external_node_stream_.Duplex {
                         });
                     }
                     catch (error_) {
+                        // A failed retry handoff can leave a new body on an already destroyed request. Nothing dispatched it, so this rollback owns its cleanup. Before destruction, `_destroy` owns it instead.
+                        if (this.destroyed && this.options.body !== this._dispatchedBody?.body) {
+                            this._destroyBody(this.options.body);
+                        }
                         this._closePipedServerResponses();
                         void this._error(toRequestError(error_, this));
                         return;
@@ -456441,7 +458072,7 @@ class Request extends external_node_stream_.Duplex {
                 }
                 const progress = this.downloadProgress;
                 if (progress.percent < 1) {
-                    this.emit('downloadProgress', progress);
+                    this._emitProgress('downloadProgress', progress);
                 }
                 if (this._stopReading || !this.push(data) || this._stopReading) {
                     return;
@@ -456449,10 +458080,9 @@ class Request extends external_node_stream_.Duplex {
             }
         }
     }
-    // Fail at the call site: a write buffered by `cork()` would otherwise flush through `_write`
-    // after the body dispatch began and pass its guard.
+    // Fail at the call site: a write buffered by `cork()` must be refused before entering the writable queue.
     write(chunk, encoding, callback) {
-        if (this.isReadonly && !this._dispatchingOwnBody) {
+        if (this.isReadonly) {
             const error = new TypeError('The stream is read-only: the request body is provided by the `body`, `json` or `form` option.');
             this.destroy(error);
             // Like a write to a destroyed stream, the refused write still reports to its callback.
@@ -456465,25 +458095,25 @@ class Request extends external_node_stream_.Duplex {
         return super.write(chunk, encoding, callback);
     }
     _write(chunk, encoding, callback) {
-        // The `body`, `json` or `form` option owns the request body, so a user write would land
-        // past the framed `content-length` and corrupt the request.
-        if (this.isReadonly && !this._dispatchingOwnBody) {
-            callback(new TypeError('The stream is read-only: the request body is provided by the `body`, `json` or `form` option.'));
-            return;
-        }
         const write = () => {
             if (this._discardBodyWrites) {
                 callback();
                 return;
             }
+            // The `body`, `json` or `form` option owns the request body, so a user write would land
+            // past the framed `content-length` and corrupt the request.
+            if (this.isReadonly) {
+                callback(new TypeError('The stream is read-only: the request body is provided by the `body`, `json` or `form` option.'));
+                return;
+            }
             this._hasWrittenBody = true;
             this._writeRequest(chunk, encoding, callback);
         };
-        if (this._requestInitialized) {
-            write();
+        if (this._jobs) {
+            this._jobs.push({ run: write, cancel: callback });
         }
         else {
-            this._jobs.push(write);
+            write();
         }
     }
     _final(callback) {
@@ -456506,27 +458136,34 @@ class Request extends external_node_stream_.Duplex {
                 callback();
                 return;
             }
-            request.end((error) => {
+            const onEnd = (error) => {
                 // The request has been destroyed before `_final` finished.
                 // See https://github.com/nodejs/node/issues/39356
                 if (request?._writableState?.errored) {
                     return;
                 }
                 this._hasWritableBody = false;
-                if (error) {
+                if (error && this._request === request) {
                     // `ClientRequest.end()` can report the same failure as the request's `error` event. Route it through Got's retry handling without completing `_final`, so this Duplex does not finish a failed upload.
                     this._beforeError(error);
                     return;
                 }
                 this._emitUploadComplete(request);
                 callback();
-            });
+            };
+            // A custom transport can finish its upload before Got adopts the native request.
+            if (request.writableFinished) {
+                onEnd();
+            }
+            else {
+                request.end(onEnd);
+            }
         };
-        if (this._requestInitialized) {
-            endRequest();
+        if (this._jobs) {
+            this._jobs.push({ run: endRequest, cancel: callback });
         }
         else {
-            this._jobs.push(endRequest);
+            endRequest();
         }
     }
     _destroy(error, callback) {
@@ -456546,46 +458183,51 @@ class Request extends external_node_stream_.Duplex {
         this._stopRetry?.();
         this._cancelTimeouts?.();
         clearTimeout(this._requestTimeout);
-        this._abortListenerDisposer?.[Symbol.dispose]();
+        this._detachAbortListener();
+        this._attachBodyErrorListener(undefined);
         this._destroyInFlightAlpnSocket();
         if (this.options) {
-            // Tear down the body this request dispatched. A hook can install the body for the next
-            // attempt before this request is destroyed, and that body must survive the retry.
-            this._destroyBody(this._dispatchedBody?.body);
-            if (this._dispatchedBody === undefined) {
-                // Nothing was ever dispatched, so whatever the options hold was never sent.
+            // Tear down the body this request dispatched, or the original body if dispatch never started. A hook can install a different body before destruction, and only an actual retry handoff transfers ownership to the next attempt.
+            const ownedBody = this._dispatchedBody === undefined ? this.options.body : this._dispatchedBody.body;
+            this._destroyBody(ownedBody);
+            if (!this._retrying && this.options.body !== ownedBody) {
+                // Nothing dispatched the current body, so a terminal request still owns it.
                 this._destroyBody(this.options.body);
             }
         }
-        this._request?.destroy();
+        destroyRequestResult(this._request ?? this.response);
         // Workaround: http-timer only sets timings.end when the response emits 'end'.
         // When a stream is destroyed before completion, the 'end' event may not fire,
         // leaving timings.end undefined. This should ideally be fixed in http-timer
         // by listening to the 'close' event, but we handle it here for now.
-        // Only set timings.end if there was no error or abort (to maintain semantic correctness).
+        // Only use the fallback when neither a native failure nor an explicit abort has been recorded.
         const timings = this._request?.timings;
-        if (timings && distribution/* default */.Ay$.undefined(timings.end) && !distribution/* default */.Ay$.undefined(timings.response) && distribution/* default */.Ay$.undefined(timings.error) && distribution/* default */.Ay$.undefined(timings.abort)) {
+        if (timings && !this._aborted && distribution/* default */.Ay$.undefined(timings.end) && !distribution/* default */.Ay$.undefined(timings.response) && distribution/* default */.Ay$.undefined(timings.error) && distribution/* default */.Ay$.undefined(timings.abort)) {
             timings.end = Date.now();
             if (distribution/* default */.Ay$.undefined(timings.phases.total)) {
                 timings.phases.download = timings.end - timings.response;
                 timings.phases.total = timings.end - timings.start;
             }
         }
+        const jobs = this._jobs;
+        this._jobs = undefined;
+        if (jobs) {
+            const initializationError = error ?? Object.assign(new Error('The stream was destroyed before initialization completed'), { code: 'ERR_STREAM_DESTROYED' });
+            for (const job of jobs) {
+                job.cancel(initializationError);
+            }
+        }
         // Preserve custom errors returned by beforeError hooks.
         // For other errors, wrap non-RequestError instances for consistency.
-        if (error !== null) {
-            const processedByHooks = error instanceof Error && errorsProcessedByHooks.has(error);
-            if (!processedByHooks && !(error instanceof errors/* RequestError */.GI)) {
-                error = error instanceof Error
-                    ? new errors/* RequestError */.GI(error.message, error, this)
-                    : new errors/* RequestError */.GI(String(error), {}, this);
-            }
+        if (error !== null && error !== this._beforeErrorResult && !(error instanceof errors/* RequestError */.GI)) {
+            error = toRequestError(error, this);
         }
         callback(error);
     }
     pipe(destination, options) {
         if (isPipedServerResponse(destination)) {
             this._pipedServerResponses.add(destination);
+            this._preparePipedServerResponse?.(destination);
         }
         return super.pipe(destination, options);
     }
@@ -456618,9 +458260,15 @@ class Request extends external_node_stream_.Duplex {
         }
         this._pipedServerResponses.clear();
     }
-    _attachAbortListener() {
+    /**
+    Disposes the request's current abort subscription.
+    */
+    _detachAbortListener() {
         this._abortListenerDisposer?.[Symbol.dispose]();
         this._abortListenerDisposer = undefined;
+    }
+    _attachAbortListener() {
+        this._detachAbortListener();
         if (this.destroyed) {
             return;
         }
@@ -456691,7 +458339,7 @@ class Request extends external_node_stream_.Duplex {
             contentTypeWasGenerated,
         };
         if (contentTypeWasGenerated) {
-            headers['content-type'] = contentType;
+            options.setGeneratedHeader('content-type', contentType);
         }
         options.body = body;
     }
@@ -456717,7 +458365,7 @@ class Request extends external_node_stream_.Duplex {
             }
             else if (isForm) {
                 if (noContentType) {
-                    headers['content-type'] = 'application/x-www-form-urlencoded';
+                    options.setGeneratedHeader('content-type', 'application/x-www-form-urlencoded');
                 }
                 const { form } = options;
                 options.form = undefined;
@@ -456725,7 +458373,7 @@ class Request extends external_node_stream_.Duplex {
             }
             else {
                 if (noContentType) {
-                    headers['content-type'] = 'application/json';
+                    options.setGeneratedHeader('content-type', 'application/json');
                 }
                 const { json } = options;
                 options.json = undefined;
@@ -456751,8 +458399,8 @@ class Request extends external_node_stream_.Duplex {
         this._bodySize = parseContentLength(headers['content-length']);
     }
     async _onResponseBase(response) {
-        // This will be called e.g. when using cache so we need to check if this request has been aborted.
-        if (this.isAborted) {
+        // This will be called e.g. when using cache so we need to check if this request has stopped.
+        if (this._stopReading) {
             return;
         }
         const { options } = this;
@@ -456769,11 +458417,7 @@ class Request extends external_node_stream_.Duplex {
         // - 204 (No Content)
         // - 205 (Reset Content)
         // - 304 (Not Modified)
-        const hasNoBody = method === 'HEAD'
-            || (statusCode >= 100 && statusCode < 200)
-            || statusCode === 204
-            || statusCode === 205
-            || statusCode === 304;
+        const hasNoBody = isResponseBodyless(method, statusCode);
         const prepareResponse = (response) => {
             if (!Object.hasOwn(response, 'headers')) {
                 Object.defineProperty(response, 'headers', {
@@ -456791,18 +458435,58 @@ class Request extends external_node_stream_.Duplex {
             response.isFromCache = nativeResponse.fromCache ?? false;
             response.ip = this.ip;
             response.retryCount = this.retryCount;
-            response.ok = isResponseOk(response);
             return response;
         };
+        // A response from an earlier attempt or redirect hop is not this response. `_beforeError`
+        // must not buffer its body or read its `retry-after` when this response is rejected.
+        this.response = undefined;
         let typedResponse = prepareResponse(response);
+        this.response = typedResponse;
+        if (options.timeout.read !== undefined) {
+            // Responses returned directly by a custom transport have the same read budget as native request responses.
+            const cancelRequestTimeouts = this._cancelTimeouts;
+            const cancelReadTimeout = timedOutRead(response, options.timeout.read, error => {
+                this._expireTimeout(error);
+            });
+            this._cancelTimeouts = () => {
+                cancelReadTimeout();
+                cancelRequestTimeouts?.();
+            };
+        }
+        try {
+            typedResponse.ok = isResponseOk(typedResponse);
+        }
+        catch (error) {
+            destroyRequestResult(response);
+            this.response = undefined;
+            throw error;
+        }
+        if (this._stopReading) {
+            return;
+        }
         // Redirect responses that will be followed are drained raw. Decompressing them can
         // turn an irrelevant redirect body into a client-side failure or decompression DoS.
-        // prepareResponse already evaluated the redirect predicate.
+        // The redirect predicate was already evaluated above.
         const shouldFollowRedirect = isRedirect && !typedResponse.ok;
         if (options.decompress && !hasNoBody && !shouldFollowRedirect) {
-            response = decompressResponseBody(response);
-            copyRedirectDecision(typedResponse, response);
-            typedResponse = prepareResponse(response);
+            try {
+                response = decompressResponseBody(response);
+            }
+            catch (error) {
+                // The body stays unread. Release the response, because a custom request function's
+                // response is not tied to `this._request`, which `_destroy` tears down.
+                destroyRequestResult(response);
+                // A destroyed response no longer reads, so `_beforeError` keeps its body unread.
+                // A cached response can already carry the raw body, so clear it as well. Revalidated cached responses expose `body` through a nonconfigurable accessor.
+                typedResponse.body = undefined;
+                typedResponse.rawBody = undefined;
+                this.response = typedResponse;
+                throw toRequestError(error, this);
+            }
+            const decodedResponse = prepareResponse(response);
+            copyRedirectDecision(typedResponse, decodedResponse);
+            decodedResponse.ok = typedResponse.ok;
+            typedResponse = decodedResponse;
             // When strictContentLength is enabled, track the compressed bytes emitted by the native response.
             if (options.strictContentLength && response !== nativeResponse) {
                 this._compressedBytesCount = 0;
@@ -456818,27 +458502,41 @@ class Request extends external_node_stream_.Duplex {
         this.response = typedResponse;
         this._incrementalDecode = this._shouldIncrementallyDecodeBody() ? { decoder: new TextDecoder(), chunks: [] } : undefined;
         // Publish response start event. A subscriber gets a copy, so it cannot change the response.
-        publishResponseStart({
+        publishResponseStart(() => ({
             requestId: this._requestId,
             url: typedResponse.url,
             statusCode,
-            headers: { ...response.headers },
+            headers: core_cloneHeaders(response.headers),
             isFromCache: typedResponse.isFromCache,
-        });
+        }));
         response.once('error', (error) => {
+            // A followed redirect response no longer owns this request.
             // Node synthesizes ECONNRESET for close-delimited responses after all body
             // bytes have been delivered. Only ignore that late synthetic error on the
             // native response. Wrapped decompression streams surface real checksum and
             // truncation failures after the underlying response has completed.
-            if (!wasDecompressed
-                && response.complete
-                && this._responseSize === undefined
-                && error.code === 'ECONNRESET') {
+            if (this.response !== typedResponse
+                || (!wasDecompressed
+                    && response.complete
+                    && this._responseSize === undefined
+                    && error.code === 'ECONNRESET')) {
                 return;
             }
             this._aborted = true;
             this._beforeError(new errors/* ReadError */.F_(error, this));
         });
+        const onResponseAborted = () => {
+            if (this.response !== typedResponse) {
+                return;
+            }
+            this._aborted = true;
+            // A wrapper can forward `close` while still readable, so stop it before error handling tries to capture its body.
+            response.destroy();
+            // Check if there's a content-length mismatch to provide a more specific error
+            if (!this._checkContentLengthMismatch()) {
+                this._beforeError(createServerAbortedError(this));
+            }
+        };
         response.once('aborted', () => {
             // Without Content-Length, connection close is the intended EOF signal (RFC 9110 §8.6),
             // not a premature abort. For wrapped decompression streams, rely on the native
@@ -456846,10 +458544,12 @@ class Request extends external_node_stream_.Duplex {
             if (this._responseSize === undefined && nativeResponse.complete) {
                 return;
             }
-            this._aborted = true;
-            // Check if there's a content-length mismatch to provide a more specific error
-            if (!this._checkContentLengthMismatch()) {
-                this._beforeError(createServerAbortedError(this));
+            onResponseAborted();
+        });
+        response.once('close', () => {
+            // Synthetic responses can close without `aborted` and declare `complete` before reading starts. An existing source error owns failure propagation through a decoder.
+            if ((response.readableAborted || nativeResponse.readableAborted) && !response.errored && !nativeResponse.errored) {
+                onResponseAborted();
             }
         });
         let canFinalizeResponse = false;
@@ -456871,31 +458571,38 @@ class Request extends external_node_stream_.Duplex {
                 return;
             }
             this._responseSize = this._downloadedSize;
-            this.emit('downloadProgress', this.downloadProgress);
+            this._emitProgress('downloadProgress', this.downloadProgress);
+            if (this._stopReading) {
+                return;
+            }
+            /*
+            A stream request is never destroyed once it ends, so its abort listener would
+            outlive it and a shared signal firing later would destroy a finished request. The
+            promise API disposes it when the request itself is destroyed, which must not
+            happen before the `afterResponse` hooks have run.
+            */
+            if (!this._noPipe) {
+                if (this.writableFinished) {
+                    this._detachAbortListener();
+                }
+                else {
+                    this.prependOnceListener('finish', this._detachAbortListener);
+                }
+            }
             // Publish response end event
-            publishResponseEnd({
+            publishResponseEnd(() => ({
                 requestId: this._requestId,
                 url: typedResponse.url,
                 statusCode,
                 bodySize: this._downloadedSize,
                 timings: this.timings,
-            });
+            }));
             this.push(null);
         };
         if (!shouldFollowRedirect) {
             // The request budget ends with the final response body.
             response.once('end', () => {
                 clearTimeout(this._requestTimeout);
-                /*
-                A stream request is never destroyed once it ends, so its abort listener would
-                outlive it and a shared signal firing later would destroy a finished request. The
-                promise API disposes it when the request itself is destroyed, which must not
-                happen before the `afterResponse` hooks have run.
-                */
-                if (!this._noPipe && this.writableFinished) {
-                    this._abortListenerDisposer?.[Symbol.dispose]();
-                    this._abortListenerDisposer = undefined;
-                }
             });
             // `set-cookie` handling below awaits the cookie jar. A fast response can fully
             // end during that await, so we need to observe `end` early without completing
@@ -456909,10 +458616,15 @@ class Request extends external_node_stream_.Duplex {
             && !shouldFollowRedirect
             ? this._setRawBody(response)
             : undefined;
-        if (distribution/* default */.Ay$.object(options.cookieJar) && rawCookies) {
+        // A response served from the cache must not re-apply `set-cookie` to the cookie jar.
+        // Both a cache hit and a revalidated response arrive marked as cache-served, so only a response that did not come from the cache may update the jar.
+        if (!typedResponse.isFromCache && distribution/* default */.Ay$.object(options.cookieJar) && rawCookies) {
             try {
                 // Apply fields in wire order so asynchronous stores cannot restore a replaced cookie.
                 for (const rawCookie of rawCookies) {
+                    if (this._stopReading) {
+                        break;
+                    }
                     try {
                         // eslint-disable-next-line no-await-in-loop
                         await options.cookieJar.setCookie(rawCookie, url.toString());
@@ -456932,22 +458644,30 @@ class Request extends external_node_stream_.Duplex {
                 return;
             }
         }
-        // The above is running a promise, therefore we need to check if this request has been aborted yet again.
-        if (this.isAborted) {
+        // The above is running a promise, therefore we need to check if this request has stopped yet again.
+        if (this._stopReading) {
             return;
         }
         if (shouldFollowRedirect) {
             // We're being redirected, we don't care about the response.
-            // It'd be best to abort the request, but we can't because
-            // we would have to sacrifice the TCP connection. We don't want that.
+            // Keep completed uploads alive so their TCP connection can be reused. An unfinished upload is closed below.
             response.resume();
             this._cancelTimeouts?.();
             this._unproxyEvents?.();
-            if (this.redirectUrls.length >= options.maxRedirects) {
+            if (this._currentRedirectCount >= options.maxRedirects) {
                 this._beforeError(new errors/* MaxRedirectsError */._S(this));
                 return;
             }
+            // The redirect response is drained raw and is not the response of the next hop. Detach it
+            // so `_beforeError` does not buffer its open body or read its `retry-after` when
+            // following the redirect fails.
+            this.response = undefined;
+            const previousRequest = this._request;
             this._request = undefined;
+            // An unfinished upload cannot reuse its connection and must not outlive the redirect hop.
+            if (previousRequest && !previousRequest.writableFinished) {
+                previousRequest.destroy();
+            }
             // Reset progress for the new request.
             this._downloadedSize = 0;
             this._uploadedSize = 0;
@@ -456966,7 +458686,7 @@ class Request extends external_node_stream_.Duplex {
                 if ((redirectUrl.protocol === 'unix:' && redirectUnixSocketPath === undefined)
                     // Relative redirects on the same socket are fine, but a redirect must not switch to a different local socket.
                     || (redirectUnixSocketPath !== undefined && currentUnixSocketPath !== redirectUnixSocketPath)) {
-                    this._beforeError(new errors/* RequestError */.GI('Cannot redirect to UNIX socket', {}, this));
+                    this._beforeError(new errors/* RequestError */.GI('Cannot redirect to UNIX socket', {}, this, typedResponse));
                     return;
                 }
                 // Redirecting to a different site, clear sensitive data.
@@ -457015,7 +458735,7 @@ class Request extends external_node_stream_.Duplex {
                 const boundaryBeforeRedirectHooks = getUrlPrefixBoundary(updatedOptions);
                 const bodyBeforeRedirectHooks = updatedOptions.body;
                 const h2sessionBeforeRedirectHooks = updatedOptions.h2session;
-                const preHookState = isDifferentOrigin
+                const preHookState = isDifferentOrigin || updatedOptions.hooks.beforeRedirect.length === 0
                     ? undefined
                     : {
                         ...snapshotCrossOriginState(updatedOptions),
@@ -457046,7 +458766,7 @@ class Request extends external_node_stream_.Duplex {
                 // If a beforeRedirect hook changed the URL to a different origin,
                 // strip sensitive headers that were preserved for the original origin.
                 // When isDifferentOrigin was already true, headers were already stripped above.
-                if (!isDifferentOrigin) {
+                if (preHookState) {
                     const state = preHookState;
                     const hookUrl = updatedOptions.url;
                     const hookChangedOrigin = !isSameOrigin(state.url, hookUrl);
@@ -457065,20 +458785,13 @@ class Request extends external_node_stream_.Duplex {
                             && this._hasUnchangedBodyForRedirect(updatedOptions, state, changedState)) {
                             this._dropBody(updatedOptions);
                         }
-                        this._stripUnchangedCrossOriginState(updatedOptions, hookUrl, {
-                            ...state,
-                            changedState,
-                            preserveUsername: hasExplicitCredentialInUrlChange(changedState, hookUrl, 'username')
-                                || isCrossOriginCredentialChanged(state.url, hookUrl, 'username'),
-                            preservePassword: hasExplicitCredentialInUrlChange(changedState, hookUrl, 'password')
-                                || isCrossOriginCredentialChanged(state.url, hookUrl, 'password'),
-                        });
+                        updatedOptions.stripUnchangedCrossOriginState(state, changedState, { clearBody: false });
                     }
                 }
                 const nativeFormDataBody = this._nativeFormDataBody;
                 const bodyUnchangedByHooks = updatedOptions.body === bodyBeforeRedirectHooks;
                 const wasNonReplayable = isNonReplayableBody(bodyBeforeRedirectHooks);
-                const bodyWasRemovedByHooks = changedState.has('body')
+                const bodyWasRemovedByHooks = changedState.options.has('body')
                     && !hasBodyOption(updatedOptions)
                     && this.options.body === bodyBeforeRedirectHooks
                     && (!bodyUnchangedByHooks || this._hasWrittenBody || this._hasWritableBody);
@@ -457096,36 +458809,47 @@ class Request extends external_node_stream_.Duplex {
                     if (bodyUnchangedByHooks
                         && nativeFormDataBody !== undefined
                         && updatedOptions.body === nativeFormDataBody.body) {
-                        this._reserializeFormDataBody(updatedOptions, changedState.has('content-type'));
+                        this._reserializeFormDataBody(updatedOptions, changedState.headers.has('content-type'));
                     }
                     else if (bodyUnchangedByHooks
                         && (wasNonReplayable || (distribution/* default */.Ay$.undefined(updatedOptions.body) && (this._hasWrittenBody || this._hasWritableBody)))) {
                         // Body-preserving redirects must replay the body, so follow the HTTP spec and other clients by failing for unchanged non-replayable bodies. Hooks may supply a fresh body.
                         this._dropBody(updatedOptions);
-                        this._beforeError(new errors/* RequestError */.GI('Cannot follow redirect with a non-replayable body', {}, this));
+                        this._beforeError(new errors/* RequestError */.GI('Cannot follow redirect with a non-replayable body', {}, this, typedResponse));
                         return;
                     }
                 }
                 // Hook-replaced bodies must update the inherited Content-Length unless the hook set one explicitly.
-                if (!bodyUnchangedByHooks && !changedState.has('content-length') && !distribution/* default */.Ay$.undefined(updatedOptions.body)) {
-                    this._serializeFormDataBody(updatedOptions, changedState.has('content-type'));
+                if (!bodyUnchangedByHooks && !changedState.headers.has('content-length') && !distribution/* default */.Ay$.undefined(updatedOptions.body)) {
+                    this._serializeFormDataBody(updatedOptions, changedState.headers.has('content-type'));
                     this._refreshBodySize(updatedOptions);
                 }
                 this._assertMethodCanHaveBody(updatedOptions, changedState);
                 // Publish redirect event
-                publishRedirect({
+                const targetUrl = updatedOptions.url;
+                publishRedirect(() => ({
                     requestId: this._requestId,
                     fromUrl: (0,strip_url_auth/* default */.A)(url),
-                    toUrl: (0,strip_url_auth/* default */.A)(updatedOptions.url),
+                    toUrl: (0,strip_url_auth/* default */.A)(targetUrl),
                     statusCode,
-                });
+                }));
                 this.emit('redirect', updatedOptions, typedResponse);
+                if (this._stopReading) {
+                    return;
+                }
                 this.options = updatedOptions;
                 await this._makeRequest();
             }
             catch (error) {
-                this._beforeError(error);
+                // The redirect response was detached, so keep its status and headers on the error.
+                this._beforeError(error instanceof errors/* RequestError */.GI || error instanceof TimeoutError ? error : toRequestError(error, this, typedResponse));
                 return;
+            }
+            finally {
+                // Until these options are adopted, this scope owns any replacement body that the current request does not share.
+                if (this.options !== updatedOptions && updatedOptions.body !== this.options.body) {
+                    this._destroyBody(updatedOptions.body);
+                }
             }
             return;
         }
@@ -457178,11 +458902,12 @@ class Request extends external_node_stream_.Duplex {
             return;
         }
         this.emit('response', response);
-        const connectionListedHeaders = getConnectionListedHeaders(response.headers);
-        for (const destination of this._pipedServerResponses) {
+        // Synchronous listeners can edit headers or add destinations first. Keep the same preparation available when a caller awaits the event before piping.
+        this._preparePipedServerResponse = destination => {
             if (destination.headersSent) {
-                continue;
+                return;
             }
+            const connectionListedHeaders = getConnectionListedHeaders(response.headers);
             for (const key in response.headers) {
                 if (!Object.hasOwn(response.headers, key)) {
                     continue;
@@ -457204,6 +458929,9 @@ class Request extends external_node_stream_.Duplex {
                 }
             }
             destination.statusCode = statusCode;
+        };
+        for (const destination of this._pipedServerResponses) {
+            this._preparePipedServerResponse(destination);
         }
         if (this._triggerRead) {
             this._read();
@@ -457260,16 +458988,17 @@ class Request extends external_node_stream_.Duplex {
         const { options } = this;
         const { timeout, url } = options;
         // Publish request start event. A subscriber gets a copy, so it cannot change the request.
-        publishRequestStart({
+        publishRequestStart(() => ({
             requestId: this._requestId,
             url: getSanitizedUrl(this.options),
             method: options.method,
-            headers: { ...options.headers },
-        });
+            headers: core_cloneHeaders(options.headers),
+        }));
         utils_timer(request);
         // `timeout.socket` is the inactivity timeout. The HTTP/2 request maps it onto the
         // stream, so a stalled response body still times out.
-        this._cancelTimeouts = timedOut(request, timeout, url);
+        const { read: _readTimeout, ...requestTimeouts } = timeout;
+        this._cancelTimeouts = timedOut(request, requestTimeouts, url);
         let lastRequestError;
         const responseEventName = useCache ? 'cacheableResponse' : 'response';
         request.once(responseEventName, (response) => {
@@ -457326,26 +459055,40 @@ class Request extends external_node_stream_.Duplex {
         this.emit('request', request);
     }
     _isRequestStale(request) {
-        return this._request !== request || hasResponse(request) || request.destroyed || request.writableEnded;
+        return this._request !== request || request.destroyed || request.writableEnded;
     }
-    _cancelActiveWebBodyReader(body) {
-        const activeReader = this._activeWebBodyReader;
-        if (activeReader?.body !== body) {
-            return false;
+    _cancelBodySource(source) {
+        // Clear the owned resource before cleanup so cancellation and iterator closing cannot release it twice.
+        if ('reader' in source) {
+            const { reader } = source;
+            source.reader = undefined;
+            if (reader === undefined) {
+                return;
+            }
+            try {
+                void reader.cancel().catch(core_noop);
+            }
+            catch { }
+            finally {
+                reader.releaseLock();
+            }
+            return;
         }
-        this._activeWebBodyReader = undefined;
+        const { iterator } = source;
+        source.iterator = undefined;
+        // Cleanup must not await an iterator whose next() is still pending.
         try {
-            void activeReader.reader.cancel().catch(core_noop);
+            const returnMethod = iterator?.return;
+            if (typeof returnMethod === 'function') {
+                void Promise.resolve(Reflect.apply(returnMethod, iterator, [])).catch(core_noop);
+            }
         }
         catch { }
-        finally {
-            activeReader.reader.releaseLock();
-        }
-        return true;
     }
     async *_iterateWebBody(body) {
         const reader = body.getReader();
-        this._activeWebBodyReader = { body, reader };
+        const source = { body, reader };
+        this._bodySource = source;
         try {
             while (true) {
                 // eslint-disable-next-line no-await-in-loop
@@ -457357,53 +459100,97 @@ class Request extends external_node_stream_.Duplex {
             }
         }
         finally {
-            this._cancelActiveWebBodyReader(body);
+            this._cancelBodySource(source);
         }
     }
     async *_iterateBody(body) {
+        let source;
         // Keep source errors separate from socket write failures, which may be retried.
         try {
-            yield* body instanceof ReadableStream ? this._iterateWebBody(body) : body;
-        }
-        catch (error) {
-            throw new errors/* UploadError */.oW((0,errors/* normalizeError */.cQ)(error), this);
-        }
-    }
-    async _asyncWrite(chunk, request = this) {
-        return new Promise((resolve, reject) => {
-            if (request === this) {
-                super.write(chunk, error => {
-                    if (error) {
-                        reject(error);
-                        return;
-                    }
-                    resolve();
-                });
+            // Iteration now owns source errors, including native Readable error events.
+            this._attachBodyErrorListener(undefined);
+            if (body instanceof ReadableStream) {
+                yield* this._iterateWebBody(body);
                 return;
             }
-            this._writeRequest(chunk, undefined, error => {
+            const asyncIterator = body[Symbol.asyncIterator] ?? undefined;
+            const iterator = asyncIterator === undefined ? body[Symbol.iterator]() : asyncIterator.call(body);
+            const iteratorSource = { body, iterator };
+            source = iteratorSource;
+            this._bodySource = iteratorSource;
+            if (this._stopReading) {
+                return;
+            }
+            const ownedIterator = {
+                next: iterator.next.bind(iterator),
+                return: (value) => {
+                    this._cancelBodySource(iteratorSource);
+                    const result = { done: true, value };
+                    return asyncIterator === undefined ? result : Promise.resolve(result);
+                },
+            };
+            // Keep sync and async delegation distinct: only sync iterables await yielded promises.
+            yield* asyncIterator === undefined
+                ? { [Symbol.iterator]: () => ownedIterator }
+                : { [Symbol.asyncIterator]: () => ownedIterator };
+            if (!Object.is(iterator, body)) {
+                // A completed factory iterator is released; a self-iterating body still belongs to request teardown.
+                iteratorSource.iterator = undefined;
+            }
+        }
+        catch (error) {
+            throw new errors/* UploadError */.oW(error, this);
+        }
+        finally {
+            if (source) {
+                this._cancelBodySource(source);
+            }
+        }
+    }
+    async _asyncWrite(chunk, request) {
+        return new Promise((resolve, reject) => {
+            const callback = (error) => {
                 if (error) {
                     reject(error);
                     return;
                 }
                 resolve();
-            }, request);
+            };
+            this._writeRequest(chunk, undefined, callback, request);
         });
     }
     _sendBody() {
+        if (this._stopReading) {
+            return;
+        }
+        if (this._bodySource) {
+            this._cancelBodySource(this._bodySource);
+            this._bodySource = undefined;
+        }
         // Send body
         const { body } = this.options;
+        // Configured bodies write directly to the native request, so public writes stay read-only.
         this._dispatchedBody = { body };
-        // From here on, every write routed through `_write` is Got's own body dispatch, so a
-        // read-only stream no longer needs to refuse it.
-        this._dispatchingOwnBody = true;
-        const currentRequest = this.redirectUrls.length === 0 && !this._discardBodyWrites ? this : this._request ?? this;
+        this._attachBodyErrorListener(body);
+        const currentRequest = this._currentRedirectCount === 0 && !this._discardBodyWrites ? this : this._request ?? this;
         if (distribution/* default */.Ay$.nodeStream(body) && currentRequest === this) {
-            // Hooks and handlers can replace the body after the constructor registered its listener.
-            body.off('error', this._onBodyError).once('error', this._onBodyError);
-            body.pipe(currentRequest);
+            // Hooks and handlers can replace the body after the constructor registered its listener. Preserve the pipe notification for the accepted source.
+            this.emit('pipe', body);
         }
-        else if (distribution/* default */.Ay$.buffer(body)) {
+        if (this._stopReading) {
+            return;
+        }
+        if (!this._request && body !== undefined) {
+            // A direct response has no upload destination. Release the configured source without opening it, just as buffered bodies are skipped.
+            this._destroyBody(body);
+            if (isIterableBody(body)) {
+                // Keep the released source with this request so later teardown cannot close its iterator twice.
+                this._bodySource = { body, iterator: undefined };
+            }
+            super.end();
+            return;
+        }
+        if (distribution/* default */.Ay$.buffer(body)) {
             // Buffer should be sent directly without conversion
             this._writeBodyInChunks(body, currentRequest);
         }
@@ -457416,19 +459203,20 @@ class Request extends external_node_stream_.Duplex {
         else if (isIterableBody(body)) {
             (async () => {
                 const isInitialRequest = currentRequest === this;
+                const request = isInitialRequest ? this._request : currentRequest;
                 const bodyOptions = this.options;
-                const isBodySuperseded = () => this.options !== bodyOptions || this.options.body !== body;
+                const isBodyInactive = () => this._stopReading || this._request !== request || this.options !== bodyOptions || this.options.body !== body;
                 try {
                     for await (const chunk of this._iterateBody(body)) {
-                        if (isBodySuperseded()) {
+                        if (isBodyInactive()) {
                             return;
                         }
-                        await this._asyncWrite(chunk, currentRequest);
-                        if (isBodySuperseded()) {
+                        await this._asyncWrite(chunk, request);
+                        if (isBodyInactive()) {
                             return;
                         }
                     }
-                    if (!isBodySuperseded()) {
+                    if (!isBodyInactive()) {
                         if (isInitialRequest) {
                             super.end();
                             return;
@@ -457437,7 +459225,7 @@ class Request extends external_node_stream_.Duplex {
                     }
                 }
                 catch (error) {
-                    if (isBodySuperseded()) {
+                    if (isBodyInactive()) {
                         return;
                     }
                     this._beforeError(error);
@@ -457475,29 +459263,31 @@ class Request extends external_node_stream_.Duplex {
     _writeBodyInChunks(buffer, currentRequest) {
         const isInitialRequest = currentRequest === this;
         (async () => {
-            let request;
+            const request = isInitialRequest ? this._request : currentRequest;
             try {
-                request = isInitialRequest ? this._request : currentRequest;
-                const activeRequest = request;
-                if (!activeRequest) {
+                if (!request) {
                     if (isInitialRequest) {
                         super.end();
                     }
                     return;
                 }
-                if (activeRequest.destroyed) {
+                if (request.destroyed) {
                     return;
                 }
-                await this._writeChunksToRequest(buffer, activeRequest);
-                if (this._isRequestStale(activeRequest)) {
-                    this._finalizeStaleChunkedWrite(activeRequest, isInitialRequest);
+                await this._writeChunksToRequest(buffer, request);
+                // Failure handling still owns teardown while error hooks or response capture are pending.
+                if (this._stopReading) {
+                    return;
+                }
+                if (this._isRequestStale(request)) {
+                    this._finalizeStaleChunkedWrite(request, isInitialRequest);
                     return;
                 }
                 if (isInitialRequest) {
                     super.end();
                     return;
                 }
-                await this._endWritableRequest(activeRequest);
+                await this._endWritableRequest(request);
             }
             catch (error) {
                 const normalizedError = (0,errors/* normalizeError */.cQ)(error);
@@ -457526,7 +459316,7 @@ class Request extends external_node_stream_.Duplex {
                 if (!isInitialRequest && this._isRequestStale(currentRequest)) {
                     return;
                 }
-                this._beforeError(normalizedError);
+                this._beforeError(error);
             }
         })();
     }
@@ -457540,9 +459330,27 @@ class Request extends external_node_stream_.Duplex {
             super.end();
         }
     }
+    _emitProgress(eventName, progress) {
+        if (this._stopReading) {
+            return;
+        }
+        // Native callbacks must still settle their write or end operation when an observer throws.
+        try {
+            this.emit(eventName, progress);
+        }
+        catch (error) {
+            this._beforeError(error);
+        }
+    }
     _emitUploadComplete(request) {
+        if (this._request !== request || request.destroyed) {
+            return;
+        }
         this._bodySize = this._uploadedSize;
-        this.emit('uploadProgress', this.uploadProgress);
+        this._emitProgress('uploadProgress', this.uploadProgress);
+        if (this._stopReading) {
+            return;
+        }
         request.emit('upload-complete');
     }
     async _endWritableRequest(request) {
@@ -457552,9 +459360,7 @@ class Request extends external_node_stream_.Duplex {
                     reject(error);
                     return;
                 }
-                if (this._request === request && !request.destroyed) {
-                    this._emitUploadComplete(request);
-                }
+                this._emitUploadComplete(request);
                 resolve();
             });
         });
@@ -457568,24 +459374,11 @@ class Request extends external_node_stream_.Duplex {
         urlToClear.username = '';
         urlToClear.password = '';
     }
-    _stripUnchangedCrossOriginState(options, urlToClear, state) {
-        const headers = options.getInternalHeaders();
-        for (const header of crossOriginStripHeaders) {
-            if (!state.changedState.has(header) && headers[header] === state.headers[header]) {
-                options.deleteInternalHeader(header);
-            }
-        }
-        if (!state.preserveUsername) {
-            options.username = '';
-            urlToClear.username = '';
-        }
-        if (!state.preservePassword) {
-            options.password = '';
-            urlToClear.password = '';
-        }
-    }
     get _methodCanHaveBody() {
         return methodCanHaveBody(this.options);
+    }
+    get _currentRedirectCount() {
+        return this.redirectUrls.length - this._previousRedirectCount;
     }
     _canWriteBody() {
         return !this._noPipe && !this.isReadonly && this._methodCanHaveBody;
@@ -457601,7 +459394,7 @@ class Request extends external_node_stream_.Duplex {
     // A hook that switched to a method that cannot carry a body must drop or replace the body,
     // the same way the initial request preparation requires.
     _assertMethodCanHaveBody(options, changedState) {
-        if (changedState.has('method') && !distribution/* default */.Ay$.undefined(options.body) && !methodCanHaveBody(options)) {
+        if (changedState.options.has('method') && !distribution/* default */.Ay$.undefined(options.body) && !methodCanHaveBody(options)) {
             throw new TypeError(`The \`${options.method}\` method cannot be used with a body`);
         }
     }
@@ -457616,6 +459409,8 @@ class Request extends external_node_stream_.Duplex {
         this._bodySize = bodySize;
     }
     _dropBody(updatedOptions) {
+        // Dropping this upload also discards its queued public writes.
+        this._discardBodyWrites = true;
         const { body } = this.options;
         const updatedBody = updatedOptions.body;
         const hadOptionBody = hasBodyOption(this.options);
@@ -457644,39 +459439,49 @@ class Request extends external_node_stream_.Duplex {
             nativeFormDataBody.contentTypeWasGenerated = false;
         }
         else if (nativeFormDataBody.contentTypeWasGenerated) {
-            options.setInternalHeader('content-type', contentType);
+            options.setGeneratedHeader('content-type', contentType);
         }
     }
     _destroyBody(body) {
+        const source = this._bodySource?.body === body ? this._bodySource : undefined;
         if (distribution/* default */.Ay$.nodeStream(body)) {
             const bodyStream = body;
             bodyStream.off('error', this._onBodyError);
             bodyStream.unpipe();
             bodyStream.on('error', core_noop);
+            if (source) {
+                this._cancelBodySource(source);
+            }
             bodyStream.destroy();
         }
+        else if (source) {
+            this._cancelBodySource(source);
+        }
         else if (body instanceof ReadableStream) {
-            if (!this._cancelActiveWebBodyReader(body) && !body.locked) {
+            if (!body.locked) {
                 void body.cancel().catch(core_noop);
             }
         }
         else if (isIterableBody(body)) {
-            const iterableBody = body;
             // Signal the iterator to clean up, but don't await it:
             // the for-await loop in _sendBody exits via the options.body sentinel,
             // and awaiting return() would deadlock when next() is pending.
-            if (typeof iterableBody.return === 'function') {
-                try {
-                    const result = iterableBody.return();
-                    if (result instanceof Promise) {
-                        result.catch(core_noop);
-                    }
-                }
-                catch { }
-            }
+            this._cancelBodySource({ body, iterator: body });
         }
     }
+    /**
+    Transfers the source-error subscription without destroying the previous body.
+    */
+    _attachBodyErrorListener(body) {
+        this._bodyErrorStream?.off('error', this._onBodyError);
+        this._bodyErrorStream = distribution/* default */.Ay$.nodeStream(body) ? body : undefined;
+        this._bodyErrorStream?.once('error', this._onBodyError);
+    }
     _onBodyError = (error) => {
+        const ownedBody = this._dispatchedBody === undefined ? this.options.body : this._dispatchedBody.body;
+        if (this._bodyErrorStream !== ownedBody) {
+            return;
+        }
         if (this._flushed) {
             this._beforeError(new errors/* UploadError */.oW(error, this));
         }
@@ -457689,15 +459494,15 @@ class Request extends external_node_stream_.Duplex {
     };
     async _writeChunksToRequest(buffer, request) {
         const chunkSize = 65_536; // 64 KB
-        const isStale = () => this._isRequestStale(request);
+        const isInactive = () => this._stopReading || this._isRequestStale(request);
         for (const part of chunk(buffer, chunkSize)) {
-            if (isStale()) {
+            if (isInactive()) {
                 return;
             }
             // eslint-disable-next-line no-await-in-loop
             await new Promise((resolve, reject) => {
                 this._writeRequest(part, undefined, error => {
-                    if (isStale()) {
+                    if (isInactive()) {
                         resolve();
                         return;
                     }
@@ -457745,7 +459550,7 @@ class Request extends external_node_stream_.Duplex {
                     // caller's list. Unlike headers, a status mutation is shared with the caller on
                     // purpose: the live response streams carry it.
                     const callerHeaders = response.headers;
-                    response.headers = Object.fromEntries(Object.entries(callerHeaders).map(([name, value]) => [name, Array.isArray(value) ? [...value] : value]));
+                    response.headers = core_cloneHeaders(callerHeaders);
                     try {
                         try {
                             // Call each beforeCache hook with the response
@@ -457764,6 +459569,8 @@ class Request extends external_node_stream_.Duplex {
                                 }
                                 if (distribution/* default */.Ay$.promise(result)) {
                                     // BeforeCache hooks must be synchronous because cacheable-request's handler is synchronous
+                                    // Observe the rejected return value so only the hook contract error escapes.
+                                    void Promise.resolve(result).catch(core_noop);
                                     throw new TypeError('beforeCache hooks must be synchronous. The hook returned a Promise, but this hook must return synchronously. If you need async logic, use beforeRequest hook instead.');
                                 }
                                 if (result !== undefined) {
@@ -457842,15 +459649,26 @@ class Request extends external_node_stream_.Duplex {
     async _createCacheableRequest(url, options) {
         return new Promise((resolve, reject) => {
             const hostname = distribution/* default */.Ay$.string(url.hostname) && url.hostname.startsWith('[') ? url.hostname.slice(1, -1) : url.hostname;
+            const nativeRequest = options._request;
+            const requestTarget = { path: options.path ?? `${url.pathname}${url.search}`, pathname: url.pathname, search: url.search };
+            // Encode the exact physical URI as one value so cache URL normalization cannot change its meaning.
+            const cacheSearch = `?target=${encodeURIComponent(`${url.origin}${url.pathname}${url.search}`)}`;
+            // Restore native URL fields after cache-key construction, retaining revalidation headers.
+            options._request = (requestOptions, callback) => {
+                Object.assign(requestOptions, requestTarget);
+                // Own the options actually passed to the transport, including its in-flight ALPN socket.
+                this._requestOptions = requestOptions;
+                return nativeRequest(url, requestOptions, callback);
+            };
             Object.assign(options, {
                 protocol: url.protocol,
                 hostname,
                 host: hostname,
                 hash: url.hash === '' ? '' : (url.hash ?? null),
-                search: url.search === '' ? '' : (url.search ?? null),
-                pathname: url.pathname,
+                search: cacheSearch,
+                pathname: '/cache',
                 href: url.href,
-                path: `${url.pathname || ''}${url.search || ''}`,
+                path: `/cache${cacheSearch}`,
                 ...(distribution/* default */.Ay$.string(url.port) && url.port.length > 0 && { port: Number(url.port) }),
                 // The `&&` form spreads an empty credential as `{0: ''}`, so the absent case stays
                 // explicit. A URL such as `http://@example.com` has both parts set to `''`.
@@ -457879,9 +459697,22 @@ class Request extends external_node_stream_.Duplex {
                         (await request).emit('cacheableResponse', response);
                     }
                     resolve(response);
-                })();
+                })().catch((error) => {
+                    // An asynchronous transport can reject after its response callback ran. This scope owns that unread response until the transport is adopted.
+                    // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors -- Preserve the transport's rejection reason.
+                    reject(error);
+                    destroyRequestResult(response);
+                    destroyRequestResult(response.req);
+                });
             });
-            cacheRequest.once('error', reject);
+            cacheRequest.once('error', (error) => {
+                reject(error);
+                // Cache storage can fail after the native request has resolved this setup promise.
+                // Promise response hooks can still be active after EOF; a stream finishes when both sides finish.
+                if (this._noPipe === true || !this.readableEnded || !this.writableFinished) {
+                    this._beforeError(error instanceof CacheError ? new errors/* CacheError */.xA(error, this) : error);
+                }
+            });
             cacheRequest.once('request', (requestOrPromise) => {
                 request = requestOrPromise;
                 resolve(request);
@@ -457899,7 +459730,7 @@ class Request extends external_node_stream_.Duplex {
         }
         const remaining = budget - (Date.now() - this._startedAt);
         if (remaining <= 0) {
-            this._expireRequestTimeout(budget);
+            this._expireTimeout(new TimeoutError(budget, 'request'));
             return;
         }
         // Node turns overflowing timer delays into 1 ms, so an unarmable budget means no timeout.
@@ -457908,29 +459739,30 @@ class Request extends external_node_stream_.Duplex {
         }
         this._requestTimeout = setTimeout(() => {
             // A hook may have changed the budget while the timer was pending, so only an unchanged budget expires here.
-            if (this.options.timeout.request === budget) {
-                this._expireRequestTimeout(budget);
+            if (options.timeout.request === budget) {
+                this._expireTimeout(new TimeoutError(budget, 'request'));
             }
             else {
-                this._checkRequestTimeout();
+                this._checkRequestTimeout(options);
             }
         }, remaining);
         this._requestTimeout.unref();
     }
-    _expireRequestTimeout(budget) {
-        const error = new TimeoutError(budget, 'request');
+    _expireTimeout(error) {
         // An in-flight native request reports the error through its own error handler, which tears down the socket and records the timings.
         if (this._request && !this._request.destroyed) {
             this._request.destroy(error);
         }
         else {
             this._beforeError(error);
+            // Claim the timeout before closing a custom response that can emit `aborted` during destruction.
+            destroyRequestResult(this.response);
         }
     }
     async _makeRequest() {
         const { options } = this;
         this._attachAbortListener();
-        if (this.redirectUrls.length > 0) {
+        if (this._currentRedirectCount > 0) {
             this._checkRequestTimeout();
         }
         if (this.destroyed || this._stopReading) {
@@ -458007,7 +459839,8 @@ class Request extends external_node_stream_.Duplex {
         if (!distribution/* default */.Ay$.undefined(generatedAuthorizationHeader)) {
             options.setInternalHeader('authorization', generatedAuthorizationHeader);
         }
-        if (!cookieWasInitiallyOmitted) {
+        // Only hooks need the preliminary cookie header. The final lookup below remains authoritative.
+        if (!cookieWasInitiallyOmitted && options.hooks.beforeRequest.length > 0) {
             generatedCookieHeader = await getCookieHeader(cookieJar);
             this._checkRequestTimeout();
             if (this._stopReading) {
@@ -458018,8 +459851,9 @@ class Request extends external_node_stream_.Duplex {
             }
         }
         let request;
-        const urlBeforeRequestHooks = options.url instanceof URL ? new URL(options.url) : undefined;
         const boundaryBeforeRequestHooks = getUrlPrefixBoundary(options);
+        // Only request hooks need a body snapshot for detecting an unchanged cross-origin upload.
+        const urlBeforeRequestHooks = options.hooks.beforeRequest.length > 0 ? boundaryBeforeRequestHooks.url : undefined;
         const stateBeforeRequestHooks = urlBeforeRequestHooks ? snapshotCrossOriginState(options) : undefined;
         const crossOriginHookStrippedHeaders = new Set();
         const changedState = await options.trackStateMutations(async (changedState) => {
@@ -458050,8 +459884,8 @@ class Request extends external_node_stream_.Duplex {
         // connection. The sibling retry and redirect hooks do the same, and additionally tear
         // down the body they replaced, which this path has no use for: the hook is done with
         // it and the caller still owns it.
-        if (changedState.has('body') && !changedState.has('content-length')) {
-            this._serializeFormDataBody(options, changedState.has('content-type'));
+        if (changedState.options.has('body') && !changedState.headers.has('content-length')) {
+            this._serializeFormDataBody(options, changedState.headers.has('content-type'));
             this._refreshBodySize(options);
         }
         this._assertMethodCanHaveBody(options, changedState);
@@ -458063,11 +459897,13 @@ class Request extends external_node_stream_.Duplex {
         if (urlBeforeRequestHooks
             && options.url instanceof URL
             && !isSameOrigin(urlBeforeRequestHooks, options.url)) {
-            const hookChangedState = new Set(changedState);
             const currentHeaders = options.getInternalHeaders();
             const changedHeaders = {};
             for (const header of crossOriginStripHeaders) {
-                if (hookChangedState.has(header)) {
+                if (!(0,external_node_util_.isDeepStrictEqual)(currentHeaders[header], stateBeforeRequestHooks.headers[header])) {
+                    changedState.headers.add(header);
+                }
+                if (changedState.headers.has(header)) {
                     changedHeaders[header] = currentHeaders[header];
                 }
                 else {
@@ -458077,16 +459913,16 @@ class Request extends external_node_stream_.Duplex {
             }
             const changedOptions = {
                 headers: changedHeaders,
-                ...(hookChangedState.has('url') && { url: options.url }),
-                ...(hookChangedState.has('prefixUrl') && { prefixUrl: options.prefixUrl }),
-                ...(hookChangedState.has('username') && { username: options.username }),
-                ...(hookChangedState.has('password') && { password: options.password }),
+                ...(changedState.options.has('url') && { url: options.url }),
+                ...(changedState.options.has('prefixUrl') && { prefixUrl: options.prefixUrl }),
+                ...(changedState.options.has('username') && { username: options.username }),
+                ...(changedState.options.has('password') && { password: options.password }),
             };
             options.stripSensitiveHeaders(urlBeforeRequestHooks, options.url, changedOptions);
             this._discardBodyWrites = true;
             this._hasWrittenBody = false;
             this._hasWritableBody = false;
-            if (!hasBodyOptionChanged(hookChangedState)
+            if (!hasBodyOptionChanged(changedState)
                 && isBodyUnchanged(options, stateBeforeRequestHooks)) {
                 options.clearBody();
                 this._bodySize = undefined;
@@ -458098,7 +459934,7 @@ class Request extends external_node_stream_.Duplex {
             // explicit opt-out. Respect that instead of regenerating values from URL
             // credentials or the cookie jar later in request setup.
             const isHeaderExplicitlyOmitted = (header) => options.isHeaderExplicitlySet(header)
-                && (Object.hasOwn(currentHeaders, header) || changedState.has(header))
+                && (Object.hasOwn(currentHeaders, header) || changedState.headers.has(header))
                 && distribution/* default */.Ay$.undefined(currentHeaders[header]);
             const currentAuthorizationHeader = currentHeaders.authorization;
             const currentCookieHeader = currentHeaders.cookie;
@@ -458121,7 +459957,7 @@ class Request extends external_node_stream_.Duplex {
             if (authorizationWasExplicitlyOmitted) {
                 shouldOmitRequestUrlCredentials = true;
                 options.deleteInternalHeader('authorization');
-                if (changedState.has('authorization') && distribution/* default */.Ay$.undefined(explicitAuthorizationHeader) && !authorizationWasInitiallyOmitted) {
+                if (changedState.headers.has('authorization') && distribution/* default */.Ay$.undefined(explicitAuthorizationHeader) && !authorizationWasInitiallyOmitted) {
                     delete options.headers.authorization;
                 }
             }
@@ -458131,11 +459967,11 @@ class Request extends external_node_stream_.Duplex {
                 ? getAuthorizationHeader(options.username, options.password, authorizationWasExplicitlyOmitted)
                 : undefined;
             const cookieJar = options.cookieJar;
-            if (changedState.has('authorization') && !distribution/* default */.Ay$.undefined(currentAuthorizationHeader)) {
+            if (changedState.headers.has('authorization') && !distribution/* default */.Ay$.undefined(currentAuthorizationHeader)) {
                 // A beforeRequest hook intentionally set the outgoing Authorization header.
             }
             else {
-                const restorableAuthorizationHeader = crossOriginHookStrippedHeaders.has('authorization') || (changedState.has('authorization') && distribution/* default */.Ay$.undefined(currentAuthorizationHeader))
+                const restorableAuthorizationHeader = crossOriginHookStrippedHeaders.has('authorization') || (changedState.headers.has('authorization') && distribution/* default */.Ay$.undefined(currentAuthorizationHeader))
                     ? undefined
                     : explicitAuthorizationHeader;
                 syncGeneratedHeader('authorization', {
@@ -458147,11 +459983,11 @@ class Request extends external_node_stream_.Duplex {
             }
             if (cookieWasExplicitlyOmitted) {
                 options.deleteInternalHeader('cookie');
-                if (changedState.has('cookie') && distribution/* default */.Ay$.undefined(explicitCookieHeader) && !cookieWasInitiallyOmitted) {
+                if (changedState.headers.has('cookie') && distribution/* default */.Ay$.undefined(explicitCookieHeader) && !cookieWasInitiallyOmitted) {
                     delete options.headers.cookie;
                 }
             }
-            else if (changedState.has('cookie')) {
+            else if (changedState.headers.has('cookie')) {
                 // A beforeRequest hook intentionally set the outgoing Cookie header.
             }
             else {
@@ -458177,13 +460013,17 @@ class Request extends external_node_stream_.Duplex {
         if (shouldOmitRequestUrlCredentials) {
             this._requestOptions.auth = undefined;
         }
-        // Streaming uploads cannot provide a cache key without consuming the body.
-        const useCache = Boolean(options.cache) && (options.body === undefined || typeof options.body === 'string' || ArrayBuffer.isView(options.body));
+        // Streaming uploads cannot provide a cache key without consuming the body, and GET cache keys do not include a payload.
+        const useCache = Boolean(options.cache)
+            && !this._canWriteBody()
+            && (options.method !== 'GET' || options.body === undefined)
+            && (options.body === undefined || typeof options.body === 'string' || ArrayBuffer.isView(options.body));
         if (useCache) {
             Object.assign(this._requestOptions, {
                 _request: request,
                 cache: options.cache,
-                body: options.body,
+                // Only POST responses can store a payload-dependent cache entry. Other methods must not hash an unused body key.
+                body: options.method === 'POST' ? options.body : undefined,
                 beforeCacheHooks: options.hooks.beforeCache,
                 gotRequest: this,
             });
@@ -458191,11 +460031,11 @@ class Request extends external_node_stream_.Duplex {
                 this._prepareCache(options.cache);
             }
             catch (error) {
-                throw new errors/* CacheError */.xA((0,errors/* normalizeError */.cQ)(error), this);
+                throw new errors/* CacheError */.xA(error, this);
             }
         }
         // Cache support
-        const function_ = useCache ? this._createCacheableRequest : request;
+        const function_ = useCache ? this._createCacheableRequest.bind(this) : request;
         try {
             // We can't do `await fn(...)`,
             // because stream `error` event can be emitted before `Promise.resolve()`.
@@ -458217,14 +460057,11 @@ class Request extends external_node_stream_.Duplex {
             if (is_client_request(requestOrResponse)) {
                 this._onRequest(requestOrResponse, useCache);
             }
-            else if (this.writableEnded) {
-                void this._onResponse(requestOrResponse);
-            }
             else {
-                this.once('finish', () => {
-                    void this._onResponse(requestOrResponse);
-                });
-                this._sendBody();
+                void this._onResponse(requestOrResponse);
+                if (!this.writableEnded) {
+                    this._sendBody();
+                }
             }
         }
         catch (error) {
@@ -458235,39 +460072,38 @@ class Request extends external_node_stream_.Duplex {
         }
     }
     async _error(error) {
+        // Retry rollback starts on a destroyed request and must still run its error hooks.
+        // Destruction without an error only cleans up resources; `errored` identifies a failure claimed during a hook.
+        const wasDestroyed = this.destroyed;
         try {
             // Skip calling hooks for HTTP errors when throwHttpErrors is false (Promise API only).
             // See https://github.com/sindresorhus/got/issues/2103
             if (this.options && (!(error instanceof errors/* HTTPError */.Hl) || this.options.throwHttpErrors)) {
                 const hooks = this.options.hooks.beforeError;
-                if (hooks.length > 0) {
-                    for (const hook of hooks) {
-                        // eslint-disable-next-line no-await-in-loop
-                        error = await hook(error);
-                        // Validate hook return value
-                        if (!(error instanceof Error)) {
-                            const received = error === null ? 'null' : (distribution/* default */.Ay$.string(error) ? 'string' : (typeof error));
-                            throw new TypeError(`The \`beforeError\` hook must return an Error instance. Received ${received}.`);
-                        }
+                for (const hook of hooks) {
+                    // eslint-disable-next-line no-await-in-loop
+                    error = await hook(error);
+                    if (!wasDestroyed && this.destroyed && this.errored) {
+                        return;
                     }
-                    // Mark this error as processed by hooks so _destroy preserves custom error types.
-                    // Only mark non-RequestError errors, since RequestErrors are already preserved
-                    // by the instanceof check in _destroy (line 642).
-                    if (!(error instanceof errors/* RequestError */.GI)) {
-                        errorsProcessedByHooks.add(error);
+                    // Validate hook return value
+                    // Native errors from another realm do not inherit this realm's Error prototype.
+                    // eslint-disable-next-line @typescript-eslint/no-deprecated -- Error.isError is unavailable on supported Node.js 22.
+                    if (!(error instanceof Error) && !external_node_util_.types.isNativeError(error)) {
+                        const received = error === null ? 'null' : (distribution/* default */.Ay$.string(error) ? 'string' : (typeof error));
+                        throw new TypeError(`The \`beforeError\` hook must return an Error instance. Received ${received}.`);
                     }
                 }
             }
         }
         catch (error_) {
+            if (!wasDestroyed && this.destroyed && this.errored) {
+                return;
+            }
             error = toRequestError(error_, this);
         }
-        // A hook can install a body for a retry that will not happen. Nothing dispatched it, and
-        // `_destroy` only tears down what was dispatched, so this request still owns it. The
-        // undispatched case is `_destroy`'s own, which runs below.
-        if (this._dispatchedBody !== undefined && this.options && this.options.body !== this._dispatchedBody.body) {
-            this._destroyBody(this.options.body);
-        }
+        // Keep the final hook result with its request instead of sharing provenance between requests that reuse an Error object.
+        this._beforeErrorResult = error;
         this.destroy(error);
         // Manually emit error for Promise API to ensure it receives it.
         // Node.js streams may not re-emit if an error was already emitted during retry attempts.
@@ -458291,15 +460127,15 @@ class Request extends external_node_stream_.Duplex {
             // The `!destroyed` check is required to prevent `uploadProgress` being emitted after the stream was destroyed.
             // The `this._request === request` check prevents stale write callbacks from a pre-redirect request from incrementing `_uploadedSize` after it's been reset.
             if (!error && !request.destroyed && this._request === request) {
-                // For strings, encode them first to measure the actual bytes that will be sent
-                const bytes = typeof chunk === 'string' ? external_node_buffer_.Buffer.from(chunk, encoding) : chunk;
-                this._uploadedSize += byteLength(bytes);
+                // For strings, count the encoded bytes without allocating a second encoded copy.
+                this._uploadedSize += typeof chunk === 'string' ? external_node_buffer_.Buffer.byteLength(chunk, encoding) : byteLength(chunk);
                 const progress = this.uploadProgress;
                 if (progress.percent < 1) {
-                    this.emit('uploadProgress', progress);
+                    this._emitProgress('uploadProgress', progress);
                 }
             }
-            callback(error);
+            // A retired native upload no longer owns the outer writable's failure.
+            callback(this._request === request ? error : undefined);
         });
     }
     /**
@@ -458392,6 +460228,16 @@ const as_promise_proxiedRequestEvents = [
     'uploadProgress',
     'downloadProgress',
 ];
+/**
+Copy Got's methods without copying another Promise implementation's private state.
+*/
+const copyRequestMethods = (source, target) => {
+    for (const method of ['on', 'once', 'off', 'json', 'text', 'buffer']) {
+        if (!Reflect.has(target, method)) {
+            Reflect.set(target, method, source[method]);
+        }
+    }
+};
 const validateWithSchema = async (value, schema) => {
     // JavaScript users can pass anything, so check the shape before calling into the schema.
     const standardSchema = distribution/* default */.Ay$.object(schema) ? schema['~standard'] : undefined;
@@ -458406,7 +460252,6 @@ const validateWithSchema = async (value, schema) => {
 };
 function asPromise(firstRequest) {
     let globalRequest;
-    let globalResponse;
     const emitter = new external_node_events_.EventEmitter();
     let promiseSettled = false;
     const promise = new Promise((resolve, reject) => {
@@ -458416,7 +460261,6 @@ function asPromise(firstRequest) {
             request._noPipe = true;
             globalRequest = request;
             const setResponse = (response) => {
-                globalResponse = response;
                 request.response = response;
                 response.ok = isResponseOk(response);
             };
@@ -458444,7 +460288,7 @@ function asPromise(firstRequest) {
                     const isCompressed = contentEncoding.split(',').some(encoding => compressedEncodings.has(encoding.trim()));
                     const { options } = request;
                     // Content-Encoding on a bodyless response describes the representation, not transferred bytes.
-                    const hasNoBody = options.method === 'HEAD' || response.statusCode === 204 || response.statusCode === 205 || response.statusCode === 304;
+                    const hasNoBody = isResponseBodyless(options.method, response.statusCode);
                     if (isCompressed && !options.decompress && !hasNoBody) {
                         response.body = response.rawBody;
                     }
@@ -458458,7 +460302,7 @@ function asPromise(firstRequest) {
                                 response.body = decodeUint8Array(response.rawBody, options.encoding);
                             }
                             catch (error) {
-                                request._beforeError(new ParseError((0,errors/* normalizeError */.cQ)(error), response));
+                                request._beforeError(new ParseError(error, response));
                                 return;
                             }
                             if (isResponseOk(response)) {
@@ -458467,32 +460311,34 @@ function asPromise(firstRequest) {
                             }
                         }
                     }
+                    if (request._stopReading) {
+                        return;
+                    }
                     try {
                         const hooks = options.hooks.afterResponse;
                         for (const hook of hooks) {
                             const previousUrl = options.url ? new URL(options.url) : undefined;
                             const previousBoundary = getUrlPrefixBoundary(options);
                             const previousState = previousUrl ? snapshotCrossOriginState(options) : undefined;
-                            const requestOptions = response.request.options;
                             const responseSnapshot = response;
-                            // @ts-expect-error TS doesn't notice that RequestPromise is a Promise
+                            // Retries belong to this attempt even when an earlier hook replaced its response.
+                            // The retry callback rejects with RetryError rather than returning a response.
                             // eslint-disable-next-line no-await-in-loop
-                            response = await requestOptions.trackStateMutations(async (changedState) => hook(responseSnapshot, async (updatedOptions) => {
+                            response = await options.trackStateMutations(async (changedState) => hook(responseSnapshot, async (updatedOptions) => {
+                                // A cancelled hook can finish later, but its callback no longer owns accepting new options or bodies.
+                                if (request._stopReading) {
+                                    throw new errors/* RetryError */.J_(request);
+                                }
+                                // Snapshot caller getters before retry decisions and cross-origin checks use them.
+                                if (distribution/* default */.Ay$.plainObject(updatedOptions)) {
+                                    updatedOptions = cloneRawOptions(updatedOptions);
+                                }
                                 const preserveHooks = updatedOptions.preserveHooks ?? false;
-                                if (updatedOptions === requestOptions) {
-                                    const hasExplicitBody = hasBodyOptionChanged(changedState);
-                                    options.clearUnchangedCookieHeader(previousState, changedState);
-                                    const currentUrl = options.url;
-                                    if (previousUrl
-                                        && currentUrl instanceof URL
-                                        && hasUrlOrPrefixUrlBoundaryChanged(options, currentUrl, previousBoundary)) {
-                                        assertUrlHasSameOriginAsPrefixUrlIfNeeded(options, currentUrl);
+                                if (updatedOptions === options) {
+                                    if (hasBodyOptionChanged(changedState)) {
+                                        options.resetUnchangedBodyHeaders(changedState);
                                     }
-                                    if (updatedOptions.url !== undefined
-                                        && previousUrl
-                                        && !isSameOrigin(previousUrl, currentUrl)) {
-                                        options.stripUnchangedCrossOriginState(previousState, changedState, { clearBody: !hasExplicitBody });
-                                    }
+                                    options.applyNextRequestMutations(previousBoundary, previousState, changedState);
                                 }
                                 else {
                                     options.mergeNextRequestOptions(updatedOptions, {
@@ -458508,16 +460354,24 @@ function asPromise(firstRequest) {
                                 }
                                 throw new errors/* RetryError */.J_(request);
                             }));
+                            // Cancellation or failure can claim the request while an asynchronous hook is pending, before error hooks finish destroying it.
+                            if (request._stopReading) {
+                                return;
+                            }
                             if (!(distribution/* default */.Ay$.object(response) && distribution/* default */.Ay$.number(response.statusCode) && 'body' in response)) {
                                 throw new TypeError('The `afterResponse` hook returned an invalid value');
                             }
+                            request.response = response;
+                        }
+                        setResponse(response);
+                        if (request._stopReading) {
+                            return;
                         }
                     }
                     catch (error) {
                         request._beforeError(error);
                         return;
                     }
-                    setResponse(response);
                     if (!response.ok) {
                         request._beforeError(new errors/* HTTPError */.Hl(response));
                         return;
@@ -458525,30 +460379,40 @@ function asPromise(firstRequest) {
                     resolveWithResponse(response);
                 })();
             });
-            let handledFinalError = false;
             const onError = (error) => {
                 // Route errors emitted directly on the stream (e.g., EPIPE from Node.js)
                 // through retry logic first, then handle them here after retries are exhausted.
                 // See https://github.com/sindresorhus/got/issues/1995
-                if (!request._stopReading) {
+                if (!request.destroyed) {
                     request._beforeError(error);
                     return;
                 }
-                // Allow the manual re-emission from Request to land only once.
-                if (handledFinalError) {
+                // Allow the manual re-emission from Request to settle the promise only once.
+                if (promiseSettled) {
                     return;
                 }
-                handledFinalError = true;
                 promiseSettled = true;
                 if (error instanceof errors/* HTTPError */.Hl && !request.options.throwHttpErrors) {
-                    setResponse(error.response);
-                    resolveWithResponse(error.response);
+                    try {
+                        const { response } = error;
+                        if (response.rawBody === undefined || !('body' in response)) {
+                            reject(error);
+                            return;
+                        }
+                        // Suppressing a status error still requires a captured payload before resolving a complete response.
+                        const completeResponse = response;
+                        setResponse(completeResponse);
+                        resolveWithResponse(completeResponse);
+                    }
+                    catch (error) {
+                        reject((0,errors/* normalizeError */.cQ)(error));
+                    }
                     return;
                 }
                 reject(error);
             };
             // Use .on() instead of .once() to keep the listener active across retries.
-            // When _stopReading is false, we return early and the error gets re-emitted
+            // Before destruction, we return early and the error gets re-emitted
             // after retry logic completes, so we need this listener to remain active.
             // See https://github.com/sindresorhus/got/issues/1995
             request.on('error', onError);
@@ -458595,12 +460459,14 @@ function asPromise(firstRequest) {
             const response = await promiseToAwait;
             // Handlers may replace the response or recover one from a request error.
             if (!globalRequest.options.resolveBodyOnly && response?.request instanceof Request && response.rawBody instanceof Uint8Array) {
-                globalResponse = response;
+                globalRequest.response = response;
             }
-            const { options } = globalResponse.request;
+            // The request owns the selected response, including one recovered before the response hooks completed. Chained shortcuts use the same owner.
+            const currentResponse = globalRequest.response;
+            const { options } = currentResponse.request;
             // `parseBody` wraps a decode failure in a `ParseError`, so an unusable encoding is
             // reported with the response attached instead of as a bare `TypeError`.
-            const body = parseBody(globalResponse, responseType, options.parseJson, options.encoding);
+            const body = parseBody(currentResponse, responseType, options.parseJson, options.encoding);
             if (schema === undefined) {
                 return body;
             }
@@ -458609,8 +460475,8 @@ function asPromise(firstRequest) {
             const validatedBody = await validateWithSchema(body, schema);
             return validatedBody;
         })();
-        // eslint-disable-next-line @typescript-eslint/no-floating-promises
-        Object.defineProperties(newPromise, Object.getOwnPropertyDescriptors(promiseToAwait));
+        // Only copy Got's methods. Other own properties can be private state from a different Promise implementation.
+        copyRequestMethods(promiseToAwait, newPromise);
         return newPromise;
     };
     // Note: These use `function` syntax (not arrows) to access `this` context.
@@ -458620,7 +460486,8 @@ function asPromise(firstRequest) {
     promise.json = function (schema) {
         if (globalRequest.options) {
             const { headers } = globalRequest.options;
-            if (!globalRequest.writableFinished && !('accept' in headers)) {
+            // Sanitization removes undefined values, so retain the caller's explicit omission.
+            if (!globalRequest.writableFinished && !globalRequest.options.isHeaderExplicitlySet('accept') && !('accept' in headers)) {
                 headers.accept = 'application/json';
             }
         }
@@ -458632,10 +460499,16 @@ function asPromise(firstRequest) {
     promise.text = function () {
         return shortcut(this, 'text');
     };
-    return promise;
+    return {
+        promise,
+        get request() {
+            return globalRequest;
+        },
+    };
 }
 
 ;// ./node_modules/renovate/node_modules/got/dist/source/create.js
+
 
 
 
@@ -458655,6 +460528,16 @@ const assertNoUrlInOptionsObject = (options) => {
     if (Object.hasOwn(options, 'url')) {
         throw new TypeError('The `url` option is not supported in options objects. Pass it as the first argument instead.');
     }
+};
+const copyMissingProperties = (source, target) => {
+    const descriptors = Object.getOwnPropertyDescriptors(source);
+    for (const key of Reflect.ownKeys(descriptors)) {
+        // Prototype properties also count: a promise carries `then` on its prototype, and its own bookkeeping must not be replaced by another promise's state.
+        if (Reflect.has(target, key)) {
+            Reflect.deleteProperty(descriptors, key);
+        }
+    }
+    void Object.defineProperties(target, descriptors);
 };
 const create = (defaults) => {
     defaults = {
@@ -458701,7 +460584,10 @@ const create = (defaults) => {
         // `request.options` stays unset when the input was rejected before the options were built,
         // and the request reports that itself. Otherwise the handler must pass the instance on.
         const optionsBuilt = request.options instanceof Options;
-        let promise;
+        let operation;
+        const destroyRequest = () => {
+            (operation?.request ?? request).destroy();
+        };
         const boundaryBeforeHandlers = request.options ? getUrlPrefixBoundary(request.options) : undefined;
         const lastHandler = (normalized) => {
             // `Options` keeps its state private, so a spread copy or a plain object would lose
@@ -458722,33 +460608,40 @@ const create = (defaults) => {
             if (shouldReturnStream) {
                 return request;
             }
-            promise ??= asPromise(request);
-            return promise;
+            operation ??= asPromise(request);
+            return operation.promise;
         };
         let iteration = 0;
         const iterateHandlers = (newOptions) => {
             const handler = defaults.handlers[iteration++] ?? lastHandler;
             const result = handler(newOptions, iterateHandlers);
             if (distribution/* default */.Ay$.promise(result) && !request.options?.isStream) {
-                promise ??= asPromise(request);
-                if (result !== promise) {
-                    const descriptors = Object.getOwnPropertyDescriptors(promise);
-                    for (const key in descriptors) {
-                        // `in` is deliberate: it also matches inherited names, and a promise carries `then`
-                        // on its prototype, which must not be copied onto the result.
-                        // eslint-disable-next-line unicorn/no-computed-property-existence-check
-                        if (key in result) {
-                            // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
-                            delete descriptors[key];
-                        }
-                    }
-                    // eslint-disable-next-line @typescript-eslint/no-floating-promises
-                    Object.defineProperties(result, descriptors);
+                operation ??= asPromise(request);
+                if (result !== operation.promise) {
+                    copyRequestMethods(operation.promise, result);
                 }
             }
             return result;
         };
-        return iterateHandlers(request.options);
+        try {
+            const result = iterateHandlers(request.options);
+            // Got's own promise already releases the request when it settles.
+            if (distribution/* default */.Ay$.promise(result) && result !== operation?.promise) {
+                const handlerPromise = Promise.resolve(result).finally(destroyRequest);
+                // Keep custom methods and Got's shortcuts on the promise that settles the handler chain.
+                copyMissingProperties(result, handlerPromise);
+                return handlerPromise;
+            }
+            if (result instanceof Request && result !== request) {
+                // The replacement can consume the original stream, so release it only after both sides finish. Do not consume unhandled stream errors.
+                void (0,external_node_stream_promises_.finished)(result, { error: false, cleanup: true }).catch(() => { }).finally(destroyRequest);
+            }
+            return result;
+        }
+        catch (error) {
+            destroyRequest();
+            throw error;
+        }
     };
     // Got interface
     const got = ((url, options, defaultOptions = defaults.options) => makeRequest(url, options, defaultOptions, false));
@@ -458765,18 +460658,21 @@ const create = (defaults) => {
             }
             else {
                 assertNoUrlInOptionsObject(value);
-                options.merge(value);
-                if (value.handlers) {
+                const extensionOptions = value instanceof Options ? value : cloneRawOptions(value);
+                const additionalHandlers = Object.hasOwn(extensionOptions, 'handlers') ? extensionOptions.handlers : value.handlers;
+                const mutableDefaultsOverride = Object.hasOwn(extensionOptions, 'mutableDefaults') ? extensionOptions.mutableDefaults : value.mutableDefaults;
+                options.merge(extensionOptions);
+                if (additionalHandlers) {
                     // A non-function entry would otherwise be skipped or crash inside the request
                     // without naming the option that caused it.
-                    for (const [index, handler] of value.handlers.entries()) {
+                    for (const [index, handler] of additionalHandlers.entries()) {
                         if (!distribution/* default */.Ay$.function(handler)) {
                             throw new TypeError(`Expected \`handlers[${index}]\` to be a function, got \`${typeof handler}\``);
                         }
                     }
-                    handlers.push(...value.handlers);
+                    handlers.push(...additionalHandlers);
                 }
-                mutableDefaults = value.mutableDefaults ?? mutableDefaults;
+                mutableDefaults = mutableDefaultsOverride ?? mutableDefaults;
             }
         }
         return create({
@@ -458794,6 +460690,10 @@ const create = (defaults) => {
             assertNoUrlInOptionsObject(options);
         }
         let normalizedOptions = new Options(url, options, defaults.options);
+        // Match Request's prefix-only input normalization so later pages retain the original URL and origin.
+        if (!normalizedOptions.url && normalizedOptions.prefixUrl !== '') {
+            normalizedOptions.url = '';
+        }
         let { pagination } = normalizedOptions;
         distribution/* assert */.vAR.function(pagination.transform);
         distribution/* assert */.vAR.function(pagination.shouldContinue);
@@ -458806,7 +460706,8 @@ const create = (defaults) => {
         let numberOfItems = 0;
         let numberOfRequests = 0;
         while (numberOfRequests < pagination.requestLimit && numberOfItems < pagination.countLimit) {
-            if (numberOfRequests !== 0) {
+            // Node turns a zero delay into a timer, so it must not throttle every page.
+            if (numberOfRequests !== 0 && pagination.backoff !== 0) {
                 try {
                     // eslint-disable-next-line no-await-in-loop
                     await (0,promises_.setTimeout)(pagination.backoff, undefined, { signal: normalizedOptions.signal });
@@ -458872,23 +460773,20 @@ const create = (defaults) => {
             }
             if (optionsToMerge === requestOptions) {
                 normalizedOptions = requestOptions;
-                normalizedOptions.clearUnchangedCookieHeader(previousState, changedState);
-                const nextUrl = normalizedOptions.url;
-                if (previousUrl && nextUrl) {
-                    if (hasUrlOrPrefixUrlBoundaryChanged(normalizedOptions, nextUrl, previousBoundary)) {
-                        assertUrlHasSameOriginAsPrefixUrlIfNeeded(normalizedOptions, nextUrl);
-                    }
-                    if (!isSameOrigin(previousUrl, nextUrl)) {
-                        normalizedOptions.prefixUrl = '';
-                        normalizedOptions.stripUnchangedCrossOriginState(previousState, changedState);
-                    }
+                if (hasBodyOptionChanged(changedState)) {
+                    normalizedOptions.resetUnchangedBodyHeaders(changedState);
+                }
+                if (normalizedOptions.applyNextRequestMutations(previousBoundary, previousState, changedState)) {
+                    normalizedOptions.prefixUrl = '';
                 }
             }
             else {
+                // Validation, merging, and origin checks must see the same caller-owned values.
+                const nextOptions = optionsToMerge instanceof Options ? optionsToMerge : cloneRawOptions(optionsToMerge);
                 const paginationBoundary = getUrlPrefixBoundary(normalizedOptions);
                 const paginationUrl = paginationBoundary.url;
                 try {
-                    distribution/* assert */.vAR.any([distribution/* default */.Ay$.string, distribution/* default */.Ay$.urlInstance, distribution/* default */.Ay$.undefined], optionsToMerge.url);
+                    distribution/* assert */.vAR.any([distribution/* default */.Ay$.string, distribution/* default */.Ay$.urlInstance, distribution/* default */.Ay$.undefined], nextOptions.url);
                 }
                 catch (error) {
                     if (error instanceof Error) {
@@ -458896,7 +460794,7 @@ const create = (defaults) => {
                     }
                     throw error;
                 }
-                const { nextUrl, hasExplicitBody } = normalizedOptions.mergeNextRequestOptions(optionsToMerge, {
+                const { nextUrl, hasExplicitBody } = normalizedOptions.mergeNextRequestOptions(nextOptions, {
                     previousUrl,
                     previousState,
                     previousBoundary: paginationBoundary,
@@ -458905,7 +460803,7 @@ const create = (defaults) => {
                 if (previousUrl
                     && paginationUrl
                     && !isSameOrigin(paginationUrl, previousUrl)) {
-                    normalizedOptions.stripSensitiveHeaders(paginationUrl, previousUrl, optionsToMerge);
+                    normalizedOptions.stripSensitiveHeaders(paginationUrl, previousUrl, nextOptions);
                     if (!hasExplicitBody) {
                         normalizedOptions.clearBody();
                     }
@@ -459064,292 +460962,42 @@ function normalize(options, keysToRemove) {
 
 /***/ },
 
-/***/ 9141
+/***/ 80133
 (__unused_webpack___webpack_module__, __webpack_exports__, __nccwpck_require__) {
 
 
 // EXPORTS
 __nccwpck_require__.d(__webpack_exports__, {
-  X: () => (/* binding */ applyHostRule),
-  d: () => (/* binding */ findMatchingRule)
+  YC: () => (/* binding */ applyHostGuard),
+  w0: () => (/* binding */ credentialHeaders)
 });
 
-// EXTERNAL MODULE: ./node_modules/@sindresorhus/is/distribution/index.js + 1 modules
-var distribution = __nccwpck_require__(73365);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/config/global.js + 1 modules
-var global = __nccwpck_require__(19454);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/constants/platforms.js
-var platforms = __nccwpck_require__(61810);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/logger/index.js + 4 modules
-var logger = __nccwpck_require__(90065);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/proxy.js
-var proxy = __nccwpck_require__(98536);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/util/host-rules.js
-var host_rules = __nccwpck_require__(80269);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/util/string-match.js + 1 modules
-var string_match = __nccwpck_require__(78564);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/util/url.js
-var util_url = __nccwpck_require__(91000);
-// EXTERNAL MODULE: ./node_modules/renovate/node_modules/agentkeepalive/index.js
-var agentkeepalive = __nccwpck_require__(37557);
-;// ./node_modules/renovate/dist/util/http/keep-alive.js
+// UNUSED EXPORTS: checkUrl, classifyHostname, classifyIpAddress, classifyUrl
 
-// lib/util/http/keep-alive.ts
-const keepAliveAgents = {
-	http: new agentkeepalive.HttpAgent(),
-	https: new agentkeepalive.HttpsAgent()
-};
-
-
-//# sourceMappingURL=keep-alive.js.map
-;// ./node_modules/renovate/dist/util/http/host-rules.js
-
-
-
-
-
-
-
-
-
-// lib/util/http/host-rules.ts
-function findMatchingRule(url, options) {
-	const { hostType, readOnly } = options;
-	let res = (0,host_rules/* find */.I6)({
-		hostType,
-		url,
-		readOnly
-	});
-	if ((0,distribution/* isNonEmptyString */.uIM)(res.token) || (0,distribution/* isNonEmptyString */.uIM)(res.username) || (0,distribution/* isNonEmptyString */.uIM)(res.password)) return res;
-	if (hostType && platforms/* PLATFORM_FAMILIES */.v.github.apiUsingHostTypes.includes(hostType) && hostType !== "github") res = {
-		...(0,host_rules/* find */.I6)({
-			hostType: "github",
-			url
-		}),
-		...res
-	};
-	if ((0,host_rules/* usesGithubUrlFallback */.xI)(url)) res = {
-		...(0,host_rules/* find */.I6)({
-			hostType: "github",
-			url
-		}),
-		...res
-	};
-	if (hostType && platforms/* PLATFORM_FAMILIES */.v.gitlab.apiUsingHostTypes.includes(hostType) && hostType !== "gitlab") res = {
-		...(0,host_rules/* find */.I6)({
-			hostType: "gitlab",
-			url
-		}),
-		...res
-	};
-	if (hostType && platforms/* PLATFORM_FAMILIES */.v.bitbucket.apiUsingHostTypes.includes(hostType) && hostType !== "bitbucket") res = {
-		...(0,host_rules/* find */.I6)({
-			hostType: "bitbucket",
-			url
-		}),
-		...res
-	};
-	if (hostType && platforms/* PLATFORM_FAMILIES */.v["bitbucket-server"].apiUsingHostTypes.includes(hostType) && hostType !== "bitbucket-server") res = {
-		...(0,host_rules/* find */.I6)({
-			hostType: "bitbucket-server",
-			url
-		}),
-		...res
-	};
-	if (hostType && platforms/* PLATFORM_FAMILIES */.v.forgejo.apiUsingHostTypes.includes(hostType) && hostType !== "forgejo") res = {
-		...(0,host_rules/* find */.I6)({
-			hostType: "forgejo",
-			url
-		}),
-		...res
-	};
-	if (hostType && platforms/* PLATFORM_FAMILIES */.v.gitea.apiUsingHostTypes.includes(hostType) && hostType !== "gitea") res = {
-		...(0,host_rules/* find */.I6)({
-			hostType: "gitea",
-			url
-		}),
-		...res
-	};
-	if (hostType === "go-proxy") {
-		const { token, authType, username, password, httpsCertificate, httpsPrivateKey, httpsCertificateAuthority } = (0,host_rules/* find */.I6)({
-			hostType: "go",
-			url
-		});
-		res = {
-			token,
-			authType,
-			username,
-			password,
-			httpsCertificate,
-			httpsPrivateKey,
-			httpsCertificateAuthority,
-			...res
-		};
-	}
-	return res;
-}
-function applyHostRule(url, options, hostRule) {
-	if (hostRule.enabled === false) {
-		options.enabled = false;
-		return options;
-	}
-	const { username, password, token, authType } = hostRule;
-	const host = (0,util_url/* parseUrl */.Dl)(url)?.host;
-	if (options.noAuth) logger/* logger */.vF.trace({ url }, `Authorization disabled`);
-	else if ((0,distribution/* isNonEmptyString */.uIM)(options.headers?.authorization) || (0,distribution/* isNonEmptyString */.uIM)(options.password) || (0,distribution/* isNonEmptyString */.uIM)(options.token)) {
-		logger/* logger */.vF.once.debug(`hostRules: authentication already set for ${host}`);
-		logger/* logger */.vF.trace({ url }, `Authorization already set`);
-	} else if (password !== void 0) {
-		logger/* logger */.vF.once.debug(`hostRules: applying Basic authentication for ${host}`);
-		logger/* logger */.vF.trace({ url }, `Applying Basic authentication`);
-		options.username = username;
-		options.password = password;
-	} else if (token) {
-		logger/* logger */.vF.once.debug(`hostRules: applying Bearer authentication for ${host}`);
-		logger/* logger */.vF.trace({ url }, `Applying Bearer authentication`);
-		options.token = token;
-		options.context = {
-			...options.context,
-			authType
-		};
-	} else logger/* logger */.vF.once.debug(`hostRules: no authentication for ${host}`);
-	if (hostRule.abortOnError) options.abortOnError = hostRule.abortOnError;
-	if (hostRule.abortIgnoreStatusCodes) options.abortIgnoreStatusCodes = hostRule.abortIgnoreStatusCodes;
-	if (hostRule.timeout) options.timeout = hostRule.timeout;
-	if (hostRule.headers) {
-		const allowedHeaders = global/* GlobalConfig */.e.get("allowedHeaders");
-		const trustedHeaderNames = new Set(hostRule.trustedHeaderNames);
-		const filteredHeaders = {};
-		for (const [header, value] of Object.entries(hostRule.headers)) if (trustedHeaderNames.has(header) || (0,string_match/* matchRegexOrGlobList */._H)(header, allowedHeaders)) filteredHeaders[header] = value;
-		else logger/* logger */.vF.once.error({
-			allowedHeaders,
-			header
-		}, "Disallowed hostRules headers");
-		options.headers = {
-			...options.headers,
-			...filteredHeaders
-		};
-	}
-	if (hostRule.keepAlive) options.agent = keepAliveAgents;
-	if (!(0,proxy/* hasProxy */.j)() && hostRule.enableHttp2 === true) options.http2 = true;
-	if ((0,distribution/* isNonEmptyString */.uIM)(hostRule.httpsCertificateAuthority)) options.https = {
-		...options.https,
-		certificateAuthority: hostRule.httpsCertificateAuthority
-	};
-	if ((0,distribution/* isNonEmptyString */.uIM)(hostRule.httpsPrivateKey)) options.https = {
-		...options.https,
-		key: hostRule.httpsPrivateKey
-	};
-	if ((0,distribution/* isNonEmptyString */.uIM)(hostRule.httpsCertificate)) options.https = {
-		...options.https,
-		certificate: hostRule.httpsCertificate
-	};
-	return options;
-}
-
-
-//# sourceMappingURL=host-rules.js.map
-
-/***/ },
-
-/***/ 17613
-(__unused_webpack___webpack_module__, __webpack_exports__, __nccwpck_require__) {
-
-
-// EXPORTS
-__nccwpck_require__.d(__webpack_exports__, {
-  E: () => (/* binding */ HttpBase)
-});
-
-// UNUSED EXPORTS: applyDefaultHeaders
-
-// EXTERNAL MODULE: ./node_modules/@sindresorhus/is/distribution/index.js + 1 modules
-var distribution = __nccwpck_require__(73365);
-// EXTERNAL MODULE: ./node_modules/deepmerge/dist/cjs.js
-var cjs = __nccwpck_require__(2569);
-// EXTERNAL MODULE: ./node_modules/zod/v4/classic/schemas.js + 13 modules
-var schemas = __nccwpck_require__(55491);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/config/global.js + 1 modules
-var global = __nccwpck_require__(19454);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/constants/error-messages.js
-var error_messages = __nccwpck_require__(66029);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/logger/index.js + 4 modules
-var logger = __nccwpck_require__(90065);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/types/errors/external-host-error.js
-var external_host_error = __nccwpck_require__(92419);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/util/array.js
-var array = __nccwpck_require__(13776);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/util/cache/memory/index.js
-var memory = __nccwpck_require__(48042);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/util/env.js
-var env = __nccwpck_require__(46006);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/util/hash.js
-var hash = __nccwpck_require__(52305);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/util/object.js
-var object = __nccwpck_require__(9674);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/util/result.js
-var result = __nccwpck_require__(42272);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/util/schema-utils/index.js
-var schema_utils = __nccwpck_require__(63869);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/util/stats.js
-var stats = __nccwpck_require__(8370);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/util/template/index.js
-var template = __nccwpck_require__(98900);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/util/url.js
-var util_url = __nccwpck_require__(91000);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/util/yaml.js
-var yaml = __nccwpck_require__(60378);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/constants/platforms.js
-var platforms = __nccwpck_require__(61810);
-;// ./node_modules/renovate/dist/util/http/auth.js
-
-
-// lib/util/http/auth.ts
-function applyAuthorization(inOptions) {
-	const options = { ...inOptions };
-	if ((0,distribution/* isNonEmptyString */.uIM)(options.headers?.authorization) || options.noAuth) return options;
-	options.headers ??= {};
-	if (options.token) {
-		const authType = options.context?.authType;
-		if (authType) {
-			if (authType === "Token-Only") options.headers.authorization = options.token;
-			else options.headers.authorization = `${authType} ${options.token}`;
-		} else if (options.token.startsWith("x-access-token:")) {
-			const appToken = options.token.replace("x-access-token:", "");
-			options.headers.authorization = `Bearer ${appToken}`;
-		} else if (options.hostType && platforms/* PLATFORM_FAMILIES */.v.forgejo.apiUsingHostTypes.includes(options.hostType)) options.headers.authorization = `Bearer ${options.token}`;
-		else if (options.hostType && platforms/* PLATFORM_FAMILIES */.v.gitea.apiUsingHostTypes.includes(options.hostType)) options.headers.authorization = `Bearer ${options.token}`;
-		else if (options.hostType && platforms/* PLATFORM_FAMILIES */.v.github.apiUsingHostTypes.includes(options.hostType)) options.headers.authorization = `token ${options.token}`;
-		else if (options.hostType && platforms/* PLATFORM_FAMILIES */.v.gitlab.apiUsingHostTypes.includes(options.hostType)) {
-			if (options.token.length === 20) options.headers["Private-token"] = options.token;
-			else options.headers.authorization = `Bearer ${options.token}`;
-		} else options.headers.authorization = `Bearer ${options.token}`;
-		delete options.token;
-	} else if (options.password !== void 0) {
-		const auth = Buffer.from(`${options.username ?? ""}:${options.password}`).toString("base64");
-		options.headers.authorization = `Basic ${auth}`;
-		delete options.username;
-		delete options.password;
-	}
-	return options;
-}
-
-
-//# sourceMappingURL=auth.js.map
-// EXTERNAL MODULE: ./node_modules/renovate/dist/util/http/got.js + 40 modules
-var got = __nccwpck_require__(48408);
 // EXTERNAL MODULE: external "node:dns"
 var external_node_dns_ = __nccwpck_require__(30595);
 ;// external "node:dns/promises"
 
 // EXTERNAL MODULE: external "node:net"
 var external_node_net_ = __nccwpck_require__(58299);
+// EXTERNAL MODULE: ./node_modules/@sindresorhus/is/distribution/index.js + 1 modules
+var distribution = __nccwpck_require__(73365);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/config/global.js + 1 modules
+var global = __nccwpck_require__(19454);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/constants/error-messages.js
+var error_messages = __nccwpck_require__(66029);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/logger/index.js + 4 modules
+var logger = __nccwpck_require__(90065);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/proxy.js
 var proxy = __nccwpck_require__(98536);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/util/host-rules.js
 var host_rules = __nccwpck_require__(80269);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/object.js
+var object = __nccwpck_require__(9674);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/util/regex.js
 var regex = __nccwpck_require__(8766);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/url.js
+var util_url = __nccwpck_require__(91000);
 ;// ./node_modules/renovate/dist/util/http/host-guard.js
 
 
@@ -459575,6 +461223,14 @@ function makeBeforeRequest(hostType, responseBecomesConfig) {
 	};
 }
 /**
+* The lower case names of the headers which carry credentials.
+*/
+const credentialHeaders = [
+	"authorization",
+	"cookie",
+	"private-token"
+];
+/**
 * Removes the credentials belonging to the host a request is being redirected away from, so that a redirect cannot hand them to another origin.
 *
 * got strips the credentials it knows about itself - `authorization`, `cookie` and any URL userinfo - before this hook runs, and treats a scheme downgrade as a different origin, so an `https:` to `http:` redirect is covered. What it does not know about survives: the `Private-token` header GitLab personal access tokens are sent in (see `applyAuthorization`), and any credential an administrator configured through a `hostRules` `headers` entry.
@@ -459590,9 +461246,7 @@ function stripCrossOriginCredentials(options, fromUrl, toUrl, hostType) {
 		}).headers;
 		for (const name of Object.keys((0,object/* coerceObject */.b)(configured))) delete options.headers[name.toLowerCase()];
 	}
-	delete options.headers.authorization;
-	delete options.headers.cookie;
-	delete options.headers["private-token"];
+	for (const name of credentialHeaders) delete options.headers[name];
 }
 function makeBeforeRedirect(hostType, responseBecomesConfig) {
 	return function hostGuardBeforeRedirect(options, response) {
@@ -459627,8 +461281,287 @@ function applyHostGuard(url, hostType, grant, responseBecomesConfig) {
 
 
 //# sourceMappingURL=host-guard.js.map
+
+/***/ },
+
+/***/ 9141
+(__unused_webpack___webpack_module__, __webpack_exports__, __nccwpck_require__) {
+
+
+// EXPORTS
+__nccwpck_require__.d(__webpack_exports__, {
+  X: () => (/* binding */ applyHostRule),
+  d: () => (/* binding */ findMatchingRule)
+});
+
+// EXTERNAL MODULE: ./node_modules/@sindresorhus/is/distribution/index.js + 1 modules
+var distribution = __nccwpck_require__(73365);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/config/global.js + 1 modules
+var global = __nccwpck_require__(19454);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/constants/platforms.js
+var platforms = __nccwpck_require__(61810);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/logger/index.js + 4 modules
+var logger = __nccwpck_require__(90065);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/proxy.js
+var proxy = __nccwpck_require__(98536);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/host-rules.js
+var host_rules = __nccwpck_require__(80269);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/string-match.js + 1 modules
+var string_match = __nccwpck_require__(78564);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/url.js
+var util_url = __nccwpck_require__(91000);
+// EXTERNAL MODULE: ./node_modules/renovate/node_modules/agentkeepalive/index.js
+var agentkeepalive = __nccwpck_require__(37557);
+;// ./node_modules/renovate/dist/util/http/keep-alive.js
+
+// lib/util/http/keep-alive.ts
+const keepAliveAgents = {
+	http: new agentkeepalive.HttpAgent(),
+	https: new agentkeepalive.HttpsAgent()
+};
+
+
+//# sourceMappingURL=keep-alive.js.map
+;// ./node_modules/renovate/dist/util/http/host-rules.js
+
+
+
+
+
+
+
+
+
+// lib/util/http/host-rules.ts
+function findMatchingRule(url, options) {
+	const { hostType, readOnly } = options;
+	let res = (0,host_rules/* find */.I6)({
+		hostType,
+		url,
+		readOnly
+	});
+	if ((0,distribution/* isNonEmptyString */.uIM)(res.token) || (0,distribution/* isNonEmptyString */.uIM)(res.username) || (0,distribution/* isNonEmptyString */.uIM)(res.password)) return res;
+	if (hostType && platforms/* PLATFORM_FAMILIES */.v.github.apiUsingHostTypes.includes(hostType) && hostType !== "github") res = {
+		...(0,host_rules/* find */.I6)({
+			hostType: "github",
+			url
+		}),
+		...res
+	};
+	if ((0,host_rules/* usesGithubUrlFallback */.xI)(url)) res = {
+		...(0,host_rules/* find */.I6)({
+			hostType: "github",
+			url
+		}),
+		...res
+	};
+	if (hostType && platforms/* PLATFORM_FAMILIES */.v.gitlab.apiUsingHostTypes.includes(hostType) && hostType !== "gitlab") res = {
+		...(0,host_rules/* find */.I6)({
+			hostType: "gitlab",
+			url
+		}),
+		...res
+	};
+	if (hostType && platforms/* PLATFORM_FAMILIES */.v.bitbucket.apiUsingHostTypes.includes(hostType) && hostType !== "bitbucket") res = {
+		...(0,host_rules/* find */.I6)({
+			hostType: "bitbucket",
+			url
+		}),
+		...res
+	};
+	if (hostType && platforms/* PLATFORM_FAMILIES */.v["bitbucket-server"].apiUsingHostTypes.includes(hostType) && hostType !== "bitbucket-server") res = {
+		...(0,host_rules/* find */.I6)({
+			hostType: "bitbucket-server",
+			url
+		}),
+		...res
+	};
+	if (hostType && platforms/* PLATFORM_FAMILIES */.v.forgejo.apiUsingHostTypes.includes(hostType) && hostType !== "forgejo") res = {
+		...(0,host_rules/* find */.I6)({
+			hostType: "forgejo",
+			url
+		}),
+		...res
+	};
+	if (hostType && platforms/* PLATFORM_FAMILIES */.v.gitea.apiUsingHostTypes.includes(hostType) && hostType !== "gitea") res = {
+		...(0,host_rules/* find */.I6)({
+			hostType: "gitea",
+			url
+		}),
+		...res
+	};
+	if (hostType === "go-proxy") {
+		const { token, authType, username, password, httpsCertificate, httpsPrivateKey, httpsCertificateAuthority } = (0,host_rules/* find */.I6)({
+			hostType: "go",
+			url
+		});
+		res = {
+			token,
+			authType,
+			username,
+			password,
+			httpsCertificate,
+			httpsPrivateKey,
+			httpsCertificateAuthority,
+			...res
+		};
+	}
+	return res;
+}
+function applyHostRule(url, options, hostRule) {
+	if (hostRule.enabled === false) {
+		options.enabled = false;
+		return options;
+	}
+	const { username, password, token, authType } = hostRule;
+	const host = (0,util_url/* parseUrl */.Dl)(url)?.host;
+	if (options.noAuth) logger/* logger */.vF.trace({ url }, `Authorization disabled`);
+	else if ((0,distribution/* isNonEmptyString */.uIM)(options.headers?.authorization) || (0,distribution/* isNonEmptyString */.uIM)(options.password) || (0,distribution/* isNonEmptyString */.uIM)(options.token)) {
+		logger/* logger */.vF.once.debug(`hostRules: authentication already set for ${host}`);
+		logger/* logger */.vF.trace({ url }, `Authorization already set`);
+	} else if (password !== void 0) {
+		logger/* logger */.vF.once.debug(`hostRules: applying Basic authentication for ${host}`);
+		logger/* logger */.vF.trace({ url }, `Applying Basic authentication`);
+		options.username = username;
+		options.password = password;
+	} else if (token) {
+		logger/* logger */.vF.once.debug(`hostRules: applying Bearer authentication for ${host}`);
+		logger/* logger */.vF.trace({ url }, `Applying Bearer authentication`);
+		options.token = token;
+		options.context = {
+			...options.context,
+			authType
+		};
+	} else logger/* logger */.vF.once.debug(`hostRules: no authentication for ${host}`);
+	if (hostRule.abortOnError) options.abortOnError = hostRule.abortOnError;
+	if (hostRule.abortIgnoreStatusCodes) options.abortIgnoreStatusCodes = hostRule.abortIgnoreStatusCodes;
+	if (hostRule.timeout) options.timeout = hostRule.timeout;
+	if (hostRule.headers) {
+		const allowedHeaders = global/* GlobalConfig */.e.get("allowedHeaders");
+		const trustedHeaderNames = new Set(hostRule.trustedHeaderNames);
+		const filteredHeaders = {};
+		for (const [header, value] of Object.entries(hostRule.headers)) if (trustedHeaderNames.has(header) || (0,string_match/* matchRegexOrGlobList */._H)(header, allowedHeaders)) filteredHeaders[header] = value;
+		else logger/* logger */.vF.once.error({
+			allowedHeaders,
+			header
+		}, "Disallowed hostRules headers");
+		options.headers = {
+			...options.headers,
+			...filteredHeaders
+		};
+	}
+	if (hostRule.keepAlive) options.agent = keepAliveAgents;
+	if (!(0,proxy/* hasProxy */.j)() && hostRule.enableHttp2 === true) options.http2 = true;
+	if ((0,distribution/* isNonEmptyString */.uIM)(hostRule.httpsCertificateAuthority)) options.https = {
+		...options.https,
+		certificateAuthority: hostRule.httpsCertificateAuthority
+	};
+	if ((0,distribution/* isNonEmptyString */.uIM)(hostRule.httpsPrivateKey)) options.https = {
+		...options.https,
+		key: hostRule.httpsPrivateKey
+	};
+	if ((0,distribution/* isNonEmptyString */.uIM)(hostRule.httpsCertificate)) options.https = {
+		...options.https,
+		certificate: hostRule.httpsCertificate
+	};
+	return options;
+}
+
+
+//# sourceMappingURL=host-rules.js.map
+
+/***/ },
+
+/***/ 50467
+(__unused_webpack___webpack_module__, __webpack_exports__, __nccwpck_require__) {
+
+
+// EXPORTS
+__nccwpck_require__.d(__webpack_exports__, {
+  E: () => (/* binding */ HttpBase)
+});
+
+// UNUSED EXPORTS: applyDefaultHeaders
+
+// EXTERNAL MODULE: ./node_modules/@sindresorhus/is/distribution/index.js + 1 modules
+var distribution = __nccwpck_require__(73365);
+// EXTERNAL MODULE: ./node_modules/deepmerge/dist/cjs.js
+var cjs = __nccwpck_require__(2569);
+// EXTERNAL MODULE: ./node_modules/zod/v4/classic/schemas.js + 13 modules
+var schemas = __nccwpck_require__(55491);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/config/global.js + 1 modules
+var global = __nccwpck_require__(19454);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/constants/error-messages.js
+var error_messages = __nccwpck_require__(66029);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/logger/index.js + 4 modules
+var logger = __nccwpck_require__(90065);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/types/errors/external-host-error.js
+var external_host_error = __nccwpck_require__(92419);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/array.js
+var array = __nccwpck_require__(13776);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/cache/memory/index.js
+var memory = __nccwpck_require__(48042);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/env.js
+var env = __nccwpck_require__(46006);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/hash.js
+var hash = __nccwpck_require__(52305);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/object.js
+var object = __nccwpck_require__(9674);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/result.js
+var result = __nccwpck_require__(42272);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/schema-utils/index.js
+var schema_utils = __nccwpck_require__(63869);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/stats.js
+var stats = __nccwpck_require__(8370);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/template/index.js
+var template = __nccwpck_require__(98900);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/url.js
+var util_url = __nccwpck_require__(91000);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/yaml.js
+var yaml = __nccwpck_require__(60378);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/constants/platforms.js
+var platforms = __nccwpck_require__(61810);
+;// ./node_modules/renovate/dist/util/http/auth.js
+
+
+// lib/util/http/auth.ts
+function applyAuthorization(inOptions) {
+	const options = { ...inOptions };
+	if ((0,distribution/* isNonEmptyString */.uIM)(options.headers?.authorization) || options.noAuth) return options;
+	options.headers ??= {};
+	if (options.token) {
+		const authType = options.context?.authType;
+		if (authType) {
+			if (authType === "Token-Only") options.headers.authorization = options.token;
+			else options.headers.authorization = `${authType} ${options.token}`;
+		} else if (options.token.startsWith("x-access-token:")) {
+			const appToken = options.token.replace("x-access-token:", "");
+			options.headers.authorization = `Bearer ${appToken}`;
+		} else if (options.hostType && platforms/* PLATFORM_FAMILIES */.v.forgejo.apiUsingHostTypes.includes(options.hostType)) options.headers.authorization = `Bearer ${options.token}`;
+		else if (options.hostType && platforms/* PLATFORM_FAMILIES */.v.gitea.apiUsingHostTypes.includes(options.hostType)) options.headers.authorization = `Bearer ${options.token}`;
+		else if (options.hostType && platforms/* PLATFORM_FAMILIES */.v.github.apiUsingHostTypes.includes(options.hostType)) options.headers.authorization = `token ${options.token}`;
+		else if (options.hostType && platforms/* PLATFORM_FAMILIES */.v.gitlab.apiUsingHostTypes.includes(options.hostType)) {
+			if (options.token.length === 20) options.headers["Private-token"] = options.token;
+			else options.headers.authorization = `Bearer ${options.token}`;
+		} else options.headers.authorization = `Bearer ${options.token}`;
+		delete options.token;
+	} else if (options.password !== void 0) {
+		const auth = Buffer.from(`${options.username ?? ""}:${options.password}`).toString("base64");
+		options.headers.authorization = `Basic ${auth}`;
+		delete options.username;
+		delete options.password;
+	}
+	return options;
+}
+
+
+//# sourceMappingURL=auth.js.map
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/http/got.js + 41 modules
+var got = __nccwpck_require__(8937);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/http/host-guard.js + 1 modules
+var host_guard = __nccwpck_require__(80133);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/util/http/host-rules.js + 1 modules
-var http_host_rules = __nccwpck_require__(9141);
+var host_rules = __nccwpck_require__(9141);
 ;// ./node_modules/p-queue/dist/lower-bound.js
 // Port of lower_bound from https://en.cppreference.com/w/cpp/algorithm/lower_bound
 // Used to compute insertion index to keep queue sorted after insertion
@@ -460785,6 +462718,8 @@ class TimeoutError extends DOMException {
 }
 
 
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/host-rules.js
+var util_host_rules = __nccwpck_require__(80269);
 ;// ./node_modules/renovate/dist/util/http/rate-limits.js
 
 
@@ -460833,11 +462768,11 @@ function setHttpRateLimits(concurrencyRules, throttleRules) {
 }
 function matches(url, host) {
 	if (host === "*") return true;
-	return (0,host_rules/* matchesHost */.qC)(url, host);
+	return (0,util_host_rules/* matchesHost */.qC)(url, host);
 }
 function getConcurrentRequestsLimit(url) {
 	let result = null;
-	const { concurrentRequestLimit: hostRuleLimit } = (0,host_rules/* find */.I6)({ url });
+	const { concurrentRequestLimit: hostRuleLimit } = (0,util_host_rules/* find */.I6)({ url });
 	if ((0,distribution/* isNumber */.EtT)(hostRuleLimit) && hostRuleLimit > 0 && hostRuleLimit < Number.MAX_SAFE_INTEGER) result = hostRuleLimit;
 	for (const { matchHost, concurrency: limit } of concurrencyLimits) {
 		if (!matches(url, matchHost)) continue;
@@ -460849,7 +462784,7 @@ function getConcurrentRequestsLimit(url) {
 }
 function getThrottleIntervalMs(url) {
 	let result = null;
-	const { maxRequestsPerSecond } = (0,host_rules/* find */.I6)({ url });
+	const { maxRequestsPerSecond } = (0,util_host_rules/* find */.I6)({ url });
 	if ((0,distribution/* isNumber */.EtT)(maxRequestsPerSecond) && maxRequestsPerSecond > 0) result = Math.ceil(1e3 / maxRequestsPerSecond);
 	for (const { matchHost, throttleMs: limit } of throttleLimits) {
 		if (!matches(url, matchHost)) continue;
@@ -461346,9 +463281,12 @@ function throttle_clear() {
 
 
 //# sourceMappingURL=throttle.js.map
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/http/url-replacements.js + 1 modules
+var url_replacements = __nccwpck_require__(9092);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/util/http/util.js
 var util = __nccwpck_require__(61512);
 ;// ./node_modules/renovate/dist/util/http/http.js
+
 
 
 
@@ -461424,21 +463362,27 @@ var HttpBase = class {
 	* Both the `request()` and `stream()` paths must use this single entry point so that policy applied here covers every outbound request.
 	*/
 	prepareOptions(resolvedUrl, httpOptions) {
-		const url = resolvedUrl.toString();
 		let options = cjs({
 			...this.options,
 			hostType: this.hostType
 		}, httpOptions, { isMergeableObject: distribution/* isPlainObject */.QdQ });
 		applyDefaultHeaders(options);
 		if ((0,distribution/* isUndefined */.b07)(options.readOnly) && ["head", "get"].includes(options.method.toLowerCase())) options.readOnly = true;
-		const hostRule = (0,http_host_rules/* findMatchingRule */.d)(url, options);
-		options = (0,http_host_rules/* applyHostRule */.X)(url, options, hostRule);
+		const replacement = ["head", "get"].includes(options.method.toLowerCase()) ? (0,url_replacements/* applyUrlReplacements */.$v)(resolvedUrl, options) : { fetchUrl: resolvedUrl };
+		const { fetchUrl } = replacement;
+		const url = fetchUrl.toString();
+		if (url !== resolvedUrl.toString()) options.context = {
+			...options.context,
+			urlReplaced: true
+		};
+		const hostRule = replacement.hostRule ?? (0,host_rules/* findMatchingRule */.d)(url, options);
+		options = (0,host_rules/* applyHostRule */.X)(url, options, hostRule);
 		if (options.enabled === false) {
 			logger/* logger */.vF.debug(`Host is disabled - rejecting request. HostUrl: ${url}`);
 			throw new Error(error_messages/* HOST_DISABLED */.op);
 		}
 		options = applyAuthorization(options);
-		const guard = applyHostGuard(resolvedUrl, options.hostType, hostRule.internalHostGrant, options.responseBecomesConfig);
+		const guard = (0,host_guard/* applyHostGuard */.YC)(fetchUrl, options.hostType, hostRule.internalHostGrant, options.responseBecomesConfig);
 		options.dnsLookup = guard.dnsLookup;
 		options.hooks = {
 			...options.hooks,
@@ -461447,14 +463391,16 @@ var HttpBase = class {
 		if (guard.beforeRequest) options.hooks.beforeRequest = [...(0,array/* coerceArray */.FG)(options.hooks.beforeRequest), guard.beforeRequest];
 		return {
 			options,
-			hostRule
+			hostRule,
+			fetchUrl
 		};
 	}
 	async request(requestUrl, httpOptions) {
 		const resolvedUrl = this.resolveUrl(requestUrl, httpOptions);
 		const url = resolvedUrl.toString();
 		this.processOptions(resolvedUrl, httpOptions);
-		const { options, hostRule } = this.prepareOptions(resolvedUrl, httpOptions);
+		const { options, hostRule, fetchUrl } = this.prepareOptions(resolvedUrl, httpOptions);
+		const fetchHref = fetchUrl.toString();
 		const method = options.method.toLowerCase();
 		const isReadMethod = ["head", "get"].includes(method);
 		logger/* logger */.vF.trace(`HTTP request: ${method.toUpperCase()} ${url}`);
@@ -461463,6 +463409,7 @@ var HttpBase = class {
 		if (isReadMethod && options.cacheProvider) cacheProvider = options.cacheProvider;
 		const requestKey = isReadMethod ? (0,hash/* hash */.tW)(`got-${JSON.stringify({
 			url,
+			fetchHref,
 			headers: options.headers,
 			method,
 			responseType: options.responseType,
@@ -461486,26 +463433,26 @@ var HttpBase = class {
 			const startTime = Date.now();
 			const fetchTask = () => {
 				const queueMs = Date.now() - startTime;
-				return (0,got/* fetch */.hd)(url, this._normalizeOptions(options), { queueMs });
+				return (0,got/* fetch */.hd)(fetchHref, this._normalizeOptions(options), { queueMs });
 			};
-			const throttle = getThrottle(url);
+			const throttle = getThrottle(fetchHref);
 			const throttledTask = throttle ? () => throttle.add(fetchTask) : fetchTask;
-			const queue = getQueue(url);
+			const queue = getQueue(fetchHref);
 			const queuedTask = queue ? () => queue.add(throttledTask) : throttledTask;
 			const { maxRetryAfter = 60 } = hostRule;
 			function httpTask() {
-				return wrapWithRetry(queuedTask, url, getRetryAfter, maxRetryAfter);
+				return wrapWithRetry(queuedTask, fetchHref, getRetryAfter, maxRetryAfter);
 			}
 			const cachedTask = async (provider) => {
-				let res = await provider.bypassServer(options.method, url);
+				let res = await provider.bypassServer(options.method, fetchHref);
 				if (!res) {
-					await provider.setCacheHeaders(method, url, options);
+					await provider.setCacheHeaders(method, fetchHref, options);
 					res = await httpTask();
 				}
 				const resCopy = (0,util/* copyResponse */.t)(res, false);
 				resCopy.authorization = !!options?.headers?.authorization;
 				this.handleResponse(resolvedUrl, resCopy);
-				return await provider.wrapServerResponse(method, url, resCopy);
+				return await provider.wrapServerResponse(method, fetchHref, resCopy);
 			};
 			if (cacheProvider) resPromise = setInFlightRequest(cacheProvider, inFlightKey, cachedTask(cacheProvider));
 			else resPromise = httpTask();
@@ -461527,7 +463474,7 @@ var HttpBase = class {
 		} catch (err) {
 			const { abortOnError, abortIgnoreStatusCodes } = options;
 			if (abortOnError && !abortIgnoreStatusCodes?.includes(err.statusCode)) throw new external_host_error/* ExternalHostError */.q(err);
-			const staleResponse = await cacheProvider?.bypassServer(method, url, true);
+			const staleResponse = await cacheProvider?.bypassServer(method, fetchHref, true);
 			if (staleResponse) {
 				logger/* logger */.vF.debug({ err }, `Request error: returning stale cache instead for ${url}`);
 				return staleResponse;
@@ -461546,6 +463493,7 @@ var HttpBase = class {
 		return [
 			"baseUrl",
 			"cacheProvider",
+			"noUrlReplacements",
 			"readOnly",
 			"responseBecomesConfig"
 		];
@@ -461725,11 +463673,11 @@ var HttpBase = class {
 	}
 	stream(url, options) {
 		const resolvedUrl = this.resolveUrl(url, options);
-		const { options: combinedOptions } = this.prepareOptions(resolvedUrl, {
+		const { options: combinedOptions, fetchUrl } = this.prepareOptions(resolvedUrl, {
 			...options,
 			method: "get"
 		});
-		return (0,got/* stream */.Td)(resolvedUrl.toString(), this._normalizeOptions(combinedOptions));
+		return (0,got/* stream */.Td)(fetchUrl.toString(), this._normalizeOptions(combinedOptions));
 	}
 	async getToml(arg1, arg2, arg3) {
 		const { url, schema, httpOptions } = this.resolveArgs(arg1, arg2, arg3);
@@ -461759,8 +463707,8 @@ var HttpBase = class {
 /* harmony export */ __nccwpck_require__.d(__webpack_exports__, {
 /* harmony export */   l: () => (/* binding */ Http)
 /* harmony export */ });
-/* harmony import */ var _got_js__WEBPACK_IMPORTED_MODULE_0__ = __nccwpck_require__(48408);
-/* harmony import */ var _http_js__WEBPACK_IMPORTED_MODULE_1__ = __nccwpck_require__(17613);
+/* harmony import */ var _got_js__WEBPACK_IMPORTED_MODULE_0__ = __nccwpck_require__(8937);
+/* harmony import */ var _http_js__WEBPACK_IMPORTED_MODULE_1__ = __nccwpck_require__(50467);
 
 
 // lib/util/http/index.ts
@@ -461892,6 +463840,274 @@ function isRateLimitedOrServerError(source) {
 
 
 //# sourceMappingURL=status.js.map
+
+/***/ },
+
+/***/ 9092
+(__unused_webpack___webpack_module__, __webpack_exports__, __nccwpck_require__) {
+
+
+// EXPORTS
+__nccwpck_require__.d(__webpack_exports__, {
+  $v: () => (/* binding */ applyUrlReplacements),
+  Cg: () => (/* binding */ getRegistryUrlReplacements),
+  mu: () => (/* binding */ getUrlReplacement),
+  eG: () => (/* binding */ isUrlReplacedError),
+  pw: () => (/* binding */ isUrlReplacementInconsistent)
+});
+
+// EXTERNAL MODULE: ./node_modules/@renovatebot/base-image/index.js + 8 modules
+var base_image = __nccwpck_require__(47438);
+// EXTERNAL MODULE: ./node_modules/@sindresorhus/is/distribution/index.js + 1 modules
+var distribution = __nccwpck_require__(73365);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/config/global.js + 1 modules
+var global = __nccwpck_require__(19454);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/logger/index.js + 4 modules
+var logger = __nccwpck_require__(90065);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/object.js
+var object = __nccwpck_require__(9674);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/url.js
+var util_url = __nccwpck_require__(91000);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/array.js
+var array = __nccwpck_require__(13776);
+;// ./node_modules/renovate/dist/util/url-replacements.js
+/* unused harmony import specifier */ var url_replacements_logger;
+
+
+
+
+// lib/util/url-replacements.ts
+/**
+* The host types of the requests which `urlReplacements` rewrites.
+*/
+const urlReplacementHostTypes = ["maven"];
+/**
+* Returns whether `rule` is an object whose prefixes are both valid url prefixes.
+*/
+function isValidUrlReplacement(rule) {
+	return (0,distribution/* isPlainObject */.QdQ)(rule) && (0,util_url/* isHttpUrlPrefix */.om)(rule.matchUrlPrefix) && (0,util_url/* isHttpUrlPrefix */.om)(rule.replaceUrlPrefix);
+}
+/**
+* Returns whether `rule` rewrites an `https:` prefix to an `http:` prefix.
+*/
+function isDowngradingUrlReplacement(rule) {
+	return rule.matchUrlPrefix.startsWith("https:") && rule.replaceUrlPrefix.startsWith("http:");
+}
+/**
+* Returns whether one of the url prefixes `a` and `b` starts with the other.
+*/
+function prefixesOverlap(a, b) {
+	return a.startsWith(b) || b.startsWith(a);
+}
+/**
+* Returns whether the `replaceUrlPrefix` of `rule` and the `matchUrlPrefix` of a rule of `rules` overlap, which includes `rule` itself.
+*/
+function isChainedUrlReplacement(rule, rules) {
+	return rules.some((other) => prefixesOverlap(rule.replaceUrlPrefix, other.matchUrlPrefix));
+}
+/**
+* Returns whether the `matchUrlPrefix` of `rule` starts with the `matchUrlPrefix` of one of `earlierRules`.
+*/
+function isShadowedUrlReplacement(rule, earlierRules) {
+	return earlierRules.some((earlier) => rule.matchUrlPrefix.startsWith(earlier.matchUrlPrefix));
+}
+/**
+* Sorts the `urlReplacements` entries into invalid, downgraded, chained, shadowed and active rules, keeping their order.
+*/
+function classifyUrlReplacements(rules) {
+	const entries = (0,array/* coerceArray */.FG)(rules);
+	const invalid = entries.filter((rule) => !isValidUrlReplacement(rule));
+	const valid = entries.filter(isValidUrlReplacement);
+	const downgraded = valid.filter(isDowngradingUrlReplacement);
+	const kept = valid.filter((rule) => !downgraded.includes(rule));
+	const chained = kept.filter((rule) => isChainedUrlReplacement(rule, kept));
+	const unchained = kept.filter((rule) => !chained.includes(rule));
+	const shadowed = unchained.filter((rule, index) => isShadowedUrlReplacement(rule, unchained.slice(0, index)));
+	return {
+		invalid,
+		downgraded,
+		chained,
+		shadowed,
+		active: unchained.filter((rule) => !shadowed.includes(rule))
+	};
+}
+/**
+* Returns the active rules of `rules`, and logs a warning once for each other entry.
+*/
+function getUrlReplacements(rules) {
+	const { invalid, downgraded, chained, shadowed, active } = classifyUrlReplacements(rules);
+	for (const rule of invalid) url_replacements_logger.once.warn({ rule }, "urlReplacements: ignoring an invalid rule");
+	for (const rule of downgraded) url_replacements_logger.once.warn({ rule }, "urlReplacements: ignoring a rule which rewrites an https URL to an http URL");
+	for (const rule of chained) url_replacements_logger.once.warn({ rule }, "urlReplacements: ignoring a rule whose replaceUrlPrefix overlaps a matchUrlPrefix");
+	for (const rule of shadowed) url_replacements_logger.once.warn({ rule }, "urlReplacements: ignoring a rule whose matchUrlPrefix an earlier rule matches");
+	return active;
+}
+
+
+//# sourceMappingURL=url-replacements.js.map
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/http/host-guard.js + 1 modules
+var host_guard = __nccwpck_require__(80133);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/http/host-rules.js + 1 modules
+var host_rules = __nccwpck_require__(9141);
+;// ./node_modules/renovate/dist/util/http/url-replacements.js
+
+
+
+
+
+
+
+
+
+// lib/util/http/url-replacements.ts
+let activeUrlReplacements;
+/**
+* Returns the active global `urlReplacements` as url prefix rules without logging, computed again only when `urlReplacements` changes.
+*/
+function getActiveUrlReplacements() {
+	const urlReplacements = global/* GlobalConfig */.e.get("urlReplacements");
+	if (!activeUrlReplacements || activeUrlReplacements.urlReplacements !== urlReplacements) activeUrlReplacements = {
+		urlReplacements,
+		rules: classifyUrlReplacements(urlReplacements).active.map((rule) => ({
+			from: rule.matchUrlPrefix,
+			to: rule.replaceUrlPrefix
+		}))
+	};
+	return activeUrlReplacements.rules;
+}
+function hasCredentialHeader(headers) {
+	return Object.entries((0,object/* coerceObject */.b)(headers)).some(([name, value]) => host_guard/* credentialHeaders */.w0.includes(name.toLowerCase()) && [value].flat().some(distribution/* isNonEmptyString */.uIM));
+}
+/**
+* Returns whether the request options carry credentials.
+*/
+function optionsHaveCredentials(options) {
+	return [
+		options.token,
+		options.username,
+		options.password
+	].some(distribution/* isNonEmptyString */.uIM) || hasCredentialHeader(options.headers);
+}
+/**
+* Returns whether the host rule carries credentials which a request would send, a client certificate or key, or any header.
+*/
+function hostRuleHasCredentials(hostRule) {
+	return hostRule.password !== void 0 || [
+		hostRule.token,
+		hostRule.httpsCertificate,
+		hostRule.httpsPrivateKey
+	].some(distribution/* isNonEmptyString */.uIM) || (0,distribution/* isNonEmptyObject */.u7p)(hostRule.headers);
+}
+const skipReasons = {
+	"host-disabled": "the host is disabled",
+	"has-credentials": "the request has credentials",
+	"has-certificate-authority": "the host has a certificate authority",
+	"mirror-has-credentials": "the mirror has credentials"
+};
+/**
+* Returns whether and how the global `urlReplacements` rewrite `originalUrl`, or `undefined` when no rule applies, the host type is not supported or the request sets `noUrlReplacements`.
+*/
+function decideUrlReplacement(originalUrl, options) {
+	const { hostType } = options;
+	if (options.noUrlReplacements || !hostType || !urlReplacementHostTypes.includes(hostType)) return;
+	const rules = getActiveUrlReplacements();
+	if (!rules.length) return;
+	const { url: replacedUrl, applied } = (0,base_image/* replaceUrlPrefix */.KQ)(originalUrl, rules);
+	if (!applied.length) return;
+	const matchUrlPrefix = applied[0].from;
+	const hostRule = (0,host_rules/* findMatchingRule */.d)(originalUrl, options);
+	if (hostRule.enabled === false) return {
+		type: "host-disabled",
+		hostRule,
+		matchUrlPrefix
+	};
+	if (optionsHaveCredentials(options) || hostRuleHasCredentials(hostRule)) return {
+		type: "has-credentials",
+		hostRule,
+		matchUrlPrefix
+	};
+	if ((0,distribution/* isNonEmptyString */.uIM)(hostRule.httpsCertificateAuthority)) return {
+		type: "has-certificate-authority",
+		hostRule,
+		matchUrlPrefix
+	};
+	const mirrorHostRule = (0,host_rules/* findMatchingRule */.d)(replacedUrl, options);
+	if (hostRuleHasCredentials(mirrorHostRule)) return {
+		type: "mirror-has-credentials",
+		hostRule,
+		matchUrlPrefix
+	};
+	return {
+		type: "replaced",
+		replacedUrl,
+		hostRule: mirrorHostRule,
+		matchUrlPrefix
+	};
+}
+/**
+* Returns the URL to request instead of `url` according to the global `urlReplacements`, or `url` itself when no rule applies, the host type is not supported, the request sets `noUrlReplacements`, the original host is disabled or has credentials or a certificate authority, or the mirror has credentials.
+*/
+function applyUrlReplacements(url, options) {
+	const decision = decideUrlReplacement(url.toString(), options);
+	if (!decision) return { fetchUrl: url };
+	if (decision.type !== "replaced") {
+		logger/* logger */.vF.once.debug(`urlReplacements: not replacing ${decision.matchUrlPrefix}, ${skipReasons[decision.type]}`);
+		return {
+			fetchUrl: url,
+			hostRule: decision.hostRule
+		};
+	}
+	return {
+		fetchUrl: (0,util_url/* parseUrl */.Dl)(decision.replacedUrl),
+		hostRule: decision.hostRule
+	};
+}
+/**
+* Returns whether and how the global `urlReplacements` rewrite a read-only request of `hostType` to `url`, deciding on the host rules for `url` and for the mirror URL, without credentials of the request itself.
+*/
+function decideReadOnlyUrlReplacement(url, hostType) {
+	if (!hostType) return;
+	return decideUrlReplacement((0,util_url/* parseUrl */.Dl)(url)?.href ?? url, {
+		hostType,
+		readOnly: true
+	});
+}
+/**
+* Returns the URL which a read-only request of `hostType` to `url` goes to according to the global `urlReplacements`, or `undefined` when it keeps `url`.
+*
+* It decides on the host rules for `url` and for the mirror URL, without credentials of the request itself.
+*/
+function getUrlReplacement(url, hostType) {
+	const decision = decideReadOnlyUrlReplacement(url, hostType);
+	if (decision?.type !== "replaced") return;
+	return decision.replacedUrl;
+}
+/**
+* Returns whether a read-only request of `hostType` to `url` is rewritten differently from a request to the `matchUrlPrefix` of the matching global `urlReplacements` rule: one is rewritten and the other keeps its URL.
+*/
+function isUrlReplacementInconsistent(url, hostType) {
+	const decision = decideReadOnlyUrlReplacement(url, hostType);
+	if (!decision) return false;
+	return decision.type === "replaced" !== (getUrlReplacement(decision.matchUrlPrefix, hostType) !== void 0);
+}
+/**
+* Returns the URLs which read-only requests of `hostType` to the registry `registryUrl` go to according to the global `urlReplacements`: the replaced registry URL, and the replaced `matchUrlPrefix` of each rule below the registry URL.
+*
+* An `artifactregistry:` registry URL has no mirror URLs.
+*/
+function getRegistryUrlReplacements(registryUrl, hostType) {
+	const registryPrefix = (0,util_url/* ensureTrailingSlash */.Il)((0,util_url/* parseUrl */.Dl)(registryUrl)?.href ?? registryUrl);
+	return [registryPrefix, ...getActiveUrlReplacements().map((rule) => rule.from).filter((prefix) => prefix !== registryPrefix && prefix.startsWith(registryPrefix))].map((url) => getUrlReplacement(url, hostType)).filter(distribution/* isNonEmptyString */.uIM);
+}
+/**
+* Returns whether the failed request went to a URL rewritten by `urlReplacements`.
+*/
+function isUrlReplacedError(err) {
+	return err.options?.context?.urlReplaced === true;
+}
+
+
+//# sourceMappingURL=url-replacements.js.map
 
 /***/ },
 
@@ -467162,6 +469378,7 @@ function logWarningIfUnicodeHiddenCharactersInPackageFile(file, content) {
 /* harmony export */   el: () => (/* binding */ withoutUrlCredentials),
 /* harmony export */   iB: () => (/* binding */ isPlaceholderUsername),
 /* harmony export */   iD: () => (/* binding */ trimLeadingSlash),
+/* harmony export */   om: () => (/* binding */ isHttpUrlPrefix),
 /* harmony export */   q$: () => (/* binding */ isHttpUrl),
 /* harmony export */   tx: () => (/* binding */ isUserinfoPlaceholder),
 /* harmony export */   uQ: () => (/* binding */ decodeUserinfo),
@@ -467277,6 +469494,14 @@ function isHttpUrl(url) {
 	if (!(0,_sindresorhus_is__WEBPACK_IMPORTED_MODULE_0__/* .isNonEmptyString */ .uIM)(url) && !(0,_sindresorhus_is__WEBPACK_IMPORTED_MODULE_0__/* .isUrlInstance */ .pAc)(url)) return false;
 	const protocol = parseUrl(url)?.protocol;
 	return protocol === "https:" || protocol === "http:";
+}
+/**
+* Returns whether `value` is a normalized absolute http or https URL ending with `/`, without credentials, search or hash.
+*/
+function isHttpUrlPrefix(value) {
+	if (!(0,_sindresorhus_is__WEBPACK_IMPORTED_MODULE_0__/* .isString */ .KgX)(value) || !value.endsWith("/")) return false;
+	const url = parseUrl(value);
+	return isHttpUrl(url) && url.href === value && url.search === "" && url.hash === "" && url.username === "" && url.password === "";
 }
 function parseUrl(url) {
 	if (!url) return null;
@@ -467597,6 +469822,9 @@ class RequestError extends Error {
     code = 'ERR_GOT_REQUEST_ERROR';
     input;
     stack;
+    /**
+    The response that caused the error, if any. The body and raw body are absent when Got did not read the response body.
+    */
     response;
     request;
     timings;
@@ -467609,10 +469837,10 @@ class RequestError extends Error {
         Error.captureStackTrace(this, this.constructor);
         // The cause is kept as thrown, so it can be any value. Only an object can carry details.
         const errorLike = _sindresorhus_is__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .Ay$.object(error) ? error : undefined;
-        if (errorLike?.code) {
+        if (typeof errorLike?.code === 'string' && errorLike.code !== '') {
             this.code = errorLike.code;
         }
-        this.input = errorLike?.input;
+        this.input = typeof errorLike?.input === 'string' ? errorLike.input : undefined;
         if (isRequest(self)) {
             Object.defineProperties(this, {
                 request: {
@@ -467642,8 +469870,10 @@ class RequestError extends Error {
                 if (!message) {
                     return stack.indexOf('\n');
                 }
-                const messageStart = stack.indexOf(message);
-                return messageStart === -1 ? -1 : messageStart + message.length;
+                // Match the complete header suffix, since a message can also occur inside the name.
+                const headerSuffix = `${message}\n`;
+                const headerStart = `${stack}\n`.indexOf(headerSuffix);
+                return headerStart === -1 ? -1 : headerStart + headerSuffix.length - 1;
             };
             const headerEnd = frameStart(this.stack, this.message);
             const thisStackTrace = (headerEnd === -1 ? '' : this.stack.slice(headerEnd)).split('\n').toReversed();
@@ -467653,20 +469883,25 @@ class RequestError extends Error {
                 : `\n${errorLike.stack}`;
             const errorStackTrace = originalStack.split('\n').toReversed();
             // Remove duplicated traces
-            while (errorStackTrace.length > 0 && errorStackTrace[0] === thisStackTrace[0]) {
-                thisStackTrace.shift();
+            let sharedFrameCount = 0;
+            while (sharedFrameCount < thisStackTrace.length && sharedFrameCount < errorStackTrace.length && errorStackTrace[sharedFrameCount] === thisStackTrace[sharedFrameCount]) {
+                sharedFrameCount++;
             }
-            const frames = `${thisStackTrace.toReversed().join('\n')}${errorStackTrace.toReversed().join('\n')}`;
-            let assignedStack;
+            const frames = `${thisStackTrace.slice(sharedFrameCount).toReversed().join('\n')}${errorStackTrace.toReversed().join('\n')}`;
             // A subclass sets `name` only after `super()` returns, so building the header here
             // would label every subclass as a plain `RequestError`. Read the names on access
             // instead, while still honouring an assigned stack the way `Error` does.
             Object.defineProperty(this, 'stack', {
                 configurable: true,
                 enumerable: false,
-                get: () => assignedStack ?? `${this.name}: ${this.message}${frames}`,
+                get: () => `${this.name}: ${this.message}${frames}`,
                 set(value) {
-                    assignedStack = _sindresorhus_is__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .Ay$.string(value) ? value : undefined;
+                    Object.defineProperty(this, 'stack', {
+                        configurable: true,
+                        enumerable: false,
+                        writable: true,
+                        value,
+                    });
                 },
             });
         }
@@ -467703,7 +469938,7 @@ class CacheError extends RequestError {
     name = 'CacheError';
     code = 'ERR_CACHE_ACCESS';
     constructor(error, request) {
-        super(error.message, error, request);
+        super(normalizeError(error).message, error, request);
     }
 }
 /**
@@ -467713,7 +469948,7 @@ class UploadError extends RequestError {
     name = 'UploadError';
     code = 'ERR_UPLOAD';
     constructor(error, request) {
-        super(error.message, error, request);
+        super(normalizeError(error).message, error, request);
     }
 }
 /**
@@ -469232,17 +471467,20 @@ const unescape_unescape = (s, { windowsPathsNoEscape = false, magicalBraces = tr
     if (windowsPathsNoEscape && s.startsWith('@(!)')) {
         return ('!' + unescape_unescape(s.slice(4), { windowsPathsNoEscape, magicalBraces }));
     }
+    // Skip backslash escapes while finding bracket escapes, without
+    // consuming the character before a bracket (which may close the
+    // previous escape).
     if (magicalBraces) {
         return windowsPathsNoEscape ?
             s.replace(/\[([^/\\])\]/g, '$1')
             : s
-                .replace(/((?!\\).|^)\[([^/\\])\]/g, '$1$2')
+                .replace(/\\.|\[([^/\\])\]/g, (match, value) => value ?? match)
                 .replace(/\\([^/])/g, '$1');
     }
     return windowsPathsNoEscape ?
         s.replace(/\[([^/\\{}])\]/g, '$1')
         : s
-            .replace(/((?!\\).|^)\[([^/\\{}])\]/g, '$1$2')
+            .replace(/\\.|\[([^/\\{}])\]/g, (match, value) => value ?? match)
             .replace(/\\([^/{}])/g, '$1');
 };
 //# sourceMappingURL=unescape.js.map
@@ -469254,6 +471492,9 @@ const unescape_unescape = (s, { windowsPathsNoEscape = false, magicalBraces = tr
 
 const DEFAULT_BRACE_EXPAND_MAX = 100_000;
 const DEFAULT_GLOB_STAR_RECURSION_MAX = 200;
+// A limit option must be a finite number. Any other value, such as
+// null, NaN or Infinity, is the same as undefined.
+const limit = (v) => Number.isFinite(v) ? v : undefined;
 // avoid the annoying deprecation flag lol
 const AWE_KEY = ('allowWindow' + 'sEscape');
 const minimatch = (p, pattern, options) => {
@@ -469319,6 +471560,14 @@ const booleanWeights = new Map(Object.keys({
     preserveMultipleSlashes: 0,
     windowsNoMagicRoot: 0,
 }).map((k, i) => [k, 24 * 3 ** i]));
+// JSON.stringify() only reads own keys, so the key is made from the
+// copy that Minimatch gets, which has the inherited keys as its own.
+// It writes NaN and Infinity as null, so those get a string with a
+// prefix. Each string gets a prefix too, so that it is not equal to
+// one of those.
+const jsonKey = (o) => JSON.stringify(copyOptions(o), (_, v) => typeof v === 'string' ? 's' + v
+    : typeof v === 'number' && !Number.isFinite(v) ? 'n' + v
+        : v);
 // The cache key for a set of options. It is a number, unless an
 // option is set to a value that the number can not show, such as
 // normalize or an uncommon platform. Then it is a JSON string.
@@ -469354,7 +471603,7 @@ const optionsKey = (o) => {
                 else if (p === 'linux')
                     n += 9;
                 else
-                    return JSON.stringify(o);
+                    return jsonKey(o);
                 break;
             }
             case 'optimizationLevel':
@@ -469367,19 +471616,22 @@ const optionsKey = (o) => {
                         : v >= 1 ? 0
                             : 2;
                 break;
+            // the same test as Minimatch: only a finite number is a limit
             case 'braceExpandMax':
-                if (v !== undefined && v !== DEFAULT_BRACE_EXPAND_MAX) {
-                    return JSON.stringify(o);
+                if ((limit(v) ?? DEFAULT_BRACE_EXPAND_MAX) !==
+                    DEFAULT_BRACE_EXPAND_MAX) {
+                    return jsonKey(o);
                 }
                 break;
             case 'maxGlobstarRecursion':
-                if (v !== undefined && v !== DEFAULT_GLOB_STAR_RECURSION_MAX) {
-                    return JSON.stringify(o);
+                if ((limit(v) ?? DEFAULT_GLOB_STAR_RECURSION_MAX) !==
+                    DEFAULT_GLOB_STAR_RECURSION_MAX) {
+                    return jsonKey(o);
                 }
                 break;
             case 'normalize':
                 if (v !== undefined)
-                    return JSON.stringify(o);
+                    return jsonKey(o);
                 break;
             default:
                 // unknown keys have no weight
@@ -469505,7 +471757,7 @@ const braceExpand = (pattern, options = {}) => {
     if (options.windowsPathsNoEscape || options[AWE_KEY] === false) {
         p = p.replace(/\[([{}])\]/g, '[\\$1]');
     }
-    return expand(p, { max: options.braceExpandMax });
+    return expand(p, { max: limit(options.braceExpandMax) });
 };
 minimatch.braceExpand = braceExpand;
 // A numeric range with at least this many values is matched as one
@@ -469819,7 +472071,8 @@ class Minimatch {
         options = options || {};
         this.options = options;
         this.maxGlobstarRecursion =
-            options.maxGlobstarRecursion ?? DEFAULT_GLOB_STAR_RECURSION_MAX;
+            limit(options.maxGlobstarRecursion) ??
+                DEFAULT_GLOB_STAR_RECURSION_MAX;
         this.pattern = pattern;
         this.platform = options.platform || defaultPlatform;
         this.isWindows = this.platform === 'win32';
@@ -470466,7 +472719,7 @@ class Minimatch {
         // whole pattern. Throw if either gets too large. A partial split
         // would match some paths and not others, depending on which rows
         // the pass reached first.
-        const { braceExpandMax = DEFAULT_BRACE_EXPAND_MAX } = this.options;
+        const braceExpandMax = limit(this.options.braceExpandMax) ?? DEFAULT_BRACE_EXPAND_MAX;
         let splitCells = 0;
         const maxSplitCells = 1_000_000;
         let didSomething = false;
@@ -470755,7 +473008,7 @@ class Minimatch {
         // now we know that there's one or more body sections, which can
         // be matched anywhere from the 0 index (because the head was pruned)
         // through to the length-fileTailMatch index.
-        return !!this.#matchGlobStarBodySections(file, segments, file.length - fileTailMatch, fileIndex, 0, partial, 0, !!fileTailMatch, new Set());
+        return !!this.#matchGlobStarBodySections(file, segments, file.length - fileTailMatch, fileIndex, 0, partial, 0, !!fileTailMatch, new Array(segments.length).fill(-1));
     }
     // Split the pattern into head, tail, and middle of ** delimited
     // parts. The tail has to be at the end, and the others just have to
@@ -470808,10 +473061,13 @@ class Minimatch {
     bodySegments, 
     // the end of the file portions that the body can match
     fileLength, fileIndex, bodyIndex, partial, globStarDepth, sawTail, 
-    // the places that a walk has already tried, as
-    // bodyIndex * (file.length + 1) + fileIndex. A walk from a place
-    // does the same no matter how it got there, and it only comes back
-    // if it found no match, so a walk that gets to one stops.
+    // for each body segment, the last file index that a walk has
+    // already tried it at, or -1. A walk from a place does the same no
+    // matter how it got there, and it only comes back if it found no
+    // match, so a walk that gets to one stops. The walks of a segment
+    // only go forward: each walk of the one before it tries it at
+    // later places, and starts after the places that walk tried. So
+    // the places it was tried at are the ones up to this index.
     tried) {
         // take the first body segment, and walk from fileIndex to its "after"
         // value at the end
@@ -470850,10 +473106,9 @@ class Minimatch {
         // with partial, the path can end before the body does
         const after = partial ? fileLength : fileLength - need;
         while (fileIndex <= after) {
-            const key = bodyIndex * (file.length + 1) + fileIndex;
-            if (tried.has(key))
+            if (fileIndex <= tried[bodyIndex])
                 return false;
-            tried.add(key);
+            tried[bodyIndex] = fileIndex;
             const m = this.#matchOne(file, body, partial, fileIndex, 0, fileIndex + body.length);
             // if limit exceeded, no match. intentional false negative,
             // acceptable break in correctness for security.
@@ -482110,7 +484365,7 @@ module.exports = /*#__PURE__*/JSON.parse('{"name":"gaxios","version":"8.3.3","de
 /***/ 96066
 (module) {
 
-module.exports = /*#__PURE__*/JSON.parse('{"name":"google-auth-library","version":"11.3.4","author":"Google Inc.","description":"Google APIs Authentication Client Library for Node.js","engines":{"node":">=22"},"main":"./build/src/index.js","types":"./build/src/index.d.ts","repository":{"type":"git","directory":"core/packages/google-auth-library-nodejs","url":"https://github.com/googleapis/google-cloud-node.git"},"keywords":["google","api","google apis","client","client library"],"dependencies":{"base64-js":"^1.3.0","ecdsa-sig-formatter":"^1.0.11","gaxios":"^8.3.1","gcp-metadata":"^9.2.1","google-logging-utils":"^2.1.0","jws":"^4.0.0"},"devDependencies":{"@types/base64-js":"^1.2.5","@types/jws":"^3.1.0","@types/mocha":"^10.0.10","@types/mv":"^2.1.0","@types/ncp":"^2.0.8","@types/node":"^24.0.0","@types/sinon":"^21.0.0","assert-rejects":"^1.0.0","c8":"^10.1.3","codecov":"^3.8.3","gts":"^6.0.2","is-docker":"^3.0.0","jsdoc":"^4.0.4","jsdoc-fresh":"^6.1.0","jsdoc-region-tag":"^5.1.0","karma":"^6.0.0","karma-chrome-launcher":"^3.0.0","karma-coverage":"^2.0.0","karma-firefox-launcher":"^2.0.0","karma-mocha":"^2.0.0","karma-sourcemap-loader":"^0.4.0","karma-webpack":"^5.0.0","mocha":"^11.1.0","mv":"^2.1.1","ncp":"^2.0.0","nock":"^14.0.5","null-loader":"^4.0.1","puppeteer":"^24.0.0","sinon":"21.0.3","ts-loader":"^9.5.2","typescript":"5.8.3","webpack":"^5.97.1","webpack-cli":"^6.0.1"},"files":["build/src","!build/src/**/*.map"],"license":"Apache-2.0","homepage":"https://github.com/googleapis/google-cloud-node/tree/main/core/packages/google-auth-library-nodejs","scripts":{"test":"node ../../../bin/run-test.cjs build/test","clean":"gts clean","lint":"gts check --no-inline-config","compile":"tsc -p .","fix":"gts fix","pretest":"pnpm run compile --sourceMap","docs":"jsdoc -c .jsdoc.js","samples-setup":"cd samples/ && pnpm link ../ && pnpm run setup && cd ../","samples-test":"cd samples/ && pnpm link ../ && pnpm test && cd ../","system-test":"mocha build/system-test --timeout 60000","presystem-test":"pnpm run compile --sourceMap","webpack":"webpack","browser-test":"karma start","prelint":"cd samples; pnpm link ../; pnpm install"}}');
+module.exports = /*#__PURE__*/JSON.parse('{"name":"google-auth-library","version":"11.4.0","author":"Google Inc.","description":"Google APIs Authentication Client Library for Node.js","engines":{"node":">=22"},"main":"./build/src/index.js","types":"./build/src/index.d.ts","repository":{"type":"git","directory":"core/packages/google-auth-library-nodejs","url":"https://github.com/googleapis/google-cloud-node.git"},"keywords":["google","api","google apis","client","client library"],"dependencies":{"base64-js":"^1.3.0","ecdsa-sig-formatter":"^1.0.11","gaxios":"^8.3.1","gcp-metadata":"^9.2.1","google-logging-utils":"^2.1.0","jws":"^4.0.0"},"devDependencies":{"@types/base64-js":"^1.2.5","@types/jws":"^3.1.0","@types/mocha":"^10.0.10","@types/mv":"^2.1.0","@types/ncp":"^2.0.8","@types/node":"^24.0.0","@types/sinon":"^21.0.0","assert-rejects":"^1.0.0","c8":"^10.1.3","codecov":"^3.8.3","gts":"^6.0.2","is-docker":"^3.0.0","jsdoc":"^4.0.4","jsdoc-fresh":"^6.1.0","jsdoc-region-tag":"^5.1.0","karma":"^6.0.0","karma-chrome-launcher":"^3.0.0","karma-coverage":"^2.0.0","karma-firefox-launcher":"^2.0.0","karma-mocha":"^2.0.0","karma-sourcemap-loader":"^0.4.0","karma-webpack":"^5.0.0","mocha":"^11.1.0","mv":"^2.1.1","ncp":"^2.0.0","nock":"^14.0.5","null-loader":"^4.0.1","puppeteer":"^24.0.0","sinon":"21.0.3","ts-loader":"^9.5.2","typescript":"5.8.3","webpack":"^5.97.1","webpack-cli":"^6.0.1"},"files":["build/src","!build/src/**/*.map"],"license":"Apache-2.0","homepage":"https://github.com/googleapis/google-cloud-node/tree/main/core/packages/google-auth-library-nodejs","scripts":{"test":"node ../../../bin/run-test.cjs build/test","clean":"gts clean","lint":"gts check --no-inline-config","compile":"tsc -p .","fix":"gts fix","pretest":"pnpm run compile --sourceMap","docs":"jsdoc -c .jsdoc.js","samples-setup":"cd samples/ && pnpm link ../ && pnpm run setup && cd ../","samples-test":"cd samples/ && pnpm link ../ && pnpm test && cd ../","system-test":"mocha build/system-test --timeout 60000","presystem-test":"pnpm run compile --sourceMap","webpack":"webpack","browser-test":"karma start","prelint":"cd samples; pnpm link ../; pnpm install"}}');
 
 /***/ },
 
@@ -485527,8 +487782,8 @@ var main_global = __nccwpck_require__(19454);
 var proxy = __nccwpck_require__(98536);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/util/host-rules.js
 var host_rules = __nccwpck_require__(80269);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/modules/datasource/index.js + 422 modules
-var datasource = __nccwpck_require__(38363);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/modules/datasource/index.js + 413 modules
+var datasource = __nccwpck_require__(75891);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/util/regex.js
 var regex = __nccwpck_require__(8766);
 ;// ./node_modules/renovate/dist/workers/global/config/parse/host-rules-from-env.js
@@ -489058,8 +491313,8 @@ function actionDebug(message) {
     core_debug(message);
 }
 
-// EXTERNAL MODULE: ./node_modules/renovate/dist/modules/versioning/semver-coerced/index.js + 1 modules
-var semver_coerced = __nccwpck_require__(8315);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/modules/versioning/semver-coerced/index.js
+var semver_coerced = __nccwpck_require__(47522);
 ;// ./build/src/internal/constants.js
 
 const DEFAULT_VERSIONING = semver_coerced.id;
@@ -489234,8 +491489,8 @@ var common = __nccwpck_require__(21129);
 var java_version = __nccwpck_require__(63617);
 // EXTERNAL MODULE: ./node_modules/renovate/dist/modules/datasource/java-version/schema.js
 var schema = __nccwpck_require__(99599);
-// EXTERNAL MODULE: ./node_modules/renovate/dist/util/http/got.js + 40 modules
-var got = __nccwpck_require__(48408);
+// EXTERNAL MODULE: ./node_modules/renovate/dist/util/http/got.js + 41 modules
+var got = __nccwpck_require__(8937);
 ;// ./build/src/internal/version-fetchers/JavaFullVersionFetcher.js
 
 
