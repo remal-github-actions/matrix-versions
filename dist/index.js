@@ -374916,7 +374916,7 @@ const configOptionDefaults = {
 		"detectHostRulesFromEnv": false,
 		"dockerChildPrefix": "renovate_",
 		"dockerMaxPages": 20,
-		"dockerSidecarImage": "ghcr.io/renovatebot/base-image:14.9.5",
+		"dockerSidecarImage": "ghcr.io/renovatebot/base-image:14.9.8",
 		"dockerUser": "12021",
 		"executionTimeout": 15,
 		"exitCodeForErrors": false,
