@@ -5,85 +5,86 @@
  * and run json-schema-to-typescript to regenerate this file.
  */
 
-export type VersionOnlyFilter =
-  | "once"
-  | "lts"
-  | "stable"
-  | "stable+current-unstable"
-  | "stable-majors"
-  | "stable-majors+current-unstable"
-  | "stable-minors"
-  | "stable-minors+current-unstable"
-  | "stable-patches"
-  | "stable-patches+current-unstable"
-  | "unstable"
-  | "current-unstable";
-export type VersionFilter = string;
-/**
- * Dependency versioning (see https://docs.renovatebot.com/modules/versioning/)
- */
-export type Versioning = StaticVersioning | string;
-export type StaticVersioning =
-  | "apk"
-  | "aws-eks-addon"
-  | "aws-machine-image"
-  | "azure-rest-api"
-  | "bazel-module"
-  | "cargo"
-  | "composer"
-  | "conan"
-  | "conda"
-  | "deb"
-  | "debian"
-  | "deno"
-  | "devbox"
-  | "docker"
-  | "elm"
-  | "exact"
-  | "git"
-  | "github-actions"
-  | "glasskube"
-  | "go-mod-directive"
-  | "gomod"
-  | "gradle"
-  | "hashicorp"
-  | "helm"
-  | "hex"
-  | "ivy"
-  | "julia"
-  | "kubernetes-api"
-  | "lambda-node"
-  | "loose"
-  | "maven"
-  | "node"
-  | "npm"
-  | "nuget"
-  | "paket"
-  | "pep440"
-  | "perl"
-  | "poetry"
-  | "pvp"
-  | "python"
-  | "redhat"
-  | "rez"
-  | "rpm"
-  | "ruby"
-  | "rust-release-channel"
-  | "same-major"
-  | "semver"
-  | "semver-coerced"
-  | "semver-extended"
-  | "semver-partial"
-  | "swift"
-  | "ubuntu"
-  | "unity3d"
-  | "unity3d-packages"
-  | "vcpkg";
 /**
  * This interface was referenced by `undefined`'s JSON-Schema definition
  * via the `patternProperty` "^(gradle-plugin:.+|gradle-wrapper|java|maven:.+|node)$".
  */
-export type CompatibilityAlias = string;
+export type CompatibilityAlias = string
+export type VersionOnlyFilter =
+  | 'once'
+  | 'lts'
+  | 'stable'
+  | 'stable+current-unstable'
+  | 'stable-majors'
+  | 'stable-majors+current-unstable'
+  | 'stable-minors'
+  | 'stable-minors+current-unstable'
+  | 'stable-patches'
+  | 'stable-patches+current-unstable'
+  | 'unstable'
+  | 'current-unstable'
+export type VersionFilter = string
+/**
+ * Dependency versioning (see https://docs.renovatebot.com/modules/versioning/)
+ */
+export type Versioning = StaticVersioning | string
+export type StaticVersioning =
+  | 'apk'
+  | 'aws-eks-addon'
+  | 'aws-machine-image'
+  | 'azure-rest-api'
+  | 'bazel-module'
+  | 'cargo'
+  | 'composer'
+  | 'conan'
+  | 'conda'
+  | 'deb'
+  | 'debian'
+  | 'deno'
+  | 'devbox'
+  | 'docker'
+  | 'elm'
+  | 'exact'
+  | 'git'
+  | 'github-actions'
+  | 'glasskube'
+  | 'go-mod-directive'
+  | 'gomod'
+  | 'gradle'
+  | 'hashicorp'
+  | 'helm'
+  | 'hex'
+  | 'ivy'
+  | 'julia'
+  | 'kubernetes-api'
+  | 'lambda-node'
+  | 'loose'
+  | 'maven'
+  | 'node'
+  | 'npm'
+  | 'nuget'
+  | 'paket'
+  | 'pep440'
+  | 'perl'
+  | 'poetry'
+  | 'pvp'
+  | 'python'
+  | 'redhat'
+  | 'rez'
+  | 'rpm'
+  | 'ruby'
+  | 'rust-release-channel'
+  | 'same-major'
+  | 'semver'
+  | 'semver-coerced'
+  | 'semver-extended'
+  | 'semver-partial'
+  | 'swift'
+  | 'ubuntu'
+  | 'unity3d'
+  | 'unity3d-packages'
+  | 'vcpkg'
+export type VersionRange = string
 
 /**
  * Config for matrix-version GitHub action
@@ -93,12 +94,12 @@ export interface Config {
    * Property to dependency mappings
    */
   matrix?: {
-    [k: string]: MatrixItem;
-  };
+    [k: string]: MatrixItem
+  }
   /**
    * Repository authorizations
    */
-  auth?: HostAuth[];
+  auth?: HostAuth[]
   /**
    * Compatibilities with other dependencies
    */
@@ -107,14 +108,14 @@ export interface Config {
      * This interface was referenced by `undefined`'s JSON-Schema definition
      * via the `patternProperty` "^(gradle-plugin:.+|gradle-wrapper|java|maven:.+|node)$".
      */
-    [k: string]: CompatibilityItem[];
-  };
+    [k: string]: CompatibilityItem[]
+  }
   /**
    * Compatibility aliases
    */
   globalCompatibilityAliases?: {
-    [k: string]: CompatibilityAlias;
-  };
+    [k: string]: CompatibilityAlias
+  }
 }
 /**
  * This interface was referenced by `undefined`'s JSON-Schema definition
@@ -124,70 +125,70 @@ export interface MatrixItem {
   /**
    * Dependency ID in format of `<datasource>:<dependency>`
    */
-  dependency: string;
+  dependency: CompatibilityAlias
   /**
    * Only versions match to all of these filters are included
    */
-  only?: VersionOnlyFilter[];
+  only?: VersionOnlyFilter[]
   /**
    * Versions match to any of these filters are included
    */
-  include?: VersionFilter[];
+  include?: VersionFilter[]
   /**
    * Versions match to any of these filters are excluded
    */
-  exclude?: VersionFilter[];
-  versioning?: Versioning;
+  exclude?: VersionFilter[]
+  versioning?: Versioning
   /**
    * Repository URLs
    */
-  repositories?: string[];
+  repositories?: string[]
   /**
    * Dependency compatibilities with other dependencies
    */
-  compatibilities?: CompatibilityItem[];
+  compatibilities?: CompatibilityItem[]
   /**
    * Set to `true` to disable using global compatibilities for this matrix item
    */
-  withoutGlobalCompatibilities?: boolean;
+  withoutGlobalCompatibilities?: boolean
 }
 export interface CompatibilityItem {
   /**
    * Dependency version range
    */
-  versionRange: string;
+  versionRange: VersionRange
   /**
    * Compatibility dependency ID
    */
-  dependency: string;
+  dependency: CompatibilityAlias
   /**
    * Compatibility dependency range
    */
-  dependencyVersionRange: string;
+  dependencyVersionRange: VersionRange
   /**
    * If version suffixes should be included into matching
    */
-  includeVersionSuffixes?: boolean;
+  includeVersionSuffixes?: boolean
 }
 export interface HostAuth {
   /**
    * Repository host
    */
-  host: string;
+  host: string
   /**
    * Repository type
    */
-  type?: "gradle-plugin" | "gradle-wrapper" | "java" | "maven" | "node";
+  type?: 'gradle-plugin' | 'gradle-wrapper' | 'java' | 'maven' | 'node'
   /**
    * Token for the repository
    */
-  token?: string;
+  token?: string
   /**
    * Username for the repository
    */
-  username?: string;
+  username?: string
   /**
    * Password for the repository
    */
-  password?: string;
+  password?: string
 }
