@@ -6,8 +6,7 @@
  */
 
 /**
- * This interface was referenced by `undefined`'s JSON-Schema definition
- * via the `patternProperty` "^(gradle-plugin:.+|gradle-wrapper|java|maven:.+|node)$".
+ * This interface was referenced via the `patternProperty` "^(gradle-plugin:.+|gradle-wrapper|java|maven:.+|node)$".
  */
 export type CompatibilityAlias = string
 export type VersionOnlyFilter =
@@ -105,8 +104,7 @@ export interface Config {
    */
   globalCompatibilities?: {
     /**
-     * This interface was referenced by `undefined`'s JSON-Schema definition
-     * via the `patternProperty` "^(gradle-plugin:.+|gradle-wrapper|java|maven:.+|node)$".
+     * This interface was referenced via the `patternProperty` "^(gradle-plugin:.+|gradle-wrapper|java|maven:.+|node)$".
      */
     [k: string]: CompatibilityItem[]
   }
@@ -118,8 +116,7 @@ export interface Config {
   }
 }
 /**
- * This interface was referenced by `undefined`'s JSON-Schema definition
- * via the `patternProperty` "^[a-z]([a-zA-Z0-9._-]*[a-zA-Z0-9])?$".
+ * This interface was referenced via the `patternProperty` "^[a-z]([a-zA-Z0-9._-]*[a-zA-Z0-9])?$".
  */
 export interface MatrixItem {
   /**
